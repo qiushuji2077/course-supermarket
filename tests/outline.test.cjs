@@ -83,7 +83,7 @@ test('cards and details show the outline, receipt stays without it',()=>{
  const a=app(withLayer.window);a.setState({limit:9999});
  const v=a.renderVals();
  assert.equal(v.visible.filter(c=>c.hasOutline).length,Object.keys(layer.items).length);
- assert.equal(v.visible.find(x=>x.id==='YW-001').hasOutline,false);
+ assert.equal(v.visible.find(x=>x.id==='YW-061').hasOutline,false);
  a.setState(a.stateOfHash('#course=KX-004'));
  const d=a.renderVals().detail;
  assert.equal(d.hasOutline,true);assert.equal(d.gradeText,'小学三至五年级');
