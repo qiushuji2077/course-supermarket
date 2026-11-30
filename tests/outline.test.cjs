@@ -65,8 +65,9 @@ test('every outline meets the one-page standard',()=>{
   if(/https?:|www\.|\.zip|来源学校|评分|TODO|待补/.test(text))bad('links, private fields or placeholders');
   const d=hours(o.duration);const parts=(o.lessons||[]).map(l=>hours(l[1]));
   if(d!==null&&parts.every(x=>x!==null)){const sum=parts.reduce((a,b)=>a+b,0);if(Math.abs(sum-d)>0.15)bad(`duration ${o.duration} but lessons add up to ${sum.toFixed(2)}课时`);}
-  if(c[5]==='小学'&&/[七八九]年级|初中|高中|初[一二三]|高[一二三]/.test(o.grades))bad('primary course outlined for secondary grades');
-  if(c[5]==='初中'&&/小学|[一二三四五六](至[一二三四五六])?年级/.test(o.grades))bad('lower secondary course outlined for primary grades');
+  const ownWording=c[6]&&c[6]!==c[5]&&o.grades.startsWith(c[6]);
+  if(!ownWording&&c[5]==='小学'&&/[七八九]年级|初中|高中|初[一二三]|高[一二三]/.test(o.grades))bad('primary course outlined for secondary grades');
+  if(!ownWording&&c[5]==='初中'&&/小学|[一二三四五六](至[一二三四五六])?年级/.test(o.grades))bad('lower secondary course outlined for primary grades');
   if(c[6]&&c[6]!==c[5]&&!o.grades.startsWith(c[6]))bad(`grades "${o.grades}" differ from the original "${c[6]}"`);
   if(sugg[id]&&!o.grades.startsWith(sugg[id][0]))bad(`grades "${o.grades}" differ from the suggestion "${sugg[id][0]}"`);
  }
