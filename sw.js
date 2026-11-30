@@ -8,6 +8,12 @@ const APP_SHELL = [
   './assets/forum-catalog.js?v=20260930-forum-v1', './assets/design-support.js',
   './assets/suggestion-catalog.js?v=20261130-outline-v1',
   './assets/outline-catalog.js?v=20261130-outline-v1',
+  './assets/outlines/f1.js?v=20261130-outline-v1',
+  './assets/outlines/f2.js?v=20261130-outline-v1',
+  './assets/outlines/f3.js?v=20261130-outline-v1',
+  './assets/outlines/f4.js?v=20261130-outline-v1',
+  './assets/outlines/f5.js?v=20261130-outline-v1',
+  './assets/outlines/f6.js?v=20261130-outline-v1',
   './assets/design-responsive.css?v=20261130-outline-v1',
   './assets/vendor/react.js', './assets/vendor/react-dom.js', './manifest.webmanifest'
 ];
@@ -33,6 +39,7 @@ function isShelfRequest(request, url) {
   if (path.endsWith('/') || /\/index\.html$/.test(path)) return true;
   if (/\/assets\/design-(catalog|support)\.js$/.test(path)) return true;
   if (/\/assets\/(forum|suggestion|outline)-catalog\.js$/.test(path)) return true;
+  if (/\/assets\/outlines\/f[1-6]\.js$/.test(path)) return true;
   if (/\/assets\/design-responsive\.css$/.test(path)) return true;
   if (/\/assets\/vendor\/react(-dom)?\.js$/.test(path)) return true;
   if (path.endsWith('/sw.js') || path.endsWith('manifest.webmanifest')) return true;
