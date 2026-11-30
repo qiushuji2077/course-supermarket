@@ -21,6 +21,7 @@ jobs:
           test -f assets/design-catalog.js
           test -f assets/forum-catalog.js
           test -f assets/suggestion-catalog.js
+          test -f assets/outline-catalog.js
           test -f assets/design-support.js
           test -f assets/design-responsive.css
           test -f assets/vendor/react.js
