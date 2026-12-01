@@ -21,6 +21,8 @@ jobs:
           test -f assets/design-catalog.js
           test -f assets/forum-catalog.js
           test -f assets/suggestion-catalog.js
+          test -f assets/outline-catalog.js
+          for f in 1 2 3 4 5 6; do test -f assets/outlines/f$f.js; done
           test -f assets/design-support.js
           test -f assets/design-responsive.css
           test -f assets/vendor/react.js

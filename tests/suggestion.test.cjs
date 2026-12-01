@@ -78,5 +78,5 @@ test('suggestion layer is precached and refreshed with the shelf',()=>{
  const sw=fs.readFileSync('sw.js','utf8');
  const tag=html.match(/suggestion-catalog\.js\?v=([\w-]+)/)[1];
  assert.ok(sw.includes("./assets/suggestion-catalog.js?v="+tag));
- assert.match(sw,/\(forum\|suggestion\)-catalog/);
+ assert.match(sw,/\(forum\|suggestion\|outline\)-catalog/);
 });
