@@ -196,6 +196,42 @@ test('using historical accounts to teach negative numbers does not suggest a bud
   assert.doesNotMatch(plan.product, /预算|收支/);
 });
 
+test('catalog recommendations share real extracted themes and keep recognizable topics across all floors', () => {
+  const library = engine.prepare(catalogRows.map(row => catalogCourse(row[2])));
+  const byId = new Map(library.map(entry => [entry.course.id, entry.features]));
+  const anchors = new Map([
+    ['YW-007', '阅读与表达'], ['YY-002', '英语与跨文化沟通'],
+    ['SX-007', '数据与决策'], ['SX-052', '数学建模与推理'], ['KX-054', '植物生态'],
+    ['XK-007', '数字素养'], ['XK-010', '科技制作'], ['XK-025', '数据与决策'],
+    ['TY-004', '定向与导航'], ['TY-002', '运动与健康'], ['YS-002', '艺术创作'], ['YS-010', '艺术创作'],
+    ['LD-002', '植物生态'], ['LD-006', '生活劳动'], ['LD-043', '食物与营养'], ['ZH-010', '英语与跨文化沟通'],
+    ['XL-002', '安全与急救'], ['XL-007', '情绪与心理'], ['XL-022', '情绪与心理'], ['DY-035', '环境与低碳']
+  ]);
+  for (const { course, features } of library) {
+    const { id, name, intro } = course;
+    const main = engine.extract({ name, intro }).themes;
+    if (main.length) assert.ok(main.some(theme => theme.name === features.themes[0]?.name), id);
+    const results = engine.recommend(id, library);
+    const ids = results.map(result => result.id);
+    assert.ok(ids.length <= 3 && new Set(ids).size === ids.length && !ids.includes(id), id);
+    for (const result of results) {
+      const companion = byId.get(result.id);
+      assert.ok(companion && result.themes.length, id);
+      for (const theme of result.themes) {
+        assert.ok(features.themes.some(entry => entry.name === theme), id);
+        assert.ok(companion.themes.some(entry => entry.name === theme), result.id);
+      }
+    }
+    if (anchors.has(id)) {
+      const topic = anchors.get(id);
+      assert.equal(features.themes[0]?.name, topic, id);
+      assert.ok(results.some(result => result.themes.includes(topic)), id);
+      anchors.delete(id);
+    }
+  }
+  assert.equal(anchors.size, 0, 'sample anchors missing from the catalog');
+});
+
 test('provider hook can build on the offline engine and be reset', () => {
   const input = [plant, signs];
   try {
