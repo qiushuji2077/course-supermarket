@@ -148,6 +148,27 @@ test('2F math and science case courses are browsable in the high school filter',
  }
 });
 
+test('the arts and sports floor includes its 45 new outlines, filterable by high school',()=>{
+ const floorItems=byFloor.find(([f])=>f==='f4')[1];
+ const newItems=floorItems.filter(([c])=>!['TY-068','TY-069','YS-073','YS-074'].includes(c[2]));
+ assert.equal(newItems.length,45);
+ assert.equal(newItems.filter(([c])=>c[1]==='体育').length,22);
+ assert.equal(newItems.filter(([c])=>c[1]==='艺术').length,23);
+ const a=app(expanded.window);a.setState({floor:'f4',stage:'高',limit:9999});
+ const high=a.renderVals().visible;
+ const highIds=new Set(high.filter(c=>c.hasOutline).map(c=>c.id));
+ assert.equal(newItems.filter(([c])=>highIds.has(c[2])).length,41);
+ for(const [id,subject,title] of [
+  ['TY-070','体育','把栏放平'],
+  ['YS-077','艺术','抽走音乐再演一次']
+ ]){
+  a.setState({counter:subject,q:id});
+  assert.equal(a.renderVals().visible[0].id,id);
+  a.setState(a.stateOfHash('#course='+id));
+  assert.ok(a.renderVals().detail.outline.lessons.some(l=>l.title===title));
+ }
+});
+
 test('outline layer is labelled as unconfirmed',()=>{
  assert.match(layer.label,/未经原校确认/);assert.match(layer.note,/未经试教/);
  for(const f of floors)assert.match(floorText[f],/未经原校确认，也未经试教/);
