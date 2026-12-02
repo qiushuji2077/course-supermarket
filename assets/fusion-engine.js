@@ -78,7 +78,7 @@
     const title = clean(course.name);
     const tasks = words([course.practice, course.steps, outline.objectives,
       (outline.lessons || []).map(lesson => Array.isArray(lesson) ? lesson : [lesson.title, lesson.activity])]);
-    const intro = words([course.intro, course.subject]);
+    const intro = words(course.intro);
     const score = pattern => 5 * Number(pattern.test(title)) + 2 * Number(pattern.test(intro)) + Number(pattern.test(tasks));
     const ranked = rules => rules.map((rule, order) => ({ rule, order, score: score(rule[1]) }))
       .filter(x => x.score).sort((a, b) => b.score - a.score || a.order - b.order);

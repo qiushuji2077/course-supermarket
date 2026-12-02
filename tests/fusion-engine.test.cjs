@@ -76,6 +76,19 @@ test('flags incompatible grades and loose thematic matches without inheriting so
   assert.doesNotMatch(JSON.stringify(plan), /推断|推演/);
 });
 
+test('the 心理安全 department alone does not make first aid or safety practice about emotions', () => {
+  const firstAid = catalogCourse('XL-002');
+  const safety = catalogCourse('XL-004');
+  const emotions = catalogCourse('XL-017');
+  const names = course => engine.extract(course).themes.map(theme => theme.name);
+  assert.equal(firstAid.subject, '心理安全');
+  assert.equal(safety.subject, '心理安全');
+  assert.ok(!names(firstAid).includes('情绪与心理'));
+  assert.ok(!names(safety).includes('情绪与心理'));
+  assert.ok(names(emotions).includes('情绪与心理'));
+  assert.notEqual(engine.buildPlan([firstAid, safety]).product, '班级情绪工具箱');
+});
+
 test('recommends complementary courses across subjects, never unrelated or excluded courses', () => {
   const similar = { ...signs, id: 'same', subject: plant.subject, floor: plant.floor };
   const unrelated = { id: 'away', name: '基础篮球', subject: '体育', floor: 'f6', grades: '小学高年级' };
