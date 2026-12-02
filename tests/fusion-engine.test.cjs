@@ -203,10 +203,24 @@ test('a budgeting task is a secondary theme that can drive a shared travel and p
   assert.equal(themes[0]?.name, '城市与社区');
   assert.ok(themes.slice(1).some(theme => theme.name === '财务与理财' && theme.score < themes[0].score));
   assert.ok(!engine.extract({ name: travel.name, intro: travel.intro }).themes.some(theme => theme.name === '财务与理财'));
-  assert.ok(engine.recommend(travel.id, engine.prepare([travel, payments]))[0]?.themes.includes('财务与理财'));
+  const library = engine.prepare([travel, payments]);
+  assert.deepEqual(engine.recommend(travel.id, library), []);
+  assert.ok(engine.recommend(payments.id, library)[0]?.themes.includes('财务与理财'));
   const plan = engine.buildPlan([travel, payments]);
   assert.match(plan.connection, /以「财务与理财」为共同主题/);
   assert.match(plan.product, /预算/);
+});
+
+test('a single rice-growing anchor recommends its main topic, not its closing household task', () => {
+  const rice = catalogCourse('LD-030');
+  const library = engine.prepare(catalogRows.map(row => catalogCourse(row[2])));
+  const themes = engine.extract(rice).themes;
+  assert.equal(themes[0]?.name, '植物生态');
+  assert.ok(themes.some(theme => theme.name === '生活劳动'));
+  const results = engine.recommend(rice.id, library);
+  assert.ok(results.length);
+  assert.ok(results.every(result => result.themes.includes('植物生态')));
+  assert.ok(!results.some(result => catalogCourse(result.id).name === '父母的家务'));
 });
 
 test('catalog recommendations share real extracted themes and keep recognizable topics across all floors', () => {

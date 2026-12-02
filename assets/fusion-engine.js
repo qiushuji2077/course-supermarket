@@ -7,7 +7,7 @@
   const themes = [
     ['情绪与心理', /情绪|心理|同理心|(?:学习|考前|考试|学业)压力|压力(?:调[节适]|管理|来源|应对)|减压|缓解压力|情感表达|自我认识|自我认知|自我接纳|接纳不完美|人际交往|聚光灯效应/, '什么方法能帮助同学识别情绪、表达需要，并在紧张时找到支持', '班级情绪工具箱', '用虚构情境排演不同的回应方式，不收集或展示个人隐私'],
     ['水资源', /水资源|水循环|水质|雨水|污水|节水|河流|湿地|净水|水污染/, '校园里的水从哪里来、到哪里去，哪个环节最值得改进', '校园用水路线图和改进提案', '沿校园用水点记录来源、去向和容易浪费的环节'],
-    ['植物生态', /植物|花草|种植|发芽|园艺|农耕|树木|叶片|种子/, '怎样用可重复的观察帮助同学认识和照护校园植物', '校园植物观察图鉴', '为同一植物设置固定观察点，比较不同位置或时段的记录'],
+    ['植物生态', /植物|花草|种植|发芽|园艺|农耕|树木|叶片|种子|育秧|插秧|水稻/, '怎样用可重复的观察帮助同学认识和照护校园植物', '校园植物观察图鉴', '为同一植物设置固定观察点，比较不同位置或时段的记录'],
     ['节气与季节', /节气|物候|季节|春分|秋分|夏至|冬至|立春|霜降/, '校园里有哪些变化能帮助同学看懂时令', '校园时令观察册', '把同一天的天气、影长或动植物变化记录在时间轴上'],
     ['城市与社区', /城市|社区|街区|乡土|公共空间|村落|社区服务|交通/, '怎样让一个身边的公共空间更好用，并让使用者理解设计理由', '公共空间改进地图', '标记真实使用场景，并用不含个人信息的记录比较不同需求'],
     ['食物与营养', /食物|饮食|营养|食育|膳食|菜谱|烹饪|食品|早餐|馄饨|饺子|煮鸡蛋|菜肴/, '如何为校园生活设计一份讲得清选择依据的饮食指南', '校园饮食指南', '比较食材标签、季节和来源，不采集同学的健康数据'],
@@ -111,12 +111,13 @@
   function recommend(anchorId, library, excludedIds = [], limit = 3) {
     const anchor = library.find(entry => entry.course.id === anchorId);
     if (!anchor) return [];
+    const primaryThemes = anchor.features.themes.filter(theme => theme.score > 1);
     return library.filter(entry => entry !== anchor && !excludedIds.includes(entry.course.id)).map(({ course, features }) => {
       const shared = anchor.features.themes.map(a => {
         const b = features.themes.find(x => a.name === x.name);
         return { name: a.name, strength: b ? a.score + b.score : 0 };
       }).filter(x => x.strength).sort((a, b) => b.strength - a.strength);
-      if (!shared.length) return null;
+      if (!shared.length || (primaryThemes.length && !shared.some(theme => primaryThemes.some(primary => primary.name === theme.name)))) return null;
       const crossSubject = anchor.course.subject && course.subject && anchor.course.subject !== course.subject;
       const sameSubject = anchor.course.subject && anchor.course.subject === course.subject;
       const crossFloor = anchor.course.floor && course.floor && anchor.course.floor !== course.floor;
