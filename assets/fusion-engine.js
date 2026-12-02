@@ -146,7 +146,14 @@
     return gradeBand({ grade: grade.split('、').map(part => /^[一二三四五六七八九十\d]+$/.test(part) ? part + '年级' : part).join('、').replace('年段', '年级') });
   }
 
-  function matchingTask(course, rule, commonGrades) {
+  function sourceStage(task) {
+    if (/上传|汇报|发表|分享|推介|发布|展示/.test(task)) return '展示';
+    if (/整理|分析|统计|计算|设计|制作|修改|调整.{0,4}参数|数出|绘制|编写/.test(task)) return '制作';
+    if (/监测|观察|调查|实地|样线行走|采集|收集|访谈|测量|记录看到/.test(task)) return '探究';
+    return '';
+  }
+
+  function matchingTasks(course, rule, commonGrades) {
     const pattern = rule[5] || rule[1];
     const lessons = (course.outline?.lessons || []).map(lesson => Array.isArray(lesson)
       ? { title: lesson[0], activity: lesson[2] } : lesson);
@@ -154,17 +161,24 @@
     const tasks = [...titled, ...lessons,
       ...(Array.isArray(course.steps) ? course.steps : [course.steps]),
       ...(Array.isArray(course.practice) ? course.practice : [course.practice])];
+    const eligible = [];
     for (const task of tasks) {
       const text = clean(typeof task === 'object' && task ? task.activity : task);
       const titleGrades = taskGrades(task?.title);
       for (const segment of text.split(/[；;\n]/)) {
         const tags = [titleGrades, taskGrades(segment)].filter(grades => grades.length);
-        if (pattern.test(segment) && tags.every(grades => commonGrades.length && commonGrades.every(grade => grades.includes(grade)))) {
-          return segment.trim().replace(/。+$/, '');
+        if (tags.every(grades => commonGrades.length && commonGrades.every(grade => grades.includes(grade)))) {
+          const text = segment.trim().replace(/。+$/, '');
+          if (text) eligible.push({ text, stage: sourceStage(text) });
         }
       }
     }
-    return '';
+    const match = eligible.find(task => pattern.test(task.text));
+    if (!match) return [];
+    const collection = (match.stage === '制作' || match.stage === '展示') &&
+      eligible.find(task => task.stage === '探究');
+    if (collection && match.stage === '展示') return [collection, match];
+    return [collection || match];
   }
 
   function buildPlan(courses) {
@@ -210,18 +224,25 @@
         activity ? activity[3] : '选取一个可在本校重做的环节，记录过程与一项发现',
         activity ? (activity[5] && features.products.find(product => activity[5].test(product))) || activity[4] : '来源证据卡'
       ];
-      const pos = phases.findIndex(p => p.title === stage);
-      if (pos < 3) productionInputs.add(output);
       const courseTheme = features.themes[0];
-      const sourceTask = common && !features.contribution && features.themes.some(theme => theme.name === focus) &&
-        !features.themes.some(theme => theme.name === '情绪与心理') ? matchingTask(course, rule, commonGrades) : '';
-      phases[pos].roles.push({
-        id: course.id,
-        text: '《' + (clean(course.name) || clean(course.id)) + '》：' +
-          (courseTheme && courseTheme.name !== focus ? '从' + courseTheme.name + '切入，' : '') +
-          (sourceTask ? sourceTask + '；' : '') + roleTask + '；交付' + output + '，标明它怎样支持小组结论。'
+      const sourceTasks = common && !features.contribution && features.themes.some(theme => theme.name === focus) &&
+        !features.themes.some(theme => theme.name === '情绪与心理') ? matchingTasks(course, rule, commonGrades) : [];
+      const sourceOutputs = { 探究: '观察或调查记录', 制作: '整理或试作记录', 展示: '展示与反馈记录' };
+      const roles = sourceTasks.length ? sourceTasks.map(task => ({
+        stage: task.stage || stage, task: task.stage ? task.text : task.text + '；' + roleTask,
+        output: task.stage && task.stage !== stage ? sourceOutputs[task.stage] : output
+      })) : [{ stage, task: roleTask, output }];
+      roles.forEach(role => {
+        const pos = phases.findIndex(p => p.title === role.stage);
+        if (pos < 3) productionInputs.add(role.output);
+        phases[pos].roles.push({
+          id: course.id,
+          text: '《' + (clean(course.name) || clean(course.id)) + '》：' +
+            (courseTheme && courseTheme.name !== focus ? '从' + courseTheme.name + '切入，' : '') +
+            role.task + '；交付' + role.output + '，标明它怎样支持小组结论。'
+        });
+        load[pos] += features.hours >= 6 ? 2 : 1;
       });
-      load[pos] += features.hours >= 6 ? 2 : 1;
     });
     const inputs = [...productionInputs].join('、') || '探究阶段的证据';
     phases[2].task = '将「' + inputs + '」用于完成「' + product + '」。请同伴试读或试用一次，再据反馈修改。';

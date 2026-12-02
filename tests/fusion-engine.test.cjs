@@ -247,6 +247,20 @@ test('shared grade bands exclude out-of-band outline lessons and catalog steps',
   assert.match(older.phases.flatMap(phase => phase.roles).find(entry => entry.id === cooking.id).text, /计算食材成本/);
 });
 
+test('bird monitoring collects observations before algorithm work and evidence sharing', () => {
+  const bird = catalogCourse('KX-014');
+  for (const id of ['XK-025', 'XK-026']) {
+    const { phases } = engine.buildPlan([bird, catalogCourse(id)]);
+    const [intro, enquiry, production, showcase] = phases;
+    assert.ok(!intro.roles.some(role => role.id === bird.id));
+    assert.match(enquiry.roles.find(role => role.id === bird.id)?.text || '', /沿样线行走.*记录看到的鸟类/);
+    assert.match(production.roles.find(role => role.id === id)?.text || '', /修改.*参数|数出.*执行次数/);
+    assert.match(production.task, /观察或调查记录/);
+    assert.match(showcase.roles.find(role => role.id === bird.id)?.text || '', /上传公共数据库/);
+    assert.doesNotMatch(production.task, /展示与反馈记录/);
+  }
+});
+
 test('catalog recommendations share real extracted themes and keep recognizable topics across all floors', () => {
   const library = engine.prepare(catalogRows.map(row => catalogCourse(row[2])));
   const byId = new Map(library.map(entry => [entry.course.id, entry.features]));
