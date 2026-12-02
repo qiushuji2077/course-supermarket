@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-release="20261130-outline-v1">
+<html lang="zh-CN" data-release="20261202-catalog-v1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="./assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
-<link rel="stylesheet" href="./assets/design-responsive.css?v=20261130-outline-v1">
+<link rel="stylesheet" href="./assets/design-responsive.css?v=20261202-catalog-v1">
 <title>课程超市</title>
 <script src="./assets/vendor/react.js"></script>
 <script src="./assets/vendor/react-dom.js"></script>
@@ -23,6 +23,12 @@
 <script src="./assets/outlines/f4.js?v=20261130-outline-v1"></script>
 <script src="./assets/outlines/f5.js?v=20261130-outline-v1"></script>
 <script src="./assets/outlines/f6.js?v=20261130-outline-v1"></script>
+<script src="./assets/expansion/f1.js?v=20261202-catalog-v1"></script>
+<script src="./assets/expansion/f2.js?v=20261202-catalog-v1"></script>
+<script src="./assets/expansion/f3.js?v=20261202-catalog-v1"></script>
+<script src="./assets/expansion/f4.js?v=20261202-catalog-v1"></script>
+<script src="./assets/expansion/f5.js?v=20261202-catalog-v1"></script>
+<script src="./assets/expansion/f6.js?v=20261202-catalog-v1"></script>
 <script src="./assets/design-support.js"></script>
 </head>
 <body>
@@ -776,21 +782,31 @@ class Component extends DCLogic {
       { id: 'f5', code: '5F', name: '实践馆', tint: '#F1E5C2', deep: '#6E510C' },
       { id: 'f6', code: '6F', name: '成长馆', tint: '#DCEAD2', deep: '#3B6526' }
     ];
+    var display = function (value) {
+      if (typeof value === 'string') {
+        return value.replace(/非正式推断/g, '非正式统计推论').replace(/统计推断/g, '统计推论').replace(/推断(?=(年级)?总体)/g, '推估').replace(/推断/g, '推测');
+      }
+      if (Array.isArray(value)) return value.map(display);
+      if (!value || typeof value !== 'object') return value;
+      return Object.fromEntries(Object.entries(value).map(function (entry) { return [entry[0], display(entry[1])]; }));
+    };
     // [楼层, 专柜, 货架号, 名称, 学段键, 学段, 年级, 规格k/p, 简介, 做法]
-    var forum = window.COURSE_MARKET_FORUM || { additions: [], enrichments: {}, sections: [] };
-    var raw = window.COURSE_MARKET_CATALOG.concat(forum.additions || []);
-    var courses = raw.map(function (r, i) {
+    var forum = display(window.COURSE_MARKET_FORUM || { additions: [], enrichments: {}, sections: [] });
+    var additions = window.COURSE_MARKET_EXPANSION || [];
+    var expansionOutlines = Object.fromEntries(additions.map(function (item) { return [item[0][2], item[1]]; }));
+    var raw = display(window.COURSE_MARKET_CATALOG).concat(forum.additions || [], additions.map(function (item) { return item[0]; }));
+    var courses = raw.map(function (r) {
       return { id: r[2], floor: r[0], subject: r[1], code: r[2], name: r[3], stageKeys: r[4], stageLabel: r[5],
         grade: r[6], kind: r[7], intro: r[8], steps: r[9] };
     });
     var counters = [];
     courses.forEach(function (c) { if (counters.indexOf(c.subject) < 0) counters.push(c.subject); });
     // 建议层单独加载；缺失时页面照常运行，原始课程字段不受影响。
-    var sug = window.COURSE_MARKET_SUGGESTIONS || {};
+    var sug = display(window.COURSE_MARKET_SUGGESTIONS || {});
     var suggest = { label: sug.label || '建议 · 未经原校确认', note: sug.note || '', items: sug.items || {} };
-    var otl = window.COURSE_MARKET_OUTLINES || {};
+    var otl = display(window.COURSE_MARKET_OUTLINES || {});
     var outlines = { label: otl.label || '一页纲要 · 建议，未经原校确认', note: otl.note || '', items: otl.items || {} };
-    this._db = { floors: floors, courses: courses, counters: counters, forum: forum, suggest: suggest, outlines: outlines };
+    this._db = { floors: floors, courses: courses, counters: counters, forum: forum, suggest: suggest, outlines: outlines, expansionOutlines: expansionOutlines };
     return this._db;
   }
 
@@ -824,14 +840,16 @@ class Component extends DCLogic {
     var deco = function (c) {
       var f = fmap[c.floor]; var on = !!inCart[c.id];
       var sg = Object.prototype.hasOwnProperty.call(D.suggest.items, c.id) ? D.suggest.items[c.id] : null;
-      var ol = Object.prototype.hasOwnProperty.call(D.outlines.items, c.id) ? D.outlines.items[c.id] : null;
+      var expansionOutline = Object.prototype.hasOwnProperty.call(D.expansionOutlines, c.id) ? D.expansionOutlines[c.id] : null;
+      var ol = expansionOutline || (Object.prototype.hasOwnProperty.call(D.outlines.items, c.id) ? D.outlines.items[c.id] : null);
       return Object.assign({}, c, {
         floorName: f.name, floorCode: f.code, tint: f.tint, deep: f.deep, counter: c.subject + '专柜',
         type: KIND[c.kind], updateLabel: D.forum.enrichments[c.id] && D.forum.enrichments[c.id].isNew ? '新增 · 教学推演（未经试教）' : '本次补全 · 查证与教学推演分栏', hasEnrichment: !!D.forum.enrichments[c.id], enrichment: D.forum.enrichments[c.id] || {}, canSelect: true, isReference: false, stageText: c.stageLabel, hasGrade: !!c.grade && c.grade !== c.stageLabel,
         gradeText: c.grade || c.stageLabel,
         hasSuggestion: !!sg, suggestLabel: D.suggest.label, suggestNote: D.suggest.note,
         suggestGrade: sg ? sg[0] : '', suggestHours: sg ? sg[1] : '', suggestMaterials: sg ? sg[2] : '',
-        hasOutline: !!ol, outlineLabel: D.outlines.label, outlineNote: D.outlines.note,
+        hasOutline: !!ol, outlineLabel: expansionOutline ? '一页纲要 · 教学建议' : D.outlines.label,
+        outlineNote: expansionOutline ? '活动依据公开案例或实践方法改编，不代表原案例的实施过程；开课前请按本校学情和安全条件调整。' : D.outlines.note,
         outline: ol ? { grades: ol.grades, duration: ol.duration, objectives: ol.objectives || [], materials: ol.materials || [], assessment: ol.assessment || [], safety: ol.safety || [],
           lessons: (ol.lessons || []).map(function (l) { return { title: l[0], minutes: l[1], activity: l[2] }; }) } : {},
         inCart: on, cartLabel: on ? '✓ 已加入' : '加入购物车',

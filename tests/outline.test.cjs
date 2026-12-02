@@ -18,6 +18,15 @@ const original=base.window.COURSE_MARKET_CATALOG;
 const byId=new Map(original.map(c=>[c[2],c]));
 const enrich=base.window.COURSE_MARKET_FORUM.enrichments;
 const sugg=base.window.COURSE_MARKET_SUGGESTIONS.items;
+const expanded={window:{...withLayer.window}};
+const byFloor=floors.map(f=>{
+ const text=fs.readFileSync(`assets/expansion/${f}.js`,'utf8');
+ const ctx={window:{}};
+ vm.runInNewContext(text,ctx);
+ vm.runInNewContext(text,expanded);
+ return [f,ctx.window.COURSE_MARKET_EXPANSION];
+});
+const additions=byFloor.flatMap(([,items])=>items);
 function app(win){
  class DCLogic{constructor(){this.state={};this.props={};}setState(n){this.state={...this.state,...n};}}
  const context={window:{...win,scrollTo(){}},localStorage:{getItem(){return null;},setItem(){}},DCLogic,Date,Math,setTimeout(){}};
@@ -43,8 +52,9 @@ test('each floor file holds only its own floor, with no id written twice',()=>{
 
 test('every outline meets the one-page standard',()=>{
  const problems=[];
- for(const [id,o] of Object.entries(layer.items)){
-  const c=byId.get(id);const bad=m=>problems.push(`${id}: ${m}`);
+ const originals=Object.entries(layer.items).map(([id,o])=>[byId.get(id),o]);
+ for(const [c,o] of originals.concat(additions)){
+  const id=c[2];const bad=m=>problems.push(`${id}: ${m}`);
   if(enrich[id])bad('already has a full plan in forum-catalog.js');
   const keys=Object.keys(o).sort().join();
   if(keys!=='assessment,duration,grades,lessons,materials,objectives,safety')bad('fields are '+keys);
@@ -72,6 +82,50 @@ test('every outline meets the one-page standard',()=>{
   if(sugg[id]&&!o.grades.startsWith(sugg[id][0]))bad(`grades "${o.grades}" differ from the suggestion "${sugg[id][0]}"`);
  }
  assert.deepEqual(problems,[]);
+});
+
+test('all 362 expansion courses have unique records and an outline on their own floor',()=>{
+ assert.equal(additions.length,362);
+ const all=original.concat(base.window.COURSE_MARKET_FORUM.additions,additions.map(([c])=>c));
+ assert.equal(all.length,1000);
+ assert.equal(new Set(all.map(c=>c[2])).size,all.length);
+ const names=new Set(all.slice(0,-additions.length).map(c=>c[3]));
+ for(const [floor,items] of byFloor){
+  for(const [c,o] of items){
+   assert.equal(c[0],floor);
+   assert.equal(c.length,10);
+   assert.match(c[2],/^[A-Z]{2}-\d{3}$/);
+   const previous=all.find(row=>row[2].startsWith(c[2].slice(0,3)));
+   assert.equal(c[1],previous[1],c[2]);
+   assert.ok(c.slice(0,9).every(f=>typeof f==='string'&&f.trim()),c[2]);
+   assert.equal(c[9].length,3,c[2]);
+   assert.ok(c[9].every(s=>typeof s==='string'&&s.trim()),c[2]);
+   assert.ok(o&&!Object.hasOwn(layer.items,c[2]),c[2]);
+   assert.ok(!names.has(c[3]),c[3]);
+   names.add(c[3]);
+   assert.doesNotMatch(JSON.stringify([c,o]),/https?:|www\.|\.zip|来源学校|评分|TODO|待补|推断/);
+  }
+ }
+});
+
+test('expanded catalog supports browsing, search, deep links and cart without exposing inference wording',()=>{
+ const a=app(expanded.window);a.setState({limit:9999});
+ const all=a.renderVals();
+ assert.equal(all.courseTotal,1000);
+ assert.equal(all.visible.filter(c=>c.hasOutline).length,Object.keys(layer.items).length+362);
+ assert.doesNotMatch(JSON.stringify(a.db()),/推断/);
+ const id=additions.find(([c])=>c[1]==='心理安全'&&c[4]==='高')[0][2];
+ a.setState({counter:'心理安全',stage:'高',q:id});
+ const result=a.renderVals();
+ assert.equal(result.matchCount,1);
+ assert.equal(result.visible[0].id,id);
+ result.visible[0].toggle();
+ assert.equal(a.renderVals().cartCount,1);
+ a.setState(a.stateOfHash('#course='+id));
+ const detail=a.renderVals().detail;
+ assert.equal(detail.id,id);
+ assert.equal(detail.outlineLabel,'一页纲要 · 教学建议');
+ assert.equal(detail.outline.lessons.length,3);
 });
 
 test('outline layer is labelled as unconfirmed',()=>{
@@ -112,4 +166,18 @@ test('outline files load in order and are precached and refreshed with the shelf
  for(const m of order){assert.equal(m[2],tag);assert.ok(sw.includes(`./assets/${m[1]}.js?v=${tag}`),m[1]);}
  assert.match(sw,/\(forum\|suggestion\|outline\)-catalog/);
  assert.match(sw,/outlines\\\/f\[1-6\]\\\.js/);
+});
+
+test('every expansion file is loaded and precached with network-first updates',()=>{
+ const release=html.match(/data-release="([^"]+)"/)[1];
+ const matches=[...html.matchAll(/<script src="\.\/assets\/expansion\/(f[1-6])\.js\?v=([\w-]+)"/g)];
+ assert.deepEqual(matches.map(m=>m[1]),floors);
+ const ctx={self:{addEventListener(){}}};
+ vm.runInNewContext(sw,ctx);
+ for(const [,f,version] of matches){
+  assert.equal(version,release);
+  const path=`/assets/expansion/${f}.js?v=${release}`;
+  assert.ok(sw.includes('.'+path),f);
+  assert.ok(ctx.isShelfRequest({mode:'no-cors'},new URL(path,'https://example.test')),f);
+ }
 });
