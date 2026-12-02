@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-release="20261203-offline-fusion-v2">
+<html lang="zh-CN" data-release="20261203-offline-fusion-v3">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="./assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
-<link rel="stylesheet" href="./assets/design-responsive.css?v=20261203-offline-fusion-v2">
+<link rel="stylesheet" href="./assets/design-responsive.css?v=20261203-offline-fusion-v3">
 <title>课程超市</title>
 <script src="./assets/vendor/react.js"></script>
 <script src="./assets/vendor/react-dom.js"></script>
@@ -23,7 +23,7 @@
 <script src="./assets/outlines/f4.js?v=20261202-wording-v1"></script>
 <script src="./assets/outlines/f5.js?v=20261202-wording-v1"></script>
 <script src="./assets/outlines/f6.js?v=20261202-wording-v1"></script>
-<script src="./assets/fusion-engine.js?v=20261203-offline-fusion-v2"></script>
+<script src="./assets/fusion-engine.js?v=20261203-offline-fusion-v3"></script>
 <script src="./assets/design-support.js"></script>
 </head>
 <body>
@@ -299,17 +299,28 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 </div>
 <sc-if value="{{hasFusionAnchor}}" hint-placeholder-val="{{ false }}">
 <section class="fusion-recommendations" aria-labelledby="fusion-recommendations-title">
+<div class="fusion-section-heading">
 <h3 id="fusion-recommendations-title">推荐搭配</h3>
-<p>以《{{fusionAnchorName}}》为起点，在本地课程库里找同主题、不同做法的课程。</p>
+<p>以《{{fusionAnchorName}}》为起点，在本地课程库找同主题、做法互补的课程。</p>
+</div>
 <sc-if value="{{noFusionRecommendations}}">
 <p>暂未找到有共同主题的其他课程。可继续从购物车手动勾选。</p>
 </sc-if>
+<div class="fusion-recommendation-grid">
 <sc-for list="{{fusionRecommendations}}" as="rec">
-<div class="fusion-recommendation">
-<div><strong>{{rec.name}}</strong><div>{{rec.reason}}</div></div>
-<button type="button" onClick="{{rec.add}}" aria-label="加入融合：{{rec.name}}">加入融合</button>
+<article class="fusion-recommendation">
+<div class="fusion-match">
+<strong>{{rec.name}}</strong>
+<div class="fusion-chips">
+<sc-for list="{{rec.themes}}" as="theme"><span class="fusion-chip">{{theme}}</span></sc-for>
+<span class="fusion-chip fusion-chip-subject">{{rec.subject}}</span>
 </div>
+<p>{{rec.reason}}</p>
+</div>
+<button type="button" onClick="{{rec.add}}" aria-label="加入融合：{{rec.name}}">加入融合</button>
+</article>
 </sc-for>
+</div>
 </section>
 </sc-if>
 <div class="fusion-actions">
@@ -318,54 +329,111 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 </div>
 <sc-if value="{{hasFusionPreview}}" hint-placeholder-val="{{ false }}">
 <section class="fusion-preview" aria-labelledby="fusion-preview-title">
+<div class="fusion-section-heading">
+<span class="fusion-kicker">本地方案 · 可调整</span>
 <h3 id="fusion-preview-title">融合方案预览</h3>
+<p>{{fusionPreview.connection}}</p>
+</div>
+<dl class="fusion-summary">
+<sc-for list="{{fusionPreview.summary}}" as="stat">
+<div><dt>{{stat.label}}</dt><dd>{{stat.value}}</dd></div>
+</sc-for>
+</dl>
+<sc-if value="{{fusionPreview.hasGradeDetail}}">
+<p class="fusion-note">{{fusionPreview.gradeDetail}}</p>
+</sc-if>
+<div class="fusion-question">
+<h4>驱动问题</h4>
+<p>{{fusionPreview.question}}</p>
+</div>
+<div class="fusion-section-heading"><h4>教学流程</h4><p>从提出问题到交付共同成果。</p></div>
+<ol class="fusion-timeline">
+<sc-for list="{{fusionPreview.phases}}" as="phase">
+<li>
+<span class="fusion-phase-number" aria-hidden="true">{{phase.number}}</span>
+<div class="fusion-phase-body">
+<div class="fusion-phase-heading"><h5>{{phase.title}}</h5><span>{{phase.hours}}</span></div>
+<p>{{phase.task}}</p>
+<sc-for list="{{phase.roles}}" as="role">
+<div class="fusion-role"><strong>{{role.name}}</strong><p>{{role.task}}</p></div>
+</sc-for>
+</div>
+</li>
+</sc-for>
+</ol>
+<div class="fusion-editor">
+<h4>命名与保存</h4>
+<p>选择一个建议名称，或填写自己的名称。</p>
 <div class="fusion-suggested-names" aria-label="建议名称">
 <sc-for list="{{fusionNameOptions}}" as="opt">
 <button type="button" onClick="{{opt.pick}}" aria-pressed="{{opt.pressed}}">{{opt.name}}</button>
 </sc-for>
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px;">
+<div class="fusion-field">
 <label for="fuse-name" style="font-size: 13px; font-weight: 500; color: #3F4642;">融合课程名称</label>
-<input id="fuse-name" type="text" value="{{fuseName}}" onChange="{{onFuseName}}" placeholder="如：节气里的自然观察" style="height: 44px; box-sizing: border-box; border: 1px solid #C9C0AE; border-radius: 10px; padding: 0 12px; font-size: 14px; background: #FFFFFF; color: #1E2522;">
+<input id="fuse-name" type="text" value="{{fuseName}}" onChange="{{onFuseName}}" placeholder="如：节气里的自然观察">
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px;">
+<div class="fusion-field">
 <label for="fuse-idea" style="font-size: 13px; font-weight: 500; color: #3F4642;">本校融合思路（选填）</label>
-<textarea id="fuse-idea" value="{{fuseIdea}}" onChange="{{onFuseIdea}}" rows="3" placeholder="如：以二十四节气为时间线，每个节气安排一次植物观察与一页自然笔记，学期末汇编成班级节气册" style="box-sizing: border-box; border: 1px solid #C9C0AE; border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.6; resize: vertical; background: #FFFFFF; color: #1E2522;"></textarea>
+<textarea id="fuse-idea" value="{{fuseIdea}}" onChange="{{onFuseIdea}}" rows="2" placeholder="如：请学生在每个节气记录一次植物变化，期末汇编成班级观察册。"></textarea>
 </div>
-<div class="fusion-plan">
-<sc-for list="{{fusionPreviewRows}}" as="row">
-<div><strong>{{row.label}}</strong><div>{{row.text}}</div></div>
-</sc-for>
 </div>
 <div class="fusion-actions">
 <button type="button" class="fusion-primary" onClick="{{addFusion}}" disabled="{{cannotFuse}}">保存融合课程</button>
+<span>保存后可随回执打印或复制。</span>
 </div>
 </section>
 </sc-if>
 </div>
 
 <sc-if value="{{hasFusions}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 12px;">
+<section class="fusion-saved-list">
 <h2 style="margin: 0; font-family: 'Noto Serif SC', serif; font-size: 20px;">已生成的融合课程</h2>
 <sc-for list="{{fusions}}" as="fu" hint-placeholder-count="1">
-<div style="background: #FFFDF8; border: 1px solid #1F5B4A; border-radius: 14px; padding: 18px 20px; display: flex; gap: 16px; align-items: flex-start;">
-<span style="height: 28px; padding: 0 10px; border-radius: 6px; background: #1F5B4A; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; flex-shrink: 0;">融合 {{fu.idx}}</span>
-<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 6px;">
-<span style="font-size: 17px; font-weight: 700;">{{fu.name}}</span>
-<span style="font-size: 13px; color: #5B625D;">来源课程：{{fu.sourcesText}}</span>
-<span style="font-size: 14px; line-height: 1.7; color: #3F4642;">{{fu.ideaText}}</span>
+<article class="fusion-saved-card">
+<div class="fusion-saved-heading">
+<div><span class="fusion-kicker">融合 {{fu.idx}} · 已保存</span><h3>{{fu.name}}</h3></div>
+<button type="button" class="fusion-delete" onClick="{{fu.remove}}" aria-label="删除融合课程">删除</button>
+</div>
+<p class="fusion-note">来源课程：{{fu.sourcesText}}</p>
 <sc-if value="{{fu.hasPlan}}">
-<div class="fusion-plan">
-<sc-for list="{{fu.planRows}}" as="row">
-<div><strong>{{row.label}}</strong><div>{{row.text}}</div></div>
-</sc-for>
-</div>
+<sc-if value="{{fu.hasSourceChange}}">
+<p class="fusion-note fusion-source-warning">{{fu.sourceChange}}</p>
 </sc-if>
-</div>
-<button onClick="{{fu.remove}}" aria-label="删除融合课程" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #DDD5C6; background: transparent; color: #8E2E2A; font-size: 13px; flex-shrink: 0;">删除</button>
-</div>
+<dl class="fusion-summary">
+<sc-for list="{{fu.planView.summary}}" as="stat">
+<div><dt>{{stat.label}}</dt><dd>{{stat.value}}</dd></div>
+</sc-for>
+</dl>
+<details class="fusion-saved-detail">
+<summary>查看完整方案</summary>
+<div class="fusion-saved-body">
+<sc-if value="{{fu.planView.hasGradeDetail}}">
+<p class="fusion-note">{{fu.planView.gradeDetail}}</p>
+</sc-if>
+<div class="fusion-question"><h4>驱动问题</h4><p>{{fu.planView.question}}</p></div>
+<p class="fusion-note">{{fu.planView.connection}}</p>
+<ol class="fusion-timeline">
+<sc-for list="{{fu.planView.phases}}" as="phase">
+<li>
+<span class="fusion-phase-number" aria-hidden="true">{{phase.number}}</span>
+<div class="fusion-phase-body">
+<div class="fusion-phase-heading"><h5>{{phase.title}}</h5><span>{{phase.hours}}</span></div>
+<p>{{phase.task}}</p>
+<sc-for list="{{phase.roles}}" as="role">
+<div class="fusion-role"><strong>{{role.name}}</strong><p>{{role.task}}</p></div>
 </sc-for>
 </div>
+</li>
+</sc-for>
+</ol>
+</div>
+</details>
+</sc-if>
+<p class="fusion-note fusion-saved-idea"><strong>本校融合思路：</strong>{{fu.ideaText}}</p>
+</article>
+</sc-for>
+</section>
 </sc-if>
 </div>
 
@@ -1004,6 +1072,24 @@ class Component extends DCLogic {
       });
       return rows;
     };
+    var displayPlan = function (plan) {
+      if (!plan || !Array.isArray(plan.phases)) return {};
+      var grades = /^(?:共同适用年级|已标明年级的来源可从这些年级试行)：([^。；]+)/.exec(plan.gradeNote);
+      var gradeDetail = !grades || plan.gradeNote.indexOf('；') >= 0 ? plan.gradeNote : '';
+      return {
+        summary: [{ label: '建议课时', value: plan.hours + '课时' },
+          { label: '适用年级', value: grades ? grades[1] : (plan.gradeNote.indexOf('没有共同适用年级') >= 0 ? '分年段实施' : '请先核对') },
+          { label: '最终成果', value: plan.product }],
+        gradeDetail: gradeDetail, hasGradeDetail: !!gradeDetail, question: plan.drivingQuestion, connection: plan.connection,
+        phases: plan.phases.map(function (phase, i) {
+          return { number: String(i + 1).padStart(2, '0'), title: phase.title, hours: phase.hours + '课时', task: phase.task,
+            roles: phase.roles.map(function (role) {
+              var parts = /^《([^》]+)》：([\s\S]*)$/.exec(role.text);
+              return { name: parts ? parts[1] : (byId[role.id] ? byId[role.id].name : role.id), task: parts ? parts[2] : role.text };
+            }) };
+        })
+      };
+    };
     var engine = window.FusionEngine;
     var selIds = selectedFusionIds(s);
     var anchorId = s.screen === 'checkout' && engine && (selIds[0] || (cartItems[0] && cartItems[0].id));
@@ -1011,7 +1097,9 @@ class Component extends DCLogic {
     if (anchorId) {
       if (!this._fusionLibrary) this._fusionLibrary = engine.prepare(D.courses.map(function (c) { return fusionCourse(c.id); }));
       fusionRecommendations = engine.recommend(anchorId, this._fusionLibrary, selIds).map(function (rec) {
-        return { name: byId[rec.id].name, reason: rec.reason, add: function () {
+        var course = byId[rec.id];
+        return { name: course.name, subject: course.subject, themes: rec.themes,
+          reason: rec.details.join(' · ') || '同一主题，可用作另一份课程素材。', add: function () {
           var cur = self.st();
           var cart = cur.cart.indexOf(rec.id) < 0 ? cur.cart.concat([rec.id]) : cur.cart;
           var selection = Object.assign({}, cur.fuseSel);
@@ -1049,9 +1137,11 @@ class Component extends DCLogic {
     };
     var fusions = s.fusions.map(function (f, i) {
       var planRows = describePlan(f.plan, f.sources);
+      var changed = planRows.length && planRows[0].label === '来源有变更';
       return { idx: i + 1, name: f.name, ideaText: (f.idea || '').trim() || '（未填写融合思路）',
         sourcesText: f.sources.filter(function (id) { return byId[id]; }).map(function (id) { return byId[id].name; }).join('、'),
-        planRows: planRows, hasPlan: planRows.length > 0,
+        planRows: planRows, hasPlan: planRows.length > 0, planView: displayPlan(f.plan),
+        hasSourceChange: !!changed, sourceChange: changed ? planRows[0].text : '',
         remove: function () { self.setState({ fusions: self.st().fusions.filter(function (x) { return x.id !== f.id; }) }); } };
     });
 
@@ -1155,7 +1245,7 @@ class Component extends DCLogic {
       hasFusionAnchor: !!anchorId, fusionAnchorName: anchorId ? byId[anchorId].name : '',
       fusionRecommendations: fusionRecommendations, noFusionRecommendations: fusionRecommendations.length === 0,
       cannotPreviewFusion: !engine || selIds.length < 2, previewFusion: previewFusion, hasFusionPreview: !!draft,
-      fusionNameOptions: fusionNameOptions, fusionPreviewRows: describePlan(draft),
+      fusionNameOptions: fusionNameOptions, fusionPreview: displayPlan(draft),
       cannotFuse: !canFuse, fuseHint: fuseHint, addFusion: addFusion,
       fusions: fusions, hasFusions: fusions.length > 0, noFusions: fusions.length === 0, fusionCount: fusions.length,
       school: s.school, terms: terms,

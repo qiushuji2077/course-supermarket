@@ -62,12 +62,18 @@ test('a recommendation joins the cart and selection; only the current preview ca
   assert.equal(first.cannotFuse, true);
   assert.equal(first.fusionAnchorName, '君子植物养护');
   assert.ok(first.fusionRecommendations.length > 0);
+  assert.ok(first.fusionRecommendations[0].themes.includes('植物生态'));
+  assert.ok(first.fusionRecommendations[0].subject);
   first.fusionRecommendations[0].add();
   assert.equal(a.st().cart.length, 2);
   assert.ok(a.st().cart.every(id => a.st().fuseSel[id]));
   a.renderVals().previewFusion();
   assert.equal(a.renderVals().hasFusionPreview, true);
   assert.equal(a.renderVals().fusionNameOptions.length, 3);
+  const preview = a.renderVals().fusionPreview;
+  assert.deepEqual(Array.from(preview.summary, x => x.label), ['建议课时','适用年级','最终成果']);
+  assert.deepEqual(Array.from(preview.phases, x => x.number), ['01','02','03','04']);
+  assert.ok(preview.phases.some(phase => Array.from(phase.roles).some(role => role.name === '君子植物养护' && role.task.includes('植物生长与照护记录'))));
   assert.equal(JSON.parse(store['course-market-cart-v2']).fuseDraft, undefined);
   a.renderVals().cartItems[0].toggleFuse();
   a.renderVals().addFusion();
@@ -84,6 +90,7 @@ test('a recommendation joins the cart and selection; only the current preview ca
   assert.equal(fusion.name, '校园小小植物研究所');
   assert.match(fusion.ideaText, /周五/);
   assert.equal(fusion.hasPlan, true);
+  assert.deepEqual(JSON.stringify(fusion.planView), JSON.stringify(preview));
   b.renderVals().submit();
   const {receiptText} = b.renderVals();
   for (const row of fusion.planRows) assert.ok(receiptText.includes(row.label + '：' + row.text.replace(/\n/g, '\n   ')));
@@ -91,6 +98,7 @@ test('a recommendation joins the cart and selection; only the current preview ca
   b.renderVals().cartItems[0].remove();
   assert.equal(b.st().orderNo, '');
   assert.equal(b.renderVals().fusions[0].planRows[0].label, '来源有变更');
+  assert.equal(b.renderVals().fusions[0].hasSourceChange, true);
 });
 
 test('old local fusion records are rendered and copied even without a structured plan', () => {

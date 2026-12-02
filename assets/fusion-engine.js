@@ -120,10 +120,11 @@
       const activity = features.activities.slice(0, 2).find(x => !anchor.features.activities.slice(0, 2).includes(x));
       const comparableGrades = anchor.features.grades.length && features.grades.length;
       const sameGrade = intersection(anchor.features.grades, features.grades).length > 0;
-      const reason = ['共同主题：' + shared.slice(0, 2).map(x => x.name).join('、'),
-        crossSubject ? '跨学科：' + [clean(anchor.course.subject), clean(course.subject)].join(' × ') : crossFloor ? '跨楼层' : '',
-        activity ? '补充' + activity : '', comparableGrades && !sameGrade ? '适用年级不同' : ''].filter(Boolean).join(' · ');
-      return { id: course.id, reason, score: 3 * shared[0].strength + (shared[1] ? shared[1].strength : 0) +
+      const themes = shared.slice(0, 2).map(x => x.name);
+      const details = [crossSubject ? '跨学科：' + [clean(anchor.course.subject), clean(course.subject)].join(' × ') : crossFloor ? '跨楼层' : '',
+        activity ? '补充' + activity : '', comparableGrades && !sameGrade ? '适用年级不同' : ''].filter(Boolean);
+      const reason = ['共同主题：' + themes.join('、'), ...details].join(' · ');
+      return { id: course.id, themes, details, reason, score: 3 * shared[0].strength + (shared[1] ? shared[1].strength : 0) +
         (crossSubject ? 6 : 0) + (crossFloor ? 3 : 0) + (activity ? 4 : 0) + (sameGrade ? 5 : comparableGrades ? -12 : 0) };
     }).filter(Boolean).sort((a, b) => b.score - a.score || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)).slice(0, limit);
   }
