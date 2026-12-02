@@ -247,6 +247,20 @@ test('shared grade bands exclude out-of-band outline lessons and catalog steps',
   assert.match(older.phases.flatMap(phase => phase.roles).find(entry => entry.id === cooking.id).text, /计算食材成本/);
 });
 
+test('小学活动中的低、中、高年级分别适用于对应的两年', () => {
+  const base = catalogCourse('SX-004');
+  const algorithm = catalogCourse('XK-026');
+  const source = { ...base, steps: [], outline: { lessons: [
+    ['数据记录', '1课时', '低年级记录花坛数据，中年级记录操场数据，高年级记录校园数据。']
+  ] } };
+  for (const [grade, place] of [['一至二年级', '花坛'], ['三至四年级', '操场'], ['五至六年级', '校园']]) {
+    const plan = engine.buildPlan([source, { ...algorithm, grade }]);
+    const role = plan.phases.flatMap(phase => phase.roles).find(entry => entry.id === base.id);
+    assert.ok(role.text.includes('记录' + place + '数据'), role.text);
+    assert.equal((role.text.match(/记录(?:花坛|操场|校园)数据/g) || []).length, 1);
+  }
+});
+
 test('bird monitoring collects observations before algorithm work and evidence sharing', () => {
   const bird = catalogCourse('KX-014');
   for (const id of ['XK-025', 'XK-026']) {

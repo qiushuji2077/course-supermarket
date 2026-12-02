@@ -139,10 +139,13 @@
     return levels[n - 1] + '年级';
   }
 
-  function taskGrades(text) {
+  function taskGrades(text, courseGrades) {
     const tag = /^(?:[（(])?((?:小学|初中|高中)?(?:(?:低|中高|中|高)年(?:级|段)|(?:[一二三四五六七八九十\d]+(?:年级)?[、至到—－-])*[一二三四五六七八九十\d]+年级)|(?:初|高)[一二三](?:至(?:初|高)[一二三])?)/.exec(clean(text));
     if (!tag) return [];
-    const grade = tag[1].replace(/([一二三四五六七八九])(?=[一二三四五六七八九])/g, '$1、');
+    let grade = tag[1].replace(/([一二三四五六七八九])(?=[一二三四五六七八九])/g, '$1、');
+    if (/^(?:低|中高|中|高)年(?:级|段)$/.test(grade) && courseGrades.length && courseGrades.every(n => n >= 1 && n <= 6)) {
+      grade = '小学' + grade;
+    }
     return gradeBand({ grade: grade.split('、').map(part => /^[一二三四五六七八九十\d]+$/.test(part) ? part + '年级' : part).join('、').replace('年段', '年级') });
   }
 
@@ -153,7 +156,7 @@
     return '';
   }
 
-  function matchingTasks(course, rule, commonGrades) {
+  function matchingTasks(course, rule, commonGrades, courseGrades) {
     const pattern = rule[5] || rule[1];
     const lessons = (course.outline?.lessons || []).map(lesson => Array.isArray(lesson)
       ? { title: lesson[0], activity: lesson[2] } : lesson);
@@ -164,9 +167,12 @@
     const eligible = [];
     for (const task of tasks) {
       const text = clean(typeof task === 'object' && task ? task.activity : task);
-      const titleGrades = taskGrades(task?.title);
-      for (const segment of text.split(/[；;\n]/)) {
-        const tags = [titleGrades, taskGrades(segment)].filter(grades => grades.length);
+      const titleGrades = taskGrades(task?.title, courseGrades);
+      let segmentGrades = [];
+      for (const segment of text.split(/[；;\n]|[，,](?=(?:小学)?(?:低|中高|中|高)年[级段]|[一二三四五六七八九]+年级)/)) {
+        const explicitGrades = taskGrades(segment, courseGrades);
+        if (explicitGrades.length) segmentGrades = explicitGrades;
+        const tags = [titleGrades, segmentGrades].filter(grades => grades.length);
         if (tags.every(grades => commonGrades.length && commonGrades.every(grade => grades.includes(grade)))) {
           const text = segment.trim().replace(/。+$/, '');
           if (text) eligible.push({ text, stage: sourceStage(text) });
@@ -226,7 +232,7 @@
       ];
       const courseTheme = features.themes[0];
       const sourceTasks = common && !features.contribution && features.themes.some(theme => theme.name === focus) &&
-        !features.themes.some(theme => theme.name === '情绪与心理') ? matchingTasks(course, rule, commonGrades) : [];
+        !features.themes.some(theme => theme.name === '情绪与心理') ? matchingTasks(course, rule, commonGrades, features.grades) : [];
       const sourceOutputs = { 探究: '观察或调查记录', 制作: '整理或试作记录', 展示: '展示与反馈记录' };
       const roles = sourceTasks.length ? sourceTasks.map(task => ({
         stage: task.stage || stage, task: task.stage ? task.text : task.text + '；' + roleTask,
