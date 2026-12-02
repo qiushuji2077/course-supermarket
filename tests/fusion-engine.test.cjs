@@ -151,6 +151,18 @@ test('physical replicas do not give a plant course a digital theme; computer sim
   assert.ok(!engine.recommend(plantLife.id, engine.prepare([plantLife, online])).length);
 });
 
+test('number sense and puzzle strategies do not imply finance or savings', () => {
+  const puzzles = catalogCourse('SX-015');
+  const savings = catalogCourse('SX-008');
+  const accounting = catalogCourse('SX-009');
+  const names = course => engine.extract(course).themes.map(theme => theme.name);
+  assert.ok(names(puzzles).includes('数学建模与推理'));
+  assert.ok(!names(puzzles).includes('财务与理财'));
+  assert.ok(names(savings).includes('财务与理财'));
+  assert.ok(names(accounting).includes('财务与理财'));
+  assert.deepEqual(engine.recommend(puzzles.id, engine.prepare([puzzles, savings, accounting])), []);
+});
+
 test('provider hook can build on the offline engine and be reset', () => {
   const input = [plant, signs];
   try {
