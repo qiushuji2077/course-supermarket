@@ -1,5 +1,5 @@
 /* 课程超市 PWA：每次打开网络优先拉货架。 */
-const SHELF_VERSION = '20261130-outline-v1';
+const SHELF_VERSION = '20261202-offline-fusion-v1';
 const PRECACHE = 'cs-' + SHELF_VERSION;
 
 // 完整缓存更新文件后再接管，避免离线用户缺少本次资料。
@@ -14,7 +14,8 @@ const APP_SHELL = [
   './assets/outlines/f4.js?v=20261130-outline-v1',
   './assets/outlines/f5.js?v=20261130-outline-v1',
   './assets/outlines/f6.js?v=20261130-outline-v1',
-  './assets/design-responsive.css?v=20261130-outline-v1',
+  './assets/design-responsive.css?v=20261202-offline-fusion-v1',
+  './assets/fusion-engine.js?v=20261202-offline-fusion-v1',
   './assets/vendor/react.js', './assets/vendor/react-dom.js', './manifest.webmanifest'
 ];
 self.addEventListener('install', (event) => {
@@ -40,7 +41,7 @@ function isShelfRequest(request, url) {
   if (/\/assets\/design-(catalog|support)\.js$/.test(path)) return true;
   if (/\/assets\/(forum|suggestion|outline)-catalog\.js$/.test(path)) return true;
   if (/\/assets\/outlines\/f[1-6]\.js$/.test(path)) return true;
-  if (/\/assets\/design-responsive\.css$/.test(path)) return true;
+  if (/\/assets\/(design-responsive\.css|fusion-engine\.js)$/.test(path)) return true;
   if (/\/assets\/vendor\/react(-dom)?\.js$/.test(path)) return true;
   if (path.endsWith('/sw.js') || path.endsWith('manifest.webmanifest')) return true;
   return false;

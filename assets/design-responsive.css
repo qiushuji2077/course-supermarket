@@ -17,6 +17,33 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .detail-dialog { max-width: 100%; }
 .receipt-paper { max-width: 100%; }
 
+.fusion-workbench, .fusion-preview, .fusion-recommendations { display: grid; gap: 14px; min-width: 0; }
+.fusion-workbench { background: #FFFDF8; border: 1px solid #DDD5C6; border-radius: 16px; padding: 28px; overflow-wrap: anywhere; }
+.fusion-heading, .fusion-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
+.fusion-heading { justify-content: space-between; }
+.fusion-heading > span { background: #E6EFEA; border-radius: 999px; color: #1F5B4A; font-size: 13px; padding: 4px 10px; }
+.fusion-intro, .fusion-recommendations p, .fusion-actions span { margin: 0; color: #5B625D; font-size: 14px; line-height: 1.6; }
+.fusion-recommendations, .fusion-preview { border: 1px solid #DDD5C6; border-radius: 12px; padding: 16px; }
+.fusion-recommendations { background: #F8F4EB; }
+.fusion-preview { background: #F4F8F5; border-color: #CDDDD3; }
+.fusion-recommendations h3, .fusion-preview h3 { margin: 0; font-size: 17px; }
+.fusion-recommendation { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; border-top: 1px solid #DDD5C6; padding-top: 10px; font-size: 14px; }
+.fusion-recommendation div div { color: #5B625D; font-size: 13px; line-height: 1.6; }
+.fusion-recommendation button, .fusion-suggested-names button { min-height: 44px; padding: 6px 10px; border: 1px solid #B7CABF; border-radius: 8px; color: #194A3D; background: #FFFDF8; font-size: 13px; }
+.fusion-suggested-names { display: flex; flex-wrap: wrap; gap: 8px; }
+.fusion-suggested-names button[aria-pressed="true"] { border-color: #1F5B4A; background: #DDECE4; }
+.fusion-primary { min-height: 46px; padding: 8px 20px; border: none; border-radius: 9px; color: #FFFFFF; background: #1F5B4A; font-weight: 700; }
+.fusion-plan { display: grid; gap: 8px; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+.fusion-plan > div { border-left: 2px solid #CDDDD3; padding-left: 10px; }
+.fusion-plan > div > div { white-space: pre-line; }
+.fusion-plan-print { font-size: 13px; }
+.fusion-plan-print > div { break-inside: avoid; }
+
+@media (max-width: 560px) {
+  .fusion-workbench { padding: 16px; }
+  .fusion-recommendations, .fusion-preview { padding: 12px; }
+}
+
 @media (max-width: 1100px) {
   .site-header-inner { gap: 12px !important; padding: 12px 24px !important; }
   .step-nav { gap: 5px !important; }
