@@ -163,6 +163,17 @@ test('number sense and puzzle strategies do not imply finance or savings', () =>
   assert.deepEqual(engine.recommend(puzzles.id, engine.prepare([puzzles, savings, accounting])), []);
 });
 
+test('incidental cleanup does not give a cooking lesson a chores theme', () => {
+  const cooking = catalogCourse('LD-043');
+  const chores = catalogCourse('LD-031');
+  const names = course => engine.extract(course).themes.map(theme => theme.name);
+  assert.ok(names(cooking).includes('食物与营养'));
+  assert.ok(!names(cooking).includes('生活劳动'));
+  assert.ok(!names({ ...cooking, steps: [...cooking.steps, '最后擦桌面'] }).includes('生活劳动'));
+  assert.ok(names(chores).includes('生活劳动'));
+  assert.deepEqual(engine.recommend(cooking.id, engine.prepare([cooking, chores])), []);
+});
+
 test('provider hook can build on the offline engine and be reset', () => {
   const input = [plant, signs];
   try {
