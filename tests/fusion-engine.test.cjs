@@ -131,6 +131,17 @@ test('catalog coverage includes orienteering and managing school stress, with us
   assert.match(plan.product, /定向路线图/);
 });
 
+test('physical replicas do not give a plant course a digital theme; computer simulations still do', () => {
+  const plantLife = catalogCourse('KX-054');
+  const online = catalogCourse('XK-007');
+  const names = course => engine.extract(course).themes.map(theme => theme.name);
+  assert.ok(!names(plantLife).includes('数字素养'));
+  assert.ok(!names({ name: '用人造花和仿真植物比较生长' }).includes('数字素养'));
+  assert.ok(names(catalogCourse('XK-029')).includes('数字素养'));
+  assert.match(engine.buildPlan([plantLife, online]).connection, /没有明确的共同主题/);
+  assert.ok(!engine.recommend(plantLife.id, engine.prepare([plantLife, online])).length);
+});
+
 test('provider hook can build on the offline engine and be reset', () => {
   const input = [plant, signs];
   try {
