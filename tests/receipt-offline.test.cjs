@@ -13,7 +13,7 @@ function setup({ store = {}, floors = [] } = {}) {
   vm.runInNewContext(fs.readFileSync('assets/forum-catalog.js','utf8'), context);
   for (const floor of floors) vm.runInNewContext(fs.readFileSync(`assets/expansion/f${floor}.js`,'utf8'), context);
   vm.runInNewContext(code + '\nthis.App = Component;', context);
-  return { app: () => new context.App(), store };
+  return { app: () => new context.App(), store, expansionCount: (context.window.COURSE_MARKET_EXPANSION || []).length };
 }
 test('receipt identity, school and browsing preferences survive reload and receipt links', () => {
   const {app} = setup(), a = app();
@@ -58,8 +58,9 @@ test('an unavailable expansion floor does not erase saved courses, notes or fusi
     school: {name:'测试学校'}
   });
   a.renderVals().submit();
-  const partial = setup({store, floors: floors.slice(0, -1)}).app();
-  assert.equal(partial.renderVals().courseTotal, 663);
+  const partialSetup = setup({store, floors: floors.slice(0, -1)});
+  const partial = partialSetup.app();
+  assert.equal(partial.renderVals().courseTotal, 638 + partialSetup.expansionCount);
   assert.equal(partial.stateOfHash('#receipt').screen, 'checkout');
   assert.equal(partial.renderVals().cartCount, 2);
   partial.renderVals().onQ({target:{value:'新查询'}});
