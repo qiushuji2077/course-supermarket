@@ -181,3 +181,8 @@ test('every expansion file is loaded and precached with network-first updates',(
   assert.ok(ctx.isShelfRequest({mode:'no-cors'},new URL(path,'https://example.test')),f);
  }
 });
+
+test('page-facing layer labels and notes never say 推断',()=>{
+ for(const f of ['outline-catalog','suggestion-catalog'])assert.doesNotMatch(fs.readFileSync(`assets/${f}.js`,'utf8'),/推断/);
+ assert.doesNotMatch(html.replace(code,''),/推断/);
+});
