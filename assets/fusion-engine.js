@@ -139,15 +139,32 @@
     return levels[n - 1] + '年级';
   }
 
-  function matchingTask(course, rule) {
+  function taskGrades(text) {
+    const tag = /^(?:[（(])?((?:小学|初中|高中)?(?:(?:低|中高|中|高)年(?:级|段)|(?:[一二三四五六七八九十\d]+(?:年级)?[、至到—－-])*[一二三四五六七八九十\d]+年级)|(?:初|高)[一二三](?:至(?:初|高)[一二三])?)/.exec(clean(text));
+    if (!tag) return [];
+    const grade = tag[1].replace(/([一二三四五六七八九])(?=[一二三四五六七八九])/g, '$1、');
+    return gradeBand({ grade: grade.split('、').map(part => /^[一二三四五六七八九十\d]+$/.test(part) ? part + '年级' : part).join('、').replace('年段', '年级') });
+  }
+
+  function matchingTask(course, rule, commonGrades) {
     const pattern = rule[5] || rule[1];
     const lessons = (course.outline?.lessons || []).map(lesson => Array.isArray(lesson)
       ? { title: lesson[0], activity: lesson[2] } : lesson);
     const titled = lessons.filter(lesson => pattern.test(clean(lesson.title)));
-    const tasks = [...titled.map(lesson => lesson.activity), ...lessons.map(lesson => lesson.activity),
+    const tasks = [...titled, ...lessons,
       ...(Array.isArray(course.steps) ? course.steps : [course.steps]),
       ...(Array.isArray(course.practice) ? course.practice : [course.practice])];
-    return tasks.map(clean).find(task => pattern.test(task))?.replace(/[。；;]+$/, '') || '';
+    for (const task of tasks) {
+      const text = clean(typeof task === 'object' && task ? task.activity : task);
+      const titleGrades = taskGrades(task?.title);
+      for (const segment of text.split(/[；;\n]/)) {
+        const tags = [titleGrades, taskGrades(segment)].filter(grades => grades.length);
+        if (pattern.test(segment) && tags.every(grades => commonGrades.length && commonGrades.every(grade => grades.includes(grade)))) {
+          return segment.trim().replace(/。+$/, '');
+        }
+      }
+    }
+    return '';
   }
 
   function buildPlan(courses) {
@@ -197,7 +214,7 @@
       if (pos < 3) productionInputs.add(output);
       const courseTheme = features.themes[0];
       const sourceTask = common && !features.contribution && features.themes.some(theme => theme.name === focus) &&
-        !features.themes.some(theme => theme.name === '情绪与心理') ? matchingTask(course, rule) : '';
+        !features.themes.some(theme => theme.name === '情绪与心理') ? matchingTask(course, rule, commonGrades) : '';
       phases[pos].roles.push({
         id: course.id,
         text: '《' + (clean(course.name) || clean(course.id)) + '》：' +

@@ -234,6 +234,19 @@ test('travel and payment roles use source activities to contribute to their shar
   assert.match(fallback.find(role => role.id === travel.id).text, /完成路线与预算设计/);
 });
 
+test('shared grade bands exclude out-of-band outline lessons and catalog steps', () => {
+  const cooking = catalogCourse('LD-023');
+  const payments = catalogCourse('XK-037');
+  for (const source of [cooking, { ...cooking, outline: undefined }]) {
+    const plan = engine.buildPlan([source, payments]);
+    assert.match(plan.gradeNote, /三年级、四年级/);
+    const role = plan.phases.flatMap(phase => phase.roles).find(entry => entry.id === source.id);
+    assert.doesNotMatch(role.text, /计算(?:食材)?成本|按预算采购/);
+  }
+  const older = engine.buildPlan([cooking, { ...payments, grade: '小学五至六年级' }]);
+  assert.match(older.phases.flatMap(phase => phase.roles).find(entry => entry.id === cooking.id).text, /计算食材成本/);
+});
+
 test('catalog recommendations share real extracted themes and keep recognizable topics across all floors', () => {
   const library = engine.prepare(catalogRows.map(row => catalogCourse(row[2])));
   const byId = new Map(library.map(entry => [entry.course.id, entry.features]));
