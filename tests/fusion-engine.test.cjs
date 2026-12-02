@@ -196,6 +196,19 @@ test('using historical accounts to teach negative numbers does not suggest a bud
   assert.doesNotMatch(plan.product, /预算|收支/);
 });
 
+test('a budgeting task is a secondary theme that can drive a shared travel and payment plan', () => {
+  const travel = catalogCourse('SX-013');
+  const payments = catalogCourse('XK-037');
+  const themes = engine.extract(travel).themes;
+  assert.equal(themes[0]?.name, '城市与社区');
+  assert.ok(themes.slice(1).some(theme => theme.name === '财务与理财' && theme.score < themes[0].score));
+  assert.ok(!engine.extract({ name: travel.name, intro: travel.intro }).themes.some(theme => theme.name === '财务与理财'));
+  assert.ok(engine.recommend(travel.id, engine.prepare([travel, payments]))[0]?.themes.includes('财务与理财'));
+  const plan = engine.buildPlan([travel, payments]);
+  assert.match(plan.connection, /以「财务与理财」为共同主题/);
+  assert.match(plan.product, /预算/);
+});
+
 test('catalog recommendations share real extracted themes and keep recognizable topics across all floors', () => {
   const library = engine.prepare(catalogRows.map(row => catalogCourse(row[2])));
   const byId = new Map(library.map(entry => [entry.course.id, entry.features]));

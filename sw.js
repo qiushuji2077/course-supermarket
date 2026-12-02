@@ -1,5 +1,5 @@
 /* 课程超市 PWA：每次打开网络优先拉货架。 */
-const SHELF_VERSION = '20261203-offline-fusion-v4';
+const SHELF_VERSION = '20261203-offline-fusion-v5';
 const PRECACHE = 'cs-' + SHELF_VERSION;
 
 // 完整缓存更新文件后再接管，避免离线用户缺少本次资料。
@@ -14,8 +14,8 @@ const APP_SHELL = [
   './assets/outlines/f4.js?v=20261202-wording-v1',
   './assets/outlines/f5.js?v=20261202-wording-v1',
   './assets/outlines/f6.js?v=20261202-wording-v1',
-  './assets/design-responsive.css?v=20261203-offline-fusion-v4',
-  './assets/fusion-engine.js?v=20261203-offline-fusion-v4',
+  './assets/design-responsive.css?v=20261203-offline-fusion-v5',
+  './assets/fusion-engine.js?v=20261203-offline-fusion-v5',
   './assets/vendor/react.js', './assets/vendor/react-dom.js', './manifest.webmanifest'
 ];
 self.addEventListener('install', (event) => {
