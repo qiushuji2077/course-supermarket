@@ -627,7 +627,7 @@ class Component extends DCLogic {
     var d = {
       screen: 'browse', floor: 'all', counter: 'all', stage: 'all', kind: 'all', q: '', limit: 0, updatedOnly: false, forumSection: 'all', sort: 'plan',
       cart: [], notes: {}, detail: null,
-      fuseSel: {}, fuseName: '', fuseIdea: '', fuseDraft: null, fusions: [], fusionSeq: 0,
+      fuseSel: {}, fuseName: '', fuseNameEdited: false, fuseIdea: '', fuseDraft: null, fusions: [], fusionSeq: 0,
       school: { name: '', contact: '', phone: '', term: '', vision: '' },
       orderNo: '', orderDate: '', copied: ''
     };
@@ -1031,10 +1031,12 @@ class Component extends DCLogic {
       if (!engine || ids.length < 2) return;
       var plan = engine.generate(ids.map(fusionCourse));
       if (!plan) return;
-      self.setState({ fuseDraft: { ids: ids, plan: plan }, fuseName: (cur.fuseName || '').trim() ? cur.fuseName : plan.names[0] });
+      var hasName = !!cur.fuseName.trim();
+      var keepName = hasName && (cur.fuseNameEdited || currentFusionPlan(cur, ids));
+      self.setState({ fuseDraft: { ids: ids, plan: plan }, fuseName: keepName ? cur.fuseName : plan.names[0], fuseNameEdited: hasName && cur.fuseNameEdited });
     };
     var fusionNameOptions = draft ? draft.names.map(function (name) {
-      return { name: name, pressed: String(fuseName === name), pick: function () { self.setState({ fuseName: name }); } };
+      return { name: name, pressed: String(fuseName === name), pick: function () { self.setState({ fuseName: name, fuseNameEdited: false }); } };
     }) : [];
     var addFusion = function () {
       var cur = self.st();
@@ -1043,7 +1045,7 @@ class Component extends DCLogic {
       if (ids.length < 2 || !plan || !(cur.fuseName || '').trim()) return;
       var seq = (cur.fusionSeq || 0) + 1;
       self.setState({ fusions: cur.fusions.concat([{ id: 'fu' + seq, name: cur.fuseName.trim(), idea: cur.fuseIdea || '', sources: ids, plan: plan }]),
-        fusionSeq: seq, fuseSel: {}, fuseName: '', fuseIdea: '', fuseDraft: null });
+        fusionSeq: seq, fuseSel: {}, fuseName: '', fuseNameEdited: false, fuseIdea: '', fuseDraft: null });
     };
     var fusions = s.fusions.map(function (f, i) {
       var planRows = describePlan(f.plan, f.sources);
@@ -1119,7 +1121,7 @@ class Component extends DCLogic {
 
     var reset = function () {
       self.setState({ screen: 'browse', floor: 'all', counter: 'all', stage: 'all', kind: 'all', q: '', limit: 0, updatedOnly: false, forumSection: 'all', cart: [], notes: {}, detail: null,
-        fuseSel: {}, fuseName: '', fuseIdea: '', fuseDraft: null, fusions: [],
+        fuseSel: {}, fuseName: '', fuseNameEdited: false, fuseIdea: '', fuseDraft: null, fusions: [],
         school: { name: '', contact: '', phone: '', term: '', vision: '' }, orderNo: '', orderDate: '' });
       top();
     };
@@ -1148,7 +1150,7 @@ class Component extends DCLogic {
       cartItems: cartItems, cartCount: cartItems.length, cartEmpty: cartItems.length === 0, cartHas: cartItems.length > 0,
       subjectCount: Object.keys(subjects).length, floorCount: Object.keys(floorsUsed).length, noteCount: noteCount,
       fuseName: fuseName, fuseIdea: s.fuseIdea || '',
-      onFuseName: function (e) { self.setState({ fuseName: e.target.value }); },
+      onFuseName: function (e) { self.setState({ fuseName: e.target.value, fuseNameEdited: true }); },
       onFuseIdea: function (e) { self.setState({ fuseIdea: e.target.value }); },
       hasFusionAnchor: !!anchorId, fusionAnchorName: anchorId ? byId[anchorId].name : '',
       fusionRecommendations: fusionRecommendations, noFusionRecommendations: fusionRecommendations.length === 0,

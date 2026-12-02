@@ -104,6 +104,31 @@ test('old local fusion records are rendered and copied even without a structured
   assert.match(a.renderVals().receiptText, /曾保存的方案[\s\S]*本校旧想法/);
   assert.doesNotMatch(a.renderVals().receiptText, /驱动问题/);
 });
+
+test('replacing fusion sources refreshes suggested names but keeps a typed custom name', () => {
+  const { app } = setup(), a = app();
+  const plants = { 'LD-002': true, 'YY-016': true };
+  const seasons = { 'LD-020': true, 'SX-069': true };
+  a.setState({ screen:'checkout', cart:[...Object.keys(plants), ...Object.keys(seasons)], fuseSel:plants });
+  a.renderVals().previewFusion();
+  const plantName = a.st().fuseName;
+  assert.match(plantName, /植物/);
+  a.setState({ fuseSel:seasons });
+  a.renderVals().previewFusion();
+  assert.notEqual(a.st().fuseName, plantName);
+  assert.match(a.st().fuseName, /节气/);
+  a.renderVals().fusionNameOptions[1].pick();
+  const selected = a.st().fuseName;
+  a.renderVals().previewFusion();
+  assert.equal(a.st().fuseName, selected);
+  a.setState({ fuseSel:plants });
+  a.renderVals().previewFusion();
+  assert.equal(a.st().fuseName, plantName);
+  a.renderVals().onFuseName({ target:{ value:'我校的探究课' } });
+  a.setState({ fuseSel:seasons });
+  a.renderVals().previewFusion();
+  assert.equal(a.st().fuseName, '我校的探究课');
+});
 test('floor names are searchable, empty and unmatched searches remain valid', () => {
   const {app} = setup(), a = app(); const total = a.renderVals().matchCount;
   a.setState({q:'语言馆'}); assert.ok(a.renderVals().matchCount>0); assert.ok(a.renderVals().visible.every(c=>c.floorName==='语言馆'));
