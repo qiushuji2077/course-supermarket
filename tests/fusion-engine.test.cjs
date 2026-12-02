@@ -101,6 +101,15 @@ test('recommends complementary courses across subjects, never unrelated or exclu
   assert.deepEqual(engine.recommend('plant', library, ['signs'], 1).map(r => r.id), ['same']);
 });
 
+test('cross-subject data work ranks among the algorithm courses’ top recommendations', () => {
+  const library = engine.prepare(catalogRows.map(row => catalogCourse(row[2])));
+  for (const id of ['XK-025', 'XK-026']) {
+    const results = engine.recommend(id, library);
+    assert.equal(results.length, 3);
+    assert.ok(results.some(result => catalogCourse(result.id).subject === '数学' && result.themes.includes('数据与决策')));
+  }
+});
+
 test('uses a shared product for cross-topic work and keeps psychological material impersonal', () => {
   const emotion = { id: 'emotion', name: '情绪漂流瓶', subject: '心理安全', grade: '小学五年级' };
   const plan = engine.buildPlan([plant, signs, emotion]);

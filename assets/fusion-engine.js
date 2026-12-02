@@ -11,7 +11,7 @@
     ['节气与季节', /节气|物候|季节|春分|秋分|夏至|冬至|立春|霜降/, '校园里有哪些变化能帮助同学看懂时令', '校园时令观察册', '把同一天的天气、影长或动植物变化记录在时间轴上'],
     ['城市与社区', /城市|社区|街区|乡土|公共空间|村落|社区服务|交通/, '怎样让一个身边的公共空间更好用，并让使用者理解设计理由', '公共空间改进地图', '标记真实使用场景，并用不含个人信息的记录比较不同需求'],
     ['食物与营养', /食物|饮食|营养|食育|膳食|菜谱|烹饪|食品|早餐/, '如何为校园生活设计一份讲得清选择依据的饮食指南', '校园饮食指南', '比较食材标签、季节和来源，不采集同学的健康数据'],
-    ['数据与决策', /统计|数据|图表|测量|可视化|抽样|概率/, '怎样收集和呈现证据，让同学能据此作出有理由的选择', '数据看板与建议卡', '先约定统一的记录单位，再比较样本并标记例外'],
+    ['数据与决策', /统计|数据|图表|测量|可视化|抽样|概率|(?:改|调整)(?:程序)?参数|执行次数|效率比较|时间效率/, '怎样收集和呈现证据，让同学能据此作出有理由的选择', '数据看板与建议卡', '先约定统一的记录单位，再比较样本并标记例外'],
     ['传统文化', /非遗|传统文化|民俗|传统节日|剪纸|书法|篆刻|古诗|戏曲|传统工艺|文物/, '怎样让同学看懂一种传统技艺或习俗，并愿意体验它', '传统文化体验展签与示范作品', '比较两个有出处的实例，记录一个要保留的文化细节'],
     ['科技制作', /机器人|编程|传感器|电子|电路|工程|创客|模型|智能|科创|科技|设计制作/, '怎样制作一个能被同学试用的原型，并根据反馈改进', '可试用原型与迭代记录', '列出原型的使用条件，用同一项标准比较改进前后的表现'],
     ['定向与导航', /定向(?:越野|运动|路线)|校园定向|地图朝向|地图符号|点标路线|GPS路径|场地导航/, '哪条路线既容易辨认又适合不同基础的同学，怎样用实地记录说明理由', '分层校园定向路线图与通关卡', '两人一组比较两条备选路线，记录用时、辨认难点和安全通行条件'],
@@ -116,6 +116,7 @@
       }).filter(x => x.strength).sort((a, b) => b.strength - a.strength);
       if (!shared.length) return null;
       const crossSubject = anchor.course.subject && course.subject && anchor.course.subject !== course.subject;
+      const sameSubject = anchor.course.subject && anchor.course.subject === course.subject;
       const crossFloor = anchor.course.floor && course.floor && anchor.course.floor !== course.floor;
       const activity = features.activities.slice(0, 2).find(x => !anchor.features.activities.slice(0, 2).includes(x));
       const comparableGrades = anchor.features.grades.length && features.grades.length;
@@ -125,7 +126,7 @@
         activity ? '补充' + activity : '', comparableGrades && !sameGrade ? '适用年级不同' : ''].filter(Boolean);
       const reason = ['共同主题：' + themes.join('、'), ...details].join(' · ');
       return { id: course.id, themes, details, reason, score: 3 * shared[0].strength + (shared[1] ? shared[1].strength : 0) +
-        (crossSubject ? 6 : 0) + (crossFloor ? 3 : 0) + (activity ? 4 : 0) + (sameGrade ? 5 : comparableGrades ? -12 : 0) };
+        (crossSubject ? 6 : sameSubject ? -12 : 0) + (crossFloor ? 3 : 0) + (activity ? 4 : 0) + (sameGrade ? 5 : comparableGrades ? -18 : 0) };
     }).filter(Boolean).sort((a, b) => b.score - a.score || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)).slice(0, limit);
   }
 
