@@ -223,6 +223,17 @@ test('a single rice-growing anchor recommends its main topic, not its closing ho
   assert.ok(!results.some(result => catalogCourse(result.id).name === '父母的家务'));
 });
 
+test('travel and payment roles use source activities to contribute to their shared budget', () => {
+  const travel = catalogCourse('SX-013');
+  const payments = catalogCourse('XK-037');
+  const roles = engine.buildPlan([travel, payments]).phases.flatMap(phase => phase.roles);
+  assert.match(roles.find(role => role.id === travel.id).text, /计算门票、交通和餐饮费用/);
+  assert.match(roles.find(role => role.id === payments.id).text, /比较在线支付与现金/);
+  const noOutline = { ...travel, outline: undefined };
+  const fallback = engine.buildPlan([noOutline, payments]).phases.flatMap(phase => phase.roles);
+  assert.match(fallback.find(role => role.id === travel.id).text, /完成路线与预算设计/);
+});
+
 test('catalog recommendations share real extracted themes and keep recognizable topics across all floors', () => {
   const library = engine.prepare(catalogRows.map(row => catalogCourse(row[2])));
   const byId = new Map(library.map(entry => [entry.course.id, entry.features]));

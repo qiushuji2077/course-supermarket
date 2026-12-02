@@ -23,7 +23,7 @@
     ['生活劳动', /家务|(?:家庭|居家|生活|场域)劳动|劳动清单|劳动技能|整理书桌|整理收纳|家政|值日|缝纫|竹编|工具使用|清洁|缝补|擦餐桌|擦桌面|扫地|叠被子/, '怎样改进一项每日劳动，让其他同学也能照做并检查结果', '生活劳动操作卡与实做记录', '把一项劳动分解为可观察的步骤，比较两种做法的难点和结果', /家务|(?:家庭|居家|生活|场域)劳动|劳动清单|劳动技能|家政/],
     ['校园自治与协作', /班会|班级公约|自治|小队活动|班级管理|团队合作|志愿服务|服务学习|家校沟通|家庭会议|家风家训|少先队/, '怎样征集不同意见，形成大家愿意试行的一项共同约定', '班级共创约定与试行反馈表', '用匿名意见卡收集需要，比较两项可执行的行动并说明选择标准'],
     ['数学建模与推理', /数学建模|数形结合|几何|数感|运算策略|逻辑推理|周期规律|估算|七巧板|数独|益智游戏|组合问题|负数|绝对值/, '怎样把一个实际问题变成可以比较的数量关系，并用结果作出选择', '问题模型图与决策单', '标出已知量和未知量，比较两种取值的结果并核对单位'],
-    ['财务与理财', /财务|储蓄|消费计划|预算|理财|成本核算|零用钱|记账|收支/, '怎样在有限预算内作出有依据的消费或储蓄决定', '预算方案与收支记录表', '比较两种收支情境，记录每笔金额并说明一项取舍', /预算|成本核算|消费计划|储蓄计划|收支分析/],
+    ['财务与理财', /财务|储蓄|消费计划|预算|理财|成本核算|零用钱|记账|收支|(?:在线|传统|比较)支付/, '怎样在有限预算内作出有依据的消费或储蓄决定', '预算方案与收支记录表', '比较两种收支情境，记录每笔金额并说明一项取舍', /预算|成本核算|消费计划|储蓄计划|收支分析|(?:在线|传统|比较)支付/],
     ['安全与急救', /急救|心肺复苏|安全实境|应急撤离|应急处置|应急演练|防灾|消防|防溺水|避险|交通安全/, '遇到校园意外时，怎样识别风险、及时求助并清楚传递关键信息', '校园求助情境卡与行动流程图', '用纸面情境比较风险识别和求助顺序，实操仅在有资质教师指导下开展'],
     ['英语与跨文化沟通', /英语剧|英文介绍|英语口语|拼写|英文标识|跨文化|模拟联合国|英文海报|双语导览|异国文化|国际理解/, '怎样让不同语言背景的同伴都能理解同一则校园信息', '双语信息卡与交流示例', '请同伴试读两种表达，记下容易误解的词句并用例子补充'],
     ['生涯与职业探索', /生涯|职业体验|职业规划|职业访谈|职业角色|专业选择|岗位体验/, '怎样用真实的工作任务了解一个岗位，而不只记住职业名称', '职业任务体验卡与访谈纪要', '比较两个岗位的典型任务、所需技能和常见难点，并标明资料来源']
@@ -139,6 +139,17 @@
     return levels[n - 1] + '年级';
   }
 
+  function matchingTask(course, rule) {
+    const pattern = rule[5] || rule[1];
+    const lessons = (course.outline?.lessons || []).map(lesson => Array.isArray(lesson)
+      ? { title: lesson[0], activity: lesson[2] } : lesson);
+    const titled = lessons.filter(lesson => pattern.test(clean(lesson.title)));
+    const tasks = [...titled.map(lesson => lesson.activity), ...lessons.map(lesson => lesson.activity),
+      ...(Array.isArray(course.steps) ? course.steps : [course.steps]),
+      ...(Array.isArray(course.practice) ? course.practice : [course.practice])];
+    return tasks.map(clean).find(task => pattern.test(task))?.replace(/[。；;]+$/, '') || '';
+  }
+
   function buildPlan(courses) {
     if (courses.length < 2) return null;
     const entries = prepare(courses);
@@ -185,11 +196,13 @@
       const pos = phases.findIndex(p => p.title === stage);
       if (pos < 3) productionInputs.add(output);
       const courseTheme = features.themes[0];
+      const sourceTask = common && !features.contribution && features.themes.some(theme => theme.name === focus) &&
+        !features.themes.some(theme => theme.name === '情绪与心理') ? matchingTask(course, rule) : '';
       phases[pos].roles.push({
         id: course.id,
         text: '《' + (clean(course.name) || clean(course.id)) + '》：' +
           (courseTheme && courseTheme.name !== focus ? '从' + courseTheme.name + '切入，' : '') +
-          roleTask + '；交付' + output + '，标明它怎样支持小组结论。'
+          (sourceTask ? sourceTask + '；' : '') + roleTask + '；交付' + output + '，标明它怎样支持小组结论。'
       });
       load[pos] += features.hours >= 6 ? 2 : 1;
     });
