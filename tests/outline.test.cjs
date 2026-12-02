@@ -113,3 +113,7 @@ test('outline files load in order and are precached and refreshed with the shelf
  assert.match(sw,/\(forum\|suggestion\|outline\)-catalog/);
  assert.match(sw,/outlines\\\/f\[1-6\]\\\.js/);
 });
+test('page-facing layer labels and notes never say 推断',()=>{
+ for(const f of ['outline-catalog','suggestion-catalog'])assert.doesNotMatch(fs.readFileSync(`assets/${f}.js`,'utf8'),/推断/);
+ assert.doesNotMatch(fs.readFileSync('index.html','utf8'),/推断/);
+});
