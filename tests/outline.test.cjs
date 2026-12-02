@@ -211,6 +211,9 @@ test('outline files load in order and are precached and refreshed with the shelf
 
 test('every expansion file is loaded and precached with network-first updates',()=>{
  const release=html.match(/data-release="([^"]+)"/)[1];
+ const stylesheet=`./assets/design-responsive.css?v=${release}`;
+ assert.ok(html.includes(`href="${stylesheet}"`));
+ assert.ok(sw.includes(`'${stylesheet}'`));
  const matches=[...html.matchAll(/<script src="\.\/assets\/expansion\/(f[1-6])\.js\?v=([\w-]+)"/g)];
  assert.deepEqual(matches.map(m=>m[1]),floors);
  const ctx={self:{addEventListener(){}}};
