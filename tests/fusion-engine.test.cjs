@@ -9,9 +9,9 @@ for (const file of ['design-catalog', 'forum-catalog', 'outline-catalog', ...Arr
   vm.runInNewContext(fs.readFileSync('assets/' + file + '.js', 'utf8'), context);
 }
 const { COURSE_MARKET_CATALOG, COURSE_MARKET_FORUM, COURSE_MARKET_OUTLINES } = context.window;
+const catalogRows = COURSE_MARKET_CATALOG.concat(COURSE_MARKET_FORUM.additions);
 function catalogCourse(id) {
-  const [floor, subject, , name, stageKeys, , grade, , intro, steps] = COURSE_MARKET_CATALOG
-    .concat(COURSE_MARKET_FORUM.additions).find(row => row[2] === id);
+  const [floor, subject, , name, stageKeys, , grade, , intro, steps] = catalogRows.find(row => row[2] === id);
   return { id, floor, subject, name, stageKeys, grade, intro, steps, outline: COURSE_MARKET_OUTLINES.items[id] };
 }
 
@@ -118,6 +118,17 @@ test('索道运输大比拼 and 智能垃圾分类系统 deliver artifacts that 
   assert.doesNotMatch(wasteRole.text, /交付模型/);
   assert.match(production.roles.find(role => role.id === 'KX-065').text, /完成一个可试用的草稿或样件.*交付模型/);
   assert.match(production.task, /模型.*(?:统计图|对比图表).*可试用原型与迭代记录/);
+});
+
+test('catalog coverage includes orienteering and managing school stress, with useful matches', () => {
+  const library = engine.prepare(catalogRows.map(row => catalogCourse(row[2])));
+  const missing = library.filter(entry => !entry.features.themes.length).length;
+  assert.ok(missing / library.length <= 0.27, missing + ' courses without themes out of ' + library.length);
+  assert.ok(engine.recommend('TY-004', library).some(result => result.id === 'TY-006' && result.reason.includes('定向与导航')));
+  assert.ok(engine.recommend('XL-022', library).some(result => result.reason.includes('情绪与心理')));
+  const plan = engine.buildPlan(['TY-004', 'TY-006'].map(catalogCourse));
+  assert.match(plan.connection, /以「定向与导航」为共同主题/);
+  assert.match(plan.product, /定向路线图/);
 });
 
 test('provider hook can build on the offline engine and be reset', () => {
