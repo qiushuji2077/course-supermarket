@@ -1,6 +1,19 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
 const engine = require('../assets/fusion-engine.js');
+
+const context = { window: {} };
+for (const file of ['design-catalog', 'forum-catalog', 'outline-catalog', ...Array.from({ length: 6 }, (_, i) => 'outlines/f' + (i + 1))]) {
+  vm.runInNewContext(fs.readFileSync('assets/' + file + '.js', 'utf8'), context);
+}
+const { COURSE_MARKET_CATALOG, COURSE_MARKET_FORUM, COURSE_MARKET_OUTLINES } = context.window;
+function catalogCourse(id) {
+  const [floor, subject, , name, stageKeys, , grade, , intro, steps] = COURSE_MARKET_CATALOG
+    .concat(COURSE_MARKET_FORUM.additions).find(row => row[2] === id);
+  return { id, floor, subject, name, stageKeys, grade, intro, steps, outline: COURSE_MARKET_OUTLINES.items[id] };
+}
 
 const plant = {
   id: 'plant', name: '校园植物观察', subject: '科学', floor: 'f2', grade: '小学三至六年级',
@@ -23,6 +36,18 @@ test('extracts topic, teaching method, artifact, grade range and outline signals
   assert.equal(features.hours, 6);
   assert.deepEqual(engine.extract({ grade: '初一至高三' }).grades, [7, 8, 9, 10, 11, 12]);
   assert.deepEqual(engine.extract({ grade: '初中八年级起' }).grades, [8, 9]);
+});
+
+test('grade ranges span stage endpoints and compare 数字公民素养 with 科普与人工智能', () => {
+  const citizenship = catalogCourse('XK-006');
+  const science = catalogCourse('KX-026');
+  assert.deepEqual(engine.extract(citizenship).grades, [0, 1, 2, 3, 4, 5, 6]);
+  assert.match(engine.buildPlan([citizenship, science]).gradeNote,
+    /^共同适用年级：一年级、二年级、三年级、四年级、五年级、六年级/);
+  assert.deepEqual(engine.extract({ grade: '学前至小学五年级' }).grades, [0, 1, 2, 3, 4, 5]);
+  assert.deepEqual(engine.extract({ grade: '小学六年级至高中' }).grades, [6, 7, 8, 9, 10, 11, 12]);
+  assert.deepEqual(engine.extract({ grade: '小学中年级至初一' }).grades, [3, 4, 5, 6, 7]);
+  assert.deepEqual(engine.extract({ grade: '三年级、五年级' }).grades, [3, 5]);
 });
 
 test('builds a deterministic project with one role per source and a coherent final product', () => {

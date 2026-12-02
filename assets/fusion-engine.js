@@ -47,30 +47,28 @@
     const parsed = new Set();
     const grade = course.grade || course.grades || '';
     const text = clean(grade).replace(/\(([^)]*)\)|（[^）]*）/g, '');
-    const bounds = /(?:(?:初中|中学|小学|高中)?([一二三四五六七八九十1-9]|1[0-2])(?=年级|至|到|—|－|-|$)|([初高])([一二三1-3]))/g;
+    const stages = {
+      学前: [0, 0], 小学: [1, 6], 初中: [7, 9], 高中: [10, 12],
+      小学低年级: [1, 2], 小学中年级: [3, 4], 小学高年级: [5, 6], 小学中高年级: [3, 6], 初中高年级: [8, 9]
+    };
+    const bounds = /(?:初中|中学|小学|高中)?(1[0-2]|[一二三四五六七八九十1-9])(?:年级|(?=\s*(?:至|到|—|－|-|$)))|([初高])([一二三1-3])|(学前|小学(?:中高年级|[低中高]年级)?|初中(?:高年级)?|高中)/g;
     const n = value => /^\d+$/.test(value) ? Number(value) : levels.indexOf(value) + 1;
-    const tokens = [...text.matchAll(bounds)].map(m => ({ value: m[2] ? n(m[3]) + (m[2] === '初' ? 6 : 9) : n(m[1]), index: m.index, end: m.index + m[0].length }));
+    const tokens = [...text.matchAll(bounds)].map(m => {
+      const point = m[2] ? n(m[3]) + (m[2] === '初' ? 6 : 9) : n(m[1]);
+      const [start, end] = m[4] ? stages[m[4]] : [point, point];
+      return { start, end, index: m.index, after: m.index + m[0].length };
+    });
     tokens.forEach((token, i) => {
-      parsed.add(token.value);
-      if (i && /至|到|—|－|-/.test(text.slice(tokens[i - 1].end, token.index))) {
-        range(tokens[i - 1].value, token.value).forEach(g => parsed.add(g));
+      range(token.start, token.end).forEach(g => parsed.add(g));
+      if (i && /^\s*(?:至|到|—|－|-)\s*$/.test(text.slice(tokens[i - 1].after, token.index))) {
+        range(tokens[i - 1].start, token.end).forEach(g => parsed.add(g));
       }
     });
-    if (/学前/.test(text)) {
-      if (tokens.length && /学前(?:至|到)/.test(text)) range(0, tokens[0].value).forEach(g => parsed.add(g));
-      else parsed.add(0);
-    }
     if (tokens.length && /年级起/.test(text)) {
-      const first = tokens[tokens.length - 1].value;
-      range(first, /初中/.test(text) ? 9 : /高中/.test(text) ? 12 : 6).forEach(g => parsed.add(g));
+      const first = tokens[tokens.length - 1].start;
+      range(first, /高中/.test(text) || first >= 10 ? 12 : /初中/.test(text) || first >= 7 ? 9 : 6).forEach(g => parsed.add(g));
     }
-    if (/至初中|；初中进阶/.test(text)) range(/至初中/.test(text) && tokens.length ? tokens[tokens.length - 1].value : 7, 9).forEach(g => parsed.add(g));
     if (parsed.size) return [...parsed].sort((a, b) => a - b);
-    if (/小学低年级/.test(text)) return [1, 2];
-    if (/小学中高年级/.test(text)) return [3, 4, 5, 6];
-    if (/小学中年级/.test(text)) return [3, 4];
-    if (/小学高年级/.test(text)) return [5, 6];
-    if (/初中高年级/.test(text)) return [8, 9];
     const stage = text + (course.stageKeys || '');
     return [...(/小/.test(stage) ? range(1, 6) : []), ...(/初/.test(stage) ? range(7, 9) : []), ...(/高/.test(stage) ? range(10, 12) : [])];
   }
