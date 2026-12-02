@@ -126,6 +126,12 @@ test('expanded catalog supports browsing, search, deep links and cart',()=>{
  assert.equal(detail.id,id);
  assert.equal(detail.outlineLabel,'一页纲要 · 教学建议');
  assert.equal(detail.outline.lessons.length,4);
+
+ a.setState({floor:'f1',counter:'英语',stage:'高',q:'分镜'});
+ const language=a.renderVals().visible.find(c=>c.id==='YY-105');
+ assert.equal(language.name,'一句英语原文，拍出两种变身');
+ a.setState(a.stateOfHash('#course='+language.id));
+ assert.equal(a.renderVals().detail.outline.lessons[1].title,'导演组分道');
 });
 
 test('outline layer is labelled as unconfirmed',()=>{
