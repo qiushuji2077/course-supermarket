@@ -58,8 +58,10 @@ test('an unavailable expansion floor does not erase saved courses, notes or fusi
     school: {name:'测试学校'}
   });
   a.renderVals().submit();
+  const missingFloor = {window:{}};
+  vm.runInNewContext(fs.readFileSync('assets/expansion/f6.js','utf8'), missingFloor);
   const partial = setup({store, floors: floors.slice(0, -1)}).app();
-  assert.equal(partial.renderVals().courseTotal, 663);
+  assert.equal(partial.renderVals().courseTotal, a.renderVals().courseTotal - missingFloor.window.COURSE_MARKET_EXPANSION.length);
   assert.equal(partial.stateOfHash('#receipt').screen, 'checkout');
   assert.equal(partial.renderVals().cartCount, 2);
   partial.renderVals().onQ({target:{value:'新查询'}});

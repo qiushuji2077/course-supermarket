@@ -84,10 +84,10 @@ test('every outline meets the one-page standard',()=>{
  assert.deepEqual(problems,[]);
 });
 
-test('all 32 expansion courses have unique records and an outline on their own floor',()=>{
- assert.equal(additions.length,32);
+test('every expansion course has a unique record and an outline on its own floor',()=>{
+ assert.ok(additions.length>=32);
  const all=original.concat(base.window.COURSE_MARKET_FORUM.additions,additions.map(([c])=>c));
- assert.equal(all.length,670);
+ assert.equal(all.length,638+additions.length);
  assert.equal(new Set(all.map(c=>c[2])).size,all.length);
  const names=new Set(all.slice(0,-additions.length).map(c=>c[3]));
  for(const [floor,items] of byFloor){
@@ -111,8 +111,8 @@ test('all 32 expansion courses have unique records and an outline on their own f
 test('expanded catalog supports browsing, search, deep links and cart',()=>{
  const a=app(expanded.window);a.setState({limit:9999});
  const all=a.renderVals();
- assert.equal(all.courseTotal,670);
- assert.equal(all.visible.filter(c=>c.hasOutline).length,643);
+ assert.equal(all.courseTotal,638+additions.length);
+ assert.equal(all.visible.filter(c=>c.hasOutline).length,611+additions.length);
  assert.equal(a.db().courses.find(c=>c.id==='SX-010').name,byId.get('SX-010')[3]);
  const id=additions.find(([c])=>c[1]==='心理安全'&&c[4]==='高')[0][2];
  a.setState({counter:'心理安全',stage:'高',q:id});
@@ -126,6 +126,27 @@ test('expanded catalog supports browsing, search, deep links and cart',()=>{
  assert.equal(detail.id,id);
  assert.equal(detail.outlineLabel,'一页纲要 · 教学建议');
  assert.equal(detail.outline.lessons.length,4);
+});
+
+test('the arts and sports floor includes its 45 new outlines, filterable by high school',()=>{
+ const floorItems=byFloor.find(([f])=>f==='f4')[1];
+ const newItems=floorItems.filter(([c])=>!['TY-068','TY-069','YS-073','YS-074'].includes(c[2]));
+ assert.equal(newItems.length,45);
+ assert.equal(newItems.filter(([c])=>c[1]==='体育').length,22);
+ assert.equal(newItems.filter(([c])=>c[1]==='艺术').length,23);
+ const a=app(expanded.window);a.setState({floor:'f4',stage:'高',limit:9999});
+ const high=a.renderVals().visible;
+ const highIds=new Set(high.filter(c=>c.hasOutline).map(c=>c.id));
+ assert.equal(newItems.filter(([c])=>highIds.has(c[2])).length,41);
+ for(const [id,subject,title] of [
+  ['TY-070','体育','把栏放平'],
+  ['YS-077','艺术','抽走音乐再演一次']
+ ]){
+  a.setState({counter:subject,q:id});
+  assert.equal(a.renderVals().visible[0].id,id);
+  a.setState(a.stateOfHash('#course='+id));
+  assert.ok(a.renderVals().detail.outline.lessons.some(l=>l.title===title));
+ }
 });
 
 test('outline layer is labelled as unconfirmed',()=>{
