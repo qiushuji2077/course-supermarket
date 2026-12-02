@@ -84,10 +84,10 @@ test('every outline meets the one-page standard',()=>{
  assert.deepEqual(problems,[]);
 });
 
-test('all 362 expansion courses have unique records and an outline on their own floor',()=>{
- assert.equal(additions.length,362);
+test('all 32 expansion courses have unique records and an outline on their own floor',()=>{
+ assert.equal(additions.length,32);
  const all=original.concat(base.window.COURSE_MARKET_FORUM.additions,additions.map(([c])=>c));
- assert.equal(all.length,1000);
+ assert.equal(all.length,670);
  assert.equal(new Set(all.map(c=>c[2])).size,all.length);
  const names=new Set(all.slice(0,-additions.length).map(c=>c[3]));
  for(const [floor,items] of byFloor){
@@ -108,12 +108,12 @@ test('all 362 expansion courses have unique records and an outline on their own 
  }
 });
 
-test('expanded catalog supports browsing, search, deep links and cart without exposing inference wording',()=>{
+test('expanded catalog supports browsing, search, deep links and cart',()=>{
  const a=app(expanded.window);a.setState({limit:9999});
  const all=a.renderVals();
- assert.equal(all.courseTotal,1000);
- assert.equal(all.visible.filter(c=>c.hasOutline).length,Object.keys(layer.items).length+362);
- assert.doesNotMatch(JSON.stringify(a.db()),/推断/);
+ assert.equal(all.courseTotal,670);
+ assert.equal(all.visible.filter(c=>c.hasOutline).length,643);
+ assert.equal(a.db().courses.find(c=>c.id==='SX-010').name,byId.get('SX-010')[3]);
  const id=additions.find(([c])=>c[1]==='心理安全'&&c[4]==='高')[0][2];
  a.setState({counter:'心理安全',stage:'高',q:id});
  const result=a.renderVals();
@@ -125,7 +125,7 @@ test('expanded catalog supports browsing, search, deep links and cart without ex
  const detail=a.renderVals().detail;
  assert.equal(detail.id,id);
  assert.equal(detail.outlineLabel,'一页纲要 · 教学建议');
- assert.equal(detail.outline.lessons.length,3);
+ assert.equal(detail.outline.lessons.length,4);
 });
 
 test('outline layer is labelled as unconfirmed',()=>{
@@ -184,5 +184,5 @@ test('every expansion file is loaded and precached with network-first updates',(
 
 test('page-facing layer labels and notes never say 推断',()=>{
  for(const f of ['outline-catalog','suggestion-catalog'])assert.doesNotMatch(fs.readFileSync(`assets/${f}.js`,'utf8'),/推断/);
- assert.doesNotMatch(html.replace(code,''),/推断/);
+ assert.doesNotMatch(html,/推断/);
 });

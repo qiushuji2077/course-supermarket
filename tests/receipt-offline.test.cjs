@@ -51,28 +51,28 @@ test('an unavailable expansion floor does not erase saved courses, notes or fusi
   const {app,store} = setup({ floors });
   const a = app();
   a.setState({
-    cart: ['YW-001','YW-002','XL-048'],
-    notes: {'XL-048':'保留这条备注'},
-    fusions: [{id:'fu1',name:'跨楼层融合',sources:['YW-001','YW-002','XL-048']}],
+    cart: ['YW-001','YW-002','XL-121'],
+    notes: {'XL-121':'保留这条备注'},
+    fusions: [{id:'fu1',name:'跨楼层融合',sources:['YW-001','YW-002','XL-121']}],
     fusionSeq: 1,
     school: {name:'测试学校'}
   });
   a.renderVals().submit();
   const partial = setup({store, floors: floors.slice(0, -1)}).app();
-  assert.equal(partial.renderVals().courseTotal, 841);
+  assert.equal(partial.renderVals().courseTotal, 663);
   assert.equal(partial.stateOfHash('#receipt').screen, 'checkout');
   assert.equal(partial.renderVals().cartCount, 2);
   partial.renderVals().onQ({target:{value:'新查询'}});
   const saved = JSON.parse(store[key]);
-  assert.deepEqual(saved.cart, ['YW-001','YW-002','XL-048']);
-  assert.equal(saved.notes['XL-048'], '保留这条备注');
-  assert.deepEqual(saved.fusions[0].sources, ['YW-001','YW-002','XL-048']);
+  assert.deepEqual(saved.cart, ['YW-001','YW-002','XL-121']);
+  assert.equal(saved.notes['XL-121'], '保留这条备注');
+  assert.deepEqual(saved.fusions[0].sources, ['YW-001','YW-002','XL-121']);
   partial.renderVals().cartItems[0].remove();
   partial.renderVals().submit();
   const restored = app();
   assert.equal(restored.renderVals().cartCount, 2);
-  assert.equal(restored.st().notes['XL-048'], '保留这条备注');
-  assert.deepEqual(Array.from(restored.st().fusions[0].sources), ['YW-002','XL-048']);
+  assert.equal(restored.st().notes['XL-121'], '保留这条备注');
+  assert.deepEqual(Array.from(restored.st().fusions[0].sources), ['YW-002','XL-121']);
   assert.equal(restored.st().fusions[0].name, '跨楼层融合');
   assert.equal(restored.stateOfHash('#receipt').screen, 'checkout');
   partial.renderVals().reset();
