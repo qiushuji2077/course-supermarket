@@ -593,16 +593,30 @@ class Component extends DCLogic {
       this._savedState = {};
       try {
         var saved = JSON.parse(localStorage.getItem('course-market-cart-v2') || '{}');
-        var known = {};
-        this.db().courses.forEach(function (c) { known[c.id] = true; });
-        var cart = Array.isArray(saved.cart) ? saved.cart.filter(function (id) { return known[id]; }) : [];
+        var catalog = this.db();
+        var known = new Set(catalog.courses.map(function (c) { return c.id; }));
+        var savedCart = Array.isArray(saved.cart) ? saved.cart : [];
+        var cart = savedCart.filter(function (id) { return known.has(id); });
         var notes = {};
         if (saved.notes && typeof saved.notes === 'object') {
           cart.forEach(function (id) { if (typeof saved.notes[id] === 'string') notes[id] = saved.notes[id]; });
         }
-        var fusions = Array.isArray(saved.fusions) ? saved.fusions.filter(function (f) {
-          return f && typeof f.name === 'string' && Array.isArray(f.sources) && f.sources.every(function (id) { return known[id]; });
+        var savedFusions = Array.isArray(saved.fusions) ? saved.fusions.filter(function (f) {
+          return f && typeof f.name === 'string' && Array.isArray(f.sources);
         }) : [];
+        if (catalog.incomplete) {
+          var unavailable = savedCart.filter(function (id) { return typeof id === 'string' && /^[A-Z]{2}-\d{3}$/.test(id) && !known.has(id); });
+          if (unavailable.length) {
+            this._unavailableSelection = {
+              cart: unavailable,
+              notes: Object.fromEntries(unavailable.filter(function (id) {
+                return saved.notes && typeof saved.notes[id] === 'string';
+              }).map(function (id) { return [id, saved.notes[id]]; })),
+              fusions: savedFusions.filter(function (f) { return f.sources.some(function (id) { return unavailable.includes(id); }); })
+            };
+          }
+        }
+        var fusions = savedFusions.filter(function (f) { return f.sources.every(function (id) { return known.has(id); }); });
         fusions = fusions.map(function (f) { return Object.assign({}, f, { sources: f.sources.filter(function (id) { return cart.indexOf(id) >= 0; }) }); });
         this._savedState = { cart: cart, notes: notes, fusions: fusions, fusionSeq: Number(saved.fusionSeq) || 0 };
         ['school', 'orderNo', 'orderDate', 'floor', 'counter', 'stage', 'kind', 'q', 'limit', 'updatedOnly', 'forumSection'].forEach(function (key) {
@@ -635,6 +649,16 @@ class Component extends DCLogic {
     if (typeof window !== 'undefined' && prev.screen === 'browse' && next.screen && next.screen !== 'browse') this._shelfScroll = window.scrollY;
     if (prev.screen !== 'browse' && next.screen === 'browse') this._restoreShelf = true;
     var merged = Object.assign({}, prev, next);
+    var unavailable = this._unavailableSelection;
+    if (unavailable) {
+      merged.cart = merged.cart.concat(unavailable.cart);
+      merged.notes = Object.assign({}, merged.notes, unavailable.notes);
+      unavailable.fusions = unavailable.fusions.map(function (f) {
+        return Object.assign({}, f, { sources: f.sources.filter(function (id) { return merged.cart.includes(id); }) });
+      });
+      merged.fusions = merged.fusions.concat(unavailable.fusions);
+      merged.orderNo = ''; merged.orderDate = '';
+    }
     try {
       localStorage.setItem('course-market-cart-v2', JSON.stringify({
         cart: merged.cart, notes: merged.notes, fusions: merged.fusions, fusionSeq: merged.fusionSeq,
@@ -793,6 +817,8 @@ class Component extends DCLogic {
     // [楼层, 专柜, 货架号, 名称, 学段键, 学段, 年级, 规格k/p, 简介, 做法]
     var forum = display(window.COURSE_MARKET_FORUM || { additions: [], enrichments: {}, sections: [] });
     var additions = window.COURSE_MARKET_EXPANSION || [];
+    var expansionFloors = new Set(additions.map(function (item) { return item[0][0]; }));
+    var incomplete = !window.COURSE_MARKET_FORUM || floors.some(function (floor) { return !expansionFloors.has(floor.id); });
     var expansionOutlines = Object.fromEntries(additions.map(function (item) { return [item[0][2], item[1]]; }));
     var raw = display(window.COURSE_MARKET_CATALOG).concat(forum.additions || [], additions.map(function (item) { return item[0]; }));
     var courses = raw.map(function (r) {
@@ -806,7 +832,7 @@ class Component extends DCLogic {
     var suggest = { label: sug.label || '建议 · 未经原校确认', note: sug.note || '', items: sug.items || {} };
     var otl = display(window.COURSE_MARKET_OUTLINES || {});
     var outlines = { label: otl.label || '一页纲要 · 建议，未经原校确认', note: otl.note || '', items: otl.items || {} };
-    this._db = { floors: floors, courses: courses, counters: counters, forum: forum, suggest: suggest, outlines: outlines, expansionOutlines: expansionOutlines };
+    this._db = { floors: floors, courses: courses, counters: counters, forum: forum, suggest: suggest, outlines: outlines, expansionOutlines: expansionOutlines, incomplete: incomplete };
     return this._db;
   }
 
@@ -1026,6 +1052,7 @@ class Component extends DCLogic {
       : { name: '', code: '', subject: '', counter: '', floorName: '', floorCode: '', tint: '#FFFDF8', deep: '#1E2522', stageText: '', gradeText: '', type: '', intro: '', stepList: [], cartLabel: '', btnBg: '#1E2522', btnFg: '#FFFFFF', btnBd: '#1E2522', toggle: function () {} };
 
     var reset = function () {
+      self._unavailableSelection = null;
       self.setState({ screen: 'browse', floor: 'all', counter: 'all', stage: 'all', kind: 'all', q: '', limit: 0, updatedOnly: false, forumSection: 'all', cart: [], notes: {}, detail: null,
         fuseSel: {}, fuseName: '', fuseIdea: '', fusions: [],
         school: { name: '', contact: '', phone: '', term: '', vision: '' }, orderNo: '', orderDate: '' });
