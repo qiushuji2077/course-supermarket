@@ -182,6 +182,20 @@ test('labor across home, school and personal settings shares a theme with an Eng
   assert.match(engine.buildPlan([labor, english]).connection, /以「生活劳动」为共同主题/);
 });
 
+test('using historical accounts to teach negative numbers does not suggest a budgeting plan', () => {
+  const negative = catalogCourse('SX-052');
+  const labor = catalogCourse('LD-012');
+  for (const course of [negative, labor]) {
+    assert.ok(!engine.extract(course).themes.some(theme => theme.name === '财务与理财'));
+  }
+  assert.equal(engine.extract(negative).themes[0]?.name, '数学建模与推理');
+  const library = engine.prepare(catalogRows.map(row => catalogCourse(row[2])));
+  assert.ok(!engine.recommend(negative.id, library).some(result => result.id === labor.id));
+  const plan = engine.buildPlan([negative, labor]);
+  assert.match(plan.connection, /没有明确的共同主题/);
+  assert.doesNotMatch(plan.product, /预算|收支/);
+});
+
 test('provider hook can build on the offline engine and be reset', () => {
   const input = [plant, signs];
   try {
