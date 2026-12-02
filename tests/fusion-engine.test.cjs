@@ -275,6 +275,13 @@ test('bird monitoring collects observations before algorithm work and evidence s
   }
 });
 
+test('farm harvest is weighed and counted before building the dashboard', () => {
+  const farm = catalogCourse('LD-025');
+  const { phases } = engine.buildPlan([farm, catalogCourse('XK-026')]);
+  assert.match(phases[1].roles.find(role => role.id === farm.id)?.text || '', /称重，统计产量/);
+  assert.doesNotMatch(phases[3].roles.map(role => role.text).join(' '), /称重|统计产量/);
+});
+
 test('catalog recommendations share real extracted themes and keep recognizable topics across all floors', () => {
   const library = engine.prepare(catalogRows.map(row => catalogCourse(row[2])));
   const byId = new Map(library.map(entry => [entry.course.id, entry.features]));

@@ -150,10 +150,11 @@
   }
 
   function sourceStage(task) {
-    if (/上传|汇报|发表|分享|推介|发布|展示/.test(task)) return '展示';
-    if (/整理|分析|统计|计算|设计|制作|修改|调整.{0,4}参数|数出|绘制|编写/.test(task)) return '制作';
-    if (/监测|观察|调查|实地|样线行走|采集|收集|访谈|测量|记录看到/.test(task)) return '探究';
-    return '';
+    const action = /称重|监测|观察|调查|样线行走|采集|收集|访谈|测量|记录看到|整理|分析|统计|计算|设计|制作|修改|调整.{0,4}参数|数出|绘制|编写/.exec(task);
+    if (action) {
+      return /^(?:称重|监测|观察|调查|样线行走|采集|收集|访谈|测量|记录看到)$/.test(action[0]) ? '探究' : '制作';
+    }
+    return /上传|汇报|发表|分享|推介|发布|展示/.test(task) ? '展示' : '';
   }
 
   function matchingTasks(course, rule, commonGrades, courseGrades) {
