@@ -19,11 +19,11 @@
     ['阅读与表达', /阅读|写作|朗读|讲故事|叙事|绘本|文学|诗歌|课本剧/, '怎样让读者从作品中看见一个观点，并能指出支持它的细节', '主题作品册与阅读展签', '比较两份文本或作品，选取支持观点的细节并标明出处']
   ];
   const activities = [
-    ['走访调查', /观察|调查|访谈|问卷|走访|田野|调研|记录/, '探究', '按统一观察项记录，并标明时间、地点或资料来源', '观察或访谈记录'],
+    ['走访调查', /观察|调查|访谈|问卷|走访|田野|调研|记录/, '探究', '按统一观察项记录，并标明时间、地点或资料来源', '观察或访谈记录', /^(观察日志|观察记录表|访谈记录)$/],
     ['实验比较', /实验|对照|测试|探究|验证|测量/, '探究', '控制一个变量或设定同一标准，比较结果并记录差异', '对照与测试记录'],
-    ['数据整理', /统计|数据|图表|抽样|分析/, '探究', '把记录整理成一张可比较的表，圈出一个值得解释的差异', '对比图表'],
+    ['数据整理', /统计|数据|图表|抽样|分析/, '探究', '把记录整理成可比较的表或图，圈出一个值得解释的差异', '对比图表', /^统计图$/],
     ['写作编辑', /写作|写下|撰写|周记|日记|写生|编写|绘本|故事|记录卡/, '制作', '把一条证据改写成有对象、有例子的短说明，请同伴指出读不懂的地方', '图文说明'],
-    ['设计制作', /制作|设计|搭建|编程|原型|模型|绘制|剪纸|手工|种植/, '制作', '先完成一个可试用的草稿或样件，依照一项反馈修改', '样件或原型'],
+    ['设计制作', /制作|设计|搭建|编程|原型|模型|绘制|剪纸|手工|种植/, '制作', '先完成一个可试用的草稿或样件，依照一项反馈修改', '样件或原型', /^(模型|原型)$/],
     ['展演交流', /展演|表演|戏剧|演讲|排演|讲解|展示|辩论|交流/, '展示', '安排一段示范，让观众复述一个发现并提出一个问题', '现场讲解'],
     ['阅读讨论', /阅读|朗读|讨论|比较|欣赏|赏析|解读|分析/, '导入', '选一个例子作对比，让每组写下一个接下来能查证的问题', '小组问题单'],
     ['情境练习', /情境|角色扮演|体验|练习|游戏|训练|演练/, '导入', '用一个简短情境让学生试做，记录操作难点并转成小组问题', '情境问题卡']
@@ -155,19 +155,21 @@
     const phases = [
       { title: '导入', hours: 1, task: '公布驱动问题和成果要求，先看一个校园实例。每组认领一个能在学校验证的小问题。', roles: [] },
       { title: '探究', hours: 1, task: (rule ? rule[4] : '从选定的校园情境收集可比较的记录') + '；每组挑出一条能回答小问题的证据。', roles: [] },
-      { title: '制作', hours: 1, task: '合并各组的证据和样件，制作「' + product + '」。请同伴试读或试用一次，再据反馈修改。', roles: [] },
+      { title: '制作', hours: 1, task: '', roles: [] },
       { title: '展示', hours: 1, task: '展示「' + product + '」，说明用了哪些证据、做过什么修改。收集观众一个问题和一项改进建议。', roles: [] }
     ];
     const load = [0, 0, 0, 0];
+    const productionInputs = new Set();
     entries.forEach(({ course, features }) => {
       const candidates = features.activities.slice(0, 2).map(name => activities.find(a => a[0] === name));
       const activity = candidates.find(a => !phases.find(p => p.title === a[2]).roles.length) || candidates[0];
       const [stage, roleTask, output] = features.contribution || [
         activity ? activity[2] : '探究',
         activity ? activity[3] : '选取一个可在本校重做的环节，记录过程与一项发现',
-        features.products[0] || (activity ? activity[4] : '来源证据卡')
+        activity ? (activity[5] && features.products.find(product => activity[5].test(product))) || activity[4] : '来源证据卡'
       ];
       const pos = phases.findIndex(p => p.title === stage);
+      if (pos < 3) productionInputs.add(output);
       const courseTheme = features.themes[0];
       phases[pos].roles.push({
         id: course.id,
@@ -177,6 +179,8 @@
       });
       load[pos] += features.hours >= 6 ? 2 : 1;
     });
+    const inputs = [...productionInputs].join('、') || '探究阶段的证据';
+    phases[2].task = '将「' + inputs + '」用于完成「' + product + '」。请同伴试读或试用一次，再据反馈修改。';
     if (rankedThemes.some(theme => theme.i === 0)) {
       phases[3].task += ' 涉及情绪和心理的材料请使用虚构情境，不展示个人经历或隐私。';
     }

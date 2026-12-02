@@ -109,6 +109,17 @@ test('uses a shared product for cross-topic work and keeps psychological materia
   assert.match(plan.phases.flatMap(p => p.roles).find(r => r.id === 'emotion').text, /情境与表达卡/);
 });
 
+test('索道运输大比拼 and 智能垃圾分类系统 deliver artifacts that match their assigned activities', () => {
+  const plan = engine.buildPlan([catalogCourse('KX-065'), catalogCourse('XK-005')]);
+  const enquiry = plan.phases.find(p => p.title === '探究');
+  const production = plan.phases.find(p => p.title === '制作');
+  const wasteRole = enquiry.roles.find(role => role.id === 'XK-005');
+  assert.match(wasteRole.text, /整理成可比较的表或图.*交付(?:统计图|对比图表)/);
+  assert.doesNotMatch(wasteRole.text, /交付模型/);
+  assert.match(production.roles.find(role => role.id === 'KX-065').text, /完成一个可试用的草稿或样件.*交付模型/);
+  assert.match(production.task, /模型.*(?:统计图|对比图表).*可试用原型与迭代记录/);
+});
+
 test('provider hook can build on the offline engine and be reset', () => {
   const input = [plant, signs];
   try {
