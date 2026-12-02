@@ -237,7 +237,8 @@
       const sourceOutputs = { 探究: '观察或调查记录', 制作: '整理或试作记录', 展示: '展示与反馈记录' };
       const roles = sourceTasks.length ? sourceTasks.map(task => ({
         stage: task.stage || stage, task: task.stage ? task.text : task.text + '；' + roleTask,
-        output: task.stage && task.stage !== stage ? sourceOutputs[task.stage] : output
+        output: task.stage && (task.stage !== stage || (output === '统计图' && !/制图|绘制|做统计图/.test(task.text)))
+          ? sourceOutputs[task.stage] : output
       })) : [{ stage, task: roleTask, output }];
       roles.forEach(role => {
         const pos = phases.findIndex(p => p.title === role.stage);
@@ -252,7 +253,15 @@
       });
     });
     const inputs = [...productionInputs].join('、') || '探究阶段的证据';
-    phases[2].task = '将「' + inputs + '」用于完成「' + product + '」。请同伴试读或试用一次，再据反馈修改。';
+    const ownerIds = unique([2, 1, 0].flatMap(i => phases[i].roles.map(role => role.id)).concat(courses.map(course => course.id)));
+    const assignments = product.split(/[与和]/).map((component, i) => {
+      const owner = courses.find(course => course.id === ownerIds[i % ownerIds.length]);
+      const action = component === '数据看板' ? '把可比较的数据绘制成统计图，制作' :
+        component === '建议卡' ? '根据证据写出一条建议，制作' : '制作';
+      return '《' + (clean(owner.name) || clean(owner.id)) + '》组' + action + '「' + component + '」';
+    });
+    phases[2].task = '先完成本阶段分工，再将「' + inputs + '」用于完成「' + product + '」：' +
+      assignments.join('；') + '。请同伴试读或试用一次，再据反馈修改。';
     if (rankedThemes.some(theme => theme.i === 0)) {
       phases[3].task += ' 涉及情绪和心理的材料请使用虚构情境，不展示个人经历或隐私。';
     }

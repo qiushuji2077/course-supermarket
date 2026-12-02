@@ -282,6 +282,55 @@ test('farm harvest is weighed and counted before building the dashboard', () => 
   assert.doesNotMatch(phases[3].roles.map(role => role.text).join(' '), /称重|统计产量/);
 });
 
+test('the measurement and algorithm dashboard assigns chart-making in production', () => {
+  const measurement = catalogCourse('SX-004');
+  const algorithm = catalogCourse('XK-026');
+  const { phases } = engine.buildPlan([measurement, algorithm]);
+  assert.match(phases[1].roles.find(role => role.id === measurement.id)?.text || '', /测量并记录/);
+  assert.doesNotMatch(phases[1].roles.map(role => role.text).join(' '), /交付统计图/);
+  assert.match(phases[2].task, /《[^》]+》组把可比较的数据绘制成统计图，制作「数据看板」/);
+  assert.match(phases[2].task, /《[^》]+》组根据证据写出一条建议，制作「建议卡」/);
+});
+
+test('recommended pairs across 50 catalog anchors produce evidence before assembly and assign every product component', () => {
+  const library = engine.prepare(catalogRows.map(row => catalogCourse(row[2])));
+  const byId = new Map(library.map(({ course }) => [course.id, course]));
+  const floors = [...new Set(library.map(({ course }) => course.floor))];
+  const anchors = floors.flatMap((floor, i) => {
+    const candidates = library.filter(({ course }) => course.floor === floor && engine.recommend(course.id, library).length >= 3);
+    const count = Math.floor(50 / floors.length) + Number(i < 50 % floors.length);
+    return Array.from({ length: count }, (_, n) => candidates[Math.floor(n * candidates.length / count)]);
+  });
+  assert.equal(new Set(anchors.map(({ course }) => course.id)).size, 50);
+  let pairs = 0;
+  for (const { course } of anchors) {
+    for (const match of engine.recommend(course.id, library)) {
+      const companion = byId.get(match.id);
+      const pair = course.id + ' + ' + companion.id;
+      const { product, phases } = engine.buildPlan([course, companion]);
+      const inputs = /再将「([^」]+)」/.exec(phases[2].task)?.[1];
+      assert.ok(inputs, pair);
+      const producerRoles = phases.slice(0, 3).flatMap(phase => phase.roles);
+      if (inputs === '探究阶段的证据') {
+        assert.match(phases[1].task, /每组挑出一条.*证据/, pair);
+      } else {
+        for (const input of inputs.split('、')) {
+          assert.ok(producerRoles.some(role => role.text.includes('交付' + input + '，')), pair + ': ' + input);
+        }
+      }
+      const assignments = [...phases[2].task.matchAll(/《([^》]+)》组[^《「]*制作「([^」]+)」/g)];
+      assert.deepEqual(assignments.map(match => match[2]), product.split(/[与和]/), pair);
+      for (const [, owner] of assignments) {
+        assert.ok(phases.some(phase => phase.roles.some(role => role.text.startsWith('《' + owner + '》'))),
+          pair + ': ' + owner);
+      }
+      assert.ok(phases[3].task.includes('展示「' + product + '」'), pair);
+      pairs += 1;
+    }
+  }
+  assert.equal(pairs, 150);
+});
+
 test('catalog recommendations share real extracted themes and keep recognizable topics across all floors', () => {
   const library = engine.prepare(catalogRows.map(row => catalogCourse(row[2])));
   const byId = new Map(library.map(entry => [entry.course.id, entry.features]));
