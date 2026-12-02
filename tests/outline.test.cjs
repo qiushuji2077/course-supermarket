@@ -134,6 +134,20 @@ test('expanded catalog supports browsing, search, deep links and cart',()=>{
  assert.equal(a.renderVals().detail.outline.lessons[1].title,'导演组分道');
 });
 
+test('2F math and science case courses are browsable in the high school filter',()=>{
+ const a=app(expanded.window);
+ for(const [counter,id] of [['数学','SX-093'],['科学','KX-090']]){
+  a.setState({floor:'f2',counter,stage:'高',q:id});
+  const result=a.renderVals();
+  assert.equal(result.matchCount,1,id);
+  assert.equal(result.visible[0].id,id);
+  result.visible[0].open();
+  const detail=a.renderVals().detail;
+  assert.equal(detail.outlineLabel,'一页纲要 · 教学建议',id);
+  assert.equal(detail.outline.lessons.length,3,id);
+ }
+});
+
 test('outline layer is labelled as unconfirmed',()=>{
  assert.match(layer.label,/未经原校确认/);assert.match(layer.note,/未经试教/);
  for(const f of floors)assert.match(floorText[f],/未经原校确认，也未经试教/);
