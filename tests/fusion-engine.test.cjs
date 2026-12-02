@@ -174,6 +174,14 @@ test('incidental cleanup does not give a cooking lesson a chores theme', () => {
   assert.deepEqual(engine.recommend(cooking.id, engine.prepare([cooking, chores])), []);
 });
 
+test('labor across home, school and personal settings shares a theme with an English chores plan', () => {
+  const labor = catalogCourse('LD-006');
+  const english = catalogCourse('YY-017');
+  assert.equal(engine.extract({ name: labor.name, intro: labor.intro }).themes[0]?.name, '生活劳动');
+  assert.ok(engine.recommend(labor.id, engine.prepare([labor, english]))[0]?.themes.includes('生活劳动'));
+  assert.match(engine.buildPlan([labor, english]).connection, /以「生活劳动」为共同主题/);
+});
+
 test('provider hook can build on the offline engine and be reset', () => {
   const input = [plant, signs];
   try {
