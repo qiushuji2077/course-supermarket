@@ -59,7 +59,7 @@ test('an unavailable expansion floor does not erase saved courses, notes or fusi
   });
   a.renderVals().submit();
   const partial = setup({store, floors: floors.slice(0, -1)}).app();
-  assert.equal(partial.renderVals().courseTotal, 663);
+  assert.equal(partial.renderVals().courseTotal, 718);
   assert.equal(partial.stateOfHash('#receipt').screen, 'checkout');
   assert.equal(partial.renderVals().cartCount, 2);
   partial.renderVals().onQ({target:{value:'新查询'}});
