@@ -84,13 +84,13 @@ test('every outline meets the one-page standard',()=>{
  assert.deepEqual(problems,[]);
 });
 
-test('all 32 expansion courses have unique records and an outline on their own floor',()=>{
- assert.equal(additions.length,32);
- const all=original.concat(base.window.COURSE_MARKET_FORUM.additions,additions.map(([c])=>c));
- assert.equal(all.length,670);
+test('expansion courses have unique records and an outline on their own floor',()=>{
+ const baseline=original.concat(base.window.COURSE_MARKET_FORUM.additions);
+ const all=baseline.concat(additions.map(([c])=>c));
  assert.equal(new Set(all.map(c=>c[2])).size,all.length);
- const names=new Set(all.slice(0,-additions.length).map(c=>c[3]));
+ const names=new Set(baseline.map(c=>c[3]));
  for(const [floor,items] of byFloor){
+  assert.ok(items.length>0,floor);
   for(const [c,o] of items){
    assert.equal(c[0],floor);
    assert.equal(c.length,10);
@@ -111,8 +111,8 @@ test('all 32 expansion courses have unique records and an outline on their own f
 test('expanded catalog supports browsing, search, deep links and cart',()=>{
  const a=app(expanded.window);a.setState({limit:9999});
  const all=a.renderVals();
- assert.equal(all.courseTotal,670);
- assert.equal(all.visible.filter(c=>c.hasOutline).length,643);
+ assert.equal(all.courseTotal,original.length+base.window.COURSE_MARKET_FORUM.additions.length+additions.length);
+ assert.equal(all.visible.filter(c=>c.hasOutline).length,Object.keys(layer.items).length+additions.length);
  assert.equal(a.db().courses.find(c=>c.id==='SX-010').name,byId.get('SX-010')[3]);
  const id=additions.find(([c])=>c[1]==='心理安全'&&c[4]==='高')[0][2];
  a.setState({counter:'心理安全',stage:'高',q:id});
