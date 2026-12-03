@@ -68,6 +68,18 @@
   const clean = value => String(value || '').trim();
   const words = value => Array.isArray(value) ? value.flatMap(words).join(' ') : typeof value === 'string' ? value : '';
   const libraryThemeCounts = new WeakMap();
+  const topicEvidence = {
+    '网络与软件系统': [/HTTPS|TLS|网站证书|服务器证书|证书续期|证书链/, /位图|编码|校验位/, /数据包|丢包|路由|网络协议/, /版本库|版本控制|三方合并|代码审查|开分支/, /密码泄露|密码管理|加密|网络攻防/, /有限状态机|软件测试/, /读屏/],
+    '经典与故事': [/国学|经典诵读|经典篇目|过级认证/, /文言|通假字|字词辨析/, /英文结尾|故事线索|续写/, /神话|寓言|民间故事|成语故事/, /童话|莎士比亚/],
+    '厨房与食材': [/凉拌|切配|切片|拌匀/, /荷包蛋|红薯干|烘焙|清蒸|煎制|晾晒|三明治/, /配方|食材处理|下厨|做饭/],
+    '日常卫生': [/七步洗手|洗手|手部卫生/, /口腔卫生|刷牙/, /消毒|个人卫生/],
+    '学习与适应': [/学习习惯|学习计划|学业规划|任务拆解|时间管理|可用分钟|重新估算/, /期中之后|考后|入学适应/, /注意力|记忆方法|学习策略/]
+  };
+  const appliedEvidence = {
+    '财务与理财': /估算.{0,12}(?:费用|成本)|计算.{0,16}(?:费用|成本)|预算设计|按预算采购/,
+    '数据与决策': /(?:称重|抽样|测量|记录|采集|统计).{0,14}(?:产量|数据|样本|次数|数量)|沿样线行走/,
+    '科技制作': /(?:搭建|制作|组装|设计).{0,12}(?:模型|原型|系统|装置|索道)/
+  };
 
   function inContext(name, title, intro, tasks) {
     const headline = title + ' ' + intro;
@@ -135,7 +147,12 @@
     const grades = listedGrades.length && outlineGrades.length ? intersection(listedGrades, outlineGrades) : listedGrades.length ? listedGrades : outlineGrades;
     return {
       themes: ranked(themes, rule => inContext(rule[0], title, intro, tasks) ? score(rule[1], rule[5]) : 0)
-        .map(x => ({ name: x.rule[0], score: x.score })),
+        .map(x => {
+          const name = x.rule[0];
+          return { name, score: x.score,
+            facets: (topicEvidence[name] || []).flatMap((pattern, i) => pattern.test(title + ' ' + intro) ? [i] : []),
+            applied: !!appliedEvidence[name]?.test(tasks) };
+        }),
       activities: ranked(activities).map(x => x.rule[0]),
       products: products.filter(product => (title + intro + tasks).includes(product)),
       contribution: ranked(contributions.map(([pattern, ...rest]) => ['', pattern, ...rest]))[0]?.rule.slice(2) || null,
@@ -160,34 +177,43 @@
     return ((hash ^ (hash >>> 16)) >>> 0) % 1024 / 1024;
   }
 
+  function supportsTopic(theme, otherThemes) {
+    if (topicEvidence[theme.name]) return theme.score >= 2 && theme.facets.length > 0;
+    return theme.score >= 2 || (theme.applied && otherThemes.some(other => other.score >= 2));
+  }
+
+  function sharedTopics(entries) {
+    const first = entries[0].features.themes;
+    return first.flatMap(theme => {
+      const matches = entries.map(entry => entry.features.themes.find(other => other.name === theme.name));
+      if (matches.some(match => !match) || !matches.every(match => supportsTopic(match, matches))) return [];
+      if (topicEvidence[theme.name] && !theme.facets.some(facet => matches.every(match => match.facets.includes(facet)))) return [];
+      return [{ name: theme.name, weight: matches.reduce((sum, match) => sum + Math.min(6, match.score), 0) }];
+    }).sort((a, b) => b.weight - a.weight);
+  }
+
   function recommend(anchorId, library, excludedIds = [], limit = 3) {
     const anchor = library.find(entry => entry.course.id === anchorId);
     if (!anchor) return [];
-    const primaryThemes = anchor.features.themes.filter(theme => theme.score > 1);
     const counts = libraryThemeCounts.get(library);
     const diversify = library.length >= 30;
     return library.filter(entry => entry !== anchor && !excludedIds.includes(entry.course.id)).map(({ course, features }) => {
-      const shared = anchor.features.themes.map(a => {
-        const b = features.themes.find(x => a.name === x.name);
-        const strong = b && (a.score >= 2 || b.score >= 2);
-        const strength = b && (strong || !primaryThemes.length) ? a.score + b.score : 0;
-        return { name: a.name, strength: strength ? Math.min(6, a.score) + Math.min(6, b.score) : 0 };
-      }).filter(x => x.strength).sort((a, b) => b.strength - a.strength);
-      if (!shared.length || (primaryThemes.length && !shared.some(theme => primaryThemes.some(primary => primary.name === theme.name)))) return null;
+      if (!sharedGrade([anchor.features, features]).eligible) return null;
+      const shared = sharedTopics([anchor, { features }]);
+      if (!shared.length) return null;
       const crossSubject = anchor.course.subject && course.subject && anchor.course.subject !== course.subject;
       const sameSubject = anchor.course.subject && anchor.course.subject === course.subject;
       const crossFloor = anchor.course.floor && course.floor && anchor.course.floor !== course.floor;
       const activity = features.activities.slice(0, 2).find(x => !anchor.features.activities.slice(0, 2).includes(x));
       const comparableGrades = anchor.features.grades.length && features.grades.length;
       const sameGrade = intersection(anchor.features.grades, features.grades).length > 0;
-      if (anchor.features.gradeConflict || features.gradeConflict || comparableGrades && !sameGrade) return null;
       const themes = shared.slice(0, 2).map(x => x.name);
       const details = [crossSubject ? '跨学科：' + [clean(anchor.course.subject), clean(course.subject)].join(' × ') : crossFloor ? '跨楼层' : '',
         activity ? '补充' + activity : '', !comparableGrades ? '部分来源年级待核对' : ''].filter(Boolean);
       const reason = ['共同主题：' + themes.join('、'), ...details].join(' · ');
       const rarity = diversify && counts ? 4 * Math.log2(library.length / counts.get(shared[0].name)) : 0;
       const variation = diversify ? 13 * tieBreak(anchorId, course.id) : 0;
-      return { id: course.id, themes, details, reason, score: 3 * shared[0].strength + (shared[1] ? shared[1].strength : 0) +
+      return { id: course.id, themes, details, reason, score: 3 * shared[0].weight + (shared[1] ? shared[1].weight : 0) +
         (crossSubject ? 6 : sameSubject ? -12 : 0) + (crossFloor ? 3 : 0) + (activity ? 4 : 0) +
         (sameGrade ? 5 : 0) + rarity + variation };
     }).filter(Boolean).sort((a, b) => b.score - a.score || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)).slice(0, limit);
@@ -197,6 +223,12 @@
     if (n === 0) return '学前';
     if (n > 9) return '高' + levels[n - 10];
     return levels[n - 1] + '年级';
+  }
+
+  function sharedGrade(features) {
+    const known = features.map(entry => entry.grades).filter(grades => grades.length);
+    const grades = known.reduce(intersection, known[0] || []);
+    return { known, grades, eligible: !features.some(entry => entry.gradeConflict) && (known.length < 2 || grades.length > 0) };
   }
 
   function taskGrades(text, courseGrades) {
@@ -218,10 +250,10 @@
   }
 
   function matchingTasks(course, rule, commonGrades, courseGrades) {
-    const pattern = rule ? rule[5] || rule[1] : null;
+    const pattern = rule[5] || rule[1];
     const lessons = (course.outline?.lessons || []).map(lesson => Array.isArray(lesson)
-      ? { title: lesson[0], activity: lesson[2] } : lesson);
-    const titled = pattern ? lessons.filter(lesson => pattern.test(clean(lesson.title))) : [];
+      ? { title: lesson[0], grade: lesson[1], activity: lesson[2] } : lesson);
+    const titled = lessons.filter(lesson => pattern.test(clean(lesson.title)));
     const tasks = [...titled, ...lessons,
       ...(Array.isArray(course.steps) ? course.steps : [course.steps]),
       ...(Array.isArray(course.practice) ? course.practice : [course.practice])];
@@ -229,11 +261,12 @@
     for (const task of tasks) {
       const text = clean(typeof task === 'object' && task ? task.activity : task);
       const titleGrades = taskGrades(task?.title, courseGrades);
+      const lessonGrades = taskGrades(task?.grade, courseGrades);
       let segmentGrades = [];
       for (const segment of text.split(/[；;\n]|[，,](?=(?:小学)?(?:低|中高|中|高)年[级段]|[一二三四五六七八九]+年级)/)) {
         const explicitGrades = taskGrades(segment, courseGrades);
         if (explicitGrades.length) segmentGrades = explicitGrades;
-        const tags = [titleGrades, segmentGrades].filter(grades => grades.length);
+        const tags = [titleGrades, lessonGrades, segmentGrades].filter(grades => grades.length);
         if (tags.every(grades => commonGrades.length && commonGrades.every(grade => grades.includes(grade)))) {
           const text = segment.trim().replace(/。+$/, '');
           if (text && !/^(?:学校|教师(?!核对)|教研组|各校)|按年级(?:建立|开设)|每学期安排/.test(text)) {
@@ -242,8 +275,8 @@
         }
       }
     }
-    const match = pattern ? eligible.find(task => pattern.test(task.text)) :
-      eligible.find(task => task.stage === '探究' || task.stage === '制作') || eligible[0];
+    const related = eligible.filter(task => pattern.test(task.text) && !/^(?:介绍|了解|听教师|学生报名)/.test(task.text));
+    const match = related.find(task => task.stage === '探究' || task.stage === '制作') || related[0];
     if (!match) return [];
     const collection = (match.stage === '制作' || match.stage === '展示') &&
       eligible.find(task => task.stage === '探究');
@@ -253,40 +286,30 @@
 
   function buildPlan(courses) {
     if (courses.length < 2) return null;
-    const entries = prepare(courses);
-    const rankedThemes = themes.map(([name], i) => {
-      const matches = entries.map(x => x.features.themes.find(t => t.name === name)).filter(Boolean);
-      return { name, i, count: matches.length, weight: matches.reduce((sum, t) => sum + t.score, 0) };
-    }).filter(t => t.count).sort((a, b) => b.count - a.count || b.weight - a.weight || a.i - b.i);
-    const common = rankedThemes.find(t => t.count >= 2 && t.weight >= 3);
-    const rule = common && themes[common.i];
-    const joint = !!rule && common.count === courses.length;
-    const focus = rule ? rule[0] : '';
+    const entries = courses.map(course => ({ course, features: extract(course) }));
+    const common = sharedTopics(entries)[0];
+    const rule = common && themes.find(theme => theme[0] === common.name);
     const courseName = course => clean(course.name) || clean(course.id);
-    const shortName = course => {
-      const name = courseName(course).split(/[：:｜]/)[0];
-      return name.length > 9 ? name.slice(0, 8) + '…' : name;
-    };
-    const label = unique(courses.slice(0, 2).map(shortName)).join(' × ') + (courses.length > 2 ? '等' + courses.length + '门' : '');
-    const product = joint ? rule[3] : label + '｜证据对照展';
-    const drivingQuestion = joint
-      ? '结合「' + label + '」，' + rule[2] + '？'
-      : '把「' + label + '」各自的方法和结果放在同一场展览中：哪些发现能互相解释，哪些不能直接比较？';
-    const names = [label + '｜' + (focus || '证据对照'), '从' + shortName(courses[0]) + '出发：同伴试做课', '联合项目：' + label];
-    const featuredGrades = entries.map(x => x.features.grades).filter(grades => grades.length);
-    const commonGrades = featuredGrades.reduce((a, b) => intersection(a, b), featuredGrades[0] || []);
+    const { known: featuredGrades, grades: commonGrades, eligible } = sharedGrade(entries.map(entry => entry.features));
+    const sourceGrades = entries.map(({course, features}) => '《' + courseName(course) + '》：' +
+      (features.gradeConflict ? '目录与纲要不一致' : features.grades.map(gradeLabel).join('、') || '待核对')).join('；');
     const gradeNote = entries.some(entry => entry.features.gradeConflict)
-      ? '课程目录与纲要的年级信息不一致；请先核对后再安排合班。'
+      ? '课程目录与纲要的年级信息不一致，不建议合班授课。' + sourceGrades + '。'
       : featuredGrades.length >= 2 && !commonGrades.length
-      ? '来源课程没有共同适用年级。请分开实施，汇展时只交流各组可公开的成果，不建议合班授课。'
+      ? '来源课程没有共同适用年级，不建议合班授课。' + sourceGrades + '。'
       : commonGrades.length
         ? (featuredGrades.length === entries.length ? '共同适用年级：' : '已标明年级的来源可从这些年级试行：') +
           commonGrades.map(gradeLabel).join('、') + (featuredGrades.length !== entries.length ? '；其余来源请先核对年级。' : '。')
         : '来源课程的适用年级未明确，开课前请按本校学生基础调整。';
+    if (!rule || !eligible) return {
+      names: [], gradeNote, manual: true,
+      connection: !rule ? '这几门课没有找到可靠的共同主题，不建议直接融合。' : '这几门课有共同主题，但年级不支持直接合班，不建议直接融合。'
+    };
+    const focus = rule[0];
+    const product = rule[3];
     const phases = [
-      { title: '导入', hours: 1, task: joint ? '公布驱动问题和成果要求，先看一个校园实例。每组认领一个能在学校验证的小问题。'
-        : '逐组确认下列来源活动能否在本校完成；能共用题材时先约定题材，不能共用时保留各组原问题。', roles: [] },
-      { title: '探究', hours: 1, task: (joint ? rule[4] : '按来源活动收集记录，不要求使用同一指标') + '；每组挑出一条能回答小问题的证据。', roles: [] },
+      { title: '导入', hours: 1, task: '公布驱动问题和成果要求，先看一个校园实例。每组认领一个能在学校验证的小问题。', roles: [] },
+      { title: '探究', hours: 1, task: rule[4] + '；每组挑出一条能回答小问题的证据。', roles: [] },
       { title: '制作', hours: 1, task: '', roles: [] },
       { title: '展示', hours: 1, task: '展示「' + product + '」，说明用了哪些证据、做过什么修改。收集观众一个问题和一项改进建议。', roles: [] }
     ];
@@ -300,56 +323,47 @@
         activity ? activity[3] : '选取一个可在本校重做的环节，记录过程与一项发现',
         activity ? (activity[5] && features.products.find(product => activity[5].test(product))) || activity[4] : '来源证据卡'
       ];
-      const courseTheme = features.themes[0];
-      const hasSharedTheme = rule && features.themes.some(theme => theme.name === focus);
-      const taskGrades = commonGrades.length ? commonGrades : featuredGrades.length >= 2 ? features.grades : [];
       const canQuote = !features.contribution && !features.themes.some(theme => ['情绪与心理', '同伴沟通', '家庭教育'].includes(theme.name));
-      const selectedTasks = canQuote ? matchingTasks(course, hasSharedTheme ? rule : null, taskGrades, features.grades) : [];
-      const sourceTasks = !selectedTasks.length && canQuote && hasSharedTheme && !commonGrades.length
-        ? matchingTasks(course, null, taskGrades, features.grades) : selectedTasks;
+      const sourceTasks = canQuote ? matchingTasks(course, rule, commonGrades, features.grades) : [];
       const sourceOutputs = { 探究: '观察或调查记录', 制作: '整理或试作记录', 展示: '展示与反馈记录' };
-      const evidenceOutput = task => /泥塑|捏塑|陶泥/.test(task.text) && task.stage === '制作' ? '泥塑小样' :
-        /切片|煎制|晾晒|去皮|切块|拌匀/.test(task.text) ? '食材处理与配方记录' : sourceOutputs[task.stage];
+      const evidenceOutput = task => /(?:完成|捏出|制作|塑造)[^，。]{0,12}(?:泥塑|陶泥|泥偶)/.test(task.text) && task.stage === '制作' ? '泥塑小样' :
+        ['厨房与食材', '食物与营养'].includes(focus) && /切片|煎制|去皮|切块|拌匀|蒸熟/.test(task.text) ? '食材处理与配方记录' : sourceOutputs[task.stage];
       const roles = sourceTasks.length ? sourceTasks.map(task => ({
-        stage: task.stage || stage, task: task.stage ? task.text : task.text + '；' + roleTask,
-        output: task.stage && (task.stage !== stage || (output === '统计图' && !/制图|绘制|做统计图/.test(task.text)))
-          ? evidenceOutput(task) : output
-      })) : [{ stage, task: roleTask, output }];
+        stage: task.stage || stage, task: task.text,
+        output: evidenceOutput(task) || output
+      })) : [{ stage, task: canQuote && clean(course.intro) ? '围绕课程简介所列任务试做：' + clean(course.intro).replace(/。$/, '') : roleTask, output }];
       roles.forEach(role => {
         const pos = phases.findIndex(p => p.title === role.stage);
         if (pos < 3) productionInputs.add(role.output);
         phases[pos].roles.push({
           id: course.id,
-          text: '《' + courseName(course) + '》：' +
-            (courseTheme && courseTheme.name !== focus ? '从' + courseTheme.name + '切入，' : '') +
-          role.task + '；交付' + role.output + '，标明它怎样支持小组结论。'
+          text: '《' + courseName(course) + '》：' + role.task + '；交付' + role.output + '。'
         });
         load[pos] += features.hours >= 6 ? 2 : 1;
       });
     });
     const inputs = [...productionInputs].join('、') || '探究阶段的证据';
     const ownerIds = unique([2, 1, 0].flatMap(i => phases[i].roles.map(role => role.id)).concat(courses.map(course => course.id)));
-    const components = joint ? product.split(/[与和]/) : [product];
+    const components = product.split(/[与和]/);
     const assignments = components.map((component, i) => {
       const owner = courses.find(course => course.id === ownerIds[i % ownerIds.length]);
       const action = component === '数据看板' ? '把可比较的数据绘制成统计图，制作' :
         component === '建议卡' ? '根据证据写出一条建议，制作' : '制作';
       return '《' + courseName(owner) + '》组' + action + '「' + component + '」';
     });
-    const comparison = joint
-      ? '每组在成品中标明自己的材料用于哪一处、能证明什么；用另一组的做法复核其中一项结论。'
-      : '各组把来源任务、实际结果和适用条件放在自己的展位；交换试读，标记一处可互证和一处不能类比的发现。';
+    const comparison = '每组在成品中标明自己的材料用于哪一处、能证明什么；用另一组的做法复核其中一项结论。';
     phases[2].task = '先完成本阶段分工，再将「' + inputs + '」用于完成「' + product + '」：' +
       assignments.join('；') + '。' + comparison + '请同伴试读或试用一次，再据反馈修改。';
-    if (rankedThemes.some(theme => ['情绪与心理', '同伴沟通', '家庭教育'].includes(theme.name))) {
+    if (entries.some(entry => entry.features.themes.some(theme => ['情绪与心理', '同伴沟通', '家庭教育'].includes(theme.name)))) {
       phases[3].task += ' 涉及情绪和心理的材料请使用虚构情境，不展示个人经历或隐私。';
     }
     phases.forEach((phase, i) => { phase.hours = Math.max(1, load[i]) + (i === 2 && load[i] ? 1 : 0); });
+    const evidence = [...productionInputs].slice(0, 2).join('与');
+    const names = unique([evidence && focus + '｜' + evidence + '实践', focus + '｜' + product, product + '：同伴试做']).filter(Boolean);
+    const drivingQuestion = rule[2] + '？' + (evidence ? '怎样用' + evidence + '支持成果中的一项结论？' : '');
     return {
       names, drivingQuestion, phases, hours: phases.reduce((sum, p) => sum + p.hours, 0), product, gradeNote,
-      connection: common ? '以「' + focus + '」为共同主题，各门课程交付的证据汇入同一成果。' +
-        (common.count < entries.length ? ' 部分来源没有直接主题关联，请明确这些课程能提供的工具或表达方式。' : '')
-        : '所选课程没有明确的共同主题，共同题材待人工确认。先保留各组活动，用“做法／结果／适用条件”展签并排呈现。'
+      connection: '以「' + focus + '」为共同主题，将各组的材料用于「' + product + '」。'
     };
   }
 

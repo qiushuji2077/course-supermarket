@@ -22,7 +22,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .fusion-heading, .fusion-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
 .fusion-heading { justify-content: space-between; }
 .fusion-heading > span { background: #E6EFEA; border-radius: 999px; color: #1F5B4A; font-size: 13px; padding: 4px 10px; }
-.fusion-intro, .fusion-recommendations p, .fusion-actions span { margin: 0; color: #5B625D; font-size: 14px; line-height: 1.6; }
+.fusion-intro, .fusion-recommendations p, .fusion-actions > span { margin: 0; color: #5B625D; font-size: 14px; line-height: 1.6; }
 .fusion-recommendations, .fusion-preview, .fusion-saved-card { border: 1px solid #DDD5C6; border-radius: 14px; padding: 20px; }
 .fusion-recommendations { background: #F8F4EB; }
 .fusion-preview { background: #F4F8F5; border-color: #CDDDD3; gap: 20px; }
