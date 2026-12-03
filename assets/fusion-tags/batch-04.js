@@ -26,7 +26,6 @@
   },
   'TY-009': {
     core: [
-      { type: '健康与急救', lesson: 1, grades: [1, 2, 3, 4, 5, 6] },
       { type: '情绪识别与调节', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }
     ],
     outputs: [],
@@ -327,10 +326,7 @@
     school_only: [{ section: 'lessons', index: 3 }, { section: 'safety', index: 2, text: '追逐游戏划定范围' }]
   },
   'TY-036': {
-    core: [
-      { type: '健康与急救', lesson: 1, grades: [1, 2] },
-      { type: '健康与急救', lesson: 3, grades: [1, 2], text: '用儿歌、图画巩固健康习惯' }
-    ],
+    core: [{ type: '健康与急救', lesson: 1, grades: [1, 2], text: '护眼方法，说出正确做法' }],
     outputs: [],
     skills: [],
     school_only: [{ section: 'lessons', index: 3, text: '请家长参与' }]
@@ -370,15 +366,6 @@
     outputs: [],
     skills: [],
     school_only: [{ section: 'lessons', index: 3, text: '教师小结本课' }]
-  },
-  'TY-041': {
-    core: [
-      { type: '健康与急救', lesson: 2, grades: [1, 2, 3, 4, 5, 6] },
-      { type: '健康与急救', lesson: 3, grades: [7, 8, 9] }
-    ],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 1 }, { section: 'lessons', index: 4 }, { section: 'safety', index: 2 }]
   },
   'TY-042': {
     core: [
@@ -777,7 +764,6 @@
       { type: '工程原型', lesson: 3, grades: [7, 8, 9] }
     ],
     outputs: [
-      { type: '机电原型', lesson: 3, grades: [7, 8, 9] },
       { type: '条件试验记录', lesson: 3, grades: [7, 8, 9], text: '逐个调试再联调，写调试记录' }
     ],
     skills: [{ type: '编写装置控制', lesson: 1, grades: [1, 2, 3, 4, 5, 6], text: '用图形化编程控制角色和教学机器人' }],
@@ -973,10 +959,7 @@
     ], skills: [], school_only: []
   },
   'XK-034': {
-    core: [
-      { type: '协作版本与复核', lesson: 2, grades: [3, 4] },
-      { type: '协作版本与复核', lesson: 3, grades: [3, 4] }
-    ],
+    core: [{ type: '实验检证', lesson: 3, grades: [3, 4], text: '比较两种协作方式的用时和遗漏的任务' }],
     outputs: [
       { type: '规则或流程卡', lesson: 1, grades: [3, 4], text: '画出准备、制作、合成各阶段的步骤' },
       { type: '条件试验记录', lesson: 2, grades: [3, 4] }
@@ -1066,7 +1049,7 @@
   },
   'XK-049': {
     core: [{ type: '程序与算法', lesson: 2, grades: [6] }, { type: '程序与算法', lesson: 3, grades: [6] }, { type: '程序与算法', lesson: 4, grades: [6] }],
-    outputs: [{ type: '条件试验记录', lesson: 2, grades: [6] }, { type: '条件试验记录', lesson: 3, grades: [6] }, { type: '机电原型', lesson: 4, grades: [6] }],
+    outputs: [{ type: '条件试验记录', lesson: 2, grades: [6] }, { type: '条件试验记录', lesson: 3, grades: [6] }],
     skills: [{ type: '编写装置控制', lesson: 2, grades: [6] }], school_only: []
   },
   'XK-050': {
@@ -1103,7 +1086,7 @@
     outputs: [{ type: '规则或流程卡', lesson: 2, grades: [10], text: '写清宽高与从哪边开始扫描' }], skills: [], school_only: []
   },
   'XK-079': {
-    core: [{ type: '统计与抽样', lesson: 1, grades: [11] }, { type: '协作版本与复核', lesson: 3, grades: [11] }, { type: '统计与抽样', lesson: 4, grades: [11] }],
+    core: [{ type: '统计与抽样', lesson: 1, grades: [11] }, { type: '统计与抽样', lesson: 4, grades: [11] }],
     outputs: [{ type: '分类计数表', lesson: 1, grades: [11] }, { type: '规则或流程卡', lesson: 2, grades: [11] }, { type: '统计图', lesson: 4, grades: [11] }], skills: [], school_only: []
   },
   'XK-080': {
@@ -1128,7 +1111,7 @@
     outputs: [{ type: '分类计数表', lesson: 1, grades: [7] }, { type: '条件试验记录', lesson: 3, grades: [7] }], skills: [], school_only: [{ section: 'lessons', index: 1, text: '看完老师找出翻卡的演示后' }]
   },
   'XK-085': {
-    core: [{ type: '协作版本与复核', lesson: 2, grades: [10] }, { type: '实验检证', lesson: 3, grades: [10] }, { type: '编码与数据表示', lesson: 4, grades: [10] }],
+    core: [{ type: '实验检证', lesson: 3, grades: [10] }, { type: '编码与数据表示', lesson: 4, grades: [10] }],
     outputs: [{ type: '条件试验记录', lesson: 3, grades: [10] }], skills: [], school_only: []
   },
   'XK-086': {
@@ -1267,7 +1250,7 @@
     outputs: [{ type: '条件试验记录', lesson: 1, grades: [11] }, { type: '规则或流程卡', lesson: 4, grades: [11] }], skills: [], school_only: []
   },
   'XK-117': {
-    core: [{ type: '比例与量感', lesson: 1, grades: [10] }, { type: '程序与算法', lesson: 3, grades: [10] }, { type: '协作版本与复核', lesson: 4, grades: [10] }],
+    core: [{ type: '比例与量感', lesson: 1, grades: [10] }, { type: '程序与算法', lesson: 3, grades: [10] }, { type: '程序与算法', lesson: 4, grades: [10], text: '验证新接口能否第一时间拦截并给出清晰报错' }],
     outputs: [], skills: [], school_only: []
   },
   'XK-118': {
@@ -1295,7 +1278,7 @@
     outputs: [{ type: '规则或流程卡', lesson: 4, grades: [10] }], skills: [], school_only: []
   },
   'XK-124': {
-    core: [{ type: '编码与数据表示', lesson: 2, grades: [10] }, { type: '程序与算法', lesson: 3, grades: [10] }, { type: '协作版本与复核', lesson: 4, grades: [10] }],
+    core: [{ type: '编码与数据表示', lesson: 2, grades: [10] }, { type: '程序与算法', lesson: 3, grades: [10] }],
     outputs: [{ type: '规则或流程卡', lesson: 1, grades: [10] }, { type: '图像草稿', lesson: 2, grades: [10], text: '在方格纸设计 8×8 像素图' }], skills: [], school_only: []
   },
   'XK-125': {
@@ -1303,7 +1286,7 @@
     outputs: [{ type: '条件试验记录', lesson: 2, grades: [7] }, { type: '条件试验记录', lesson: 4, grades: [7] }], skills: [], school_only: []
   },
   'XL-001': {
-    core: [{ type: '健康与急救', lesson: 2, grades: [1, 2, 3, 4, 5, 6], text: '学习防溺水要点' }, { type: '健康与急救', lesson: 2, grades: [5, 6], text: '高年级学习青春期自我保护' }, { type: '数据安全与隐私', lesson: 3, grades: [1, 2, 3, 4, 5, 6], text: '学习网络交友和个人信息保护' }, { type: '人际沟通', lesson: 4, grades: [1, 2, 3, 4, 5, 6] }],
+    core: [{ type: '健康与急救', lesson: 3, grades: [1, 2, 3, 4, 5, 6], text: '开展消防疏散演练' }, { type: '数据安全与隐私', lesson: 3, grades: [1, 2, 3, 4, 5, 6], text: '学习网络交友和个人信息保护' }, { type: '人际沟通', lesson: 4, grades: [1, 2, 3, 4, 5, 6] }],
     outputs: [], skills: [], school_only: [{ section: 'lessons', index: 5, text: '科技馆火灾演示' }, { section: 'safety', index: 1 }]
   },
   'XL-002': {
