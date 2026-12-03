@@ -7,7 +7,7 @@ const code = html.match(/<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/)[1
 function setup() {
   const store = {};
   class DCLogic { constructor() { this.state = {}; this.props = {}; } setState(n) { Object.assign(this.state, n); } }
-  const context = { DCLogic, Date, Math, window: { scrollY: 5300, scrollTo() {} }, localStorage: {
+  const context = { DCLogic, Date, Math, window: { scrollY: 5300, scrollTo() {}, FusionEngine: require('../assets/fusion-engine.js') }, localStorage: {
     getItem: k => store[k] || null, setItem: (k,v) => { store[k] = v; }
   }};
   vm.runInNewContext(fs.readFileSync('assets/design-catalog.js','utf8'), context);
@@ -53,6 +53,90 @@ test('removed cart sources are pruned without discarding fusion ideas, including
   store['course-market-cart-v2'] = JSON.stringify({cart:[],fusions:[{name:'旧记录',sources:['YW-001']}]});
   assert.equal(app().st().fusions[0].sources.length,0);
 });
+
+test('a recommendation joins the cart and selection; only the current preview can be saved', () => {
+  const {app, store} = setup(), a = app();
+  a.setState({screen:'checkout', cart:['LD-002'], school:{name:'测试学校'}});
+  const first = a.renderVals();
+  assert.equal(first.cannotPreviewFusion, true);
+  assert.equal(first.cannotFuse, true);
+  assert.equal(first.fusionAnchorName, '君子植物养护');
+  assert.ok(first.fusionRecommendations.length > 0);
+  assert.ok(first.fusionRecommendations[0].themes.includes('植物生态'));
+  assert.ok(first.fusionRecommendations[0].subject);
+  first.fusionRecommendations[0].add();
+  assert.equal(a.st().cart.length, 2);
+  assert.ok(a.st().cart.every(id => a.st().fuseSel[id]));
+  a.renderVals().previewFusion();
+  assert.equal(a.renderVals().hasFusionPreview, true);
+  assert.equal(a.renderVals().fusionNameOptions.length, 3);
+  const preview = a.renderVals().fusionPreview;
+  assert.deepEqual(Array.from(preview.summary, x => x.label), ['建议课时','适用年级','最终成果']);
+  assert.deepEqual(Array.from(preview.phases, x => x.number), ['01','02','03','04']);
+  assert.ok(preview.phases.some(phase => Array.from(phase.roles).some(role => role.name === '君子植物养护' && role.task.includes('植物生长与照护记录'))));
+  assert.equal(JSON.parse(store['course-market-cart-v2']).fuseDraft, undefined);
+  a.renderVals().cartItems[0].toggleFuse();
+  a.renderVals().addFusion();
+  assert.equal(a.st().fusions.length, 0);
+  a.renderVals().cartItems[0].toggleFuse();
+  a.renderVals().previewFusion();
+  a.renderVals().fusionNameOptions[1].pick();
+  assert.equal(a.renderVals().fuseName, a.renderVals().fusionNameOptions[1].name);
+  a.renderVals().onFuseName({target:{value:'校园小小植物研究所'}});
+  a.renderVals().onFuseIdea({target:{value:'周五邀请同班同学参观'}});
+  a.renderVals().addFusion();
+  assert.equal(a.renderVals().hasFusionPreview, false);
+  const b = app(), fusion = b.renderVals().fusions[0];
+  assert.equal(fusion.name, '校园小小植物研究所');
+  assert.match(fusion.ideaText, /周五/);
+  assert.equal(fusion.hasPlan, true);
+  assert.deepEqual(JSON.stringify(fusion.planView), JSON.stringify(preview));
+  b.renderVals().submit();
+  const {receiptText} = b.renderVals();
+  for (const row of fusion.planRows) assert.ok(receiptText.includes(row.label + '：' + row.text.replace(/\n/g, '\n   ')));
+  assert.doesNotMatch(receiptText.split('二、融合课程')[1].split('三、学校整体设想')[0], /推断|推演/);
+  b.renderVals().cartItems[0].remove();
+  assert.equal(b.st().orderNo, '');
+  assert.equal(b.renderVals().fusions[0].planRows[0].label, '来源有变更');
+  assert.equal(b.renderVals().fusions[0].hasSourceChange, true);
+});
+
+test('old local fusion records are rendered and copied even without a structured plan', () => {
+  const {app, store} = setup();
+  store['course-market-cart-v2'] = JSON.stringify({cart:['YW-001','YW-002'], school:{name:'测试学校'},
+    fusions:[{id:'fu1', name:'曾保存的方案', sources:['YW-001','YW-002'], idea:'本校旧想法'}], fusionSeq:1});
+  const a = app();
+  assert.equal(a.renderVals().fusions[0].hasPlan, false);
+  assert.equal(a.renderVals().fusions[0].planRows.length, 0);
+  a.renderVals().submit();
+  assert.match(a.renderVals().receiptText, /曾保存的方案[\s\S]*本校旧想法/);
+  assert.doesNotMatch(a.renderVals().receiptText, /驱动问题/);
+});
+
+test('replacing fusion sources refreshes suggested names but keeps a typed custom name', () => {
+  const { app } = setup(), a = app();
+  const plants = { 'LD-002': true, 'YY-016': true };
+  const seasons = { 'LD-020': true, 'SX-069': true };
+  a.setState({ screen:'checkout', cart:[...Object.keys(plants), ...Object.keys(seasons)], fuseSel:plants });
+  a.renderVals().previewFusion();
+  const plantName = a.st().fuseName;
+  assert.match(plantName, /植物/);
+  a.setState({ fuseSel:seasons });
+  a.renderVals().previewFusion();
+  assert.notEqual(a.st().fuseName, plantName);
+  assert.match(a.st().fuseName, /节气/);
+  a.renderVals().fusionNameOptions[1].pick();
+  const selected = a.st().fuseName;
+  a.renderVals().previewFusion();
+  assert.equal(a.st().fuseName, selected);
+  a.setState({ fuseSel:plants });
+  a.renderVals().previewFusion();
+  assert.equal(a.st().fuseName, plantName);
+  a.renderVals().onFuseName({ target:{ value:'我校的探究课' } });
+  a.setState({ fuseSel:seasons });
+  a.renderVals().previewFusion();
+  assert.equal(a.st().fuseName, '我校的探究课');
+});
 test('floor names are searchable, empty and unmatched searches remain valid', () => {
   const {app} = setup(), a = app(); const total = a.renderVals().matchCount;
   a.setState({q:'语言馆'}); assert.ok(a.renderVals().matchCount>0); assert.ok(a.renderVals().visible.every(c=>c.floorName==='语言馆'));
@@ -69,6 +153,10 @@ test('offline query navigations use the scoped cached shell; uncached assets sti
   const sw = fs.readFileSync('sw.js','utf8'); const requests=[]; const shell={ok:true};
   const context={URL,self:{location:{href:'https://example.test/site/sw.js'},addEventListener(){}},fetch:async()=>{throw Error('offline');},caches:{match:async r=>{requests.push(r);return typeof r==='string' ? shell : undefined;}}};
   vm.runInNewContext(sw,context);
+  const fusionScript = html.match(/src="(\.\/assets\/fusion-engine\.js\?v=[^"]+)"/)[1];
+  const fusionUrl = new URL(fusionScript, 'https://example.test/site/');
+  assert.ok(sw.includes("'" + fusionScript + "'"));
+  assert.equal(context.isShelfRequest({mode:'cors'}, fusionUrl), true);
   assert.equal(await context.networkFirst({mode:'navigate',url:'https://example.test/site/?from=singlemessage'}),shell);
   assert.equal(requests[0],'https://example.test/site/index.html');
   await assert.rejects(context.networkFirst({mode:'cors'}),/offline/);

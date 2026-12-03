@@ -17,6 +17,85 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .detail-dialog { max-width: 100%; }
 .receipt-paper { max-width: 100%; }
 
+.fusion-workbench, .fusion-preview, .fusion-recommendations, .fusion-saved-list, .fusion-saved-card { display: grid; gap: 16px; min-width: 0; }
+.fusion-workbench { background: #FFFDF8; border: 1px solid #DDD5C6; border-radius: 16px; padding: 28px; overflow-wrap: anywhere; }
+.fusion-heading, .fusion-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
+.fusion-heading { justify-content: space-between; }
+.fusion-heading > span { background: #E6EFEA; border-radius: 999px; color: #1F5B4A; font-size: 13px; padding: 4px 10px; }
+.fusion-intro, .fusion-recommendations p, .fusion-actions span { margin: 0; color: #5B625D; font-size: 14px; line-height: 1.6; }
+.fusion-recommendations, .fusion-preview, .fusion-saved-card { border: 1px solid #DDD5C6; border-radius: 14px; padding: 20px; }
+.fusion-recommendations { background: #F8F4EB; }
+.fusion-preview { background: #F4F8F5; border-color: #CDDDD3; gap: 20px; }
+.fusion-section-heading { display: grid; gap: 4px; }
+.fusion-section-heading h3, .fusion-saved-heading h3 { margin: 0; font-size: 19px; }
+.fusion-section-heading h4, .fusion-question h4, .fusion-editor h4 { margin: 0; font-size: 16px; }
+.fusion-section-heading p, .fusion-editor p, .fusion-note { margin: 0; color: #5B625D; font-size: 13px; line-height: 1.65; }
+.fusion-recommendation-grid { display: grid; gap: 10px; }
+.fusion-recommendation { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; min-width: 0; border: 1px solid #E1D9CA; border-radius: 10px; background: #FFFDF8; padding: 12px; font-size: 14px; }
+.fusion-match { display: grid; align-content: start; gap: 6px; }
+.fusion-recommendation p { font-size: 12px; }
+.fusion-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.fusion-chip, .fusion-phase-heading span { border-radius: 999px; padding: 2px 8px; background: #E6EFEA; color: #194A3D; font-size: 12px; line-height: 1.5; }
+.fusion-chip-subject { background: #F1E7D4; color: #654B20; }
+.fusion-recommendation button, .fusion-suggested-names button { min-height: 44px; padding: 6px 10px; border: 1px solid #B7CABF; border-radius: 8px; color: #194A3D; background: #FFFDF8; font-size: 13px; }
+.fusion-recommendation button { white-space: nowrap; }
+.fusion-recommendation button:hover, .fusion-suggested-names button:hover { background: #E6EFEA; }
+.fusion-kicker { color: #1F5B4A; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.fusion-summary { display: grid; grid-template-columns: minmax(0, .7fr) repeat(2, minmax(0, 1.4fr)); gap: 1px; margin: 0; border: 1px solid #CDDDD3; border-radius: 10px; background: #CDDDD3; overflow: hidden; }
+.fusion-summary > div { display: grid; align-content: start; gap: 3px; padding: 10px 12px; background: #FFFDF8; }
+.fusion-summary dt { color: #496157; font-size: 12px; }
+.fusion-summary dd { margin: 0; color: #194A3D; font-size: 14px; font-weight: 700; line-height: 1.5; }
+.fusion-question { display: grid; gap: 6px; border-left: 3px solid #1F5B4A; border-radius: 0 10px 10px 0; background: #E6EFEA; padding: 12px 14px; }
+.fusion-question h4 { color: #1F5B4A; font-size: 13px; }
+.fusion-question p { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.55; }
+.fusion-timeline { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.fusion-timeline > li { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: start; gap: 12px; }
+.fusion-timeline > li:not(:last-child)::before { content: ""; position: absolute; top: 31px; bottom: -13px; left: 15px; border-left: 2px solid #CDDDD3; }
+.fusion-phase-number { display: grid; place-items: center; height: 32px; border-radius: 50%; background: #1F5B4A; color: #FFFFFF; font-size: 12px; font-weight: 700; }
+.fusion-phase-body, .fusion-role { display: grid; gap: 6px; }
+.fusion-phase-body { padding: 12px 14px; border: 1px solid #D9E4DD; border-radius: 10px; background: #FFFDF8; }
+.fusion-phase-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+.fusion-phase-heading h5 { margin: 0; font-size: 16px; }
+.fusion-phase-body p, .fusion-role p { margin: 0; color: #3F4642; font-size: 14px; line-height: 1.65; }
+.fusion-role { gap: 3px; padding: 8px 10px; border-left: 2px solid #A7C4B5; border-radius: 0 6px 6px 0; background: #F1F6F3; }
+.fusion-role strong { color: #194A3D; font-size: 13px; }
+.fusion-role p { font-size: 13px; }
+.fusion-editor { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid #CDDDD3; }
+.fusion-field { display: grid; gap: 4px; }
+.fusion-field input, .fusion-field textarea { width: 100%; min-height: 44px; border: 1px solid #C9C0AE; border-radius: 9px; padding: 8px 12px; background: #FFFDF8; color: #1E2522; font-size: 14px; line-height: 1.6; }
+.fusion-field textarea { resize: vertical; }
+.fusion-suggested-names { display: flex; flex-wrap: wrap; gap: 8px; }
+.fusion-suggested-names button[aria-pressed="true"] { border-color: #1F5B4A; background: #DDECE4; }
+.fusion-primary { min-height: 46px; padding: 8px 20px; border: none; border-radius: 9px; color: #FFFFFF; background: #1F5B4A; font-weight: 700; }
+.fusion-saved-card { gap: 10px; border-top: 3px solid #1F5B4A; background: #FFFDF8; overflow-wrap: anywhere; }
+.fusion-saved-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.fusion-delete { flex-shrink: 0; min-height: 44px; padding: 0 12px; border: 1px solid #DDD5C6; border-radius: 8px; color: #8E2E2A; background: transparent; font-size: 13px; }
+.fusion-saved-detail summary { display: list-item; width: fit-content; min-height: 44px; line-height: 44px; color: #1F5B4A; font-size: 14px; font-weight: 700; cursor: pointer; }
+.fusion-saved-detail summary:focus-visible { outline: 2px solid #1F5B4A; outline-offset: 2px; }
+.fusion-saved-body { display: grid; gap: 12px; margin: 4px 0 12px; }
+.fusion-saved-idea { border-top: 1px solid #E1D9CA; padding-top: 8px; white-space: pre-line; }
+.fusion-source-warning { color: #654B20; background: #F8F0E2; border-radius: 8px; padding: 8px 10px; }
+.fusion-plan { display: grid; gap: 8px; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+.fusion-plan > div { border-left: 2px solid #CDDDD3; padding-left: 10px; }
+.fusion-plan > div > div { white-space: pre-line; }
+.fusion-plan-print { font-size: 13px; }
+.fusion-plan-print > div { break-inside: avoid; }
+
+@media (max-width: 560px) {
+  .fusion-workbench { padding: 16px; }
+  .fusion-recommendations, .fusion-preview { padding: 12px; }
+  .fusion-summary { grid-template-columns: minmax(0, .6fr) minmax(0, 1.4fr); }
+  .fusion-summary > div:last-child { grid-column: 1 / -1; }
+  .fusion-timeline > li { gap: 8px; }
+  .fusion-phase-body { padding: 8px 10px; }
+}
+
+@media (min-width: 1280px) {
+  .fusion-recommendation-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fusion-recommendation { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; align-items: start; }
+  .fusion-recommendation button { justify-self: start; }
+}
+
 @media (max-width: 1100px) {
   .site-header-inner { gap: 12px !important; padding: 12px 24px !important; }
   .step-nav { gap: 5px !important; }
