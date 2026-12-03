@@ -4,8 +4,7 @@
 })(typeof window === 'undefined' ? globalThis : window, {
   'XL-023': {
     core: [{ type: '人际沟通', lesson: 3, grades: [7], text: '交换自画像，同学写下优点，分享新发现' }],
-    outputs: [{ type: '图像草稿', lesson: 2, grades: [7], text: '画自画像' },
-      { type: '图像草稿', lesson: 3, grades: [7], text: '交换自画像，同学写下优点' }],
+    outputs: [],
     skills: [],
     school_only: [{ section: 'safety', index: 1, text: '教师巡视' }]
   },
@@ -67,7 +66,7 @@
   },
   'XL-032': {
     core: [{ type: '人际沟通', lesson: 3, grades: [5], text: '讨论三个生活难题，换个角度想办法' }],
-    outputs: [{ type: '图像草稿', lesson: 2, grades: [5], text: '在圆形上添画' }],
+    outputs: [],
     skills: [],
     school_only: [{ section: 'lessons', index: 1, text: '教师说左' }]
   },
@@ -166,7 +165,7 @@
       { section: 'safety', index: 1, text: '启动校方保护流程' }]
   },
   'XL-122': {
-    core: [{ type: '情绪识别与调节', lesson: 1, grades: [10] }, { type: '人际沟通', lesson: 2, grades: [10] },
+    core: [{ type: '人际沟通', lesson: 2, grades: [10] },
       { type: '人际沟通', lesson: 3, grades: [10] }],
     outputs: [{ type: '情境回应卡', lesson: 3, grades: [10] }],
     skills: [],
@@ -181,7 +180,7 @@
   },
   'XL-124': {
     core: [{ type: '文本细读', lesson: 1, grades: [11] }, { type: '叙事写作', lesson: 2, grades: [11] }],
-    outputs: [{ type: '故事原稿', lesson: 2, grades: [11] }, { type: '情境回应卡', lesson: 3, grades: [11] }],
+    outputs: [{ type: '情境回应卡', lesson: 3, grades: [11] }],
     skills: [],
     school_only: []
   },
@@ -200,8 +199,9 @@
     school_only: [{ section: 'safety', index: 1, text: '正式事件由学校另行处理' }]
   },
   'XL-127': {
-    core: [{ type: '健康与急救', lesson: 1, grades: [7] }, { type: '健康与急救', lesson: 2, grades: [7] },
-      { type: '健康与急救', lesson: 3, grades: [7] }],
+    core: [{ type: '学习与时间管理', lesson: 1, grades: [7], text: '给两份虚构晚间作息带贴上先后关系' },
+      { type: '学习与时间管理', lesson: 2, grades: [7], text: '分别圈出角色能改的顺序和需要他人同意的安排，各给出一个小行动' },
+      { type: '学习与时间管理', lesson: 3, grades: [7], text: '和同伴互读方案，替一个常见障碍补一条可替代的动作' }],
     outputs: [{ type: '规则或流程卡', lesson: 2, grades: [7] }, { type: '规则或流程卡', lesson: 3, grades: [7] }],
     skills: [],
     school_only: [{ section: 'safety', index: 1, text: '长期困扰由可信成人协助咨询' }]
@@ -406,9 +406,8 @@
     school_only: []
   },
   'XL-158': {
-    core: [{ type: '人际沟通', lesson: 2, grades: [5] }, { type: '人际沟通', lesson: 3, grades: [5] },
-      { type: '叙事写作', lesson: 3, grades: [5] }],
-    outputs: [{ type: '情境回应卡', lesson: 2, grades: [5] }, { type: '故事原稿', lesson: 3, grades: [5] }],
+    core: [{ type: '人际沟通', lesson: 2, grades: [5] }, { type: '人际沟通', lesson: 3, grades: [5] }],
+    outputs: [{ type: '情境回应卡', lesson: 2, grades: [5] }],
     skills: [],
     school_only: []
   },
@@ -447,7 +446,7 @@
   },
   'XL-164': {
     core: [{ type: '情绪识别与调节', lesson: 2, grades: [10] }, { type: '情绪识别与调节', lesson: 3, grades: [10] }],
-    outputs: [{ type: '图像草稿', lesson: 3, grades: [10], text: '画出下一格会实际发生什么' }],
+    outputs: [],
     skills: [],
     school_only: []
   },
@@ -495,7 +494,7 @@
   'XL-171': {
     core: [{ type: '职业与生涯', lesson: 1, grades: [11] }, { type: '职业与生涯', lesson: 2, grades: [11] },
       { type: '职业与生涯', lesson: 3, grades: [11] }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [11] }, { type: '规则或流程卡', lesson: 3, grades: [11] }],
+    outputs: [{ type: '规则或流程卡', lesson: 3, grades: [11] }],
     skills: [],
     school_only: []
   },
@@ -570,7 +569,7 @@
       { type: '戏剧与舞台', lesson: 2, grades: [1, 2, 3, 4, 5, 6], text: '练习戏曲手势、台步等动作' },
       { type: '戏剧与舞台', lesson: 3, grades: [1, 2, 3, 4, 5, 6] }, { type: '戏剧与舞台', lesson: 4, grades: [1, 2, 3, 4, 5, 6] },
       { type: '戏剧与舞台', lesson: 5, grades: [1, 2, 3, 4, 5, 6] }],
-    outputs: [{ type: '图像草稿', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }, { type: '演出脚本', lesson: 3, grades: [1, 2, 3, 4, 5, 6] },
+    outputs: [{ type: '演出脚本', lesson: 3, grades: [1, 2, 3, 4, 5, 6] },
       { type: '排演片段', lesson: 4, grades: [1, 2, 3, 4, 5, 6] }, { type: '排演片段', lesson: 5, grades: [1, 2, 3, 4, 5, 6] }],
     skills: [{ type: '编写分镜或剧本', lesson: 3, grades: [1, 2, 3, 4, 5, 6] }, { type: '按脚本排演', lesson: 4, grades: [1, 2, 3, 4, 5, 6] }],
     school_only: [{ section: 'lessons', index: 4, text: '相关学科教师分别指导' },
@@ -597,8 +596,7 @@
     core: [{ type: '绘画与版印', lesson: 1, grades: [7, 8, 9, 10, 11, 12] }, { type: '绘画与版印', lesson: 2, grades: [7, 8, 9, 10, 11, 12] },
       { type: '绘画与版印', lesson: 3, grades: [7, 8, 9, 10, 11, 12] }, { type: '绘画与版印', lesson: 4, grades: [7, 8, 9, 10, 11, 12] },
       { type: '展览与导览', lesson: 5, grades: [7, 8, 9, 10, 11, 12], text: '举办作品展' }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [7, 8, 9, 10, 11, 12] }, { type: '图像草稿', lesson: 2, grades: [7, 8, 9, 10, 11, 12] },
-      { type: '图像草稿', lesson: 3, grades: [7, 8, 9, 10, 11, 12] }, { type: '图像草稿', lesson: 4, grades: [7, 8, 9, 10, 11, 12] }],
+    outputs: [],
     skills: [],
     school_only: []
   },
@@ -606,8 +604,7 @@
     core: [{ type: '绘画与版印', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }, { type: '手工与材料', lesson: 2, grades: [1, 2, 3, 4, 5, 6] },
       { type: '绘画与版印', lesson: 3, grades: [1, 2, 3, 4, 5, 6] },
       { type: '音乐编演', lesson: 4, grades: [1, 2, 3, 4, 5, 6] }, { type: '音乐编演', lesson: 5, grades: [1, 2, 3, 4, 5, 6] }],
-    outputs: [{ type: '图像草稿', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }, { type: '工艺样件', lesson: 2, grades: [1, 2, 3, 4, 5, 6] },
-      { type: '图像草稿', lesson: 3, grades: [1, 2, 3, 4, 5, 6], text: '完成一组照片或一幅数字画' },
+    outputs: [{ type: '工艺样件', lesson: 2, grades: [1, 2, 3, 4, 5, 6] },
       { type: '排演片段', lesson: 4, grades: [1, 2, 3, 4, 5, 6] }, { type: '排演片段', lesson: 5, grades: [1, 2, 3, 4, 5, 6] }],
     skills: [],
     school_only: [{ section: 'lessons', index: 1, text: '介绍绘画、泥塑、管乐、手工、摄影、数字绘图、声乐、合唱八个模块' },
@@ -618,15 +615,14 @@
       { type: '音乐编演', lesson: 3, grades: [9] }, { type: '绘画与版印', lesson: 5, grades: [11] },
       { type: '音乐编演', lesson: 6, grades: [12] }],
     outputs: [{ type: '排演片段', lesson: 1, grades: [7] }, { type: '工艺样件', lesson: 2, grades: [8] },
-      { type: '排演片段', lesson: 3, grades: [9] }, { type: '图像草稿', lesson: 5, grades: [11] },
+      { type: '排演片段', lesson: 3, grades: [9] },
       { type: '排演片段', lesson: 6, grades: [12] }],
     skills: [],
     school_only: []
   },
   'YS-007': {
     core: [{ type: '音乐编演', lesson: 2, grades: [1, 2, 3, 4, 5, 6], text: '发声、指法' },
-      { type: '舞蹈编演', lesson: 3, grades: [1, 2, 3, 4, 5, 6], text: '排练演出曲目和舞蹈' },
-      { type: '戏剧与舞台', lesson: 2, grades: [1, 2, 3, 4, 5, 6], text: '基本步伐与身段' }],
+      { type: '舞蹈编演', lesson: 3, grades: [1, 2, 3, 4, 5, 6], text: '排练演出曲目和舞蹈' }],
     outputs: [{ type: '排演片段', lesson: 3, grades: [1, 2, 3, 4, 5, 6] }, { type: '排演片段', lesson: 4, grades: [1, 2, 3, 4, 5, 6] }],
     skills: [],
     school_only: [{ section: 'lessons', index: 1, text: '开设合唱、长笛、琵琶、戏曲、舞蹈、弦乐六类社团' }]
@@ -684,8 +680,7 @@
     core: [{ type: '绘画与版印', lesson: 1, grades: [1, 2] }, { type: '绘画与版印', lesson: 2, grades: [3, 4] },
       { type: '绘画与版印', lesson: 3, grades: [5, 6], text: '刻制版画或木雕' },
       { type: '手工与材料', lesson: 3, grades: [5, 6], text: '刻制版画或木雕' }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [1, 2] }, { type: '图像草稿', lesson: 2, grades: [3, 4] },
-      { type: '图像草稿', lesson: 3, grades: [5, 6], text: '刻制版画或木雕' },
+    outputs: [{ type: '图像草稿', lesson: 2, grades: [3, 4], text: '画出草图' },
       { type: '工艺样件', lesson: 3, grades: [5, 6], text: '刻制版画或木雕' }],
     skills: [],
     school_only: [{ section: 'safety', index: 1 }, { section: 'safety', index: 2, text: '教师示范' }]
@@ -694,8 +689,7 @@
     core: [{ type: '绘画与版印', lesson: 1, grades: [1, 2, 3, 4, 5, 6] }, { type: '绘画与版印', lesson: 2, grades: [1, 2, 3, 4, 5, 6] },
       { type: '绘画与版印', lesson: 3, grades: [1, 2, 3, 4, 5, 6] }, { type: '手工与材料', lesson: 4, grades: [1, 2, 3, 4, 5, 6] },
       { type: '展览与导览', lesson: 5, grades: [1, 2, 3, 4, 5, 6] }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [1, 2, 3, 4, 5, 6] }, { type: '条件试验记录', lesson: 2, grades: [1, 2, 3, 4, 5, 6], text: '用水彩实验混色' },
-      { type: '图像草稿', lesson: 3, grades: [1, 2, 3, 4, 5, 6], text: '收集落叶做叶脉拓印' },
+    outputs: [{ type: '条件试验记录', lesson: 2, grades: [1, 2, 3, 4, 5, 6], text: '用水彩实验混色' },
       { type: '工艺样件', lesson: 4, grades: [1, 2, 3, 4, 5, 6] }],
     skills: [],
     school_only: []
@@ -720,8 +714,7 @@
   'YS-019': {
     core: [{ type: '绘画与版印', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }, { type: '绘画与版印', lesson: 3, grades: [1, 2, 3, 4, 5, 6] },
       { type: '绘画与版印', lesson: 4, grades: [1, 2, 3, 4, 5, 6] }, { type: '绘画与版印', lesson: 5, grades: [1, 2, 3, 4, 5, 6] }],
-    outputs: [{ type: '图像草稿', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }, { type: '故事原稿', lesson: 3, grades: [1, 2, 3, 4, 5, 6] },
-      { type: '图像草稿', lesson: 4, grades: [1, 2, 3, 4, 5, 6] }, { type: '图像草稿', lesson: 5, grades: [1, 2, 3, 4, 5, 6] }],
+    outputs: [],
     skills: [],
     school_only: [{ section: 'lessons', index: 1, text: '开设创意美术、漫画、素描、油画社团' }, { section: 'safety', index: 2, text: '由教师协助' }]
   },
@@ -739,7 +732,7 @@
   },
   'YS-022': {
     core: [{ type: '绘画与版印', lesson: 1, grades: [1, 2, 3, 4, 5, 6] }, { type: '戏剧与舞台', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }, { type: '手工与材料', lesson: 3, grades: [1, 2, 3, 4, 5, 6] }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [1, 2, 3, 4, 5, 6] }, { type: '排演片段', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }, { type: '工艺样件', lesson: 3, grades: [1, 2, 3, 4, 5, 6] }],
+    outputs: [{ type: '排演片段', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }, { type: '工艺样件', lesson: 3, grades: [1, 2, 3, 4, 5, 6] }],
     skills: [],
     school_only: []
   },
@@ -787,7 +780,7 @@
   },
   'YS-030': {
     core: [{ type: '绘画与版印', lesson: 1, grades: [3, 4, 5] }, { type: '绘画与版印', lesson: 2, grades: [3, 4, 5] }, { type: '展览与导览', lesson: 3, grades: [3, 4, 5] }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [3, 4, 5] }, { type: '图像草稿', lesson: 2, grades: [3, 4, 5] }, { type: '展签', lesson: 3, grades: [3, 4, 5], text: '配一张作品卡' }],
+    outputs: [{ type: '图像草稿', lesson: 1, grades: [3, 4, 5] }, { type: '展签', lesson: 3, grades: [3, 4, 5], text: '配一张作品卡' }],
     skills: [],
     school_only: [{ section: 'safety', index: 1 }]
   },
@@ -805,13 +798,13 @@
   },
   'YS-033': {
     core: [{ type: '绘画与版印', lesson: 2, grades: [8] }, { type: '绘画与版印', lesson: 3, grades: [8] }, { type: '绘画与版印', lesson: 4, grades: [8] }],
-    outputs: [{ type: '条件试验记录', lesson: 2, grades: [8], text: '在试色纸上调出目标颜色，比较几种配色，记录试错过程' }, { type: '图像草稿', lesson: 3, grades: [8] }],
+    outputs: [{ type: '条件试验记录', lesson: 2, grades: [8], text: '在试色纸上调出目标颜色，比较几种配色，记录试错过程' }],
     skills: [],
     school_only: []
   },
   'YS-034': {
     core: [{ type: '绘画与版印', lesson: 1, grades: [4] }, { type: '绘画与版印', lesson: 3, grades: [4] }],
-    outputs: [{ type: '图像草稿', lesson: 3, grades: [4], text: '用邻近色画一幅自己见过的天空' }],
+    outputs: [],
     skills: [],
     school_only: []
   },
@@ -883,13 +876,13 @@
   },
   'YS-046': {
     core: [{ type: '绘画与版印', lesson: 2, grades: [3, 4, 5] }, { type: '绘画与版印', lesson: 3, grades: [3, 4, 5] }],
-    outputs: [{ type: '图像草稿', lesson: 2, grades: [3, 4, 5] }, { type: '图像草稿', lesson: 3, grades: [3, 4, 5] }],
+    outputs: [{ type: '图像草稿', lesson: 2, grades: [3, 4, 5] }],
     skills: [],
     school_only: []
   },
   'YS-047': {
     core: [{ type: '绘画与版印', lesson: 1, grades: [7, 8] }, { type: '绘画与版印', lesson: 2, grades: [7, 8] }, { type: '绘画与版印', lesson: 3, grades: [7, 8] }, { type: '绘画与版印', lesson: 4, grades: [7, 8] }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [7, 8] }, { type: '工艺样件', lesson: 2, grades: [7, 8] }, { type: '图像草稿', lesson: 3, grades: [7, 8] }, { type: '图像草稿', lesson: 4, grades: [7, 8] }],
+    outputs: [{ type: '图像草稿', lesson: 1, grades: [7, 8] }, { type: '工艺样件', lesson: 2, grades: [7, 8] }, { type: '图像草稿', lesson: 3, grades: [7, 8] }],
     skills: [],
     school_only: []
   },
@@ -920,7 +913,7 @@
   },
   'YS-074': {
     core: [{ type: '绘画与版印', lesson: 2, grades: [2] }, { type: '绘画与版印', lesson: 3, grades: [2] }],
-    outputs: [{ type: '图像草稿', lesson: 3, grades: [2], text: '相接成一张小画' }],
+    outputs: [],
     skills: [],
     school_only: [{ section: 'lessons', index: 1, text: '教师讲读主人公为壁画找颜色的片段，到她看到路上天空之前暂停' }]
   },
@@ -976,7 +969,8 @@
   },
   'YS-083': {
     core: [{ type: '手工与材料', lesson: 1, grades: [10] }, { type: '手工与材料', lesson: 2, grades: [10] }, { type: '几何与空间', lesson: 3, grades: [10] }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [10] }, { type: '工艺样件', lesson: 2, grades: [10] }, { type: '条件试验记录', lesson: 2, grades: [10] }, { type: '图像草稿', lesson: 3, grades: [10] }],
+    outputs: [{ type: '工艺样件', lesson: 2, grades: [10] }, { type: '条件试验记录', lesson: 2, grades: [10] },
+      { type: '图像草稿', lesson: 3, grades: [10], text: '制作者根据辨认结果重画一处镂空' }],
     skills: [],
     school_only: []
   },
@@ -988,7 +982,7 @@
   },
   'YS-085': {
     core: [{ type: '力与运动', lesson: 2, grades: [11] }, { type: '手工与材料', lesson: 2, grades: [11] }, { type: '手工与材料', lesson: 3, grades: [11] }, { type: '视觉媒介辨读', lesson: 4, grades: [11] }],
-    outputs: [{ type: '工艺样件', lesson: 3, grades: [11] }, { type: '图像草稿', lesson: 4, grades: [11] }],
+    outputs: [{ type: '工艺样件', lesson: 3, grades: [11] }],
     skills: [],
     school_only: [{ section: 'lessons', index: 3, text: '教师从侧面轻吹纸扇' }, { section: 'safety', index: 1, text: '教师确认的台面架' }]
   },
@@ -1030,7 +1024,8 @@
   },
   'YS-092': {
     core: [{ type: '绘画与版印', lesson: 1, grades: [11] }, { type: '几何与空间', lesson: 2, grades: [11] }, { type: '绘画与版印', lesson: 3, grades: [11] }],
-    outputs: [{ type: '工艺样件', lesson: 2, grades: [11], text: '以棉线贴透明片表达两层边界' }, { type: '图像草稿', lesson: 3, grades: [11], text: '请观察者按作品画一条进出线' }],
+    outputs: [{ type: '工艺样件', lesson: 2, grades: [11], text: '以棉线贴透明片表达两层边界' },
+      { type: '图像草稿', lesson: 3, grades: [11], text: '增大或缩小一项而不补全所有建筑细节' }],
     skills: [],
     school_only: []
   },
@@ -1067,7 +1062,7 @@
   },
   'YW-021': {
     core: [{ type: '基于观察的说明写作', lesson: 2, grades: [3] }, { type: '基于观察的说明写作', lesson: 3, grades: [3] }],
-    outputs: [{ type: '说明或研究报告', lesson: 3, grades: [3] }],
+    outputs: [],
     skills: [],
     school_only: [{ section: 'safety', index: 1, text: '外出观察由教师带队' }]
   },
@@ -1258,12 +1253,6 @@
     skills: [],
     school_only: []
   },
-  'YW-047': {
-    core: [{ type: '戏剧与舞台', lesson: 3, grades: [4, 5], text: '代入角色再读一遍' }],
-    outputs: [],
-    skills: [],
-    school_only: []
-  },
   'YW-048': {
     core: [{ type: '文本细读', lesson: 1, grades: [5] },
       { type: '基于观察的说明写作', lesson: 2, grades: [5] },
@@ -1298,7 +1287,7 @@
     core: [{ type: '文本细读', lesson: 1, grades: [3] },
       { type: '文本细读', lesson: 2, grades: [3] },
       { type: '文本细读', lesson: 3, grades: [3] }],
-    outputs: [{ type: '文本证据卡', lesson: 1, grades: [3] }],
+    outputs: [{ type: '文本证据卡', lesson: 2, grades: [3], text: '说出预测的依据，是来自故事结构还是角色特质' }],
     skills: [],
     school_only: []
   }
