@@ -242,7 +242,9 @@
     let start = 0;
     const segments = [];
     for (const match of text.matchAll(new RegExp(taskSegmentBreak, 'g'))) {
-      segments.push(text.slice(start, match.index));
+      const segment = text.slice(start, match.index);
+      if (!(/[：:]/.test(match[0]) && /^[\p{L}]{1,12}$/u.test(segment.trim()) &&
+          !taskGradeTag.test(segment.trim()) && !sourceStage(segment))) segments.push(segment);
       start = match.index + match[0].length;
     }
     segments.push(text.slice(start));
@@ -255,7 +257,7 @@
     const [, school, band, numeric, onward] = tag;
     let grades;
     if (band) {
-      if (school === '小学' || (!school && courseGrades.length && courseGrades.every(n => n >= 1 && n <= 6))) {
+      if (school === '小学' || (!school && courseGrades.some(n => n >= 1 && n <= 6) && courseGrades.every(n => n <= 6))) {
         const bounds = { 低: [1, 2], 中: [3, 4], 高: [5, 6], 低中: [1, 4], 中高: [3, 6] };
         grades = range(...bounds[band]);
       } else {
@@ -272,7 +274,7 @@
   }
 
   function sourceStage(task) {
-    const action = /称重|监测|观察|调查|样线行走|采集|收集|访谈|测量|测出|记录(?:看到|感受|识别结果)|整理|分析|统计|计算|设计|制作|搭建|组装|调试|创作|泥塑|捏塑|切片|煎制|晾晒|修改|调整.{0,4}参数|数出|绘制|编写|讲一个.{0,4}故事/.exec(task);
+    const action = /称重|监测|观察|调查|样线行走|采集|收集|访谈|测量|测出|记录(?:看到|感受|识别结果)|整理|分析|统计|计算|设计|制作|搭建|组装|调试|创作|泥塑|捏塑|切片|煎制|晾晒|修改|调整.{0,4}参数|数出|绘制|编写|用.{0,6}清单判断|讲一个.{0,4}故事/.exec(task);
     if (action) {
       return /^(?:称重|监测|观察|调查|样线行走|采集|收集|访谈|测量|测出|记录.*)$/.test(action[0]) ? '探究' : '制作';
     }
@@ -284,6 +286,37 @@
   const revision = /(?:根据|依据|按照|听取).{0,10}(?:反馈|意见|建议).{0,6}(?:修改|改进|修订)|(?:反馈|意见|建议)后(?:修改|改进|修订)/;
   const creation = /^(?:小组)?(?:先)?(?:创作|绘制|编创|排练|制作)(?!前|后)/;
   const standaloneRevision = text => !creation.test(text) && revision.test(text);
+  const artifactActions = [
+    {
+      artifact: '手工作品初稿', result: '手工作品修订记录', stage: '制作',
+      produces: /(?:剪出|剪成|折成|裁出|刻出|拼贴成|缝制|编织成).{1,16}|(?:完成|制作|做|剪|刻)(?:一[幅件个张])?.{0,10}(?:剪纸|窗花|衬贴|纸艺|手工作品)/,
+      uses: /(?:修改|修整|修订|完善|调整).{0,12}(?:线条|剪纸|窗花|衬贴|纸艺|手工作品)/,
+      context: /剪纸|窗花|衬贴|纸艺|手工|木工|编织/
+    },
+    {
+      artifact: '实地原始记录', result: '整理后的实地笔记', stage: '探究',
+      produces: /(?:走访|访谈|观察|调查|考察|参观|采风|踏查|沿途|实地).{0,32}(?:记下|做记录|作记录|记录|(?:写|完成).{0,8}笔记)|(?:写|记下|完成)(?:实地|走访|观察|考察|行程|沿途)笔记/,
+      uses: /(?:整理|归纳|汇总|分析)(?:各组|自己的|收集的|已有的)?(?:(?:行程|游览|沿途|实地|走访|考察|观察|调查|参观)(?:笔记|记录|资料)|任务单[和与、]照片)/
+    },
+    {
+      artifact: '烹饪成品', result: '菜品展示记录', stage: '制作',
+      produces: /(?:制作|完成|烹制|烹调|试做|做出|烤制|煎制|蒸熟)(?:菜品|餐食|食品|点心|成品|一道菜)|(?:做(?:一(?:道|份))?|制作|完成).{0,8}(?:饭菜|菜肴|菜品|三明治|馄饨|饺子)|(?:菜品|糕点|食品).{0,12}制作成品/,
+      uses: /(?:展示|品鉴|品尝|推介|展评)(?:各年段的|各组的|自己做的|学生的)?(?:作品和|作品与)?(?:菜品|菜肴|烹饪成品|自制食品|自制点心)/
+    }
+  ];
+
+  function artifactAction(task, context) {
+    for (const { artifact, result, stage, produces, uses, context: scope } of artifactActions) {
+      if (scope && !scope.test(context + ' ' + task.title + ' ' + task.text)) continue;
+      const input = task.text.search(uses);
+      const output = task.text.search(produces);
+      if (input >= 0 && (output < 0 || input < output)) {
+        return { ...task, requires: [artifact], output: result, stage: stage === '探究' ? '制作' : task.stage || '制作' };
+      }
+      if (output >= 0) return { ...task, requires: [], output: artifact, stage };
+    }
+    return null;
+  }
   const dependencyActions = [
     [/(?:长度|边长).{0,24}(?:尝试围成|试围|拼成).{0,18}记录/, [], '长度试验记录', '探究'],
     [/比较记录中(?:的)?(?:长度|边长)/, ['长度试验记录'], '边长比较结论', '制作'],
@@ -300,8 +333,12 @@
     [revision, ['同伴反馈'], '修订版作品']
   ];
 
-  function orderSourceTasks(active, selected) {
-    const typed = active.map(task => {
+  function orderSourceTasks(active, selected, context) {
+    const artifacts = active.map(task => artifactAction(task, context));
+    const usedArtifacts = new Set(artifacts.flatMap(task => task?.requires || []));
+    const typed = active.map((task, index) => {
+      const artifact = artifacts[index];
+      if (artifact && (artifact.requires.length || usedArtifacts.has(artifact.output))) return artifact;
       if (creation.test(task.text) && revision.test(task.text)) return { ...task, requires: [], output: '修订版作品' };
       const action = dependencyActions.find(([pattern]) => pattern.test(task.text));
       return action ? { ...task, requires: action[1], output: action[2], stage: action[3] || task.stage } : task;
@@ -366,7 +403,8 @@
     const active = eligible.filter(task => !/^(?:介绍|了解|听教师|学生报名)/.test(task.text));
     const focus = rule[0];
     const settlement = focus === '财务与理财' && active.find(task => reconciliation.test(task.text) && task.stage === '制作');
-    const schedule = (chosen, related = true) => ({ tasks: orderSourceTasks(active, chosen), related });
+    const context = clean(course.name);
+    const schedule = (chosen, related = true) => ({ tasks: orderSourceTasks(active, chosen, context), related });
     if (settlement) return schedule([settlement]);
 
     if (focus === '艺术创作') {
@@ -376,7 +414,8 @@
         if (scheduled.tasks.length) return scheduled;
       }
     }
-    const related = active.filter(task => pattern.test(task.text));
+    const related = active.filter(task => pattern.test(task.text) ||
+      (focus === '数字素养' && /网络欺凌|核对清单判断.{0,12}新闻/.test(task.text)));
     related.sort((a, b) => Number(pattern.test(b.title)) - Number(pattern.test(a.title)));
     const titled = active.filter(task => pattern.test(task.title));
     const prototype = focus === '科技制作' && active.find(task => prototypeWork.test(task.text) && task.stage === '制作');
@@ -386,6 +425,7 @@
       const fallback = active.find(task => task.stage === '探究' || task.stage === '制作') || active[0];
       return schedule(fallback ? [fallback] : [], false);
     }
+    if (artifactAction(match, context)?.requires.length) return schedule([match]);
     const collection = !(creation.test(match.text) && revision.test(match.text)) &&
       (match.stage === '制作' || match.stage === '展示') &&
       active.find(task => task.stage === '探究');

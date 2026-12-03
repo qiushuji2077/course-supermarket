@@ -249,6 +249,52 @@ test('creating and revising a four-panel story is a complete source activity', (
   assert.deepEqual(role.requires, []);
 });
 
+test('cross-band catalog plans do not reuse workshops or field evidence that students never produced', () => {
+  for (const [anchor, partner, missing] of [
+    ['YS-032', 'DY-002', /修改一处线条/],
+    ['ZH-017', 'YS-036', /整理任务单和照片/],
+    ['LD-024', 'ZH-002', /展示各年段的作品和菜品/]
+  ]) {
+    const plan = engine.buildPlan([anchor, partner].map(catalogCourse));
+    assert.equal(plan.manual, undefined);
+    const roles = plan.phases.flatMap(phase => phase.roles).filter(role => role.id === anchor);
+    assert.ok(roles.length, anchor);
+    assert.ok(roles.every(role => !missing.test(role.text)), anchor);
+  }
+});
+
+test('source dependencies restore eligible workshop, field and cooking activities', () => {
+  for (const [anchor, partner, title, producer, consumer, artifact] of [
+    ['YS-032', 'DY-002', '剪纸', '剪出一扇窗花', '修改一处线条后展示', '手工作品初稿'],
+    ['ZH-017', 'YS-011', '城市走访', '沿途记下观察笔记和照片', '整理沿途笔记，剪辑纪录片', '实地原始记录'],
+    ['LD-024', 'YY-037', '食育节', '制作菜品并设计包装', '展示各组的菜品并介绍食物来源', '烹饪成品']
+  ]) {
+    const original = catalogCourse(anchor);
+    const course = { ...original, steps: [], outline: { ...original.outline, lessons: [
+      ['准备素材', '第1课时', producer], [title, '第2课时', consumer]
+    ] } };
+    const plan = engine.buildPlan([course, catalogCourse(partner)]);
+    assertPlanDependencies(plan, anchor + '/' + partner);
+    const roles = plan.phases.flatMap(phase => phase.roles).filter(role => role.id === anchor);
+    assert.ok(roles.some(role => role.text.includes(producer) && role.output === artifact), anchor);
+    assert.ok(roles.some(role => role.text.includes(consumer) && role.requires.includes(artifact)), anchor);
+  }
+});
+
+test('a household heading cannot replace the eligible upper-primary cooking and mending activity', () => {
+  const plan = engine.buildPlan(['LD-006', 'YY-017'].map(catalogCourse));
+  const roles = plan.phases.flatMap(phase => phase.roles).filter(role => role.id === 'LD-006');
+  assert.match(roles.map(role => role.text).join(' '), /做一道饭菜、缝补衣物/);
+  assert.ok(roles.every(role => !/：家务；/.test(role.text)));
+});
+
+test('a preschool-to-primary course uses the upper-primary lesson for a fifth-grade plan', () => {
+  const plan = engine.buildPlan(['XK-008', 'XK-025'].map(catalogCourse));
+  assert.match(plan.gradeNote, /共同适用年级：五年级/);
+  const roles = plan.phases.flatMap(phase => phase.roles).filter(role => role.id === 'XK-008');
+  assert.match(roles.map(role => role.text).join(' '), /用核对清单判断一则新闻是否可信/);
+});
+
 function assertPlanDependencies(plan, label) {
   const courseEvidence = new Map();
   const produced = new Set();
@@ -256,6 +302,16 @@ function assertPlanDependencies(plan, label) {
     for (const role of phase.roles) {
       if (!courseEvidence.has(role.id)) courseEvidence.set(role.id, new Set());
       const evidence = courseEvidence.get(role.id);
+      const task = role.text.slice(role.text.indexOf('》：') + 2).split('；交付')[0];
+      for (const [consumes, produces, artifact] of [
+        [/^检查作品，修改一处线条/, /剪出|剪对称窗花|做彩色衬贴|完成一幅主题剪纸/, '手工作品初稿'],
+        [/^整理(?:任务单和照片|(?:行程|沿途)笔记)/, /(?:记录|记下).{0,12}(?:笔记|照片)/, '实地原始记录'],
+        [/展示(?:各年段的作品和|各组的)?菜品/, /(?:制作|完成|做出).{0,8}(?:菜品|成品)/, '烹饪成品']
+      ]) {
+        const use = task.search(consumes);
+        const make = task.search(produces);
+        if (use >= 0 && (make < 0 || make > use)) assert.ok(role.requires.includes(artifact), label + ' / ' + task);
+      }
       for (const input of role.requires) assert.ok(evidence.has(input), label + ' / ' + role.id + ' / ' + input);
       assert.ok(role.output && role.text.endsWith('交付' + role.output + '。'), label);
       evidence.add(role.output);
@@ -275,8 +331,8 @@ test('random catalog pairs and triples do not consume evidence before it exists'
   let seed = 72431;
   const draw = () => ids[((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) >>> 8) % ids.length];
   let generated = 0;
-  for (let i = 0; i < 3500; i++) {
-    const group = [...new Set(i < 3000 ? [draw(), draw()] : [draw(), draw(), draw()])];
+  for (let i = 0; i < 12000; i++) {
+    const group = [...new Set(i < 8000 ? [draw(), draw()] : [draw(), draw(), draw()])];
     if (group.length < 2) continue;
     const plan = engine.buildPlan(group.map(catalogCourse));
     if (plan.manual) continue;
