@@ -448,10 +448,10 @@
     school_only: []
   },
   'JX-018': {
-    core: [{ type: '健康与急救', lesson: 1, grades: [1, 2, 3] }, { type: '地图与导航', lesson: 4, grades: [1, 2, 3], text: '孩子向家人介绍路线图' }],
+    core: [{ type: '健康与急救', lesson: 1, grades: [1, 2, 3] }],
     outputs: [],
     skills: [],
-    school_only: []
+    school_only: [{ section: 'lessons', index: 2 }, { section: 'lessons', index: 3 }, { section: 'lessons', index: 4 }]
   },
   'JX-019': {
     core: [{ type: '戏剧与舞台', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }, { type: '绘画与版印', lesson: 3, grades: [1, 2, 3, 4, 5, 6] }],

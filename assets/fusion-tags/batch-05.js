@@ -1060,12 +1060,6 @@
     skills: [],
     school_only: []
   },
-  'YW-021': {
-    core: [{ type: '基于观察的说明写作', lesson: 2, grades: [3] }, { type: '基于观察的说明写作', lesson: 3, grades: [3] }],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'safety', index: 1, text: '外出观察由教师带队' }]
-  },
   'YW-022': {
     core: [{ type: '文本细读', lesson: 2, grades: [3, 4, 5, 6], text: '再围绕一个核心问题回到原文找证据' }],
     outputs: [],

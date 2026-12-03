@@ -4,13 +4,17 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const html = fs.readFileSync('index.html', 'utf8');
 const code = html.match(/<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/)[1];
-function setup({ store = {}, floors = [] } = {}) {
+function setup({ store = {}, floors = [], outlines = false } = {}) {
   class DCLogic { constructor() { this.state = {}; this.props = {}; } setState(n) { Object.assign(this.state, n); } }
   const context = { DCLogic, Date, Math, window: { scrollY: 5300, scrollTo() {}, FusionEngine: require('../assets/fusion-engine.js') }, localStorage: {
     getItem: k => store[k] || null, setItem: (k,v) => { store[k] = v; }
   }};
   vm.runInNewContext(fs.readFileSync('assets/design-catalog.js','utf8'), context);
   vm.runInNewContext(fs.readFileSync('assets/forum-catalog.js','utf8'), context);
+  if (outlines) {
+    vm.runInNewContext(fs.readFileSync('assets/outline-catalog.js', 'utf8'), context);
+    for (let i = 1; i <= 6; i++) vm.runInNewContext(fs.readFileSync(`assets/outlines/f${i}.js`, 'utf8'), context);
+  }
   for (const floor of floors) vm.runInNewContext(fs.readFileSync(`assets/expansion/f${floor}.js`,'utf8'), context);
   vm.runInNewContext(code + '\nthis.App = Component;', context);
   return { app: () => new context.App(), store, expansion: context.window.COURSE_MARKET_EXPANSION || [] };
@@ -80,20 +84,18 @@ test('an unavailable expansion floor does not erase saved courses, notes or fusi
   assert.deepEqual(JSON.parse(store[key]).notes, {});
   assert.deepEqual(JSON.parse(store[key]).fusions, []);
 });
-test('fusion recommendations include expansion courses and use their outlines', () => {
+test('fusion loads expansion outlines without recommending courses outside the partner table', () => {
   const a = setup({ floors: [1,2,3,4,5,6] }).app();
   a.setState({screen:'checkout',cart:['XL-121']});
   const v = a.renderVals();
-  assert.ok(v.fusionRecommendations.length > 0);
+  assert.equal(v.fusionRecommendations.length, 0);
+  assert.equal(v.fusionRecommendationsNote, '暂无审过的搭配，可手动组合');
   const entry = a._fusionLibrary.find(({ course }) => course.id === 'XL-121');
   assert.equal(entry.course.outline, a.db().expansionOutlines['XL-121']);
   assert.deepEqual(entry.features.grades, [10]);
   const elementary = a._fusionLibrary.find(({ course }) => course.id === 'DY-058');
   assert.match(require('../assets/fusion-engine.js').buildPlan([entry.course, elementary.course]).gradeNote,
     /没有共同适用年级/);
-  v.fusionRecommendations[0].add();
-  a.renderVals().previewFusion();
-  assert.ok(a.st().fuseDraft.plan.phases.length > 0);
 });
 test('removed cart sources are pruned without discarding fusion ideas, including on reload', () => {
   const {app,store} = setup(), a = app();
@@ -121,20 +123,38 @@ test('manual combinations preserve original course names without presenting a fa
   assert.match(receipt.receiptText, /手动组合（未生成方案）.*《统计推断任务阶梯》/);
 });
 
+test('a combination with an unannotated source shows the notice and can be saved manually', () => {
+  const a = setup({ outlines: true }).app();
+  const ids = ['YW-047', 'YW-002'];
+  const message = '这门课尚未完成融合标注，可以手动组合';
+  a.setState({ screen: 'checkout', cart: ids, fuseSel: { 'YW-047': true, 'YW-002': true } });
+  assert.ok(a.renderVals().fusionRecommendationsNote.includes(message));
+  assert.equal(a.renderVals().fusionRecommendations.length, 0);
+  a.renderVals().previewFusion();
+  const view = a.renderVals();
+  assert.equal(view.isManualFusion, true);
+  assert.equal(view.fusionPreview.connection, message);
+  assert.ok(view.fusionAlternatives.every(source => source.empty));
+  view.addFusion();
+  assert.deepEqual(Array.from(a.st().fusions[0].sources), ids);
+  assert.equal(a.st().fusions[0].plan.phases, undefined);
+});
+
 test('a rejected pairing offers replacements for each course and previews the switched selection', () => {
-  const a = setup().app();
-  const ids = ['YW-002', 'YS-017'];
-  a.setState({ screen: 'checkout', cart: ids, fuseSel: { 'YW-002': true, 'YS-017': true } });
+  const a = setup({ outlines: true }).app();
+  const ids = ['YW-026', 'YS-017'];
+  a.setState({ screen: 'checkout', cart: ids, fuseSel: { 'YW-026': true, 'YS-017': true } });
   a.renderVals().previewFusion();
   assert.equal(a.renderVals().isManualFusion, true);
   const alternatives = a.renderVals().fusionAlternatives;
   assert.equal(alternatives.length, ids.length);
-  const index = alternatives.findIndex(source => !source.empty);
-  assert.ok(index >= 0);
-  alternatives[index].suggestions[0].replace();
-  assert.ok(a.st().cart.includes(ids[index]));
-  assert.ok(!a.st().fuseSel[ids[index]]);
-  assert.equal(a.st().fuseDraft.ids.length, ids.length);
+  assert.equal(alternatives[0].suggestions[0].label, '换成《英文植物标识》');
+  assert.equal(alternatives[1].empty, true);
+  assert.equal(alternatives[1].emptyNote, '暂无审过的搭配，可手动组合');
+  alternatives[0].suggestions[0].replace();
+  assert.ok(a.st().cart.includes('YS-017'));
+  assert.ok(!a.st().fuseSel['YS-017']);
+  assert.deepEqual(Array.from(a.st().fuseDraft.ids), ['YW-026', 'YY-016']);
   assert.equal(a.renderVals().hasGeneratedFusion, true);
 });
 test('removing a saved manual source removes stale compatibility text from the card and receipt', () => {
@@ -143,45 +163,45 @@ test('removing a saved manual source removes stale compatibility text from the c
   a.setState({screen:'checkout', cart:ids, fuseSel:Object.fromEntries(ids.map(id => [id,true])), school:{name:'测试学校'}});
   a.renderVals().previewFusion();
   a.renderVals().addFusion();
-  assert.match(a.renderVals().fusions[0].manualNote, /不建议/);
+  assert.match(a.renderVals().fusions[0].manualNote, /尚未经过逐对审核/);
   a.setState({cart:[ids[1]]});
   const b = app();
   b.renderVals().submit();
   const v = b.renderVals();
   assert.match(v.fusions[0].manualNote, /来源课程已变更/);
   assert.match(v.receiptText, /来源课程已变更/);
-  assert.doesNotMatch(v.receiptText, /不建议合班|《数学与音乐》/);
+  assert.doesNotMatch(v.receiptText, /尚未经过逐对审核|不建议合班|《数学与音乐》/);
 });
 
 test('a recommendation joins the cart and selection; only the current preview can be saved', () => {
-  const {app, store} = setup(), a = app();
-  a.setState({screen:'checkout', cart:['LD-002'], school:{name:'测试学校'}});
+  const {app, store} = setup({ outlines: true }), a = app();
+  a.setState({screen:'checkout', cart:['YW-026'], school:{name:'测试学校'}});
   const first = a.renderVals();
   assert.equal(first.cannotPreviewFusion, true);
   assert.equal(first.cannotFuse, true);
-  assert.equal(first.fusionAnchorName, '君子植物养护');
+  assert.equal(first.fusionAnchorName, '种植观察日记');
   assert.ok(first.fusionRecommendations.length > 0);
-  assert.ok(first.fusionRecommendations[0].themes.includes('植物生态'));
+  assert.match(first.fusionRecommendations[0].reason, /作物高度、颜色和叶片记录编写英文植物标识/);
   assert.ok(first.fusionRecommendations[0].subject);
   first.fusionRecommendations[0].add();
   assert.equal(a.st().cart.length, 2);
   assert.ok(a.st().cart.every(id => a.st().fuseSel[id]));
   a.renderVals().previewFusion();
   assert.equal(a.renderVals().hasFusionPreview, true);
-  assert.equal(a.renderVals().fusionNameOptions.length, 3);
+  assert.equal(a.renderVals().fusionNameOptions.length, 1);
   const preview = a.renderVals().fusionPreview;
   assert.deepEqual(Array.from(preview.summary, x => x.label), ['建议课时','适用年级','最终成果']);
   assert.deepEqual(Array.from(preview.phases, x => x.number), ['01','02','03','04']);
   assert.equal(preview.phases[2].taskAfterRoles, true);
-  assert.ok(preview.phases.some(phase => Array.from(phase.roles).some(role => role.name === '君子植物养护' && role.task.includes('植物生长与照护记录'))));
+  assert.ok(preview.phases.some(phase => Array.from(phase.roles).some(role => role.name === '种植观察日记' && role.task.includes('交给标识组'))));
   assert.equal(JSON.parse(store['course-market-cart-v2']).fuseDraft, undefined);
   a.renderVals().cartItems[0].toggleFuse();
   a.renderVals().addFusion();
   assert.equal(a.st().fusions.length, 0);
   a.renderVals().cartItems[0].toggleFuse();
   a.renderVals().previewFusion();
-  a.renderVals().fusionNameOptions[1].pick();
-  assert.equal(a.renderVals().fuseName, a.renderVals().fusionNameOptions[1].name);
+  a.renderVals().fusionNameOptions[0].pick();
+  assert.equal(a.renderVals().fuseName, a.renderVals().fusionNameOptions[0].name);
   a.renderVals().onFuseName({target:{value:'校园小小植物研究所'}});
   a.renderVals().onFuseIdea({target:{value:'周五邀请同班同学参观'}});
   a.renderVals().addFusion();
@@ -192,7 +212,7 @@ test('a recommendation joins the cart and selection; only the current preview ca
   assert.equal(fusion.hasPlan, true);
   assert.deepEqual(JSON.stringify(fusion.planView), JSON.stringify(preview));
   const production = fusion.planRows.find(row => row.label.startsWith('制作'));
-  assert.match(production.text, /^《[^》]+》：.*；交付[^。]+。\n先完成本阶段分工/);
+  assert.match(production.text, /^《种植观察日记》：.*交给标识组。\n《英文植物标识》：.*收到观察记录后.*\n依次完成分工/);
   b.renderVals().submit();
   const {receiptText} = b.renderVals();
   for (const row of fusion.planRows) assert.ok(receiptText.includes(row.label + '：' + row.text.replace(/\n/g, '\n   ')));
@@ -216,18 +236,18 @@ test('old local fusion records are rendered and copied even without a structured
 });
 
 test('replacing fusion sources refreshes suggested names but keeps a typed custom name', () => {
-  const { app } = setup(), a = app();
-  const plants = { 'LD-002': true, 'YY-016': true };
-  const seasons = { 'LD-020': true, 'SX-069': true };
-  a.setState({ screen:'checkout', cart:[...Object.keys(plants), ...Object.keys(seasons)], fuseSel:plants });
+  const { app } = setup({ outlines: true }), a = app();
+  const plants = { 'YW-026': true, 'YY-016': true };
+  const interviews = { 'ZH-005': true, 'YS-011': true };
+  a.setState({ screen:'checkout', cart:[...Object.keys(plants), ...Object.keys(interviews)], fuseSel:plants });
   a.renderVals().previewFusion();
   const plantName = a.st().fuseName;
   assert.match(plantName, /植物/);
-  a.setState({ fuseSel:seasons });
+  a.setState({ fuseSel:interviews });
   a.renderVals().previewFusion();
   assert.notEqual(a.st().fuseName, plantName);
-  assert.match(a.st().fuseName, /节气/);
-  a.renderVals().fusionNameOptions[1].pick();
+  assert.match(a.st().fuseName, /采访/);
+  a.renderVals().fusionNameOptions[0].pick();
   const selected = a.st().fuseName;
   a.renderVals().previewFusion();
   assert.equal(a.st().fuseName, selected);
@@ -235,7 +255,7 @@ test('replacing fusion sources refreshes suggested names but keeps a typed custo
   a.renderVals().previewFusion();
   assert.equal(a.st().fuseName, plantName);
   a.renderVals().onFuseName({ target:{ value:'我校的探究课' } });
-  a.setState({ fuseSel:seasons });
+  a.setState({ fuseSel:interviews });
   a.renderVals().previewFusion();
   assert.equal(a.st().fuseName, '我校的探究课');
 });

@@ -856,7 +856,7 @@
       { type: '测量数据表', lesson: 1, grades: [8] },
       { type: '统计图', lesson: 2, grades: [8] }
     ],
-    skills: [{ type: '绘制统计图', lesson: 2, grades: [8] }], school_only: []
+    skills: [], school_only: []
   },
   'XK-019': {
     core: [{ type: '统计与抽样', lesson: 2, grades: [8, 9] }, { type: '统计与抽样', lesson: 3, grades: [8, 9] }],
