@@ -27,8 +27,7 @@
   'TY-009': {
     core: [
       { type: '健康与急救', lesson: 1, grades: [1, 2, 3, 4, 5, 6] },
-      { type: '情绪识别与调节', lesson: 2, grades: [1, 2, 3, 4, 5, 6] },
-      { type: '球类技战术', lesson: 4, grades: [1, 2, 3, 4, 5, 6], text: '学生分别担任队员、记录员和啦啦队' }
+      { type: '情绪识别与调节', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }
     ],
     outputs: [],
     skills: [],
@@ -540,9 +539,7 @@
       { type: '地图与导航', lesson: 2, grades: [11] },
       { type: '地图与导航', lesson: 3, grades: [11] }
     ],
-    outputs: [
-      { type: '导览地图', lesson: 2, grades: [11], text: '在地图上圈出交会区域' }
-    ],
+    outputs: [],
     skills: [],
     school_only: [{ section: 'lessons', index: 1, text: '教师给的模拟信号强弱卡' }]
   },
@@ -699,8 +696,7 @@
     ],
     outputs: [
       { type: '规则或流程卡', lesson: 1, grades: [1, 2] },
-      { type: '条件试验记录', lesson: 2, grades: [3, 4, 5, 6], text: '比较样本多少对识别结果的影响' },
-      { type: '说明或研究报告', lesson: 3, grades: [5, 6], text: '写明数据从哪来、谁能看到' }
+      { type: '条件试验记录', lesson: 2, grades: [3, 4, 5, 6], text: '比较样本多少对识别结果的影响' }
     ], skills: [{ type: '分析识别条件', lesson: 2, grades: [3, 4, 5, 6] }],
     school_only: [{ section: 'safety', index: 2 }]
   },
@@ -731,8 +727,7 @@
     core: [
       { type: '数据安全与隐私', lesson: 1, grades: [0], text: '只和认识的人联系、遇到不舒服告诉大人' },
       { type: '数据安全与隐私', lesson: 2, grades: [1, 2], text: '用卡片分出能说和不能说的信息' },
-      { type: '人际沟通', lesson: 3, grades: [5, 6], text: '小组说出旁观者能做什么' },
-      { type: '资料查证与研究', lesson: 4, grades: [5, 6], text: '练习标注来源，判断一条信息是否可信' }
+      { type: '人际沟通', lesson: 3, grades: [5, 6], text: '小组说出旁观者能做什么' }
     ],
     outputs: [], skills: [], school_only: [{ section: 'safety', index: 2 }]
   },
@@ -752,8 +747,7 @@
     core: [
       { type: '数据安全与隐私', lesson: 1, grades: [0, 1, 2], text: '讨论在线社区里怎样保护自己' },
       { type: '数据安全与隐私', lesson: 2, grades: [3, 4], text: '用足迹卡说明发出的信息会留下记录、私密信息不能分享' },
-      { type: '视觉媒介辨读', lesson: 2, grades: [3, 4], text: '对比原图与修改图找出破绽' },
-      { type: '资料查证与研究', lesson: 3, grades: [5], text: '用核对清单判断一则新闻是否可信' }
+      { type: '视觉媒介辨读', lesson: 2, grades: [3, 4], text: '对比原图与修改图找出破绽' }
     ],
     outputs: [{ type: '统计图', lesson: 1, grades: [0, 1, 2], text: '学生画出一天中看屏幕与其他活动的时间' }],
     skills: [],
@@ -829,7 +823,7 @@
       { type: '联网与传输', lesson: 1, grades: [7] },
       { type: '联网与传输', lesson: 3, grades: [7] }
     ],
-    outputs: [{ type: '说明或研究报告', lesson: 3, grades: [7], text: '分层说明单' }], skills: [], school_only: []
+    outputs: [], skills: [], school_only: []
   },
   'XK-015': {
     core: [
@@ -846,8 +840,7 @@
       { type: '联网与传输', lesson: 3, grades: [7] }
     ],
     outputs: [
-      { type: '条件试验记录', lesson: 2, grades: [7], text: '记录用时与步骤' },
-      { type: '说明或研究报告', lesson: 3, grades: [7] }
+      { type: '条件试验记录', lesson: 2, grades: [7], text: '记录用时与步骤' }
     ], skills: [], school_only: []
   },
   'XK-017': {
@@ -882,13 +875,8 @@
   'XK-019': {
     core: [{ type: '统计与抽样', lesson: 2, grades: [8, 9] }, { type: '统计与抽样', lesson: 3, grades: [8, 9] }],
     outputs: [
-      { type: '测量数据表', lesson: 2, grades: [8, 9], text: '列出该同伴过去多次的到达时间记录' },
-      { type: '说明或研究报告', lesson: 3, grades: [8, 9] }
+      { type: '测量数据表', lesson: 2, grades: [8, 9], text: '列出该同伴过去多次的到达时间记录' }
     ], skills: [], school_only: []
-  },
-  'XK-020': {
-    core: [{ type: '资料查证与研究', lesson: 3, grades: [9] }],
-    outputs: [], skills: [], school_only: []
   },
   'XK-021': {
     core: [{ type: '视觉媒介辨读', lesson: 1, grades: [7] }],
@@ -908,13 +896,11 @@
   'XK-023': {
     core: [
       { type: '资料查证与研究', lesson: 1, grades: [7] },
-      { type: '资料查证与研究', lesson: 2, grades: [7] },
-      { type: '资料查证与研究', lesson: 3, grades: [7], text: '标出哪些部分是重组资料、哪些是自己的原创，并附来源列表' }
+      { type: '资料查证与研究', lesson: 2, grades: [7] }
     ],
     outputs: [
       { type: '文本证据卡', lesson: 1, grades: [7], text: '在引用来源记录单上记下出处' },
-      { type: '说明或研究报告', lesson: 2, grades: [7] },
-      { type: '说明或研究报告', lesson: 3, grades: [7] }
+      { type: '说明或研究报告', lesson: 2, grades: [7] }
     ], skills: [], school_only: []
   },
   'XK-024': {
@@ -1049,13 +1035,6 @@
     outputs: [], skills: [],
     school_only: [{ section: 'lessons', index: 1, text: '教师示范正确握持设备的姿势' }]
   },
-  'XK-041': {
-    core: [
-      { type: '资料查证与研究', lesson: 1, grades: [1, 2], text: '分别存进四个文件夹，再按要求找回指定文件' },
-      { type: '资料查证与研究', lesson: 2, grades: [1, 2], text: '看它把文件分到了哪里，找出分错或没分的' }
-    ],
-    outputs: [], skills: [], school_only: []
-  },
   'XK-042': {
     core: [{ type: '口语论证', lesson: 3, grades: [1, 2] }],
     outputs: [{ type: '论证稿', lesson: 2, grades: [1, 2] }], skills: [], school_only: []
@@ -1093,14 +1072,14 @@
   'XK-050': {
     source: 'forum',
     core: [{ type: '地方文化', lesson: 1, grades: [5, 6, 7, 8, 9] }, { type: '机器识别', lesson: 3, grades: [5, 6, 7, 8, 9] }, { type: '机器识别', lesson: 4, grades: [5, 6, 7, 8, 9] }],
-    outputs: [{ type: '条件试验记录', lesson: 3, grades: [5, 6, 7, 8, 9] }, { type: '文本证据卡', lesson: 4, grades: [5, 6, 7, 8, 9], text: '展示文化卡' }, { type: '说明或研究报告', lesson: 4, grades: [5, 6, 7, 8, 9], text: '限制卡' }],
+    outputs: [{ type: '条件试验记录', lesson: 3, grades: [5, 6, 7, 8, 9] }, { type: '文本证据卡', lesson: 4, grades: [5, 6, 7, 8, 9], text: '展示文化卡' }],
     skills: [{ type: '分析识别条件', lesson: 3, grades: [5, 6, 7, 8, 9] }],
     school_only: [{ section: 'lessons', index: 2, text: '教师提供来源清楚的音频' }, { section: 'safety', index: 1, text: '使用教师授权素材与本地处理' }]
   },
   'XK-051': {
     source: 'forum',
     core: [{ type: '机器识别', lesson: 2, grades: [5, 6, 7, 8, 9] }, { type: '机器识别', lesson: 3, grades: [5, 6, 7, 8, 9], text: '学生用未参与训练的图片测试并计数' }, { type: '机器识别', lesson: 4, grades: [5, 6, 7, 8, 9] }],
-    outputs: [{ type: '规则或流程卡', lesson: 2, grades: [5, 6, 7, 8, 9] }, { type: '条件试验记录', lesson: 3, grades: [5, 6, 7, 8, 9], text: '记录不确定与错误' }, { type: '说明或研究报告', lesson: 4, grades: [5, 6, 7, 8, 9] }],
+    outputs: [{ type: '规则或流程卡', lesson: 2, grades: [5, 6, 7, 8, 9] }, { type: '条件试验记录', lesson: 3, grades: [5, 6, 7, 8, 9], text: '记录不确定与错误' }],
     skills: [{ type: '分析识别条件', lesson: 3, grades: [5, 6, 7, 8, 9], text: '记录不确定与错误' }], school_only: [{ section: 'lessons', index: 3, text: '教师演示采样、训练与预测' }]
   },
   'XK-052': {
@@ -1132,8 +1111,8 @@
     outputs: [{ type: '条件试验记录', lesson: 1, grades: [11] }, { type: '条件试验记录', lesson: 2, grades: [11] }, { type: '说明或研究报告', lesson: 4, grades: [11] }], skills: [], school_only: []
   },
   'XK-081': {
-    core: [{ type: '统计与抽样', lesson: 1, grades: [11] }, { type: '实验检证', lesson: 2, grades: [11] }],
-    outputs: [{ type: '规则或流程卡', lesson: 3, grades: [11] }], skills: [], school_only: []
+    core: [{ type: '统计与抽样', lesson: 1, grades: [11] }],
+    outputs: [], skills: [], school_only: []
   },
   'XK-082': {
     core: [{ type: '程序与算法', lesson: 2, grades: [5] }, { type: '程序与算法', lesson: 3, grades: [5] }],
@@ -1150,7 +1129,7 @@
   },
   'XK-085': {
     core: [{ type: '协作版本与复核', lesson: 2, grades: [10] }, { type: '实验检证', lesson: 3, grades: [10] }, { type: '编码与数据表示', lesson: 4, grades: [10] }],
-    outputs: [{ type: '条件试验记录', lesson: 3, grades: [10] }, { type: '说明或研究报告', lesson: 4, grades: [10] }], skills: [], school_only: []
+    outputs: [{ type: '条件试验记录', lesson: 3, grades: [10] }], skills: [], school_only: []
   },
   'XK-086': {
     core: [{ type: '程序与算法', lesson: 1, grades: [10] }, { type: '程序与算法', lesson: 2, grades: [10] }, { type: '程序与算法', lesson: 3, grades: [10] }],
@@ -1189,12 +1168,12 @@
     outputs: [{ type: '测量数据表', lesson: 2, grades: [11] }, { type: '规则或流程卡', lesson: 4, grades: [11] }], skills: [], school_only: []
   },
   'XK-095': {
-    core: [{ type: '资料查证与研究', lesson: 2, grades: [11] }, { type: '协作版本与复核', lesson: 3, grades: [11] }, { type: '协作版本与复核', lesson: 4, grades: [11] }],
-    outputs: [{ type: '说明或研究报告', lesson: 2, grades: [11] }, { type: '说明或研究报告', lesson: 4, grades: [11] }], skills: [], school_only: []
+    core: [{ type: '协作版本与复核', lesson: 3, grades: [11] }, { type: '协作版本与复核', lesson: 4, grades: [11] }],
+    outputs: [], skills: [], school_only: []
   },
   'XK-096': {
     core: [{ type: '统计与抽样', lesson: 3, grades: [11] }, { type: '数据安全与隐私', lesson: 4, grades: [11] }],
-    outputs: [{ type: '说明或研究报告', lesson: 2, grades: [11] }, { type: '说明或研究报告', lesson: 4, grades: [11] }], skills: [], school_only: []
+    outputs: [{ type: '说明或研究报告', lesson: 2, grades: [11] }], skills: [], school_only: []
   },
   'XK-097': {
     core: [{ type: '机器识别', lesson: 2, grades: [11] }, { type: '机器识别', lesson: 3, grades: [11] }],
@@ -1220,7 +1199,7 @@
   },
   'XK-102': {
     core: [{ type: '数据安全与隐私', lesson: 2, grades: [11] }, { type: '数据安全与隐私', lesson: 4, grades: [11] }, { type: '程序与算法', lesson: 3, grades: [11] }],
-    outputs: [{ type: '说明或研究报告', lesson: 4, grades: [11] }], skills: [], school_only: []
+    outputs: [], skills: [], school_only: []
   },
   'XK-103': {
     core: [{ type: '数据安全与隐私', lesson: 1, grades: [11] }, { type: '数据安全与隐私', lesson: 2, grades: [11] }, { type: '数据安全与隐私', lesson: 3, grades: [11] }],
@@ -1236,7 +1215,7 @@
   },
   'XK-106': {
     core: [{ type: '联网与传输', lesson: 1, grades: [10] }, { type: '联网与传输', lesson: 2, grades: [10] }, { type: '联网与传输', lesson: 3, grades: [10] }],
-    outputs: [{ type: '测量数据表', lesson: 1, grades: [10], text: '记录查出一个网址往返了几趟' }, { type: '条件试验记录', lesson: 2, grades: [10] }, { type: '说明或研究报告', lesson: 3, grades: [10] }], skills: [], school_only: []
+    outputs: [{ type: '测量数据表', lesson: 1, grades: [10], text: '记录查出一个网址往返了几趟' }, { type: '条件试验记录', lesson: 2, grades: [10] }], skills: [], school_only: []
   },
   'XK-107': {
     core: [{ type: '联网与传输', lesson: 1, grades: [11] }, { type: '联网与传输', lesson: 2, grades: [11] }, { type: '数据安全与隐私', lesson: 4, grades: [11] }],
@@ -1272,7 +1251,7 @@
     skills: [{ type: '分析分类计数', lesson: 3, grades: [11] }], school_only: []
   },
   'XK-113': {
-    core: [{ type: '几何与空间', lesson: 2, grades: [10] }, { type: '资料查证与研究', lesson: 3, grades: [10] }],
+    core: [{ type: '几何与空间', lesson: 2, grades: [10] }],
     outputs: [], skills: [], school_only: []
   },
   'XK-114': {
@@ -1289,15 +1268,15 @@
   },
   'XK-117': {
     core: [{ type: '比例与量感', lesson: 1, grades: [10] }, { type: '程序与算法', lesson: 3, grades: [10] }, { type: '协作版本与复核', lesson: 4, grades: [10] }],
-    outputs: [{ type: '说明或研究报告', lesson: 2, grades: [10] }], skills: [], school_only: []
+    outputs: [], skills: [], school_only: []
   },
   'XK-118': {
     core: [{ type: '编码与数据表示', lesson: 1, grades: [11] }, { type: '程序与算法', lesson: 2, grades: [11] }],
     outputs: [{ type: '规则或流程卡', lesson: 3, grades: [11] }], skills: [], school_only: []
   },
   'XK-119': {
-    core: [{ type: '协作版本与复核', lesson: 3, grades: [11] }, { type: '协作版本与复核', lesson: 4, grades: [11] }],
-    outputs: [{ type: '规则或流程卡', lesson: 3, grades: [11] }, { type: '规则或流程卡', lesson: 4, grades: [11] }], skills: [], school_only: []
+    core: [{ type: '程序与算法', lesson: 3, grades: [11], text: '画出新版上线流程图' }, { type: '程序与算法', lesson: 4, grades: [11], text: '按流程图演练触发熔断、回滚版本与核对全节点一致' }],
+    outputs: [{ type: '规则或流程卡', lesson: 3, grades: [11], text: '画出新版上线流程图' }], skills: [], school_only: []
   },
   'XK-120': {
     core: [{ type: '程序与算法', lesson: 1, grades: [11] }, { type: '编码与数据表示', lesson: 2, grades: [11] }, { type: '程序与算法', lesson: 4, grades: [11] }],
@@ -1317,7 +1296,7 @@
   },
   'XK-124': {
     core: [{ type: '编码与数据表示', lesson: 2, grades: [10] }, { type: '程序与算法', lesson: 3, grades: [10] }, { type: '协作版本与复核', lesson: 4, grades: [10] }],
-    outputs: [{ type: '规则或流程卡', lesson: 1, grades: [10] }, { type: '图像草稿', lesson: 2, grades: [10], text: '在方格纸设计 8×8 像素图' }, { type: '说明或研究报告', lesson: 4, grades: [10] }], skills: [], school_only: []
+    outputs: [{ type: '规则或流程卡', lesson: 1, grades: [10] }, { type: '图像草稿', lesson: 2, grades: [10], text: '在方格纸设计 8×8 像素图' }], skills: [], school_only: []
   },
   'XK-125': {
     core: [{ type: '程序与算法', lesson: 1, grades: [7] }, { type: '联网与传输', lesson: 2, grades: [7] }, { type: '实验检证', lesson: 3, grades: [7] }],
