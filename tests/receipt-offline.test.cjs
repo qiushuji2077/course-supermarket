@@ -268,7 +268,7 @@ test('replacing fusion sources refreshes suggested names but keeps a typed custo
   a.setState({ fuseSel:interviews });
   a.renderVals().previewFusion();
   assert.notEqual(a.st().fuseName, plantName);
-  assert.match(a.st().fuseName, /采访/);
+  assert.equal(a.st().fuseName, '家乡人物口述史短片');
   a.renderVals().fusionNameOptions[0].pick();
   const selected = a.st().fuseName;
   a.renderVals().previewFusion();
