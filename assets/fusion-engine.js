@@ -738,7 +738,7 @@
   }
 
   const noReviewedPartner = '暂无审过的搭配，可手动组合';
-  const noReviewedCombination = '这个组合尚未经过逐对审核，不生成自动方案。可换用已审搭配，或手动组合。';
+  const noReviewedCombination = '伙伴表里没有这组搭配，暂不建议直接融合，不生成自动方案。可换用已审搭配，或手动组合。';
 
   function pairRecordErrors(record, byId) {
     if (!record || !Array.isArray(record.roles) || record.roles.length !== 2 ||

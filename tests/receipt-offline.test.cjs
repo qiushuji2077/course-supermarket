@@ -170,14 +170,14 @@ test('removing a saved manual source removes stale compatibility text from the c
   a.setState({screen:'checkout', cart:ids, fuseSel:Object.fromEntries(ids.map(id => [id,true])), school:{name:'测试学校'}});
   a.renderVals().previewFusion();
   a.renderVals().addFusion();
-  assert.match(a.renderVals().fusions[0].manualNote, /尚未经过逐对审核/);
+  assert.match(a.renderVals().fusions[0].manualNote, /伙伴表里没有这组搭配/);
   a.setState({cart:[ids[1]]});
   const b = app();
   b.renderVals().submit();
   const v = b.renderVals();
   assert.match(v.fusions[0].manualNote, /来源课程已变更/);
   assert.match(v.receiptText, /来源课程已变更/);
-  assert.doesNotMatch(v.receiptText, /尚未经过逐对审核|不建议合班|《数学与音乐》/);
+  assert.doesNotMatch(v.receiptText, /尚未经过逐对审核|伙伴表里没有这组搭配|不建议合班|《数学与音乐》/);
 });
 
 test('a recommendation joins the cart and selection; only the current preview can be saved', () => {

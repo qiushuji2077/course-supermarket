@@ -72,6 +72,20 @@ test('the landscape group revises its drawing after receiving the debate respons
   assert.match(roles[2].text.split('」，').at(-1), /收到辩论组.*在原图上修改/);
 });
 
+test('a reviewed but unlisted combination offers table partners without misreporting its review history', () => {
+  const ids = ['XL-018', 'XL-039'];
+  const key = table.key(ids);
+  assert.ok(require('../scripts/fusion-reviewed-keys.json').includes(key));
+  assert.ok(!table.items.has(key));
+  const plan = engine.generate(ids.map(id => catalog.get(id)));
+  assert.equal(plan.manual, true);
+  assert.match(plan.connection, /伙伴表里没有这组搭配/);
+  assert.doesNotMatch(plan.connection, /尚未经过逐对审核/);
+  const replacements = ids.flatMap(id => engine.recommend(id, library, ids).map(other => [id, other.id]));
+  assert.ok(replacements.length);
+  assert.ok(replacements.every(pair => table.items.has(table.key(pair))));
+});
+
 test('browser loads the same offline pair batches and does not expose offline ranking', () => {
   const context = vm.createContext({window: {}, self: {addEventListener() {}}});
   const html = fs.readFileSync('index.html', 'utf8');
