@@ -56,6 +56,15 @@ test('recommendations and automatic plans match the reviewed table, not shared t
   }
 });
 
+test('reviewed roles can complete their work after a partner hands results back', () => {
+  const plan = engine.generate(['KX-043', 'KX-057'].map(id => catalog.get(id)));
+  const production = plan.phases.find(phase => phase.title === '制作');
+  assert.deepEqual(production.roles.map(role => role.id), ['KX-057', 'KX-043', 'KX-057']);
+  assert.match(production.roles[0].text.split('」，').at(-1), /交给传感器组/);
+  assert.match(production.roles[1].text.split('」，').at(-1), /采集力的曲线.*交给人体杠杆组/);
+  assert.match(production.roles[2].text.split('」，').at(-1), /收到.*写进专题分析文章/);
+});
+
 test('browser loads the same offline pair batches and does not expose offline ranking', () => {
   const context = vm.createContext({window: {}, self: {addEventListener() {}}});
   const html = fs.readFileSync('index.html', 'utf8');

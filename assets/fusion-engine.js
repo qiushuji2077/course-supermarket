@@ -809,9 +809,11 @@
     }
     const { task, product, grades } = record;
     const namesById = new Map(courses.map(course => [course.id, clean(course.name) || course.id]));
-    const roles = record.roles.map(role => ({
-      id: role.id, text: '《' + namesById.get(role.id) + '》：为完成「' + task + '」，' + role.work
-    }));
+    const assignment = (id, work) => ({
+      id, text: '《' + namesById.get(id) + '》：为完成「' + task + '」，' + work
+    });
+    const roles = record.roles.map(role => assignment(role.id, role.work));
+    roles.push(...record.roles.flatMap(role => role.followUp ? [assignment(role.id, role.followUp)] : []));
     const phases = [
       { title: '导入', hours: 1, task: '确认共同任务和最终成果：' + task + '。', roles: [] },
       { title: '探究', hours: 1, task: '核对双方可用于共同任务的材料和课次证据。', roles: [] },
