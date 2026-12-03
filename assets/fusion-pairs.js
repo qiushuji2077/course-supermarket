@@ -14,7 +14,7 @@
   if (typeof module === 'object' && module.exports) {
     const fs = require('node:fs');
     const path = require('node:path');
-    for (const file of fs.readdirSync(path.join(__dirname, 'fusion-pairs')).filter(name => /^batch-\d+\.js$/.test(name)).sort()) {
+    for (const file of fs.readdirSync(path.join(__dirname, 'fusion-pairs')).filter(name => /^(?:batch-\d+|pairs-0[1-5])\.js$/.test(name)).sort()) {
       data.register(require('./fusion-pairs/' + file));
     }
     module.exports = data;

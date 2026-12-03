@@ -59,6 +59,7 @@ function isShelfRequest(request, url) {
   if (/\/assets\/expansion\/f[1-6]\.js$/.test(path)) return true;
   if (/\/assets\/(design-responsive\.css|fusion-(?:engine|tags|pairs)\.js)$/.test(path)) return true;
   if (/\/assets\/fusion-(?:tags|pairs)\/batch-\d+\.js$/.test(path)) return true;
+  if (/\/assets\/fusion-pairs\/pairs-0[1-5]\.js$/.test(path)) return true;
   if (/\/assets\/vendor\/react(-dom)?\.js$/.test(path)) return true;
   if (path.endsWith('/sw.js') || path.endsWith('manifest.webmanifest')) return true;
   return false;

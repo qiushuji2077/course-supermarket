@@ -60,11 +60,11 @@ test('browser loads the same offline pair batches and does not expose offline ra
   const context = vm.createContext({window: {}});
   const html = fs.readFileSync('index.html', 'utf8');
   const sw = fs.readFileSync('sw.js', 'utf8');
-  const scripts = Array.from(html.matchAll(/src="(\.\/assets\/fusion-(?:tags|pairs|engine)(?:\/batch-\d+)?\.js)\?v=[^"]+"/g), match => match[1]);
+  const scripts = Array.from(html.matchAll(/src="(\.\/assets\/fusion-(?:tags|pairs|engine)(?:\/(?:batch-\d+|pairs-0[1-5]))?\.js)\?v=[^"]+"/g), match => match[1]);
   assert.ok(scripts.includes('./assets/fusion-pairs.js'));
   const pairScripts = scripts.filter(file => file.startsWith('./assets/fusion-pairs/'));
   assert.deepEqual(pairScripts.map(file => file.split('/').at(-1)).sort(),
-    fs.readdirSync('assets/fusion-pairs').filter(file => /^batch-\d+\.js$/.test(file)).sort());
+    fs.readdirSync('assets/fusion-pairs').filter(file => /^(?:batch-\d+|pairs-0[1-5])\.js$/.test(file)).sort());
   for (const file of [...scripts]) {
     assert.ok(sw.includes("'" + file + '?v='), file);
     vm.runInContext(fs.readFileSync(file, 'utf8'), context);
@@ -73,6 +73,19 @@ test('browser loads the same offline pair batches and does not expose offline ra
   assert.equal(browser.rankCandidates, undefined);
   assert.equal(JSON.stringify(browser.buildPlan(sampleCourses)), JSON.stringify(engine.buildPlan(sampleCourses)));
   assert.throws(() => context.window.COURSE_MARKET_FUSION_PAIRS.register([sample]), /Duplicate fusion pair/);
+});
+
+test('numbered review batches use the same browser registry and offline request routing', () => {
+  const context = vm.createContext({window: {}, self: {location: {href: 'https://example.test/sw.js'}, addEventListener() {}}, URL});
+  vm.runInContext(fs.readFileSync('assets/fusion-pairs.js', 'utf8'), context);
+  const example = fs.readFileSync('assets/fusion-pairs/batch-01.js', 'utf8');
+  vm.runInContext(example, context, {filename: 'assets/fusion-pairs/pairs-01.js'});
+  assert.ok(context.window.COURSE_MARKET_FUSION_PAIRS.items.has(table.key(sample.roles.map(role => role.id))));
+  vm.runInContext(fs.readFileSync('sw.js', 'utf8'), context);
+  for (const file of ['pairs-01.js', 'pairs-05.js']) {
+    assert.equal(context.isShelfRequest({mode: 'cors'}, new URL('https://example.test/assets/fusion-pairs/' + file)), true);
+  }
+  assert.equal(context.isShelfRequest({mode: 'cors'}, new URL('https://example.test/pairs-01-rejected.json')), false);
 });
 
 test('incremental exports contain only new-to-existing candidates or records affected by changed originals', () => {

@@ -26,4 +26,4 @@
 
 - 把本批新课程 ID 写成 JSON 字符串数组，用 `node scripts/fusion-pair-candidates.cjs --new-ids 新课ID.json --out 候选目录`，只生成新课 × 已有课程的候选；只审核这些新对，保留未变更的旧对。
 - 旧课简介、任务、纲要／论坛证据或年级发生变化时，把该课 ID 列进 `--changed-ids 变更ID.json`。导出已有表中与变动课相连的对，重读双方证据；无法再证明的下表，不重审其他旧对。两参数可合用。
-- 新批次写入 `assets/fusion-pairs/batch-NN.js`，统一登记 HTML 与离线缓存后运行 `node --test tests/fusion-pairs.test.cjs`。条目只写公开证据和建议，不写来源学校、审核底账或内部状态。最终由独立审计使用作者未见的新组合，不把审核案例当验收样本。
+- 本轮审核分支只交 `assets/fusion-pairs/pairs-NN.js` 和仓库根目录的 `pairs-NN-rejected.json`，不改加载或版本。协调者只把通过的建议批次登记到 `index.html`（伙伴表之后、引擎之前）与 `sw.js` 的 `APP_SHELL`，统一版本后运行 `node --test tests/fusion-pairs.test.cjs`。拒绝清单不登记为网页或离线资源；条目只写公开证据和建议，不写来源学校、审核底账或内部状态。最终由独立审计使用作者未见的新组合，不把审核案例当验收样本。
