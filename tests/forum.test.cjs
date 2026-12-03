@@ -70,6 +70,14 @@ test('service-worker update completes new cache before activation and preserves 
   const context={URL,Request,fetch:async()=>{},caches:{open:async()=>({addAll:async(rs)=>{requests.push(...rs.map(r=>r.url));log.push('cache');if(fail)throw Error('network failed');}}),keys:async()=>['cs-old','other-app',currentCache],delete:async(k)=>log.push('delete:'+k)},self:{location:{href:'https://example.test/site/sw.js',origin:'https://example.test'},addEventListener:(k,v)=>events[k]=v,skipWaiting:async()=>log.push('takeover'),clients:{claim:async()=>log.push('claim')}}};
   vm.runInNewContext(sw,context);assert.equal(vm.runInNewContext('PRECACHE',context),currentCache);
   let pending;events.install({waitUntil:p=>pending=p});if(fail){await assert.rejects(pending,/network failed/);assert.ok(!log.includes('takeover'));return;}await pending;assert.deepEqual(log,['cache','takeover']);assert.ok(requests.includes('https://example.test/site/assets/forum-catalog.js?v=20260930-forum-v1'));assert.ok(requests.includes('https://example.test/site/assets/fusion-engine.js?v='+currentCache.slice(3)));events.activate({waitUntil:p=>pending=p});await pending;assert.ok(log.includes('delete:cs-old'));assert.ok(!log.includes('delete:other-app'));assert.ok(!log.includes('delete:'+currentCache));
+  const tags = 'assets/fusion-tags.js?v='+currentCache.slice(3);
+  assert.ok(requests.includes('https://example.test/site/'+tags));
+  assert.ok(html.indexOf('./'+tags) >= 0 && html.indexOf('./'+tags) < html.indexOf('./assets/fusion-engine.js'));
+  for (const match of html.matchAll(/src="\.\/(assets\/fusion-tags\/batch-\d+\.js\?v=[^"]+)"/g)) {
+    assert.ok(requests.includes('https://example.test/site/'+match[1]));
+    assert.ok(match.index > html.indexOf('./'+tags) && match.index < html.indexOf('./assets/fusion-engine.js'));
+    assert.ok(context.isShelfRequest({mode:'cors'}, new URL(match[1], 'https://example.test/site/')));
+  }
  }
  await check(false);await check(true);
 });

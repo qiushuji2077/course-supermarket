@@ -121,6 +121,22 @@ test('manual combinations preserve original course names without presenting a fa
   assert.match(receipt.receiptText, /手动组合（未生成方案）.*《统计推断任务阶梯》/);
 });
 
+test('a rejected pairing offers replacements for each course and previews the switched selection', () => {
+  const a = setup().app();
+  const ids = ['YW-002', 'YS-017'];
+  a.setState({ screen: 'checkout', cart: ids, fuseSel: { 'YW-002': true, 'YS-017': true } });
+  a.renderVals().previewFusion();
+  assert.equal(a.renderVals().isManualFusion, true);
+  const alternatives = a.renderVals().fusionAlternatives;
+  assert.equal(alternatives.length, ids.length);
+  const index = alternatives.findIndex(source => !source.empty);
+  assert.ok(index >= 0);
+  alternatives[index].suggestions[0].replace();
+  assert.ok(a.st().cart.includes(ids[index]));
+  assert.ok(!a.st().fuseSel[ids[index]]);
+  assert.equal(a.st().fuseDraft.ids.length, ids.length);
+  assert.equal(a.renderVals().hasGeneratedFusion, true);
+});
 test('removing a saved manual source removes stale compatibility text from the card and receipt', () => {
   const {app} = setup(), a = app();
   const ids = ['SX-002','SX-001'];

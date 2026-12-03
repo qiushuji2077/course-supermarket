@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const engine = require('../assets/fusion-engine.js');
+const tags = require('../assets/fusion-tags.js');
 
 const context = { window: {} };
 for (const file of ['design-catalog', 'forum-catalog', 'outline-catalog', ...Array.from({ length: 6 }, (_, i) => 'outlines/f' + (i + 1))]) {
@@ -15,7 +16,8 @@ const expansionOutlines = new Map(COURSE_MARKET_EXPANSION.map(([row, outline]) =
 const allRows = new Map(catalogRows.concat(COURSE_MARKET_EXPANSION.map(([row]) => row)).map(row => [row[2], row]));
 function catalogCourse(id) {
   const [floor, subject, , name, stageKeys, , grade, , intro, steps] = allRows.get(id);
-  return { id, floor, subject, name, stageKeys, grade, intro, steps, outline: expansionOutlines.get(id) || COURSE_MARKET_OUTLINES.items[id] };
+  return { id, floor, subject, name, stageKeys, grade, intro, steps, outline: expansionOutlines.get(id) || COURSE_MARKET_OUTLINES.items[id],
+    forumSteps: COURSE_MARKET_FORUM.enrichments[id]?.plan?.steps };
 }
 
 const plant = {
@@ -170,7 +172,7 @@ test('recommended math and waste sorting groups build and test a model before wr
   assert.ok(engine.recommend('SX-005', library).some(result => result.id === 'XK-005'));
   const { phases } = engine.buildPlan(['SX-005', 'XK-005'].map(catalogCourse));
   const { roles, task } = phases[2];
-  assert.match(roles.find(role => role.id === 'XK-005').text, /调试模型.*交付样件或原型/);
+  assert.match(roles.find(role => role.id === 'XK-005').text, /调试模型.*交付(?:样件或原型|机电原型)/);
   assert.ok(phases[3].roles.every(role => !/搭建|调试/.test(role.text)));
   assert.match(task, /《智能垃圾分类系统》组对照试用前后的结果.*制作「迭代记录」/);
   assert.match(task, /制作「可试用原型」.*同伴.*试用原型.*完成修改.*复测修改后的原型.*制作「迭代记录」/);
@@ -299,6 +301,7 @@ function assertPlanDependencies(plan, label) {
   const courseEvidence = new Map();
   const produced = new Set();
   for (const phase of plan.phases) {
+    const earlierPhases = new Set(produced);
     for (const role of phase.roles) {
       if (!courseEvidence.has(role.id)) courseEvidence.set(role.id, new Set());
       const evidence = courseEvidence.get(role.id);
@@ -313,6 +316,7 @@ function assertPlanDependencies(plan, label) {
         if (use >= 0 && (make < 0 || make > use)) assert.ok(role.requires.includes(artifact), label + ' / ' + task);
       }
       for (const input of role.requires) assert.ok(evidence.has(input), label + ' / ' + role.id + ' / ' + input);
+      for (const input of role.requiresInput || []) assert.ok(earlierPhases.has(input), label + ' / ' + role.id + ' / ' + input);
       assert.ok(role.output && role.text.endsWith('交付' + role.output + '。'), label);
       evidence.add(role.output);
       if (phase.title !== '展示') produced.add(role.output);
@@ -323,7 +327,8 @@ function assertPlanDependencies(plan, label) {
       produced.add(step.output);
     }
   }
-  for (const component of plan.product.split(/[与和]/)) assert.ok(produced.has(component), label + ' / ' + component);
+  const components = produced.has(plan.product) ? [plan.product] : plan.product.split(/[与和]/);
+  for (const component of components) assert.ok(produced.has(component), label + ' / ' + component);
 }
 
 test('random catalog pairs and triples do not consume evidence before it exists', () => {
@@ -551,6 +556,12 @@ test('recommended pairs across 50 catalog anchors produce evidence before assemb
       const companion = byId.get(match.id);
       const pair = course.id + ' + ' + companion.id;
       const { product, phases } = engine.buildPlan([course, companion]);
+      if (match.handoff) {
+        assertPlanDependencies({ product, phases }, pair);
+        assert.ok(phases[2].roles.some(role => role.output === product && role.requiresInput?.length), pair);
+        pairs += 1;
+        continue;
+      }
       const inputs = /再将「([^」]+)」/.exec(phases[2].task)?.[1];
       assert.ok(inputs, pair);
       const producerRoles = phases.slice(0, 3).flatMap(phase => phase.roles);
@@ -595,15 +606,21 @@ test('catalog recommendations share real extracted themes and keep recognizable 
     for (const result of results) {
       const companion = byId.get(result.id);
       assert.ok(companion && result.themes.length, id);
+      if (result.handoff) continue;
       for (const theme of result.themes) {
-        assert.ok(features.themes.some(entry => entry.name === theme), id);
-        assert.ok(companion.themes.some(entry => entry.name === theme), result.id);
+        if (result.tagged) {
+          assert.ok(tags.items[id].core.some(ref => ref.type === theme), id);
+          assert.ok(tags.items[result.id].core.some(ref => ref.type === theme), result.id);
+        } else {
+          assert.ok(features.themes.some(entry => entry.name === theme), id);
+          assert.ok(companion.themes.some(entry => entry.name === theme), result.id);
+        }
       }
     }
     if (anchors.has(id)) {
       const topic = anchors.get(id);
       assert.equal(features.themes[0]?.name, topic, id);
-      assert.ok(results.some(result => result.themes.includes(topic)), id);
+      assert.ok(results.some(result => result.tagged || result.themes.includes(topic)), id);
       anchors.delete(id);
     }
   }
@@ -643,13 +660,15 @@ test('the full catalog spreads relevant, grade-compatible recommendations and pr
     for (const result of results) {
       const other = byId.get(result.id);
       assert.ok(other && course.id !== result.id, course.id);
-      assert.ok(result.themes.length && result.themes.every(name =>
-        features.themes.some(theme => theme.name === name) && other.features.themes.some(theme => theme.name === name)), course.id);
-      if (features.grades.length && other.features.grades.length) {
-        assert.ok(features.grades.some(grade => other.features.grades.includes(grade)), course.id + '/' + result.id);
-      }
+      assert.ok(result.themes.length && (result.handoff || result.themes.every(name => result.tagged ?
+        tags.items[course.id].core.some(ref => ref.type === name) && tags.items[result.id].core.some(ref => ref.type === name) :
+        features.themes.some(theme => theme.name === name) && other.features.themes.some(theme => theme.name === name))), course.id);
       received.set(result.id, (received.get(result.id) || 0) + 1);
       const plan = engine.buildPlan([course, other.course]);
+      if (features.grades.length && other.features.grades.length && !features.grades.some(grade => other.features.grades.includes(grade))) {
+        assert.ok(result.tagged, course.id + '/' + result.id);
+        assert.match(plan.gradeNote, /跨年级协作.*不建议合班授课/);
+      }
       assert.equal(plan.manual, undefined, course.id + '/' + result.id);
       assertPlanDependencies(plan, course.id + '/' + result.id);
       titles.add(plan.names[0]);

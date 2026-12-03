@@ -1,7 +1,9 @@
 (function (root, createEngine) {
-  if (typeof module === 'object' && module.exports) module.exports = createEngine();
-  else root.FusionEngine = createEngine();
-})(typeof window === 'undefined' ? globalThis : window, function () {
+  if (typeof module === 'object' && module.exports) module.exports = createEngine(require('./fusion-tags.js'));
+  else root.FusionEngine = createEngine(root.COURSE_MARKET_FUSION_TAGS);
+})(typeof window === 'undefined' ? globalThis : window, function (annotations) {
+  'use strict';
+
   'use strict';
 
   const themes = [
@@ -192,6 +194,77 @@
     }).sort((a, b) => b.weight - a.weight);
   }
 
+  function reviewedEvidence(entries, grade) {
+    const tags = entries.map(({ course }) => annotations?.items?.[course.id]);
+    if (tags.some(tag => !tag)) return null;
+    const rejected = { shared: [], handoff: null };
+    if (grade.known.length !== entries.length || entries.some(({ features }) => features.gradeConflict)) return rejected;
+    const scopes = grade.grades.length > 1 ? [grade.grades, ...grade.grades.map(n => [n])] : [grade.grades];
+    const references = (entry, index, section, type, scope) => {
+      const { course, features } = entry;
+      return tags[index][section].flatMap(ref => {
+        if (ref.type !== type || (scope.length && !scope.every(n => ref.grades.includes(n)))) return [];
+        const grades = scope.length ? scope : intersection(ref.grades, features.grades);
+        if (!grades.length) return [];
+        const active = sourceTasks(course, grades, features.grades, tags[index]);
+        const chosen = active.find(task => task.lesson === ref.lesson && (!ref.text || task.text.includes(ref.text)));
+        if (!chosen) return [];
+        const ordered = orderSourceTasks(active, [chosen], clean(course.name));
+        if (!ordered.some(task => task.text === chosen.text && task.lesson === chosen.lesson)) return [];
+        return [{ active, chosen, ordered, grades }];
+      });
+    };
+    const sharedTypes = unique(tags[0].core.map(ref => ref.type)).filter(type =>
+      tags.every(tag => tag.core.some(ref => ref.type === type)));
+    for (const scope of scopes) {
+      const shared = sharedTypes.flatMap(name => {
+        const roles = entries.map((entry, index) => {
+          const refs = references(entry, index, 'core', name, scope);
+          const first = refs[0];
+          if (!first) return null;
+          const eligible = refs.filter(ref => ref.active === first.active);
+          return { grades: first.grades, ordered: orderSourceTasks(first.active,
+            eligible.map(ref => ref.chosen), clean(entry.course.name)) };
+        });
+        if (!roles.every(Boolean)) return [];
+        return [{ name, tagged: true, grades: scope, sourceGrades: roles.map(role => role.grades),
+          weight: 15, selected: roles.map(({ ordered }, index) => ordered.map(task => {
+            const output = tags[index].outputs.find(ref => ref.lesson === task.lesson &&
+              roles[index].grades.every(n => ref.grades.includes(n)));
+            return { ...task, stage: task.stage || '制作',
+              output: task.output || output?.type || '课次活动记录' };
+          })) }];
+      });
+      if (shared.length) return { shared, handoff: null };
+    }
+    if (entries.length !== 2) return rejected;
+    const transferOrder = entries[0].course.id < entries[1].course.id ? [0, 1] : [1, 0];
+    for (const scope of scopes) {
+      for (const from of transferOrder) {
+        const to = 1 - from;
+        for (const output of tags[from].outputs) {
+          for (const skill of tags[to].skills) {
+            const rule = annotations.skills[skill.type];
+            if (!rule?.accepts.includes(output.type)) continue;
+            const producer = references(entries[from], from, 'outputs', output.type, scope)[0];
+            const processor = references(entries[to], to, 'skills', skill.type, scope)[0];
+            if (!producer || !processor) continue;
+            const sourceGrades = [];
+            sourceGrades[from] = producer.grades;
+            sourceGrades[to] = processor.grades;
+            return { shared: [], handoff: { grades: scope, sourceGrades, from, to,
+              producer: producer.ordered, processor: processor.ordered,
+              rule: { input: output.type, output: rule.output, action: '：' + rule.definition.replace(/。$/, ''),
+                skill: skill.type } } };
+          }
+        }
+      }
+    }
+    return rejected;
+  }
+
+  const reviewedTasks = new WeakMap();
+
   function recommend(anchorId, library, excludedIds = [], limit = 3, selectedIds = []) {
     const anchor = library.find(entry => entry.course.id === anchorId);
     if (!anchor) return [];
@@ -202,9 +275,11 @@
       const { course, features } = candidate;
       const group = [...selected, candidate];
       const grade = sharedGrade(group.map(entry => entry.features));
-      if (!grade.eligible) return null;
-      const shared = sharedTopics(group);
-      if (!shared.length) return null;
+      const reviewed = reviewedEvidence(group, grade);
+      if (!reviewed && !grade.eligible) return null;
+      const shared = reviewed ? reviewed.shared : sharedTopics(group);
+      const handoff = reviewed?.handoff;
+      if (!shared.length && !handoff) return null;
       const crossSubject = anchor.course.subject && course.subject && anchor.course.subject !== course.subject;
       const sameSubject = anchor.course.subject && anchor.course.subject === course.subject;
       const crossFloor = anchor.course.floor && course.floor && anchor.course.floor !== course.floor;
@@ -213,14 +288,19 @@
       const sameGrade = comparableGrades && grade.grades.length > 0;
       const themes = shared.slice(0, 2).map(x => x.name);
       const details = [crossSubject ? '跨学科：' + [clean(anchor.course.subject), clean(course.subject)].join(' × ') : crossFloor ? '跨楼层' : '',
-        activity ? '补充' + activity : '', !comparableGrades ? '部分来源年级待核对' : ''].filter(Boolean);
+        activity ? '补充' + activity : '', !comparableGrades ? '部分来源年级待核对' : reviewed && !sameGrade ? '跨年级协作' : ''].filter(Boolean);
+      if (handoff) {
+        const chain = handoff.rule.input + ' → ' + handoff.rule.output;
+        return { id: course.id, themes: [chain], details, reason: ['互补衔接：' + chain, ...details].join(' · '),
+          handoff: true, tagged: true, score: (sameGrade ? 8 : 0) + (crossSubject ? 6 : 0) + 5 * tieBreak(anchorId, course.id) };
+      }
       const reason = ['共同主题：' + themes.join('、'), ...details].join(' · ');
-      const rarity = diversify && counts ? 4 * Math.log2(library.length / counts.get(shared[0].name)) : 0;
+      const rarity = !reviewed && diversify && counts ? 4 * Math.log2(library.length / counts.get(shared[0].name)) : 0;
       const variation = diversify ? 13 * tieBreak(anchorId, course.id) : 0;
-      return { id: course.id, themes, details, reason, score: 3 * shared[0].weight + (shared[1] ? shared[1].weight : 0) +
+      return { id: course.id, themes, details, reason, ...(reviewed ? { tagged: true } : {}), score: 3 * shared[0].weight + (shared[1] ? shared[1].weight : 0) +
         (crossSubject ? 6 : sameSubject ? -12 : 0) + (crossFloor ? 3 : 0) + (activity ? 4 : 0) +
         (sameGrade ? 5 : 0) + rarity + variation };
-    }).filter(Boolean).sort((a, b) => b.score - a.score || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)).slice(0, limit);
+    }).filter(Boolean).sort((a, b) => Number(!!a.handoff) - Number(!!b.handoff) || Number(!!b.tagged) - Number(!!a.tagged) || b.score - a.score || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)).slice(0, limit);
   }
 
   function gradeLabel(n) {
@@ -375,11 +455,25 @@
     });
   }
 
-  function matchingTasks(course, rule, commonGrades, courseGrades) {
-    const pattern = rule[5] || rule[1];
-    const lessons = (course.outline?.lessons || []).map(lesson => Array.isArray(lesson)
-      ? { title: lesson[0], grade: lesson[1], activity: lesson[2] } : lesson);
-    const tasks = [...lessons,
+  function sourceTasks(course, commonGrades, courseGrades, reviewed) {
+    let cached;
+    const key = commonGrades.join(',') + '/' + courseGrades.join(',');
+    if (reviewed) {
+      cached = reviewedTasks.get(course);
+      if (!cached) reviewedTasks.set(course, cached = new Map());
+      if (cached.has(key)) return cached.get(key);
+    }
+    const sourceLessons = reviewed?.source === 'forum' ? course.forumSteps : course.outline?.lessons;
+    const lessons = (sourceLessons || []).map((lesson, i) => {
+      const details = Array.isArray(lesson) ? { title: lesson[0], grade: lesson[1], activity: lesson[2] } : lesson;
+      if (!reviewed) return details;
+      const lessonNumber = i + 1;
+      const schoolOnly = reviewed.school_only.filter(ref => ref.section === 'lessons' && ref.index === lessonNumber);
+      if (schoolOnly.some(ref => !ref.text)) return null;
+      const activity = schoolOnly.reduce((value, ref) => value.replaceAll(ref.text, ''), clean(details?.activity)).replace(/^[，、；;。\s]+/, '');
+      return { ...details, activity, lesson: lessonNumber };
+    });
+    const tasks = reviewed ? lessons.filter(Boolean) : [...lessons,
       ...(Array.isArray(course.steps) ? course.steps : [course.steps]),
       ...(Array.isArray(course.practice) ? course.practice : [course.practice])];
     const eligible = [];
@@ -395,12 +489,19 @@
         if (tags.every(grades => commonGrades.length && commonGrades.every(grade => grades.includes(grade)))) {
           const text = segment.trim().replace(/。+$/, '');
           if (text && !/^(?:学校|教师(?!核对)|教研组|各校)|按年级(?:建立|开设)|每学期安排/.test(text)) {
-            eligible.push({ text, stage: sourceStage(text), title: clean(task?.title) });
+            eligible.push({ text, stage: sourceStage(text), title: clean(task?.title), ...(reviewed ? { lesson: task.lesson } : {}) });
           }
         }
       }
     }
     const active = eligible.filter(task => !/^(?:介绍|了解|听教师|学生报名)/.test(task.text));
+    if (cached) cached.set(key, active);
+    return active;
+  }
+
+  function matchingTasks(course, rule, commonGrades, courseGrades) {
+    const pattern = rule[5] || rule[1];
+    const active = sourceTasks(course, commonGrades, courseGrades);
     const focus = rule[0];
     const settlement = focus === '财务与理财' && active.find(task => reconciliation.test(task.text) && task.stage === '制作');
     const context = clean(course.name);
@@ -433,15 +534,87 @@
     return schedule([collection || match]);
   }
 
+  function complementPlan(entries, handoff, gradeNote) {
+    const { rule, from, to, producer, processor } = handoff;
+    const source = entries[from].course;
+    const target = entries[to].course;
+    const chain = rule.input + ' → ' + rule.output;
+    const quote = course => '《' + clean(course.name) + '》';
+    const roles = producer.map((task, i) => {
+      const output = i === producer.length - 1 && !task.output ? rule.input : task.output || '准备记录';
+      return { id: source.id, text: quote(source) + '：' + task.text + '；交付' + output + '。', output, requires: task.requires || [] };
+    });
+    const last = roles.at(-1);
+    if (last.output !== rule.input) {
+      roles.push({ id: source.id, text: quote(source) + '：整理「' + last.output + '」以供下一组核对；交付' + rule.input + '。',
+        output: rule.input, requires: [last.output] });
+    }
+    const preparations = processor.slice(0, -1).map(task => ({
+      id: target.id, text: quote(target) + '：' + task.text + '；交付' + (task.output || '准备记录') + '。',
+      output: task.output || '准备记录', requires: task.requires || []
+    }));
+    const processing = processor.at(-1);
+    const phases = [
+      { title: '导入', hours: 1, task: '双方约定「' + rule.input + '」需包含的内容和交接形式。', roles: [] },
+      { title: '探究', hours: Math.max(1, roles.length), task: '先按原课活动完成「' + rule.input + '」，核对后交给加工组。', roles },
+      { title: '制作', hours: Math.max(1, processor.length), task: '收到「' + rule.input + '」后再开始加工。', roles: preparations.concat({
+        id: target.id, text: quote(target) + '：接收「' + rule.input + '」' + rule.action + '（来源课次做法：' +
+          processing.text + '）；交付' + rule.output + '。', output: rule.output, requires: processing.requires || [], requiresInput: [rule.input]
+      }) },
+      { title: '展示', hours: 1, task: '展示「' + rule.output + '」，对照原始材料指出一处可以核对的内容。', roles: [] }
+    ];
+    validatePlanEvidence(phases);
+    return {
+      names: [chain, '从' + rule.input + '到' + rule.output, '可核对的' + rule.output],
+      drivingQuestion: '怎样利用「' + rule.input + '」制作「' + rule.output + '」，让同伴能对照原始材料核对？',
+      connection: annotations.label + '。互补衔接：' + quote(source) + '交付「' + rule.input + '」，' +
+        quote(target) + (rule.skill ? '运用「' + rule.skill + '」' : '') + '加工为「' + rule.output + '」。',
+      phases, hours: phases.reduce((sum, phase) => sum + phase.hours, 0), product: rule.output, gradeNote
+    };
+  }
+
+  function validatePlanEvidence(phases) {
+    const courseEvidence = new Map();
+    const evidenceReady = new Set();
+    for (const phase of phases) {
+      const earlierPhases = new Set(evidenceReady);
+      for (const role of phase.roles) {
+        if (!courseEvidence.has(role.id)) courseEvidence.set(role.id, new Set());
+        const outputs = courseEvidence.get(role.id);
+        if (!role.requires.every(input => outputs.has(input)) ||
+            !(role.requiresInput || []).every(input => earlierPhases.has(input))) throw new Error('Fusion task is missing a prerequisite');
+        outputs.add(role.output);
+        if (phase.title !== '展示') evidenceReady.add(role.output);
+      }
+      for (const step of phase.steps || []) {
+        if (!step.requires.every(input => evidenceReady.has(input))) throw new Error('Fusion production is missing a prerequisite');
+        evidenceReady.add(step.output);
+      }
+    }
+  }
+
   function buildPlan(courses) {
     if (courses.length < 2) return null;
     const entries = courses.map(course => ({ course, features: extract(course) }));
-    const common = sharedTopics(entries)[0];
-    const rule = common && themes.find(theme => theme[0] === common.name);
+    const grade = sharedGrade(entries.map(entry => entry.features));
+    const reviewed = reviewedEvidence(entries, grade);
+    const common = reviewed ? reviewed.shared[0] : sharedTopics(entries)[0];
+    const handoff = reviewed?.handoff;
+    const evidence = handoff || (reviewed && common);
+    const prototypeOwner = reviewed ? (common?.selected.findIndex(tasks => tasks.some(task => task.output === '机电原型')) ?? -1) : -1;
+    const reviewedBudget = common?.name === '预算与交易' && common.selected?.some(tasks =>
+      tasks.some(task => reconciliation.test(task.text))) && common.selected.some(tasks =>
+      tasks.some(task => /预算内选购|调整方案并说明取舍/.test(task.text)));
+    const rule = common && (reviewed ? (prototypeOwner >= 0 ?
+      ['科技制作', null, '怎样比较试验条件并调试可用的原型', '可试用原型与迭代记录', '先记录哪些条件对原型表现有影响'] :
+      reviewedBudget ? themes.find(theme => theme[0] === '财务与理财') :
+      [common.name, null, '怎样用两门课的实际课次对照「' + common.name + '」', common.name + '课次对照记录', '用各来源完成的活动说明哪些做法可以相互核对']) :
+      themes.find(theme => theme[0] === common.name));
     const courseName = course => clean(course.name) || clean(course.id);
-    const { known: featuredGrades, grades: commonGrades, eligible } = sharedGrade(entries.map(entry => entry.features));
-    const sourceGrades = entries.map(({course, features}) => '《' + courseName(course) + '》：' +
-      (features.gradeConflict ? '目录与纲要不一致' : features.grades.map(gradeLabel).join('、') || '待核对')).join('；');
+    const { known: featuredGrades, grades: commonGrades, eligible } = grade;
+    const sourceGrades = entries.map(({course, features}, i) => '《' + courseName(course) + '》：' +
+      (features.gradeConflict ? '目录与纲要不一致' :
+        (evidence?.sourceGrades?.[i] || features.grades).map(gradeLabel).join('、') || '待核对')).join('；');
     const gradeNote = entries.some(entry => entry.features.gradeConflict)
       ? '课程目录与纲要的年级信息不一致，不建议合班授课。' + sourceGrades + '。'
       : featuredGrades.length >= 2 && !commonGrades.length
@@ -450,7 +623,11 @@
         ? (featuredGrades.length === entries.length ? '共同适用年级：' : '已标明年级的来源可从这些年级试行：') +
           commonGrades.map(gradeLabel).join('、') + (featuredGrades.length !== entries.length ? '；其余来源请先核对年级。' : '。')
         : '来源课程的适用年级未明确，开课前请按本校学生基础调整。';
-    if (!rule || !eligible) return {
+    const evidenceGradeNote = !evidence ? gradeNote : evidence.grades.length ?
+      '共同适用年级：' + evidence.grades.map(gradeLabel).join('、') + '。' :
+      '跨年级协作：来源课次没有共同适用年级，各年级分别完成自己的课次，不建议合班授课。' + sourceGrades + '。';
+    if (handoff) return complementPlan(entries, handoff, evidenceGradeNote);
+    if (!rule || (!reviewed && !eligible)) return {
       names: [], gradeNote, manual: true,
       connection: !rule ? '这几门课没有找到可靠的共同主题，不建议直接融合。' : '这几门课有共同主题，但年级不支持直接合班，不建议直接融合。'
     };
@@ -466,7 +643,7 @@
     const productionInputs = new Set();
     const themeOwners = new Set();
     const ledgerOwners = new Set();
-    entries.forEach(({ course, features }) => {
+    entries.forEach(({ course, features }, index) => {
       const candidates = features.activities.slice(0, 2).map(name => activities.find(a => a[0] === name));
       const activity = candidates.find(a => !phases.find(p => p.title === a[2]).roles.length) || candidates[0];
       const [stage, roleTask, output] = features.contribution || [
@@ -475,7 +652,7 @@
         activity ? (activity[5] && features.products.find(product => activity[5].test(product))) || activity[4] : '来源证据卡'
       ];
       const canQuote = !features.contribution && !features.themes.some(theme => ['情绪与心理', '同伴沟通', '家庭教育'].includes(theme.name));
-      const selected = canQuote ? matchingTasks(course, rule, commonGrades, features.grades) : { tasks: [], related: true };
+      const selected = reviewed ? { tasks: common.selected[index], related: true } : canQuote ? matchingTasks(course, rule, commonGrades, features.grades) : { tasks: [], related: true };
       const sourceTasks = selected.tasks;
       if (selected.related) themeOwners.add(course.id);
       const sourceOutputs = { 探究: '观察或调查记录', 制作: '整理或试作记录', 展示: '展示与反馈记录' };
@@ -492,7 +669,8 @@
       };
       const roles = sourceTasks.length ? sourceTasks.map(task => ({
         stage: task.stage || stage, task: task.text,
-        output: task.output || evidenceOutput(task), requires: task.requires || []
+        output: reviewedBudget && reconciliation.test(task.text) && task.stage === '制作' ?
+          '销售对账记录' : task.output || evidenceOutput(task), requires: task.requires || []
       })) : [{ stage, task: roleTask, output }];
       roles.forEach(role => {
         const pos = phases.findIndex(p => p.title === role.stage);
@@ -513,7 +691,7 @@
     const assignments = components.flatMap((component, i) => {
       const owners = eligibleOwners.length ? eligibleOwners : ownerIds;
       const ledgerOwner = owners.find(id => ledgerOwners.has(id));
-      const ownerId = component === '收支记录表' && ledgerOwner ? ledgerOwner :
+      const ownerId = prototypeOwner >= 0 ? courses[prototypeOwner].id : component === '收支记录表' && ledgerOwner ? ledgerOwner :
         component === '预算方案' && ledgerOwner ? owners.find(id => id !== ledgerOwner) || ledgerOwner : owners[i % owners.length];
       const owner = courses.find(course => course.id === ownerId);
       const group = '《' + courseName(owner) + '》组';
@@ -537,28 +715,14 @@
     if (entries.some(entry => entry.features.themes.some(theme => ['情绪与心理', '同伴沟通', '家庭教育'].includes(theme.name)))) {
       phases[3].task += ' 涉及情绪和心理的材料请使用虚构情境，不展示个人经历或隐私。';
     }
-    const courseEvidence = new Map();
-    const evidenceReady = new Set();
-    for (const phase of phases) {
-      for (const role of phase.roles) {
-        if (!courseEvidence.has(role.id)) courseEvidence.set(role.id, new Set());
-        const outputs = courseEvidence.get(role.id);
-        if (!role.requires.every(input => outputs.has(input))) throw new Error('Fusion task is missing a prerequisite');
-        outputs.add(role.output);
-        if (phase.title !== '展示') evidenceReady.add(role.output);
-      }
-      for (const step of phase.steps || []) {
-        if (!step.requires.every(input => evidenceReady.has(input))) throw new Error('Fusion production is missing a prerequisite');
-        evidenceReady.add(step.output);
-      }
-    }
+    validatePlanEvidence(phases);
     phases.forEach((phase, i) => { phase.hours = Math.max(1, load[i]) + (i === 2 && load[i] ? 1 : 0); });
-    const evidence = [...productionInputs].slice(0, 2).join('与');
-    const names = unique([evidence && focus + '｜' + evidence + '实践', focus + '｜' + product, product + '：同伴试做']).filter(Boolean);
-    const drivingQuestion = rule[2] + '？' + (evidence ? '怎样用' + evidence + '支持成果中的一项结论？' : '');
+    const materials = [...productionInputs].slice(0, 2).join('与');
+    const names = unique([materials && focus + '｜' + materials + '实践', focus + '｜' + product, product + '：同伴试做']).filter(Boolean);
+    const drivingQuestion = rule[2] + '？' + (materials ? '怎样用' + materials + '支持成果中的一项结论？' : '');
     return {
-      names, drivingQuestion, phases, hours: phases.reduce((sum, p) => sum + p.hours, 0), product, gradeNote,
-      connection: '以「' + focus + '」为共同主题，将各组的材料用于「' + product + '」。'
+      names, drivingQuestion, phases, hours: phases.reduce((sum, p) => sum + p.hours, 0), product, gradeNote: evidenceGradeNote,
+      connection: (reviewed ? annotations.label + '。' : '') + '以「' + (reviewed ? common.name : focus) + '」为共同主题，将各组的材料用于「' + product + '」。'
     };
   }
 
