@@ -13,7 +13,7 @@
     ['食物与营养', /食物|饮食|营养|食育|膳食|菜谱|烹饪|食品|早餐|馄饨|饺子|煮鸡蛋|菜肴/, '如何为校园生活设计一份讲得清选择依据的饮食指南', '校园饮食指南', '比较食材标签、季节和来源，不采集同学的健康数据'],
     ['数据与决策', /摸球|统计|数据|图表|测量|可视化|抽样|概率|(?:改|调整)(?:程序)?参数|执行次数|效率比较|时间效率/, '怎样收集和呈现证据，让同学能据此作出有理由的选择', '数据看板与建议卡', '先约定统一的记录单位，再比较样本并标记例外'],
     ['传统文化', /非遗|传统文化|民俗|传统节日|剪纸|书法|篆刻|古诗|戏曲|传统工艺|文物/, '怎样让同学看懂一种传统技艺或习俗，并愿意体验它', '传统文化体验展签与示范作品', '比较两个有出处的实例，记录一个要保留的文化细节'],
-    ['科技制作', /风扇|电动机|电池电路|机器人|编程|传感器|电子|电路|工程|创客|模型|智能|科创|科技|设计制作/, '怎样制作一个能被同学试用的原型，并根据反馈改进', '可试用原型与迭代记录', '列出原型的使用条件，用同一项标准比较改进前后的表现'],
+    ['科技制作', /风扇|电动机|电池电路|机器人|编程|传感器|电子|电路|工程|创客|模型|智能|科创|科技|设计制作/, '怎样制作一个能被同学试用的原型，并根据反馈改进', '可试用原型与迭代记录', '先约定试用条件、评价标准和记录方式'],
     ['定向与导航', /定向(?:越野|运动|路线)|校园定向|地图朝向|地图符号|点标路线|GPS路径|场地导航/, '哪条路线既容易辨认又适合不同基础的同学，怎样用实地记录说明理由', '分层校园定向路线图与通关卡', '两人一组比较两条备选路线，记录用时、辨认难点和安全通行条件'],
     ['运动与健康', /排球二传|球网|障碍接力|韵律操|体能|体育|运动|足球|排球|篮球|乒乓球|羽毛球|跳绳|健身|大课间|赛跑|动作要领|身体姿势|健康/, '怎样让不同基础的同学都能安全参与并看见自己的进步', '分层活动指南', '在安全条件下比较两种难度，用可观察的表现记录差别'],
     ['环境与低碳', /垃圾分类|低碳|环保|环境保护|回收|污染|生态|资源循环/, '校园里哪一个日常行为可以减少浪费，怎样知道改变有用', '校园低碳行动卡', '记录一个场景的现状，再用同样的方式比较一项小改变前后'],
@@ -256,13 +256,61 @@
   const reconciliation = /核对销售记录|佣金结算|对账/;
   const prototypeWork = /(?:搭建|组装)(?=、|.{0,16}(?:模型|原型|装置|系统|索道))|调试(?:模型|原型|装置|系统)/;
   const revision = /(?:根据|依据|按照|听取).{0,10}(?:反馈|意见|建议).{0,6}(?:修改|改进|修订)|(?:反馈|意见|建议)后(?:修改|改进|修订)/;
+  const dependencyActions = [
+    [/搭建采集|安装.{0,10}传感器/, [], '采集端'],
+    [/(?:发送.{0,8}数据|数据.{0,12}发送)/, ['采集端'], '采集与收发记录'],
+    [/采集端的数据.{0,6}(?:汇集|汇总)|汇集.{0,8}采集端/, ['采集与收发记录'], '传感器数据汇总表'],
+    [/组装.{0,20}(?:楼房|桥梁|场景)|(?:搭建|共建).{0,10}场景/, [], '场景模型'],
+    [/灯光调试|照射.{0,20}观察影子|在场景中互动体验/, ['场景模型'], '场景测试记录'],
+    [/设计.{0,10}(?:课堂方案|教案)/, [], '课堂方案初稿'],
+    [/带领同学实施方案|按教案试讲/, ['课堂方案初稿'], '试讲记录'],
+    [/评议.*修改(?:方案|教案)/, ['试讲记录'], '修订版课堂方案'],
+    [/^(?:小组)?(?:创作|绘制|编创|排练)/, [], '作品初稿'],
+    [/(?:试演|试读|初稿|草稿).{0,30}(?:听取|收集|请).{0,12}(?:反馈|意见|建议)/, ['作品初稿'], '同伴反馈'],
+    [revision, ['同伴反馈'], '修订版作品']
+  ];
+
+  function orderSourceTasks(active, selected) {
+    const typed = active.map(task => {
+      const action = dependencyActions.find(([pattern]) => pattern.test(task.text));
+      return action ? { ...task, requires: action[1], output: action[2] } : task;
+    });
+    const ordered = [];
+    const available = new Set();
+    function add(task) {
+      if (ordered.some(step => step.text === task.text)) return true;
+      for (const input of task.requires || []) {
+        if (available.has(input)) continue;
+        const producer = typed.slice(0, typed.indexOf(task)).find(step => step.output === input);
+        if (!producer || !add(producer)) return false;
+      }
+      if (task.output) available.add(task.output);
+      ordered.push(task);
+      return true;
+    }
+    for (const target of selected) {
+      const index = active.indexOf(target);
+      if (!add(typed[index])) {
+        const fallback = typed.slice(0, index).find(step => step.output && !step.requires.length);
+        if (fallback) add(fallback);
+      }
+    }
+    const stages = ['导入', '探究', '制作', '展示'];
+    const producers = new Map();
+    return ordered.map(task => {
+      if (!task.output) return task;
+      const preferred = task.output === '同伴反馈' ? '制作' : task.stage || '制作';
+      const stage = stages[Math.max(stages.indexOf(preferred), ...task.requires.map(input => stages.indexOf(producers.get(input))))];
+      producers.set(task.output, stage);
+      return { ...task, stage };
+    });
+  }
 
   function matchingTasks(course, rule, commonGrades, courseGrades) {
     const pattern = rule[5] || rule[1];
     const lessons = (course.outline?.lessons || []).map(lesson => Array.isArray(lesson)
       ? { title: lesson[0], grade: lesson[1], activity: lesson[2] } : lesson);
-    const titled = lessons.filter(lesson => pattern.test(clean(lesson.title)));
-    const tasks = [...titled, ...lessons,
+    const tasks = [...lessons,
       ...(Array.isArray(course.steps) ? course.steps : [course.steps]),
       ...(Array.isArray(course.practice) ? course.practice : [course.practice])];
     const eligible = [];
@@ -278,7 +326,7 @@
         if (tags.every(grades => commonGrades.length && commonGrades.every(grade => grades.includes(grade)))) {
           const text = segment.trim().replace(/。+$/, '');
           if (text && !/^(?:学校|教师(?!核对)|教研组|各校)|按年级(?:建立|开设)|每学期安排/.test(text)) {
-            eligible.push({ text, stage: sourceStage(text) });
+            eligible.push({ text, stage: sourceStage(text), title: clean(task?.title) });
           }
         }
       }
@@ -286,33 +334,28 @@
     const active = eligible.filter(task => !/^(?:介绍|了解|听教师|学生报名)/.test(task.text));
     const focus = rule[0];
     const settlement = focus === '财务与理财' && active.find(task => reconciliation.test(task.text) && task.stage === '制作');
-    if (settlement) return { tasks: [settlement], related: true };
+    const schedule = (chosen, related = true) => ({ tasks: orderSourceTasks(active, chosen), related });
+    if (settlement) return schedule([settlement]);
 
     if (focus === '艺术创作') {
       const revise = active.find(task => revision.test(task.text));
       if (revise) {
-        const draft = active.find(task => /^(?:小组)?(?:创作|绘制|编创|排练)/.test(task.text));
-        const feedback = active.find(task => /(?:试演|试读|初稿|草稿).{0,30}(?:听取|收集|请).{0,12}(?:反馈|意见|建议)/.test(task.text));
-        return { tasks: [
-          draft ? { ...draft, stage: '制作', output: '作品初稿' } :
-            { stage: '制作', text: '先创作一份围绕共同主题的作品初稿', output: '作品初稿' },
-          feedback ? { ...feedback, stage: '制作', output: '同伴反馈' } :
-            { stage: '制作', text: '向同伴试演或展示初稿，请他们指出一处表达清楚的细节及一项改进建议', output: '同伴反馈' },
-          { ...revise, stage: '制作', output: '修订版作品' }
-        ], related: true };
+        const scheduled = schedule([revise]);
+        if (scheduled.tasks.length) return scheduled;
       }
     }
     const related = active.filter(task => pattern.test(task.text));
+    related.sort((a, b) => Number(pattern.test(b.title)) - Number(pattern.test(a.title)));
     const prototype = focus === '科技制作' && active.find(task => prototypeWork.test(task.text) && task.stage === '制作');
     const match = prototype || related.find(task => task.stage === '探究' || task.stage === '制作') || related[0];
     if (!match) {
       const fallback = active.find(task => task.stage === '探究' || task.stage === '制作') || active[0];
-      return { tasks: fallback ? [fallback] : [], related: false };
+      return schedule(fallback ? [fallback] : [], false);
     }
     const collection = (match.stage === '制作' || match.stage === '展示') &&
       active.find(task => task.stage === '探究');
-    if (collection && (prototype || match.stage === '展示' || /讲一个.{0,4}故事/.test(match.text))) return { tasks: [collection, match], related: true };
-    return { tasks: [collection || match], related: true };
+    if (collection && (prototype || match.stage === '展示' || /讲一个.{0,4}故事/.test(match.text))) return schedule([collection, match]);
+    return schedule([collection || match]);
   }
 
   function buildPlan(courses) {
@@ -374,7 +417,7 @@
       };
       const roles = sourceTasks.length ? sourceTasks.map(task => ({
         stage: task.stage || stage, task: task.text,
-        output: task.output || evidenceOutput(task)
+        output: task.output || evidenceOutput(task), requires: task.requires || []
       })) : [{ stage, task: roleTask, output }];
       roles.forEach(role => {
         const pos = phases.findIndex(p => p.title === role.stage);
@@ -382,7 +425,8 @@
         if (role.output === '销售对账记录') ledgerOwners.add(course.id);
         phases[pos].roles.push({
           id: course.id,
-          text: '《' + courseName(course) + '》：' + role.task + '；交付' + role.output + '。'
+          text: '《' + courseName(course) + '》：' + role.task + '；交付' + role.output + '。',
+          requires: role.requires || [], output: role.output
         });
         load[pos] += features.hours >= 6 ? 2 : 1;
       });
@@ -391,23 +435,47 @@
     const ownerIds = unique([2, 1, 0].flatMap(i => phases[i].roles.map(role => role.id)).concat(courses.map(course => course.id)));
     const components = product.split(/[与和]/);
     const eligibleOwners = focus === '财务与理财' ? ownerIds.filter(id => themeOwners.has(id)) : ownerIds;
-    const assignments = components.map((component, i) => {
+    const assignments = components.flatMap((component, i) => {
       const owners = eligibleOwners.length ? eligibleOwners : ownerIds;
       const ledgerOwner = owners.find(id => ledgerOwners.has(id));
       const ownerId = component === '收支记录表' && ledgerOwner ? ledgerOwner :
         component === '预算方案' && ledgerOwner ? owners.find(id => id !== ledgerOwner) || ledgerOwner : owners[i % owners.length];
       const owner = courses.find(course => course.id === ownerId);
+      const group = '《' + courseName(owner) + '》组';
+      if (component === '迭代记录') return [
+        { text: '请同伴按约定标准试用原型，记下表现、问题和建议', requires: ['可试用原型'], output: '首次试用记录' },
+        { text: group + '依据首次试用记录，选择一个可验证的改动并完成修改', requires: ['首次试用记录'], output: '修改后的原型' },
+        { text: '请同伴用同一标准复测修改后的原型，记录表现', requires: ['修改后的原型'], output: '复测结果' },
+        { text: group + '对照试用前后的结果，把改动及效果写入记录，制作「迭代记录」', requires: ['首次试用记录', '复测结果'], output: component }
+      ];
       const action = component === '数据看板' ? '把可比较的数据绘制成统计图，制作' :
         component === '建议卡' ? '根据证据写出一条建议，制作' :
-        component === '迭代记录' ? '对照试用前后的结果，把改动及效果写入记录，制作' :
         component === '收支记录表' && ledgerOwner ? '汇总销售金额、佣金与结算金额，制作' : '制作';
-      return '《' + courseName(owner) + '》组' + action + '「' + component + '」';
+      return [{ text: group + action + '「' + component + '」',
+        requires: component === '收支记录表' && ledgerOwner ? ['销售对账记录'] : [...productionInputs], output: component }];
     });
     const comparison = '每组在成品中标明自己的材料用于哪一处、能证明什么；用另一组的做法复核其中一项结论。';
+    phases[2].steps = assignments;
     phases[2].task = '先完成本阶段分工，再将「' + inputs + '」用于完成「' + product + '」：' +
-      assignments.join('；') + '。' + comparison + '请同伴试读或试用一次，再据反馈修改。';
+      assignments.map(step => step.text).join('；') + '。' + comparison +
+      (components.includes('迭代记录') ? '' : '请同伴试读或试用一次，再据反馈修改。');
     if (entries.some(entry => entry.features.themes.some(theme => ['情绪与心理', '同伴沟通', '家庭教育'].includes(theme.name)))) {
       phases[3].task += ' 涉及情绪和心理的材料请使用虚构情境，不展示个人经历或隐私。';
+    }
+    const courseEvidence = new Map();
+    const evidenceReady = new Set();
+    for (const phase of phases) {
+      for (const role of phase.roles) {
+        if (!courseEvidence.has(role.id)) courseEvidence.set(role.id, new Set());
+        const outputs = courseEvidence.get(role.id);
+        if (!role.requires.every(input => outputs.has(input))) throw new Error('Fusion task is missing a prerequisite');
+        outputs.add(role.output);
+        if (phase.title !== '展示') evidenceReady.add(role.output);
+      }
+      for (const step of phase.steps || []) {
+        if (!step.requires.every(input => evidenceReady.has(input))) throw new Error('Fusion production is missing a prerequisite');
+        evidenceReady.add(step.output);
+      }
     }
     phases.forEach((phase, i) => { phase.hours = Math.max(1, load[i]) + (i === 2 && load[i] ? 1 : 0); });
     const evidence = [...productionInputs].slice(0, 2).join('与');

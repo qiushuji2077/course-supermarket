@@ -156,6 +156,7 @@ test('a recommendation joins the cart and selection; only the current preview ca
   const preview = a.renderVals().fusionPreview;
   assert.deepEqual(Array.from(preview.summary, x => x.label), ['建议课时','适用年级','最终成果']);
   assert.deepEqual(Array.from(preview.phases, x => x.number), ['01','02','03','04']);
+  assert.equal(preview.phases[2].taskAfterRoles, true);
   assert.ok(preview.phases.some(phase => Array.from(phase.roles).some(role => role.name === '君子植物养护' && role.task.includes('植物生长与照护记录'))));
   assert.equal(JSON.parse(store['course-market-cart-v2']).fuseDraft, undefined);
   a.renderVals().cartItems[0].toggleFuse();
@@ -174,6 +175,8 @@ test('a recommendation joins the cart and selection; only the current preview ca
   assert.match(fusion.ideaText, /周五/);
   assert.equal(fusion.hasPlan, true);
   assert.deepEqual(JSON.stringify(fusion.planView), JSON.stringify(preview));
+  const production = fusion.planRows.find(row => row.label.startsWith('制作'));
+  assert.match(production.text, /^《[^》]+》：.*；交付[^。]+。\n先完成本阶段分工/);
   b.renderVals().submit();
   const {receiptText} = b.renderVals();
   for (const row of fusion.planRows) assert.ok(receiptText.includes(row.label + '：' + row.text.replace(/\n/g, '\n   ')));

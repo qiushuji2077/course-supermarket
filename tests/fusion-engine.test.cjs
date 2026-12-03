@@ -173,6 +173,7 @@ test('recommended math and waste sorting groups build and test a model before wr
   assert.match(roles.find(role => role.id === 'XK-005').text, /调试模型.*交付样件或原型/);
   assert.ok(phases[3].roles.every(role => !/搭建|调试/.test(role.text)));
   assert.match(task, /《智能垃圾分类系统》组对照试用前后的结果.*制作「迭代记录」/);
+  assert.match(task, /制作「可试用原型」.*同伴.*试用原型.*完成修改.*复测修改后的原型.*制作「迭代记录」/);
 });
 
 test('store reconciliation supplies the ledger while the savings group owns the budget', () => {
@@ -194,6 +195,56 @@ test('recommended drawing and music groups draft and get feedback before revisin
   assert.match(musicRoles[0], /创作一段节奏、旋律或伴奏.*交付作品初稿/);
   assert.match(musicRoles[1], /小组试演作品.*听取同学意见.*交付同伴反馈/);
   assert.match(musicRoles[2], /根据评价意见修改作品.*交付修订版作品/);
+});
+
+test('source activities provide their own prerequisites before summarizing, revising or testing', () => {
+  for (const [ids, source, work] of [
+    [['XK-022', 'KX-006'], 'XK-022', /传感器搭建采集端.*数据.*发送.*数据汇集/],
+    [['YS-044', 'YY-014'], 'YS-044', /设计戏剧化课堂方案.*带领同学实施方案.*学科教师评议.*修改方案/],
+    [['YS-036', 'SX-013'], 'YS-036', /组装楼房、桥梁.*照射.*观察影子/]
+  ]) {
+    const { phases } = engine.buildPlan(ids.map(catalogCourse));
+    const workItems = phases.flatMap(phase => phase.roles).filter(role => role.id === source);
+    assert.match(workItems.map(role => role.text).join(' '), work, ids.join('/'));
+    assert.ok(!phases[1].roles.some(role => role.id === source && role.requires.length), ids.join('/'));
+  }
+});
+
+function assertPlanDependencies(plan, label) {
+  const courseEvidence = new Map();
+  const produced = new Set();
+  for (const phase of plan.phases) {
+    for (const role of phase.roles) {
+      if (!courseEvidence.has(role.id)) courseEvidence.set(role.id, new Set());
+      const evidence = courseEvidence.get(role.id);
+      for (const input of role.requires) assert.ok(evidence.has(input), label + ' / ' + role.id + ' / ' + input);
+      assert.ok(role.output && role.text.endsWith('交付' + role.output + '。'), label);
+      evidence.add(role.output);
+      if (phase.title !== '展示') produced.add(role.output);
+    }
+    for (const step of phase.steps || []) {
+      for (const input of step.requires) assert.ok(produced.has(input), label + ' / ' + input);
+      assert.ok(phase.task.includes(step.text), label);
+      produced.add(step.output);
+    }
+  }
+  for (const component of plan.product.split(/[与和]/)) assert.ok(produced.has(component), label + ' / ' + component);
+}
+
+test('random catalog pairs and triples do not consume evidence before it exists', () => {
+  const ids = [...allRows.keys()];
+  let seed = 72431;
+  const draw = () => ids[((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) >>> 8) % ids.length];
+  let generated = 0;
+  for (let i = 0; i < 3500; i++) {
+    const group = [...new Set(i < 3000 ? [draw(), draw()] : [draw(), draw(), draw()])];
+    if (group.length < 2) continue;
+    const plan = engine.buildPlan(group.map(catalogCourse));
+    if (plan.manual) continue;
+    assertPlanDependencies(plan, group.join('/'));
+    generated++;
+  }
+  assert.ok(generated >= 40, generated);
 });
 
 test('physical replicas do not give a plant course a digital theme; computer simulations still do', () => {
@@ -474,6 +525,7 @@ test('the full catalog spreads relevant, grade-compatible recommendations and pr
       received.set(result.id, (received.get(result.id) || 0) + 1);
       const plan = engine.buildPlan([course, other.course]);
       assert.equal(plan.manual, undefined, course.id + '/' + result.id);
+      assertPlanDependencies(plan, course.id + '/' + result.id);
       titles.add(plan.names[0]);
       assert.doesNotMatch(JSON.stringify(plan), /undefined|NaN/, course.id);
       assert.ok(plan.phases.flatMap(phase => phase.roles).some(role => role.id === course.id), course.id);

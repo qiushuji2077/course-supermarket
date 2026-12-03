@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-release="20261203-fusion-quality-v14">
+<html lang="zh-CN" data-release="20261203-fusion-quality-v15">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="./assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
-<link rel="stylesheet" href="./assets/design-responsive.css?v=20261203-fusion-quality-v14">
+<link rel="stylesheet" href="./assets/design-responsive.css?v=20261203-fusion-quality-v15">
 <title>课程超市</title>
 <script src="./assets/vendor/react.js"></script>
 <script src="./assets/vendor/react-dom.js"></script>
@@ -23,13 +23,13 @@
 <script src="./assets/outlines/f4.js?v=20261202-wording-v1"></script>
 <script src="./assets/outlines/f5.js?v=20261202-wording-v1"></script>
 <script src="./assets/outlines/f6.js?v=20261202-wording-v1"></script>
-<script src="./assets/expansion/f1.js?v=20261203-fusion-quality-v14"></script>
-<script src="./assets/expansion/f2.js?v=20261203-fusion-quality-v14"></script>
-<script src="./assets/expansion/f3.js?v=20261203-fusion-quality-v14"></script>
-<script src="./assets/expansion/f4.js?v=20261203-fusion-quality-v14"></script>
-<script src="./assets/expansion/f5.js?v=20261203-fusion-quality-v14"></script>
-<script src="./assets/expansion/f6.js?v=20261203-fusion-quality-v14"></script>
-<script src="./assets/fusion-engine.js?v=20261203-fusion-quality-v14"></script>
+<script src="./assets/expansion/f1.js?v=20261203-fusion-quality-v15"></script>
+<script src="./assets/expansion/f2.js?v=20261203-fusion-quality-v15"></script>
+<script src="./assets/expansion/f3.js?v=20261203-fusion-quality-v15"></script>
+<script src="./assets/expansion/f4.js?v=20261203-fusion-quality-v15"></script>
+<script src="./assets/expansion/f5.js?v=20261203-fusion-quality-v15"></script>
+<script src="./assets/expansion/f6.js?v=20261203-fusion-quality-v15"></script>
+<script src="./assets/fusion-engine.js?v=20261203-fusion-quality-v15"></script>
 <script src="./assets/design-support.js"></script>
 </head>
 <body>
@@ -388,10 +388,11 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 <span class="fusion-phase-number" aria-hidden="true">{{phase.number}}</span>
 <div class="fusion-phase-body">
 <div class="fusion-phase-heading"><h5>{{phase.title}}</h5><span>{{phase.hours}}</span></div>
-<p>{{phase.task}}</p>
+<sc-if value="{{phase.taskBeforeRoles}}"><p>{{phase.task}}</p></sc-if>
 <sc-for list="{{phase.roles}}" as="role">
 <div class="fusion-role"><strong>{{role.name}}</strong><p>{{role.task}}</p></div>
 </sc-for>
+<sc-if value="{{phase.taskAfterRoles}}"><p>{{phase.task}}</p></sc-if>
 </div>
 </li>
 </sc-for>
@@ -438,10 +439,11 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 <span class="fusion-phase-number" aria-hidden="true">{{phase.number}}</span>
 <div class="fusion-phase-body">
 <div class="fusion-phase-heading"><h5>{{phase.title}}</h5><span>{{phase.hours}}</span></div>
-<p>{{phase.task}}</p>
+<sc-if value="{{phase.taskBeforeRoles}}"><p>{{phase.task}}</p></sc-if>
 <sc-for list="{{phase.roles}}" as="role">
 <div class="fusion-role"><strong>{{role.name}}</strong><p>{{role.task}}</p></div>
 </sc-for>
+<sc-if value="{{phase.taskAfterRoles}}"><p>{{phase.task}}</p></sc-if>
 </div>
 </li>
 </sc-for>
@@ -1122,8 +1124,9 @@ class Component extends DCLogic {
         { label: '适用年级', text: plan.gradeNote },
         { label: '最终成果', text: plan.product });
       plan.phases.forEach(function (phase) {
+        var roles = phase.roles.map(function (role) { return role.text; });
         rows.push({ label: phase.title + ' · ' + phase.hours + '课时',
-          text: [phase.task].concat(phase.roles.map(function (role) { return role.text; })).join('\n') });
+          text: (phase.steps ? roles.concat(phase.task) : [phase.task].concat(roles)).join('\n') });
       });
       return rows;
     };
@@ -1139,6 +1142,7 @@ class Component extends DCLogic {
         gradeDetail: gradeDetail, hasGradeDetail: !!gradeDetail, question: plan.drivingQuestion, connection: plan.connection,
         phases: plan.phases.map(function (phase, i) {
           return { number: String(i + 1).padStart(2, '0'), title: phase.title, hours: phase.hours + '课时', task: phase.task,
+            taskBeforeRoles: !phase.steps, taskAfterRoles: !!phase.steps,
             roles: phase.roles.map(function (role) {
               var parts = /^《([^》]+)》：([\s\S]*)$/.exec(role.text);
               return { name: parts ? parts[1] : (byId[role.id] ? byId[role.id].name : role.id), task: parts ? parts[2] : role.text };
