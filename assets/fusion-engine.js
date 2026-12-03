@@ -61,11 +61,14 @@
       学前: [0, 0], 小学: [1, 6], 初中: [7, 9], 高中: [10, 12],
       小学低年级: [1, 2], 小学中年级: [3, 4], 小学高年级: [5, 6], 小学中高年级: [3, 6], 初中高年级: [8, 9]
     };
-    const bounds = /(?:初中|中学|小学|高中)?(1[0-2]|[一二三四五六七八九十1-9])(?:年级|(?=\s*(?:至|到|—|－|-|$)))|([初高])([一二三1-3])|(学前|小学(?:中高年级|[低中高]年级)?|初中(?:高年级)?|高中)/g;
+    const bounds = /(初中|中学|小学|高中)?(1[0-2]|[一二三四五六七八九十1-9])(?:年级|(?=\s*(?:至|到|—|－|-|$)))|([初高])([一二三1-3])|(学前|小学(?:中高年级|[低中高]年级)?|初中(?:高年级)?|高中)/g;
     const n = value => /^\d+$/.test(value) ? Number(value) : levels.indexOf(value) + 1;
     const tokens = [...text.matchAll(bounds)].map(m => {
-      const point = m[2] ? n(m[3]) + (m[2] === '初' ? 6 : 9) : n(m[1]);
-      const [start, end] = m[4] ? stages[m[4]] : [point, point];
+      const [, stage, number, shortStage, shortNumber, band] = m;
+      const year = n(shortNumber || number);
+      const offset = shortStage === '初' || stage === '初中' ? 6 : shortStage === '高' || stage === '高中' ? 9 : 0;
+      const point = year <= 3 ? year + offset : year;
+      const [start, end] = band ? stages[band] : [point, point];
       return { start, end, index: m.index, after: m.index + m[0].length };
     });
     tokens.forEach((token, i) => {
