@@ -1,27 +1,41 @@
 /* 课程超市 PWA：每次打开网络优先拉货架。 */
-const SHELF_VERSION = '20261203-catalog-1000-v11';
+const SHELF_VERSION = '20261203-catalog-1000-v13';
 const PRECACHE = 'cs-' + SHELF_VERSION;
 
 // 完整缓存更新文件后再接管，避免离线用户缺少本次资料。
 const APP_SHELL = [
-  './', './index.html', './assets/design-catalog.js?v=20260924',
-  './assets/forum-catalog.js?v=20260930-forum-v1', './assets/design-support.js',
-  './assets/suggestion-catalog.js?v=20261202-wording-v1',
-  './assets/outline-catalog.js?v=20261202-wording-v1',
-  './assets/outlines/f1.js?v=20261202-wording-v1',
-  './assets/outlines/f2.js?v=20261202-wording-v1',
-  './assets/outlines/f3.js?v=20261202-wording-v1',
-  './assets/outlines/f4.js?v=20261202-wording-v1',
-  './assets/outlines/f5.js?v=20261202-wording-v1',
-  './assets/outlines/f6.js?v=20261202-wording-v1',
-  './assets/expansion/f1.js?v=20261203-catalog-1000-v11',
-  './assets/expansion/f2.js?v=20261203-catalog-1000-v11',
-  './assets/expansion/f3.js?v=20261203-catalog-1000-v11',
-  './assets/expansion/f4.js?v=20261203-catalog-1000-v11',
-  './assets/expansion/f5.js?v=20261203-catalog-1000-v11',
-  './assets/expansion/f6.js?v=20261203-catalog-1000-v11',
-  './assets/design-responsive.css?v=20261203-catalog-1000-v11',
-  './assets/fusion-engine.js?v=20261203-catalog-1000-v11',
+  './', './index.html', './assets/design-catalog.js?v=20261203-catalog-1000-v13',
+  './assets/forum-catalog.js?v=20261203-catalog-1000-v13', './assets/design-support.js',
+  './assets/suggestion-catalog.js?v=20261203-catalog-1000-v13',
+  './assets/outline-catalog.js?v=20261203-catalog-1000-v13',
+  './assets/outlines/f1.js?v=20261203-catalog-1000-v13',
+  './assets/outlines/f2.js?v=20261203-catalog-1000-v13',
+  './assets/outlines/f3.js?v=20261203-catalog-1000-v13',
+  './assets/outlines/f4.js?v=20261203-catalog-1000-v13',
+  './assets/outlines/f5.js?v=20261203-catalog-1000-v13',
+  './assets/outlines/f6.js?v=20261203-catalog-1000-v13',
+  './assets/expansion/f1.js?v=20261203-catalog-1000-v13',
+  './assets/expansion/f2.js?v=20261203-catalog-1000-v13',
+  './assets/expansion/f3.js?v=20261203-catalog-1000-v13',
+  './assets/expansion/f4.js?v=20261203-catalog-1000-v13',
+  './assets/expansion/f5.js?v=20261203-catalog-1000-v13',
+  './assets/expansion/f6.js?v=20261203-catalog-1000-v13',
+  './assets/design-responsive.css?v=20261203-catalog-1000-v13',
+  './assets/fusion-tags.js?v=20261203-catalog-1000-v13',
+  './assets/fusion-tags/batch-01.js?v=20261203-catalog-1000-v13',
+  './assets/fusion-tags/batch-02.js?v=20261203-catalog-1000-v13',
+  './assets/fusion-tags/batch-03.js?v=20261203-catalog-1000-v13',
+  './assets/fusion-tags/batch-04.js?v=20261203-catalog-1000-v13',
+  './assets/fusion-tags/batch-05.js?v=20261203-catalog-1000-v13',
+  './assets/fusion-tags/batch-06.js?v=20261203-catalog-1000-v13',
+  './assets/fusion-pairs.js?v=20261203-catalog-1000-v13',
+  './assets/fusion-pairs/batch-01.js?v=20261203-catalog-1000-v13',
+  './assets/fusion-pairs/pairs-01.js?v=20261203-catalog-1000-v13',
+  './assets/fusion-pairs/pairs-02.js?v=20261203-catalog-1000-v13',
+  './assets/fusion-pairs/pairs-03.js?v=20261203-catalog-1000-v13',
+  './assets/fusion-pairs/pairs-04.js?v=20261203-catalog-1000-v13',
+  './assets/fusion-pairs/pairs-05.js?v=20261203-catalog-1000-v13',
+  './assets/fusion-engine.js?v=20261203-catalog-1000-v13',
   './assets/vendor/react.js', './assets/vendor/react-dom.js', './manifest.webmanifest'
 ];
 self.addEventListener('install', (event) => {
@@ -48,7 +62,9 @@ function isShelfRequest(request, url) {
   if (/\/assets\/(forum|suggestion|outline)-catalog\.js$/.test(path)) return true;
   if (/\/assets\/outlines\/f[1-6]\.js$/.test(path)) return true;
   if (/\/assets\/expansion\/f[1-6]\.js$/.test(path)) return true;
-  if (/\/assets\/(design-responsive\.css|fusion-engine\.js)$/.test(path)) return true;
+  if (/\/assets\/(design-responsive\.css|fusion-(?:engine|tags|pairs)\.js)$/.test(path)) return true;
+  if (/\/assets\/fusion-(?:tags|pairs)\/batch-\d+\.js$/.test(path)) return true;
+  if (/\/assets\/fusion-pairs\/pairs-0[1-5]\.js$/.test(path)) return true;
   if (/\/assets\/vendor\/react(-dom)?\.js$/.test(path)) return true;
   if (path.endsWith('/sw.js') || path.endsWith('manifest.webmanifest')) return true;
   return false;

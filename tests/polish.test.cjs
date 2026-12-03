@@ -92,6 +92,10 @@ test('release marker, service-worker cache and stylesheet version move together'
  assert.equal(sw.match(/SHELF_VERSION = '([^']+)'/)[1],release);
  const css=html.match(/design-responsive\.css\?v=([\w-]+)/)[1];
  assert.ok(sw.includes('./assets/design-responsive.css?v='+css));
+ const pageAssets=[...html.matchAll(/(?:src|href)="(\.\/assets\/[^"?]+\?v=([^"]+))"/g)];
+ const cacheAssets=[...sw.matchAll(/'(\.\/assets\/[^'?]+\?v=([^']+))'/g)];
+ assert.deepEqual(pageAssets.map(([,url])=>url).sort(),cacheAssets.map(([,url])=>url).sort());
+ for(const [,url,version] of pageAssets) assert.equal(version,release,url);
 });
 
 test('the page palette no longer carries the dark green theme',()=>{

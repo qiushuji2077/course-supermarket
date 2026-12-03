@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-release="20261203-catalog-1000-v11">
+<html lang="zh-CN" data-release="20261203-catalog-1000-v13">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,27 +9,41 @@
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="./assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
-<link rel="stylesheet" href="./assets/design-responsive.css?v=20261203-catalog-1000-v11">
+<link rel="stylesheet" href="./assets/design-responsive.css?v=20261203-catalog-1000-v13">
 <title>课程超市</title>
 <script src="./assets/vendor/react.js"></script>
 <script src="./assets/vendor/react-dom.js"></script>
-<script src="./assets/design-catalog.js?v=20260924"></script>
-<script src="./assets/forum-catalog.js?v=20260930-forum-v1"></script>
-<script src="./assets/suggestion-catalog.js?v=20261202-wording-v1"></script>
-<script src="./assets/outline-catalog.js?v=20261202-wording-v1"></script>
-<script src="./assets/outlines/f1.js?v=20261202-wording-v1"></script>
-<script src="./assets/outlines/f2.js?v=20261202-wording-v1"></script>
-<script src="./assets/outlines/f3.js?v=20261202-wording-v1"></script>
-<script src="./assets/outlines/f4.js?v=20261202-wording-v1"></script>
-<script src="./assets/outlines/f5.js?v=20261202-wording-v1"></script>
-<script src="./assets/outlines/f6.js?v=20261202-wording-v1"></script>
-<script src="./assets/expansion/f1.js?v=20261203-catalog-1000-v11"></script>
-<script src="./assets/expansion/f2.js?v=20261203-catalog-1000-v11"></script>
-<script src="./assets/expansion/f3.js?v=20261203-catalog-1000-v11"></script>
-<script src="./assets/expansion/f4.js?v=20261203-catalog-1000-v11"></script>
-<script src="./assets/expansion/f5.js?v=20261203-catalog-1000-v11"></script>
-<script src="./assets/expansion/f6.js?v=20261203-catalog-1000-v11"></script>
-<script src="./assets/fusion-engine.js?v=20261203-catalog-1000-v11"></script>
+<script src="./assets/design-catalog.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/forum-catalog.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/suggestion-catalog.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/outline-catalog.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/outlines/f1.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/outlines/f2.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/outlines/f3.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/outlines/f4.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/outlines/f5.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/outlines/f6.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/expansion/f1.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/expansion/f2.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/expansion/f3.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/expansion/f4.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/expansion/f5.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/expansion/f6.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/fusion-tags.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/fusion-tags/batch-01.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/fusion-tags/batch-02.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/fusion-tags/batch-03.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/fusion-tags/batch-04.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/fusion-tags/batch-05.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/fusion-tags/batch-06.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/fusion-pairs.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/fusion-pairs/batch-01.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/fusion-pairs/pairs-01.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/fusion-pairs/pairs-02.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/fusion-pairs/pairs-03.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/fusion-pairs/pairs-04.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/fusion-pairs/pairs-05.js?v=20261203-catalog-1000-v13"></script>
+<script src="./assets/fusion-engine.js?v=20261203-catalog-1000-v13"></script>
 <script src="./assets/design-support.js"></script>
 </head>
 <body>
@@ -307,10 +321,10 @@ textarea:focus,input:focus{outline:2px solid #2B4EEA;outline-offset:1px}
 <section class="fusion-recommendations" aria-labelledby="fusion-recommendations-title">
 <div class="fusion-section-heading">
 <h3 id="fusion-recommendations-title">推荐搭配</h3>
-<p>以《{{fusionAnchorName}}》为起点，在本地课程库找同主题、做法互补的课程。</p>
+<p>以《{{fusionAnchorName}}》为起点，查看建议层里已逐对审核的搭配。</p>
 </div>
 <sc-if value="{{noFusionRecommendations}}">
-<p>暂未找到有共同主题的其他课程。可继续从购物车手动勾选。</p>
+<p>{{fusionRecommendationsNote}}</p>
 </sc-if>
 <div class="fusion-recommendation-grid">
 <sc-for list="{{fusionRecommendations}}" as="rec">
@@ -336,39 +350,51 @@ textarea:focus,input:focus{outline:2px solid #2B4EEA;outline-offset:1px}
 <sc-if value="{{hasFusionPreview}}" hint-placeholder-val="{{ false }}">
 <section class="fusion-preview" aria-labelledby="fusion-preview-title">
 <div class="fusion-section-heading">
-<span class="fusion-kicker">本地方案 · 可调整</span>
-<h3 id="fusion-preview-title">融合方案预览</h3>
+<span class="fusion-kicker">{{fusionPreviewKicker}}</span>
+<h3 id="fusion-preview-title" tabindex="-1">融合方案预览</h3>
 <p>{{fusionPreview.connection}}</p>
 </div>
+<sc-if value="{{isManualFusion}}">
+<p class="fusion-note">{{fusionManualNextStep}}</p>
+<p class="fusion-note">{{fusionPreview.gradeDetail}}</p>
+</sc-if>
+<sc-if value="{{hasGeneratedFusion}}">
 <dl class="fusion-summary">
 <sc-for list="{{fusionPreview.summary}}" as="stat">
 <div><dt>{{stat.label}}</dt><dd>{{stat.value}}</dd></div>
 </sc-for>
 </dl>
-<sc-if value="{{fusionPreview.hasGradeDetail}}">
-<p class="fusion-note">{{fusionPreview.gradeDetail}}</p>
-</sc-if>
 <div class="fusion-question">
 <h4>驱动问题</h4>
 <p>{{fusionPreview.question}}</p>
 </div>
-<div class="fusion-section-heading"><h4>教学流程</h4><p>从提出问题到交付共同成果。</p></div>
-<ol class="fusion-timeline">
-<sc-for list="{{fusionPreview.phases}}" as="phase">
-<li>
-<span class="fusion-phase-number" aria-hidden="true">{{phase.number}}</span>
-<div class="fusion-phase-body">
-<div class="fusion-phase-heading"><h5>{{phase.title}}</h5><span>{{phase.hours}}</span></div>
-<p>{{phase.task}}</p>
-<sc-for list="{{phase.roles}}" as="role">
-<div class="fusion-role"><strong>{{role.name}}</strong><p>{{role.task}}</p></div>
+</sc-if>
+<div class="fusion-actions">
+<button type="button" class="fusion-primary" onClick="{{addFusion}}" disabled="{{cannotFuse}}">{{fusionSaveLabel}}</button>
+<button type="button" class="fusion-secondary" onClick="{{focusSchool}}">去填学校信息</button>
+</div>
+<sc-if value="{{hasGeneratedFusion}}">
+<sc-if value="{{fusionPreview.hasGradeDetail}}">
+<p class="fusion-note">{{fusionPreview.gradeDetail}}</p>
+</sc-if>
+</sc-if>
+<sc-if value="{{isManualFusion}}">
+<div class="fusion-recommendation-grid" aria-label="可替换的课程">
+<sc-for list="{{fusionAlternatives}}" as="source">
+<div class="fusion-field fusion-alternative">
+<strong>{{source.label}}</strong>
+<div class="fusion-suggested-names">
+<sc-for list="{{source.suggestions}}" as="choice">
+<button type="button" onClick="{{choice.replace}}">{{choice.label}}</button>
 </sc-for>
 </div>
-</li>
+<sc-if value="{{source.empty}}"><p class="fusion-note">{{source.emptyNote}}</p></sc-if>
+</div>
 </sc-for>
-</ol>
+</div>
+</sc-if>
 <div class="fusion-editor">
-<h4>命名与保存</h4>
+<h4>调整方案（可选）</h4>
 <p>选择一个建议名称，或填写自己的名称。</p>
 <div class="fusion-suggested-names" aria-label="建议名称">
 <sc-for list="{{fusionNameOptions}}" as="opt">
@@ -384,10 +410,26 @@ textarea:focus,input:focus{outline:2px solid #2B4EEA;outline-offset:1px}
 <textarea id="fuse-idea" value="{{fuseIdea}}" onChange="{{onFuseIdea}}" rows="2" placeholder="如：请学生在每个节气记录一次植物变化，期末汇编成班级观察册。"></textarea>
 </div>
 </div>
-<div class="fusion-actions">
-<button type="button" class="fusion-primary" onClick="{{addFusion}}" disabled="{{cannotFuse}}">保存融合课程</button>
-<span>保存后可随回执打印或复制。</span>
+<sc-if value="{{hasGeneratedFusion}}">
+<details class="fusion-preview-detail">
+<summary>查看四阶段教学流程</summary>
+<ol class="fusion-timeline">
+<sc-for list="{{fusionPreview.phases}}" as="phase">
+<li>
+<span class="fusion-phase-number" aria-hidden="true">{{phase.number}}</span>
+<div class="fusion-phase-body">
+<div class="fusion-phase-heading"><h5>{{phase.title}}</h5><span>{{phase.hours}}</span></div>
+<sc-if value="{{phase.taskBeforeRoles}}"><p>{{phase.task}}</p></sc-if>
+<sc-for list="{{phase.roles}}" as="role">
+<div class="fusion-role"><strong>{{role.name}}</strong><p>{{role.task}}</p></div>
+</sc-for>
+<sc-if value="{{phase.taskAfterRoles}}"><p>{{phase.task}}</p></sc-if>
 </div>
+</li>
+</sc-for>
+</ol>
+</details>
+</sc-if>
 </section>
 </sc-if>
 </div>
@@ -402,6 +444,9 @@ textarea:focus,input:focus{outline:2px solid #2B4EEA;outline-offset:1px}
 <button type="button" class="fusion-delete" onClick="{{fu.remove}}" aria-label="删除融合课程">删除</button>
 </div>
 <p class="fusion-note">来源课程：{{fu.sourcesText}}</p>
+<sc-if value="{{fu.manual}}">
+<p class="fusion-note">{{fu.manualNote}}</p>
+</sc-if>
 <sc-if value="{{fu.hasPlan}}">
 <sc-if value="{{fu.hasSourceChange}}">
 <p class="fusion-note fusion-source-warning">{{fu.sourceChange}}</p>
@@ -425,10 +470,11 @@ textarea:focus,input:focus{outline:2px solid #2B4EEA;outline-offset:1px}
 <span class="fusion-phase-number" aria-hidden="true">{{phase.number}}</span>
 <div class="fusion-phase-body">
 <div class="fusion-phase-heading"><h5>{{phase.title}}</h5><span>{{phase.hours}}</span></div>
-<p>{{phase.task}}</p>
+<sc-if value="{{phase.taskBeforeRoles}}"><p>{{phase.task}}</p></sc-if>
 <sc-for list="{{phase.roles}}" as="role">
 <div class="fusion-role"><strong>{{role.name}}</strong><p>{{role.task}}</p></div>
 </sc-for>
+<sc-if value="{{phase.taskAfterRoles}}"><p>{{phase.task}}</p></sc-if>
 </div>
 </li>
 </sc-for>
@@ -568,6 +614,9 @@ textarea:focus,input:focus{outline:2px solid #2B4EEA;outline-offset:1px}
 <div style="display: flex; gap: 10px; align-items: baseline;"><span style="font-weight: 700;">融合 {{fu.idx}}｜{{fu.name}}</span></div>
 <div style="font-size: 13px; color: #3B3D45;">融合来源：{{fu.sourcesText}}</div>
 <div style="font-size: 13px; line-height: 1.7; white-space: pre-wrap;">融合思路：{{fu.ideaText}}</div>
+<sc-if value="{{fu.manual}}">
+<div>{{fu.manualNote}}</div>
+</sc-if>
 <sc-if value="{{fu.hasPlan}}">
 <div class="fusion-plan fusion-plan-print">
 <sc-for list="{{fu.planRows}}" as="row">
@@ -734,7 +783,7 @@ class Component extends DCLogic {
           }
         }
         var fusions = savedFusions.filter(function (f) { return f.sources.every(function (id) { return known.has(id); }); });
-        fusions = fusions.map(function (f) { return Object.assign({}, f, { sources: f.sources.filter(function (id) { return cart.indexOf(id) >= 0; }) }); });
+        fusions = fusions.map(function (f) { return this.keepFusionSources(f, cart); }, this);
         this._savedState = { cart: cart, notes: notes, fusions: fusions, fusionSeq: Number(saved.fusionSeq) || 0 };
         ['school', 'orderNo', 'orderDate', 'floor', 'counter', 'stage', 'kind', 'q', 'limit', 'updatedOnly', 'forumSection'].forEach(function (key) {
           if (typeof saved[key] === typeof d[key] && saved[key] !== null) this._savedState[key] = saved[key];
@@ -749,13 +798,18 @@ class Component extends DCLogic {
     return Object.assign(d, this._savedState, this.state || {});
   }
 
+  keepFusionSources(fusion, cart) {
+    var sources = fusion.sources.filter(function (id) { return cart.indexOf(id) >= 0; });
+    var plan = fusion.plan;
+    if (plan && plan.manual && sources.length !== fusion.sources.length) plan = { manual: true, sourcesChanged: true };
+    return Object.assign({}, fusion, { sources: sources, ...(plan === fusion.plan ? {} : { plan: plan }) });
+  }
+
   setState(next) {
     var prev = this.st();
     next = Object.assign({}, next);
     if (next.cart) {
-      next.fusions = (next.fusions || prev.fusions).map(function (f) {
-        return Object.assign({}, f, { sources: f.sources.filter(function (id) { return next.cart.indexOf(id) >= 0; }) });
-      });
+      next.fusions = (next.fusions || prev.fusions).map(function (f) { return this.keepFusionSources(f, next.cart); }, this);
     }
     if (prev.orderNo && ['cart', 'notes', 'fusions', 'school'].some(function (key) {
       return Object.prototype.hasOwnProperty.call(next, key) && JSON.stringify(next[key]) !== JSON.stringify(prev[key]);
@@ -770,9 +824,7 @@ class Component extends DCLogic {
     if (unavailable) {
       merged.cart = merged.cart.concat(unavailable.cart);
       merged.notes = Object.assign({}, merged.notes, unavailable.notes);
-      unavailable.fusions = unavailable.fusions.map(function (f) {
-        return Object.assign({}, f, { sources: f.sources.filter(function (id) { return merged.cart.includes(id); }) });
-      });
+      unavailable.fusions = unavailable.fusions.map(function (f) { return this.keepFusionSources(f, merged.cart); }, this);
       merged.fusions = merged.fusions.concat(unavailable.fusions);
       merged.orderNo = ''; merged.orderDate = '';
     }
@@ -1089,7 +1141,8 @@ class Component extends DCLogic {
     };
     var fusionCourse = function (id) {
       var c = byId[id];
-      return Object.assign({}, c, { outline: D.expansionOutlines[id] || D.outlines.items[id] });
+      return Object.assign({}, c, { outline: D.expansionOutlines[id] || D.outlines.items[id],
+        forumSteps: D.forum.enrichments[id]?.plan?.steps });
     };
     var describePlan = function (plan, sources) {
       if (!plan || !Array.isArray(plan.phases)) return [];
@@ -1103,22 +1156,25 @@ class Component extends DCLogic {
         { label: '适用年级', text: plan.gradeNote },
         { label: '最终成果', text: plan.product });
       plan.phases.forEach(function (phase) {
+        var roles = phase.roles.map(function (role) { return role.text; });
         rows.push({ label: phase.title + ' · ' + phase.hours + '课时',
-          text: [phase.task].concat(phase.roles.map(function (role) { return role.text; })).join('\n') });
+          text: (phase.steps ? roles.concat(phase.task) : [phase.task].concat(roles)).join('\n') });
       });
       return rows;
     };
     var displayPlan = function (plan) {
+      if (plan && plan.manual) return { connection: plan.connection, gradeDetail: plan.gradeNote };
       if (!plan || !Array.isArray(plan.phases)) return {};
       var grades = /^(?:共同适用年级|已标明年级的来源可从这些年级试行)：([^。；]+)/.exec(plan.gradeNote);
       var gradeDetail = !grades || plan.gradeNote.indexOf('；') >= 0 ? plan.gradeNote : '';
       return {
         summary: [{ label: '建议课时', value: plan.hours + '课时' },
-          { label: '适用年级', value: grades ? grades[1] : (plan.gradeNote.indexOf('没有共同适用年级') >= 0 ? '分年段实施' : '请先核对') },
+          { label: '适用年级', value: grades ? grades[1] : (plan.gradeNote.indexOf('跨年级协作') >= 0 ? '跨年级协作' : '请先核对') },
           { label: '最终成果', value: plan.product }],
         gradeDetail: gradeDetail, hasGradeDetail: !!gradeDetail, question: plan.drivingQuestion, connection: plan.connection,
         phases: plan.phases.map(function (phase, i) {
           return { number: String(i + 1).padStart(2, '0'), title: phase.title, hours: phase.hours + '课时', task: phase.task,
+            taskBeforeRoles: !phase.steps, taskAfterRoles: !!phase.steps,
             roles: phase.roles.map(function (role) {
               var parts = /^《([^》]+)》：([\s\S]*)$/.exec(role.text);
               return { name: parts ? parts[1] : (byId[role.id] ? byId[role.id].name : role.id), task: parts ? parts[2] : role.text };
@@ -1129,13 +1185,15 @@ class Component extends DCLogic {
     var engine = window.FusionEngine;
     var selIds = selectedFusionIds(s);
     var anchorId = s.screen === 'checkout' && engine && (selIds[0] || (cartItems[0] && cartItems[0].id));
+    var hasUnannotatedFusionSource = anchorId && (selIds.length ? selIds : [anchorId]).some(function (id) {
+      return !engine.hasAnnotation(id);
+    });
     var fusionRecommendations = [];
     if (anchorId) {
       if (!this._fusionLibrary) this._fusionLibrary = engine.prepare(D.courses.map(function (c) { return fusionCourse(c.id); }));
-      fusionRecommendations = engine.recommend(anchorId, this._fusionLibrary, selIds).map(function (rec) {
+      fusionRecommendations = engine.recommend(anchorId, this._fusionLibrary, selIds, 3, selIds).map(function (rec) {
         var course = byId[rec.id];
-        return { name: course.name, subject: course.subject, themes: rec.themes,
-          reason: rec.details.join(' · ') || '同一主题，可用作另一份课程素材。', add: function () {
+        return { name: course.name, subject: course.subject, themes: rec.themes, reason: rec.reason, add: function () {
           var cur = self.st();
           var cart = cur.cart.indexOf(rec.id) < 0 ? cur.cart.concat([rec.id]) : cur.cart;
           var selection = Object.assign({}, cur.fuseSel);
@@ -1145,19 +1203,53 @@ class Component extends DCLogic {
       });
     }
     var draft = currentFusionPlan(s, selIds);
+    var indexedPlan = function (ids) {
+      var byFusionId = new Map(self._fusionLibrary.map(function (entry) { return [entry.course.id, entry.course]; }));
+      return engine.generate(ids.map(function (id) { return byFusionId.get(id); }), self._fusionLibrary);
+    };
+    var fusionAlternatives = draft && draft.manual && this._fusionLibrary ? selIds.map(function (keepId) {
+      var isPair = selIds.length === 2;
+      var replaced = isPair ? selIds.find(function (id) { return id !== keepId; }) : null;
+      var suggestions = engine.recommend(keepId, self._fusionLibrary, isPair ? selIds : [], 2).map(function (rec) {
+        var label = (isPair ? '换成《' : '搭配《') + byId[rec.id].name + '》';
+        return { label: label, replace: function () {
+          var cur = self.st();
+          if (currentFusionPlan(cur, selectedFusionIds(cur)) !== draft) return;
+          var selection = {};
+          selection[keepId] = true;
+          selection[rec.id] = true;
+          var cart = cur.cart.includes(rec.id) ? cur.cart : cur.cart.concat([rec.id]);
+          var ids = selectedFusionIds({ cart: cart, fuseSel: selection });
+          var plan = indexedPlan(ids);
+          self.setState({ cart: cart, fuseSel: selection, fuseDraft: { ids: ids, plan: plan },
+            fuseName: cur.fuseNameEdited ? cur.fuseName : (plan.names[0] || '') });
+        } };
+      });
+      return { label: isPair ? '替换《' + byId[replaced].name + '》' : '只保留《' + byId[keepId].name + '》并选一门搭配',
+        suggestions: suggestions, empty: suggestions.length === 0,
+        emptyNote: engine.noReviewedPartner };
+    }) : [];
     var fuseName = s.fuseName || '';
-    var canFuse = !!draft && fuseName.trim().length > 0;
+    var canFuse = !!draft && (draft.manual || fuseName.trim().length > 0);
     var fuseHint = selIds.length < 2 ? '已勾选 ' + selIds.length + ' 门，至少需要 2 门' :
-      '已勾选 ' + selIds.length + ' 门' + (draft ? (canFuse ? '，方案已预览' : '，请填写融合课程名称') : '，可预览方案');
+      '已勾选 ' + selIds.length + ' 门' + (draft ? (draft.manual ? '，可保存手动组合' : canFuse ? '，方案已预览' : '，请填写融合课程名称') : '，可预览方案');
+    var focusSchool = function () {
+      var field = typeof document !== 'undefined' && document.getElementById('s-name');
+      if (field) { field.focus({ preventScroll: true }); field.scrollIntoView({ block: 'center' }); }
+    };
     var previewFusion = function () {
       var cur = self.st();
       var ids = selectedFusionIds(cur);
-      if (!engine || ids.length < 2) return;
-      var plan = engine.generate(ids.map(fusionCourse));
+      if (!engine || !self._fusionLibrary || ids.length < 2) return;
+      var plan = indexedPlan(ids);
       if (!plan) return;
       var hasName = !!cur.fuseName.trim();
       var keepName = hasName && (cur.fuseNameEdited || currentFusionPlan(cur, ids));
-      self.setState({ fuseDraft: { ids: ids, plan: plan }, fuseName: keepName ? cur.fuseName : plan.names[0], fuseNameEdited: hasName && cur.fuseNameEdited });
+      self.setState({ fuseDraft: { ids: ids, plan: plan }, fuseName: keepName ? cur.fuseName : (plan.names[0] || ''), fuseNameEdited: hasName && cur.fuseNameEdited });
+      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(function () {
+        var title = document.getElementById('fusion-preview-title');
+        if (title) title.focus();
+      });
     };
     var fusionNameOptions = draft ? draft.names.map(function (name) {
       return { name: name, pressed: String(fuseName === name), pick: function () { self.setState({ fuseName: name, fuseNameEdited: false }); } };
@@ -1166,9 +1258,9 @@ class Component extends DCLogic {
       var cur = self.st();
       var ids = selectedFusionIds(cur);
       var plan = currentFusionPlan(cur, ids);
-      if (ids.length < 2 || !plan || !(cur.fuseName || '').trim()) return;
+      if (ids.length < 2 || !plan || (!plan.manual && !(cur.fuseName || '').trim())) return;
       var seq = (cur.fusionSeq || 0) + 1;
-      self.setState({ fusions: cur.fusions.concat([{ id: 'fu' + seq, name: cur.fuseName.trim(), idea: cur.fuseIdea || '', sources: ids, plan: plan }]),
+      self.setState({ fusions: cur.fusions.concat([{ id: 'fu' + seq, name: cur.fuseName.trim() || '手动组合', idea: cur.fuseIdea || '', sources: ids, plan: plan }]),
         fusionSeq: seq, fuseSel: {}, fuseName: '', fuseNameEdited: false, fuseIdea: '', fuseDraft: null });
     };
     var fusions = s.fusions.map(function (f, i) {
@@ -1177,6 +1269,8 @@ class Component extends DCLogic {
       return { idx: i + 1, name: f.name, ideaText: (f.idea || '').trim() || '（未填写融合思路）',
         sourcesText: f.sources.filter(function (id) { return byId[id]; }).map(function (id) { return byId[id].name; }).join('、'),
         planRows: planRows, hasPlan: planRows.length > 0, planView: displayPlan(f.plan),
+        manual: !!(f.plan && f.plan.manual), manualNote: f.plan && f.plan.manual ? '手动组合（未生成方案）。' +
+          (f.plan.sourcesChanged ? '来源课程已变更，原搭配建议不再适用。' : f.plan.connection + f.plan.gradeNote) : '',
         hasSourceChange: !!changed, sourceChange: changed ? planRows[0].text : '',
         remove: function () { self.setState({ fusions: self.st().fusions.filter(function (x) { return x.id !== f.id; }) }); } };
     });
@@ -1227,6 +1321,7 @@ class Component extends DCLogic {
       if (!fusions.length) lines.push('本次未设置融合课程。');
       fusions.forEach(function (f) {
         lines.push('融合 ' + f.idx + '｜' + f.name, '   融合来源：' + f.sourcesText, '   融合思路：' + f.ideaText);
+        if (f.manual) lines.push('   ' + f.manualNote);
         f.planRows.forEach(function (row) { lines.push('   ' + row.label + '：' + row.text.replace(/\n/g, '\n   ')); });
       });
       lines.push('', '三、学校整体设想', rc.vision, '', '本回执由课程超市在浏览器本机生成，未向任何服务器发送。');
@@ -1281,8 +1376,17 @@ class Component extends DCLogic {
       onFuseIdea: function (e) { self.setState({ fuseIdea: e.target.value }); },
       hasFusionAnchor: !!anchorId, fusionAnchorName: anchorId ? byId[anchorId].name : '',
       fusionRecommendations: fusionRecommendations, noFusionRecommendations: fusionRecommendations.length === 0,
+      fusionRecommendationsNote: !anchorId ? '' : hasUnannotatedFusionSource ?
+        engine.noReviewedPartner + '。' + engine.unannotatedMessage : selIds.length > 1 ?
+        '请预览已选课程，查看是否有已审搭配。' : engine.noReviewedPartner,
       cannotPreviewFusion: !engine || selIds.length < 2, previewFusion: previewFusion, hasFusionPreview: !!draft,
-      fusionNameOptions: fusionNameOptions, fusionPreview: displayPlan(draft),
+      isManualFusion: !!(draft && draft.manual), hasGeneratedFusion: !!(draft && !draft.manual),
+      fusionSaveLabel: draft && draft.manual ? '保存手动组合' : '保存融合课程',
+      fusionPreviewKicker: draft && draft.manual ? '本地搭配检查 · 未生成方案' : '本地方案 · 可调整',
+      fusionAlternatives: fusionAlternatives,
+      fusionManualNextStep: fusionAlternatives.some(function (source) { return !source.empty; }) ?
+        '可选择上方已审搭配，或填写本校思路并保存手动组合。' : '可填写本校思路，再保存为手动组合。',
+      fusionNameOptions: fusionNameOptions, fusionPreview: displayPlan(draft), focusSchool: focusSchool,
       cannotFuse: !canFuse, fuseHint: fuseHint, addFusion: addFusion,
       fusions: fusions, hasFusions: fusions.length > 0, noFusions: fusions.length === 0, fusionCount: fusions.length,
       school: s.school, terms: terms,
