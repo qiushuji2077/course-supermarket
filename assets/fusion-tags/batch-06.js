@@ -794,10 +794,10 @@
     school_only: [{ section: 'safety', index: 2, text: '公益行动外出由教师带队' }]
   },
   'ZH-032': {
-    core: [{ type: '物质与变化', lesson: 3, grades: [4], text: '探究燃烧条件，观察' }, { type: '健康与急救', lesson: 3, grades: [4], text: '学习火灾逃生方法' }, { type: '工程原型', lesson: 5, grades: [4] }],
+    core: [{ type: '健康与急救', lesson: 3, grades: [4], text: '学习火灾逃生方法' }, { type: '工程原型', lesson: 5, grades: [4] }],
     outputs: [{ type: '实体结构模型', lesson: 5, grades: [4] }],
     skills: [],
-    school_only: [{ section: 'lessons', index: 3, text: '教师演示的灭火实验' }, { section: 'safety', index: 1, text: '燃烧与灭火实验由教师演示，学生不自行点火' }]
+    school_only: [{ section: 'lessons', index: 3, text: '探究燃烧条件，观察教师演示的灭火实验，' }, { section: 'safety', index: 1, text: '燃烧与灭火实验由教师演示，学生不自行点火' }]
   },
   'ZH-033': {
     core: [{ type: '汉字与语音', lesson: 1, grades: [1] }, { type: '光声与能量', lesson: 2, grades: [2] }, { type: '光声与能量', lesson: 3, grades: [3] }, { type: '光声与能量', lesson: 4, grades: [4], text: '制作并染制色轮' }, { type: '光声与能量', lesson: 5, grades: [5] }, { type: '职业与生涯', lesson: 6, grades: [6] }],
