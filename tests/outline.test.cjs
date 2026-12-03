@@ -84,13 +84,13 @@ test('every outline meets the one-page standard',()=>{
  assert.deepEqual(problems,[]);
 });
 
-test('all 32 expansion courses have unique records and an outline on their own floor',()=>{
- assert.equal(additions.length,32);
- const all=original.concat(base.window.COURSE_MARKET_FORUM.additions,additions.map(([c])=>c));
- assert.equal(all.length,670);
+test('expansion courses have unique records and an outline on their own floor',()=>{
+ const baseline=original.concat(base.window.COURSE_MARKET_FORUM.additions);
+ const all=baseline.concat(additions.map(([c])=>c));
  assert.equal(new Set(all.map(c=>c[2])).size,all.length);
- const names=new Set(all.slice(0,-additions.length).map(c=>c[3]));
+ const names=new Set(baseline.map(c=>c[3]));
  for(const [floor,items] of byFloor){
+  assert.ok(items.length>0,floor);
   for(const [c,o] of items){
    assert.equal(c[0],floor);
    assert.equal(c.length,10);
@@ -111,8 +111,8 @@ test('all 32 expansion courses have unique records and an outline on their own f
 test('expanded catalog supports browsing, search, deep links and cart',()=>{
  const a=app(expanded.window);a.setState({limit:9999});
  const all=a.renderVals();
- assert.equal(all.courseTotal,670);
- assert.equal(all.visible.filter(c=>c.hasOutline).length,643);
+ assert.equal(all.courseTotal,original.length+base.window.COURSE_MARKET_FORUM.additions.length+additions.length);
+ assert.equal(all.visible.filter(c=>c.hasOutline).length,Object.keys(layer.items).length+additions.length);
  assert.equal(a.db().courses.find(c=>c.id==='SX-010').name,byId.get('SX-010')[3]);
  const id=additions.find(([c])=>c[1]==='心理安全'&&c[4]==='高')[0][2];
  a.setState({counter:'心理安全',stage:'高',q:id});
@@ -126,6 +126,47 @@ test('expanded catalog supports browsing, search, deep links and cart',()=>{
  assert.equal(detail.id,id);
  assert.equal(detail.outlineLabel,'一页纲要 · 教学建议');
  assert.equal(detail.outline.lessons.length,4);
+
+ a.setState({floor:'f1',counter:'英语',stage:'高',q:'分镜'});
+ const language=a.renderVals().visible.find(c=>c.id==='YY-105');
+ assert.equal(language.name,'一句英语原文，拍出两种变身');
+ a.setState(a.stateOfHash('#course='+language.id));
+ assert.equal(a.renderVals().detail.outline.lessons[1].title,'导演组分道');
+});
+
+test('2F math and science case courses are browsable in the high school filter',()=>{
+ const a=app(expanded.window);
+ for(const [counter,id] of [['数学','SX-093'],['科学','KX-090']]){
+  a.setState({floor:'f2',counter,stage:'高',q:id});
+  const result=a.renderVals();
+  assert.equal(result.matchCount,1,id);
+  assert.equal(result.visible[0].id,id);
+  result.visible[0].open();
+  const detail=a.renderVals().detail;
+  assert.equal(detail.outlineLabel,'一页纲要 · 教学建议',id);
+  assert.equal(detail.outline.lessons.length,3,id);
+ }
+});
+
+test('the arts and sports floor includes its 45 new outlines, filterable by high school',()=>{
+ const floorItems=byFloor.find(([f])=>f==='f4')[1];
+ const newItems=floorItems.filter(([c])=>!['TY-068','TY-069','YS-073','YS-074'].includes(c[2]));
+ assert.equal(newItems.length,45);
+ assert.equal(newItems.filter(([c])=>c[1]==='体育').length,22);
+ assert.equal(newItems.filter(([c])=>c[1]==='艺术').length,23);
+ const a=app(expanded.window);a.setState({floor:'f4',stage:'高',limit:9999});
+ const high=a.renderVals().visible;
+ const highIds=new Set(high.filter(c=>c.hasOutline).map(c=>c.id));
+ assert.equal(newItems.filter(([c])=>highIds.has(c[2])).length,41);
+ for(const [id,subject,title] of [
+  ['TY-070','体育','把栏放平'],
+  ['YS-077','艺术','抽走音乐再演一次']
+ ]){
+  a.setState({counter:subject,q:id});
+  assert.equal(a.renderVals().visible[0].id,id);
+  a.setState(a.stateOfHash('#course='+id));
+  assert.ok(a.renderVals().detail.outline.lessons.some(l=>l.title===title));
+ }
 });
 
 test('outline layer is labelled as unconfirmed',()=>{
@@ -170,6 +211,9 @@ test('outline files load in order and are precached and refreshed with the shelf
 
 test('every expansion file is loaded and precached with network-first updates',()=>{
  const release=html.match(/data-release="([^"]+)"/)[1];
+ const stylesheet=`./assets/design-responsive.css?v=${release}`;
+ assert.ok(html.includes(`href="${stylesheet}"`));
+ assert.ok(sw.includes(`'${stylesheet}'`));
  const matches=[...html.matchAll(/<script src="\.\/assets\/expansion\/(f[1-6])\.js\?v=([\w-]+)"/g)];
  assert.deepEqual(matches.map(m=>m[1]),floors);
  const ctx={self:{addEventListener(){}}};

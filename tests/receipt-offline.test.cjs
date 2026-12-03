@@ -13,7 +13,7 @@ function setup({ store = {}, floors = [] } = {}) {
   vm.runInNewContext(fs.readFileSync('assets/forum-catalog.js','utf8'), context);
   for (const floor of floors) vm.runInNewContext(fs.readFileSync(`assets/expansion/f${floor}.js`,'utf8'), context);
   vm.runInNewContext(code + '\nthis.App = Component;', context);
-  return { app: () => new context.App(), store };
+  return { app: () => new context.App(), store, expansion: context.window.COURSE_MARKET_EXPANSION || [] };
 }
 test('receipt identity, school and browsing preferences survive reload and receipt links', () => {
   const {app} = setup(), a = app();
@@ -48,7 +48,7 @@ test('restoring a shortened cart or fusion selection discards receipt identity',
 test('an unavailable expansion floor does not erase saved courses, notes or fusion groups', () => {
   const key = 'course-market-cart-v2';
   const floors = [1,2,3,4,5,6];
-  const {app,store} = setup({ floors });
+  const {app,store,expansion} = setup({ floors });
   const a = app();
   a.setState({
     cart: ['YW-001','YW-002','XL-121'],
@@ -59,7 +59,7 @@ test('an unavailable expansion floor does not erase saved courses, notes or fusi
   });
   a.renderVals().submit();
   const partial = setup({store, floors: floors.slice(0, -1)}).app();
-  assert.equal(partial.renderVals().courseTotal, 663);
+  assert.equal(partial.renderVals().courseTotal, a.renderVals().courseTotal-expansion.filter(([c])=>c[0]==='f6').length);
   assert.equal(partial.stateOfHash('#receipt').screen, 'checkout');
   assert.equal(partial.renderVals().cartCount, 2);
   partial.renderVals().onQ({target:{value:'新查询'}});
