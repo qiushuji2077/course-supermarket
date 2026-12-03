@@ -65,6 +65,13 @@ test('reviewed roles can complete their work after a partner hands results back'
   assert.match(production.roles[2].text.split('」，').at(-1), /收到.*写进专题分析文章/);
 });
 
+test('the landscape group revises its drawing after receiving the debate response', () => {
+  const plan = engine.generate(['KX-061', 'YW-007'].map(id => catalog.get(id)));
+  const {roles} = plan.phases.find(phase => phase.title === '制作');
+  assert.deepEqual(roles.map(role => role.id), ['KX-061', 'YW-007', 'KX-061']);
+  assert.match(roles[2].text.split('」，').at(-1), /收到辩论组.*在原图上修改/);
+});
+
 test('browser loads the same offline pair batches and does not expose offline ranking', () => {
   const context = vm.createContext({window: {}, self: {addEventListener() {}}});
   const html = fs.readFileSync('index.html', 'utf8');
