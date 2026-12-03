@@ -235,14 +235,40 @@
     return { known, grades, eligible: !features.some(entry => entry.gradeConflict) && (known.length < 2 || grades.length > 0) };
   }
 
-  function taskGrades(text, courseGrades) {
-    const tag = /^(?:[（(])?((?:小学|初中|高中)?(?:(?:低|中高|中|高)年(?:级|段)|(?:[一二三四五六七八九十\d]+(?:年级)?[、至到—－-])*[一二三四五六七八九十\d]+年级)|(?:初|高)[一二三](?:至(?:初|高)[一二三])?)/.exec(clean(text));
-    if (!tag) return [];
-    let grade = tag[1].replace(/([一二三四五六七八九])(?=[一二三四五六七八九])/g, '$1、');
-    if (/^(?:低|中高|中|高)年(?:级|段)$/.test(grade) && courseGrades.length && courseGrades.every(n => n >= 1 && n <= 6)) {
-      grade = '小学' + grade;
+  const taskGradeTag = /^(?:[（(])?(?:(小学|初中|高中)?(低中|中高|低|中|高)(?:年级|年段|学段|段)|((?:小学|初中|高中)?(?:[一二三四五六七八九十\d]+(?:年级)?[、至到—－-])*[一二三四五六七八九十\d]+年级|(?:初|高)[一二三1-3](?:至(?:初|高)[一二三1-3])?|(?:小学|初中|高中)(?=阶段|[：:、）)]|$)))(起|以后|及以上|之后)?/;
+  const taskSegmentBreak = new RegExp('[；;\\n]|[，,。:：](?=\\s*' + taskGradeTag.source.slice(1) + ')');
+
+  function taskSegments(text) {
+    let start = 0;
+    const segments = [];
+    for (const match of text.matchAll(new RegExp(taskSegmentBreak, 'g'))) {
+      segments.push(text.slice(start, match.index));
+      start = match.index + match[0].length;
     }
-    return gradeBand({ grade: grade.split('、').map(part => /^[一二三四五六七八九十\d]+$/.test(part) ? part + '年级' : part).join('、').replace('年段', '年级') });
+    segments.push(text.slice(start));
+    return segments;
+  }
+
+  function taskGrades(text, courseGrades) {
+    const tag = taskGradeTag.exec(clean(text));
+    if (!tag) return null;
+    const [, school, band, numeric, onward] = tag;
+    let grades;
+    if (band) {
+      if (school === '小学' || (!school && courseGrades.length && courseGrades.every(n => n >= 1 && n <= 6))) {
+        const bounds = { 低: [1, 2], 中: [3, 4], 高: [5, 6], 低中: [1, 4], 中高: [3, 6] };
+        grades = range(...bounds[band]);
+      } else {
+        grades = school === '初中' && band === '高' ? [8, 9] : [];
+      }
+    } else {
+      const grade = numeric.replace(/([一二三四五六七八九])(?=[一二三四五六七八九])/g, '$1、');
+      grades = gradeBand({ grade: grade.split('、').map(part => /^[一二三四五六七八九十\d]+$/.test(part) ? part + '年级' : part).join('、') });
+    }
+    if (!onward || !grades.length) return grades;
+    const first = grades[0] + Number(onward === '之后' || onward === '以后');
+    const last = grades[0] <= 6 ? 6 : grades[0] <= 9 ? 9 : 12;
+    return range(first, last);
   }
 
   function sourceStage(task) {
@@ -259,6 +285,8 @@
   const creation = /^(?:小组)?(?:先)?(?:创作|绘制|编创|排练|制作)(?!前|后)/;
   const standaloneRevision = text => !creation.test(text) && revision.test(text);
   const dependencyActions = [
+    [/(?:长度|边长).{0,24}(?:尝试围成|试围|拼成).{0,18}记录/, [], '长度试验记录', '探究'],
+    [/比较记录中(?:的)?(?:长度|边长)/, ['长度试验记录'], '边长比较结论', '制作'],
     [/搭建采集|安装.{0,10}传感器/, [], '采集端'],
     [/(?:发送.{0,8}数据|数据.{0,12}发送)/, ['采集端'], '采集与收发记录'],
     [/采集端的数据.{0,6}(?:汇集|汇总)|汇集.{0,8}采集端/, ['采集与收发记录'], '传感器数据汇总表'],
@@ -276,7 +304,7 @@
     const typed = active.map(task => {
       if (creation.test(task.text) && revision.test(task.text)) return { ...task, requires: [], output: '修订版作品' };
       const action = dependencyActions.find(([pattern]) => pattern.test(task.text));
-      return action ? { ...task, requires: action[1], output: action[2] } : task;
+      return action ? { ...task, requires: action[1], output: action[2], stage: action[3] || task.stage } : task;
     });
     const ordered = [];
     const available = new Set();
@@ -322,11 +350,11 @@
       const text = clean(typeof task === 'object' && task ? task.activity : task);
       const titleGrades = taskGrades(task?.title, courseGrades);
       const lessonGrades = taskGrades(task?.grade, courseGrades);
-      let segmentGrades = [];
-      for (const segment of text.split(/[；;\n]|[，,](?=(?:小学)?(?:低|中高|中|高)年[级段]|[一二三四五六七八九]+年级)/)) {
+      let segmentGrades = null;
+      for (const segment of taskSegments(text)) {
         const explicitGrades = taskGrades(segment, courseGrades);
-        if (explicitGrades.length) segmentGrades = explicitGrades;
-        const tags = [titleGrades, lessonGrades, segmentGrades].filter(grades => grades.length);
+        if (explicitGrades) segmentGrades = explicitGrades;
+        const tags = [titleGrades, lessonGrades, segmentGrades].filter(Boolean);
         if (tags.every(grades => commonGrades.length && commonGrades.every(grade => grades.includes(grade)))) {
           const text = segment.trim().replace(/。+$/, '');
           if (text && !/^(?:学校|教师(?!核对)|教研组|各校)|按年级(?:建立|开设)|每学期安排/.test(text)) {

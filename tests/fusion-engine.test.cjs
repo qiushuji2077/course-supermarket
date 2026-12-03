@@ -215,6 +215,24 @@ test('source activities provide their own prerequisites before summarizing, revi
   }
 });
 
+test('recommended triangle work makes length records before comparing them', () => {
+  const library = engine.prepare([...allRows.keys()].map(catalogCourse));
+  const anchor = catalogCourse('SX-036');
+  const recommendations = engine.recommend(anchor.id, library);
+  assert.ok(recommendations.length);
+  for (const { id } of recommendations) {
+    const { phases } = engine.buildPlan([anchor, catalogCourse(id)]);
+    const trial = phases[1].roles.find(role => role.id === anchor.id);
+    const comparison = phases[2].roles.find(role => role.id === anchor.id);
+    assert.match(trial.text, /用三组不同长度.*记录哪组能围成/);
+    assert.match(comparison.text, /比较记录中的长度/);
+    assert.deepEqual(comparison.requires, [trial.output]);
+  }
+  const comparisonOnly = { ...anchor, steps: [], outline: { ...anchor.outline, lessons: anchor.outline.lessons.slice(1) } };
+  const withoutTrial = engine.buildPlan([comparisonOnly, catalogCourse(recommendations[0].id)]);
+  assert.ok(withoutTrial.phases.flatMap(phase => phase.roles).every(role => !role.text.includes('比较记录中的长度')));
+});
+
 test('the culture recommendation uses the eligible traditions lesson matched by title', () => {
   const library = engine.prepare([...allRows.keys()].map(catalogCourse));
   assert.ok(engine.recommend('DY-002', library).some(result => result.id === 'YS-032'));
@@ -389,6 +407,37 @@ test('小学活动中的低、中、高年级分别适用于对应的两年', ()
     assert.ok(role.text.includes('记录' + place + '数据'), role.text);
     assert.equal((role.text.match(/记录(?:花坛|操场|校园)数据/g) || []).length, 1);
   }
+});
+
+test('sixth-grade museum fusion uses the upper-primary activity, not middle-primary painting', () => {
+  const plan = engine.buildPlan(['ZH-005', 'YS-011'].map(catalogCourse));
+  assert.match(plan.gradeNote, /共同适用年级：六年级/);
+  const roles = plan.phases.flatMap(phase => phase.roles).filter(role => role.id === 'ZH-005').map(role => role.text).join(' ');
+  assert.match(roles, /采访长辈拍口述史微视频|策划线上家乡文化数字博物馆/);
+  assert.doesNotMatch(roles, /水墨、水彩、漫画|录制童谣有声绘本/);
+});
+
+test('lesson titles, timing fields and inline tags support primary grade bands without treating school-term timing as a band', () => {
+  const base = catalogCourse('SX-004');
+  const companion = { ...catalogCourse('XK-026'), outline: undefined };
+  function work(grade, lesson) {
+    const source = { ...base, grade: '小学', steps: [], outline: { lessons: [lesson] } };
+    return engine.buildPlan([source, { ...companion, grade }]).phases.flatMap(phase => phase.roles)
+      .filter(role => role.id === source.id).map(role => role.text).join(' ');
+  }
+  for (const [tag, yes, no] of [['低段', '二', '三'], ['中段', '三', '六'], ['高段末', '六', '四'],
+    ['低中学段', '四', '五'], ['中高年段', '五', '二'], ['小学中学段', '四', '一'],
+    ['三四年级起', '六', '二'], ['三年级之后', '四', '三']]) {
+    for (const lesson of [[tag + '：数据任务', '1课时', '测量花坛数据'],
+      ['数据任务', tag, '测量花坛数据'], ['数据任务', '1课时', tag + '测量花坛数据']]) {
+      assert.match(work('小学' + yes + '年级', lesson), /测量花坛数据/, tag);
+      assert.doesNotMatch(work('小学' + no + '年级', lesson), /测量花坛数据/, tag);
+    }
+  }
+  assert.match(work('小学六年级', ['数据任务', '学期中段', '测量花坛数据']), /测量花坛数据/);
+  assert.doesNotMatch(work('小学六年级', ['数据任务', '初中阶段1次', '测量花坛数据']), /测量花坛数据/);
+  assert.match(work('小学六年级', ['数据任务', '各学段', '低段测量花坛数据，中段测量操场数据；高段测量走廊数据。']), /测量走廊数据/);
+  assert.doesNotMatch(work('小学六年级', ['数据任务', '各学段', '低段测量花坛数据，中段测量操场数据；高段测量走廊数据。']), /测量花坛数据|测量操场数据/);
 });
 
 test('bird monitoring collects observations before algorithm work and evidence sharing', () => {
