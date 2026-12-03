@@ -5,28 +5,43 @@
   'use strict';
 
   const themes = [
-    ['情绪与心理', /情绪|心理|同理心|(?:学习|考前|考试|学业)压力|压力(?:调[节适]|管理|来源|应对)|减压|缓解压力|情感表达|自我认识|自我认知|自我接纳|接纳不完美|人际交往|聚光灯效应/, '什么方法能帮助同学识别情绪、表达需要，并在紧张时找到支持', '班级情绪工具箱', '用虚构情境排演不同的回应方式，不收集或展示个人隐私'],
+    ['情绪与心理', /沟通冲突|同伴冲突|学会倾听|情绪|心理|同理心|(?:学习|考前|考试|学业)压力|压力(?:调[节适]|管理|来源|应对)|减压|缓解压力|情感表达|自我认识|自我认知|自我接纳|接纳不完美|人际交往|聚光灯效应/, '什么方法能帮助同学识别情绪、表达需要，并在紧张时找到支持', '班级情绪工具箱', '用虚构情境排演不同的回应方式，不收集或展示个人隐私'],
     ['水资源', /水资源|水循环|水质|雨水|污水|节水|河流|湿地|净水|水污染/, '校园里的水从哪里来、到哪里去，哪个环节最值得改进', '校园用水路线图和改进提案', '沿校园用水点记录来源、去向和容易浪费的环节'],
     ['植物生态', /植物|花草|种植|发芽|园艺|农耕|树木|叶片|种子|育秧|插秧|水稻/, '怎样用可重复的观察帮助同学认识和照护校园植物', '校园植物观察图鉴', '为同一植物设置固定观察点，比较不同位置或时段的记录'],
     ['节气与季节', /节气|物候|季节|春分|秋分|夏至|冬至|立春|霜降/, '校园里有哪些变化能帮助同学看懂时令', '校园时令观察册', '把同一天的天气、影长或动植物变化记录在时间轴上'],
     ['城市与社区', /城市|社区|街区|乡土|公共空间|村落|社区服务|交通/, '怎样让一个身边的公共空间更好用，并让使用者理解设计理由', '公共空间改进地图', '标记真实使用场景，并用不含个人信息的记录比较不同需求'],
     ['食物与营养', /食物|饮食|营养|食育|膳食|菜谱|烹饪|食品|早餐|馄饨|饺子|煮鸡蛋|菜肴/, '如何为校园生活设计一份讲得清选择依据的饮食指南', '校园饮食指南', '比较食材标签、季节和来源，不采集同学的健康数据'],
-    ['数据与决策', /统计|数据|图表|测量|可视化|抽样|概率|(?:改|调整)(?:程序)?参数|执行次数|效率比较|时间效率/, '怎样收集和呈现证据，让同学能据此作出有理由的选择', '数据看板与建议卡', '先约定统一的记录单位，再比较样本并标记例外'],
+    ['数据与决策', /摸球|统计|数据|图表|测量|可视化|抽样|概率|(?:改|调整)(?:程序)?参数|执行次数|效率比较|时间效率/, '怎样收集和呈现证据，让同学能据此作出有理由的选择', '数据看板与建议卡', '先约定统一的记录单位，再比较样本并标记例外'],
     ['传统文化', /非遗|传统文化|民俗|传统节日|剪纸|书法|篆刻|古诗|戏曲|传统工艺|文物/, '怎样让同学看懂一种传统技艺或习俗，并愿意体验它', '传统文化体验展签与示范作品', '比较两个有出处的实例，记录一个要保留的文化细节'],
-    ['科技制作', /机器人|编程|传感器|电子|电路|工程|创客|模型|智能|科创|科技|设计制作/, '怎样制作一个能被同学试用的原型，并根据反馈改进', '可试用原型与迭代记录', '列出原型的使用条件，用同一项标准比较改进前后的表现'],
+    ['科技制作', /风扇|电动机|电池电路|机器人|编程|传感器|电子|电路|工程|创客|模型|智能|科创|科技|设计制作/, '怎样制作一个能被同学试用的原型，并根据反馈改进', '可试用原型与迭代记录', '列出原型的使用条件，用同一项标准比较改进前后的表现'],
     ['定向与导航', /定向(?:越野|运动|路线)|校园定向|地图朝向|地图符号|点标路线|GPS路径|场地导航/, '哪条路线既容易辨认又适合不同基础的同学，怎样用实地记录说明理由', '分层校园定向路线图与通关卡', '两人一组比较两条备选路线，记录用时、辨认难点和安全通行条件'],
-    ['运动与健康', /体能|体育|运动|足球|排球|篮球|乒乓球|羽毛球|跳绳|健身|大课间|赛跑|动作要领|身体姿势|健康/, '怎样让不同基础的同学都能安全参与并看见自己的进步', '分层活动指南', '在安全条件下比较两种难度，用可观察的表现记录差别'],
+    ['运动与健康', /排球二传|球网|障碍接力|韵律操|体能|体育|运动|足球|排球|篮球|乒乓球|羽毛球|跳绳|健身|大课间|赛跑|动作要领|身体姿势|健康/, '怎样让不同基础的同学都能安全参与并看见自己的进步', '分层活动指南', '在安全条件下比较两种难度，用可观察的表现记录差别'],
     ['环境与低碳', /垃圾分类|低碳|环保|环境保护|回收|污染|生态|资源循环/, '校园里哪一个日常行为可以减少浪费，怎样知道改变有用', '校园低碳行动卡', '记录一个场景的现状，再用同样的方式比较一项小改变前后'],
-    ['阅读与表达', /阅读|写作|习作|朗读|讲故事|叙事|绘本|文学|诗歌|辞赋|名著|书评|课本剧|辩论|演讲|新闻稿|采访稿/, '怎样让读者从作品中看见一个观点，并能指出支持它的细节', '主题作品册与阅读展签', '比较两份文本或作品，选取支持观点的细节并标明出处'],
+    ['阅读与表达', /默读|关键句|阅读|写作|习作|朗读|讲故事|叙事|绘本|文学|诗歌|辞赋|名著|书评|课本剧|辩论|演讲|新闻稿|采访稿/, '怎样让读者从作品中看见一个观点，并能指出支持它的细节', '主题作品册与阅读展签', '比较两份文本或作品，选取支持观点的细节并标明出处'],
     ['艺术创作', /绘画|版画|美术|素描|色彩|合唱|合奏|音乐剧|乐器|戏剧|舞蹈|纪录片|摄影|展映|音乐编创/, '如何用一种艺术形式让观众注意到一个平时容易忽略的细节', '小型主题展演与创作说明', '对比两件作品，记录一种表现手法产生的效果，再尝试变换表达方式'],
     ['数字素养', /数字公民|网络安全|在线安全|个人信息保护|互联网|互联网络|算法|代码|(?:计算机|数字|控制|软件|电路|三维)仿真|仿真(?:系统|软件|程序|平台)|信息检索|媒介素养|数字工具|数字作品/, '怎样借助数字工具解决真实任务，并让使用过程安全、可核对', '数字任务操作卡与示例', '用同一个任务试两种做法，比较步骤、可判断的结果和隐私风险'],
-    ['生活劳动', /家务|(?:家庭|居家|生活|场域)劳动|劳动清单|劳动技能|整理书桌|整理收纳|家政|值日|缝纫|竹编|工具使用|清洁|缝补|擦餐桌|擦桌面|扫地|叠被子/, '怎样改进一项每日劳动，让其他同学也能照做并检查结果', '生活劳动操作卡与实做记录', '把一项劳动分解为可观察的步骤，比较两种做法的难点和结果', /家务|(?:家庭|居家|生活|场域)劳动|劳动清单|劳动技能|家政/],
+    ['生活劳动', /家务|(?:家庭|居家|生活|场域)劳动|劳动清单|劳动技能|整理书桌|整理收纳|家政|值日|缝纫|竹编|工具使用|清洁|钉纽扣|洗袜子|缝补|擦餐桌|擦桌面|扫地|叠被子/, '怎样改进一项每日劳动，让其他同学也能照做并检查结果', '生活劳动操作卡与实做记录', '把一项劳动分解为可观察的步骤，比较两种做法的难点和结果', /家务|(?:家庭|居家|生活|场域)劳动|劳动清单|劳动技能|家政/],
     ['校园自治与协作', /班会|班级公约|自治|小队活动|班级管理|团队合作|志愿服务|服务学习|家校沟通|家庭会议|家风家训|少先队/, '怎样征集不同意见，形成大家愿意试行的一项共同约定', '班级共创约定与试行反馈表', '用匿名意见卡收集需要，比较两项可执行的行动并说明选择标准'],
-    ['数学建模与推理', /数学建模|数形结合|几何|数感|运算策略|逻辑推理|周期规律|估算|七巧板|数独|益智游戏|组合问题|负数|绝对值/, '怎样把一个实际问题变成可以比较的数量关系，并用结果作出选择', '问题模型图与决策单', '标出已知量和未知量，比较两种取值的结果并核对单位'],
+    ['数学建模与推理', /位值制|三边关系|余数|数学建模|数形结合|几何|数感|运算策略|逻辑推理|周期规律|估算|七巧板|数独|益智游戏|组合问题|负数|绝对值/, '怎样把一个实际问题变成可以比较的数量关系，并用结果作出选择', '问题模型图与决策单', '标出已知量和未知量，比较两种取值的结果并核对单位'],
     ['财务与理财', /财务|储蓄|消费计划|预算|理财|成本核算|零用钱|记账|收支|(?:在线|传统|比较)支付/, '怎样在有限预算内作出有依据的消费或储蓄决定', '预算方案与收支记录表', '比较两种收支情境，记录每笔金额并说明一项取舍', /预算|成本核算|消费计划|储蓄计划|收支分析|(?:在线|传统|比较)支付/],
     ['安全与急救', /急救|心肺复苏|安全实境|应急撤离|应急处置|应急演练|防灾|消防|防溺水|避险|交通安全/, '遇到校园意外时，怎样识别风险、及时求助并清楚传递关键信息', '校园求助情境卡与行动流程图', '用纸面情境比较风险识别和求助顺序，实操仅在有资质教师指导下开展'],
     ['英语与跨文化沟通', /英语剧|英文介绍|英语口语|拼写|英文标识|跨文化|模拟联合国|英文海报|双语导览|异国文化|国际理解/, '怎样让不同语言背景的同伴都能理解同一则校园信息', '双语信息卡与交流示例', '请同伴试读两种表达，记下容易误解的词句并用例子补充'],
-    ['生涯与职业探索', /生涯|职业体验|职业规划|职业访谈|职业角色|专业选择|岗位体验/, '怎样用真实的工作任务了解一个岗位，而不只记住职业名称', '职业任务体验卡与访谈纪要', '比较两个岗位的典型任务、所需技能和常见难点，并标明资料来源']
+    ['生涯与职业探索', /生涯|职业体验|职业规划|职业访谈|职业角色|专业选择|岗位体验/, '怎样用真实的工作任务了解一个岗位，而不只记住职业名称', '职业任务体验卡与访谈纪要', '比较两个岗位的典型任务、所需技能和常见难点，并标明资料来源'],
+    ['经典与故事', /文言|英文结尾|故事线索|国学|经典(?:诵读|篇目|六年)|成语故事|寓言|神话|童话|民间故事|莎士比亚/, '同一个故事如何用不同方式讲清关键转折', '故事场景展', '选取一段文本，找出推动情节的细节'],
+    ['材料与手作', /泥塑|陶艺|陶泥|捏塑|木工|纸艺|编织|布艺|石膏|黏土|版画/, '材料和技法怎样改变作品能呈现的细节', '材料试样与说明', '用两种材料或做法各做一块小样，比较效果'],
+    ['厨房与食材', /凉拌|荷包蛋|红薯干|食材|配方|烘焙|下厨|清蒸|做饭|三明治/, '怎样把不同做法变成同伴可复做的配方', '厨房配方与操作记录', '对比切配、加热或干燥怎样改变食材'],
+    ['网络与软件系统', /位图|读屏|数据包|丢包|有限状态机|校验位|HTTPS|TLS|网站证书|服务器证书|证书续期|证书链|密码泄露|密码管理|加密|网络协议|路由|版本库|版本控制|代码审查|软件测试|网络攻防/, '怎样用测试记录说明系统在什么条件下可靠', '系统测试与说明卡', '在教师准备的示例中比较两种设置的结果'],
+    ['生境与生物', /生境|栖息地|潮间带|蚯蚓|土壤动物|鸟蝶|生物多样性|湿地生物|物种辨识|食物链|化石/, '怎样用可核对的证据解释生物与环境的关系', '生境观察展', '记录同一种生物在不同环境下的特征'],
+    ['数与图形', /数独|七巧板|数感|空间想象|图形拼|摸球|可能性|方程|分数|乘法|对称|周期规律/, '怎样用图示和例子让同伴看到一种解法为什么有效', '解法示例与挑战卡', '用同一个例子比较两种解法'],
+    ['日常卫生', /七步洗手|洗手|手部卫生|口腔卫生|刷牙|消毒|个人卫生/, '怎样让同伴看清一套卫生步骤为什么有效', '卫生步骤示范卡', '比较两套做法容易遗漏的步骤'],
+    ['家庭教育', /家长学堂|家长课|家长读本|亲子沟通|家庭教育|家长课堂|家庭阅读|亲子阅读|父母课堂/, '怎样让一个虚构家庭情境有两种可以讨论的回应', '亲子交流示例', '比较两种沟通方式产生的不同结果'],
+    ['学习与适应', /学习习惯|时间管理|学习计划|学业规划|任务拆解|考后|期中之后|入学适应|注意力|记忆方法|学习策略/, '什么做法能让一项学习任务变得可完成', '学习方法试用卡', '用虚构的学习情境比较两种任务安排'],
+    ['书写与字形', /字帖|临帖|行楷|正楷|毛笔|硬笔|习字|字形|书写规范|汉字探究/, '怎样通过同字对照让笔画和字形更清楚', '书写对照页', '在同一字格里比较两份作品的笔画和结构'],
+    ['棋类与策略', /围棋|棋局|棋谱|棋手|落子|象棋|棋类|五子棋|跳棋/, '哪些局面适合不同走法，怎样给同伴解释这一步', '棋局对照与挑战卡', '复盘同一个局面并比较两种落子'],
+    ['方位与地图', /藏宝图|方位|辨方向|路线图|航线|平面图|坐标网格|等高线/, '怎样用标记和方向让别人复走路线', '路线试走地图', '由另一组按路线描述复走，并圈出容易误解的位置'],
+    ['动作与对抗', /传球|接球|滚球|持拍|落点|攻防转换|跑位|裁判|体操|起跳|控球/, '改动一个动作条件，表现会怎样变化', '动作试做卡', '在安全条件下记录同一动作的两种做法'],
+    ['声音与节奏', /节拍|音高|音色|打击乐|吟唱|声响|混响|人声|旋律/, '怎样让同伴从听到的差异认识声音或节奏', '声音对照样例', '试听两种演示，记下一个可辨认的差异'],
+    ['同伴沟通', /学会倾听|同伴冲突|倾听练习|给班主任写建议|自我介绍|向同伴表达|友谊|同理心/, '怎样在不暴露隐私的情况下练习表达与倾听', '虚构情境对话卡', '用虚构情境对比两种表达并复述对方的意思']
   ];
   const activities = [
     ['走访调查', /观察|调查|访谈|问卷|走访|田野|调研|记录/, '探究', '按统一观察项记录，并标明时间、地点或资料来源', '观察或访谈记录', /^(观察日志|观察记录表|访谈记录)$/],
@@ -50,8 +65,26 @@
   const range = (min, max) => Array.from({ length: Math.max(0, max - min + 1) }, (_, i) => min + i);
   const unique = values => [...new Set(values)];
   const intersection = (a, b) => a.filter(x => b.includes(x));
-  const clean = value => String(value || '').replace(/[（(][^（）()]*?(?:推断|推演)[^（）()]*[）)]/g, '').replace(/推断|推演/g, '').trim();
+  const clean = value => String(value || '').trim();
   const words = value => Array.isArray(value) ? value.flatMap(words).join(' ') : typeof value === 'string' ? value : '';
+  const libraryThemeCounts = new WeakMap();
+
+  function inContext(name, title, intro, tasks) {
+    const headline = title + ' ' + intro;
+    if (name === '安全与急救' && /HTTPS|证书|路由|密码|网络|服务器/.test(headline))
+      return /急救|心肺复苏|逃生|防灾/.test(headline);
+    if (name === '校园自治与协作' && /路由|版本库|版本控制|代码/.test(headline))
+      return /班会|班级公约|学生自治|志愿服务/.test(title);
+    if (name === '植物生态' && /风扇|电路|电机/.test(headline))
+      return /植物|发芽|种植/.test(headline);
+    if (name === '食物与营养' && /蚯蚓|食物链/.test(headline))
+      return /膳食|菜谱|营养|食育/.test(headline);
+    if (name === '艺术创作' && /棋局|围棋|化石/.test(headline))
+      return /绘画|合唱|戏剧|摄影|美术|舞蹈/.test(headline);
+    if (name === '环境与低碳' && /盒子/.test(headline) && !/环保|垃圾|低碳|生态/.test(headline))
+      return /垃圾分类|环境保护|资源循环/.test(tasks);
+    return true;
+  }
 
   function gradeBand(course) {
     const parsed = new Set();
@@ -97,28 +130,48 @@
     const ranked = (rules, scoreRule = rule => score(rule[1])) => rules.map((rule, order) => ({ rule, order, score: scoreRule(rule) }))
       .filter(x => x.score).sort((a, b) => b.score - a.score || a.order - b.order);
     const duration = /^(?:约\s*)?(\d+)\s*课时$/.exec(outline.duration || '');
+    const listedGrades = gradeBand({ grade: course.grade || course.grades, stageKeys: course.stageKeys });
+    const outlineGrades = gradeBand({ grade: outline.grades });
+    const grades = listedGrades.length && outlineGrades.length ? intersection(listedGrades, outlineGrades) : listedGrades.length ? listedGrades : outlineGrades;
     return {
-      themes: ranked(themes, rule => score(rule[1], rule[5])).map(x => ({ name: x.rule[0], score: x.score })),
+      themes: ranked(themes, rule => inContext(rule[0], title, intro, tasks) ? score(rule[1], rule[5]) : 0)
+        .map(x => ({ name: x.rule[0], score: x.score })),
       activities: ranked(activities).map(x => x.rule[0]),
       products: products.filter(product => (title + intro + tasks).includes(product)),
       contribution: ranked(contributions.map(([pattern, ...rest]) => ['', pattern, ...rest]))[0]?.rule.slice(2) || null,
-      grades: gradeBand({ ...course, grade: course.grade || outline.grades }),
+      grades, gradeConflict: !!(listedGrades.length && outlineGrades.length && !grades.length),
       hours: duration ? Number(duration[1]) : 0
     };
   }
 
   function prepare(courses) {
-    return courses.map(course => ({ course, features: extract(course) }));
+    const library = courses.map(course => ({ course, features: extract(course) }));
+    const counts = new Map();
+    for (const { features } of library) for (const { name } of features.themes) {
+      counts.set(name, (counts.get(name) || 0) + 1);
+    }
+    libraryThemeCounts.set(library, counts);
+    return library;
+  }
+
+  function tieBreak(anchorId, courseId) {
+    let hash = 2166136261;
+    for (const ch of anchorId + '/' + courseId) hash = Math.imul(hash ^ ch.charCodeAt(0), 16777619);
+    return ((hash ^ (hash >>> 16)) >>> 0) % 1024 / 1024;
   }
 
   function recommend(anchorId, library, excludedIds = [], limit = 3) {
     const anchor = library.find(entry => entry.course.id === anchorId);
     if (!anchor) return [];
     const primaryThemes = anchor.features.themes.filter(theme => theme.score > 1);
+    const counts = libraryThemeCounts.get(library);
+    const diversify = library.length >= 30;
     return library.filter(entry => entry !== anchor && !excludedIds.includes(entry.course.id)).map(({ course, features }) => {
       const shared = anchor.features.themes.map(a => {
         const b = features.themes.find(x => a.name === x.name);
-        return { name: a.name, strength: b ? a.score + b.score : 0 };
+        const strong = b && (a.score >= 2 || b.score >= 2);
+        const strength = b && (strong || !primaryThemes.length) ? a.score + b.score : 0;
+        return { name: a.name, strength: strength ? Math.min(6, a.score) + Math.min(6, b.score) : 0 };
       }).filter(x => x.strength).sort((a, b) => b.strength - a.strength);
       if (!shared.length || (primaryThemes.length && !shared.some(theme => primaryThemes.some(primary => primary.name === theme.name)))) return null;
       const crossSubject = anchor.course.subject && course.subject && anchor.course.subject !== course.subject;
@@ -127,12 +180,16 @@
       const activity = features.activities.slice(0, 2).find(x => !anchor.features.activities.slice(0, 2).includes(x));
       const comparableGrades = anchor.features.grades.length && features.grades.length;
       const sameGrade = intersection(anchor.features.grades, features.grades).length > 0;
+      if (anchor.features.gradeConflict || features.gradeConflict || comparableGrades && !sameGrade) return null;
       const themes = shared.slice(0, 2).map(x => x.name);
       const details = [crossSubject ? '跨学科：' + [clean(anchor.course.subject), clean(course.subject)].join(' × ') : crossFloor ? '跨楼层' : '',
-        activity ? '补充' + activity : '', comparableGrades && !sameGrade ? '适用年级不同' : ''].filter(Boolean);
+        activity ? '补充' + activity : '', !comparableGrades ? '部分来源年级待核对' : ''].filter(Boolean);
       const reason = ['共同主题：' + themes.join('、'), ...details].join(' · ');
+      const rarity = diversify && counts ? 4 * Math.log2(library.length / counts.get(shared[0].name)) : 0;
+      const variation = diversify ? 13 * tieBreak(anchorId, course.id) : 0;
       return { id: course.id, themes, details, reason, score: 3 * shared[0].strength + (shared[1] ? shared[1].strength : 0) +
-        (crossSubject ? 6 : sameSubject ? -12 : 0) + (crossFloor ? 3 : 0) + (activity ? 4 : 0) + (sameGrade ? 5 : comparableGrades ? -18 : 0) };
+        (crossSubject ? 6 : sameSubject ? -12 : 0) + (crossFloor ? 3 : 0) + (activity ? 4 : 0) +
+        (sameGrade ? 5 : 0) + rarity + variation };
     }).filter(Boolean).sort((a, b) => b.score - a.score || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)).slice(0, limit);
   }
 
@@ -153,7 +210,7 @@
   }
 
   function sourceStage(task) {
-    const action = /称重|监测|观察|调查|样线行走|采集|收集|访谈|测量|记录看到|整理|分析|统计|计算|设计|制作|修改|调整.{0,4}参数|数出|绘制|编写/.exec(task);
+    const action = /称重|监测|观察|调查|样线行走|采集|收集|访谈|测量|记录看到|整理|分析|统计|计算|设计|制作|泥塑|捏塑|切片|煎制|晾晒|修改|调整.{0,4}参数|数出|绘制|编写/.exec(task);
     if (action) {
       return /^(?:称重|监测|观察|调查|样线行走|采集|收集|访谈|测量|记录看到)$/.test(action[0]) ? '探究' : '制作';
     }
@@ -161,10 +218,10 @@
   }
 
   function matchingTasks(course, rule, commonGrades, courseGrades) {
-    const pattern = rule[5] || rule[1];
+    const pattern = rule ? rule[5] || rule[1] : null;
     const lessons = (course.outline?.lessons || []).map(lesson => Array.isArray(lesson)
       ? { title: lesson[0], activity: lesson[2] } : lesson);
-    const titled = lessons.filter(lesson => pattern.test(clean(lesson.title)));
+    const titled = pattern ? lessons.filter(lesson => pattern.test(clean(lesson.title))) : [];
     const tasks = [...titled, ...lessons,
       ...(Array.isArray(course.steps) ? course.steps : [course.steps]),
       ...(Array.isArray(course.practice) ? course.practice : [course.practice])];
@@ -179,11 +236,14 @@
         const tags = [titleGrades, segmentGrades].filter(grades => grades.length);
         if (tags.every(grades => commonGrades.length && commonGrades.every(grade => grades.includes(grade)))) {
           const text = segment.trim().replace(/。+$/, '');
-          if (text) eligible.push({ text, stage: sourceStage(text) });
+          if (text && !/^(?:学校|教师(?!核对)|教研组|各校)|按年级(?:建立|开设)|每学期安排/.test(text)) {
+            eligible.push({ text, stage: sourceStage(text) });
+          }
         }
       }
     }
-    const match = eligible.find(task => pattern.test(task.text));
+    const match = pattern ? eligible.find(task => pattern.test(task.text)) :
+      eligible.find(task => task.stage === '探究' || task.stage === '制作') || eligible[0];
     if (!match) return [];
     const collection = (match.stage === '制作' || match.stage === '展示') &&
       eligible.find(task => task.stage === '探究');
@@ -198,29 +258,35 @@
       const matches = entries.map(x => x.features.themes.find(t => t.name === name)).filter(Boolean);
       return { name, i, count: matches.length, weight: matches.reduce((sum, t) => sum + t.score, 0) };
     }).filter(t => t.count).sort((a, b) => b.count - a.count || b.weight - a.weight || a.i - b.i);
-    const common = rankedThemes.find(t => t.count >= 2);
-    const primary = common || rankedThemes[0];
-    const rule = primary && themes[primary.i];
-    const lenses = unique(entries.map(x => clean(x.course.subject)).filter(Boolean)).slice(0, 3).join(' × ') || '多学科';
-    const focus = rule ? rule[0] : lenses;
-    const product = rule ? rule[3] : '可试用的班级主题作品与证据卡';
-    const drivingQuestion = (rule ? rule[2] : '怎样把不同课程的发现用到同一个校园问题上，并做出同学能够试用的作品') + '？';
-    const names = unique([
-      focus + '｜' + product,
-      lenses + '：' + focus + '行动课',
-      '校园' + focus + '项目：从发现到分享'
-    ]);
+    const common = rankedThemes.find(t => t.count >= 2 && t.weight >= 3);
+    const rule = common && themes[common.i];
+    const joint = !!rule && common.count === courses.length;
+    const focus = rule ? rule[0] : '';
+    const courseName = course => clean(course.name) || clean(course.id);
+    const shortName = course => {
+      const name = courseName(course).split(/[：:｜]/)[0];
+      return name.length > 9 ? name.slice(0, 8) + '…' : name;
+    };
+    const label = unique(courses.slice(0, 2).map(shortName)).join(' × ') + (courses.length > 2 ? '等' + courses.length + '门' : '');
+    const product = joint ? rule[3] : label + '｜证据对照展';
+    const drivingQuestion = joint
+      ? '结合「' + label + '」，' + rule[2] + '？'
+      : '把「' + label + '」各自的方法和结果放在同一场展览中：哪些发现能互相解释，哪些不能直接比较？';
+    const names = [label + '｜' + (focus || '证据对照'), '从' + shortName(courses[0]) + '出发：同伴试做课', '联合项目：' + label];
     const featuredGrades = entries.map(x => x.features.grades).filter(grades => grades.length);
     const commonGrades = featuredGrades.reduce((a, b) => intersection(a, b), featuredGrades[0] || []);
-    const gradeNote = featuredGrades.length >= 2 && !commonGrades.length
-      ? '来源课程没有共同适用年级。建议按年段分组：基础组完成观察和记录，进阶组负责解释和改进，共用一份成果模板。'
+    const gradeNote = entries.some(entry => entry.features.gradeConflict)
+      ? '课程目录与纲要的年级信息不一致；请先核对后再安排合班。'
+      : featuredGrades.length >= 2 && !commonGrades.length
+      ? '来源课程没有共同适用年级。请分开实施，汇展时只交流各组可公开的成果，不建议合班授课。'
       : commonGrades.length
         ? (featuredGrades.length === entries.length ? '共同适用年级：' : '已标明年级的来源可从这些年级试行：') +
           commonGrades.map(gradeLabel).join('、') + (featuredGrades.length !== entries.length ? '；其余来源请先核对年级。' : '。')
         : '来源课程的适用年级未明确，开课前请按本校学生基础调整。';
     const phases = [
-      { title: '导入', hours: 1, task: '公布驱动问题和成果要求，先看一个校园实例。每组认领一个能在学校验证的小问题。', roles: [] },
-      { title: '探究', hours: 1, task: (rule ? rule[4] : '从选定的校园情境收集可比较的记录') + '；每组挑出一条能回答小问题的证据。', roles: [] },
+      { title: '导入', hours: 1, task: joint ? '公布驱动问题和成果要求，先看一个校园实例。每组认领一个能在学校验证的小问题。'
+        : '逐组确认下列来源活动能否在本校完成；能共用题材时先约定题材，不能共用时保留各组原问题。', roles: [] },
+      { title: '探究', hours: 1, task: (joint ? rule[4] : '按来源活动收集记录，不要求使用同一指标') + '；每组挑出一条能回答小问题的证据。', roles: [] },
       { title: '制作', hours: 1, task: '', roles: [] },
       { title: '展示', hours: 1, task: '展示「' + product + '」，说明用了哪些证据、做过什么修改。收集观众一个问题和一项改进建议。', roles: [] }
     ];
@@ -235,37 +301,47 @@
         activity ? (activity[5] && features.products.find(product => activity[5].test(product))) || activity[4] : '来源证据卡'
       ];
       const courseTheme = features.themes[0];
-      const sourceTasks = common && !features.contribution && features.themes.some(theme => theme.name === focus) &&
-        !features.themes.some(theme => theme.name === '情绪与心理') ? matchingTasks(course, rule, commonGrades, features.grades) : [];
+      const hasSharedTheme = rule && features.themes.some(theme => theme.name === focus);
+      const taskGrades = commonGrades.length ? commonGrades : featuredGrades.length >= 2 ? features.grades : [];
+      const canQuote = !features.contribution && !features.themes.some(theme => ['情绪与心理', '同伴沟通', '家庭教育'].includes(theme.name));
+      const selectedTasks = canQuote ? matchingTasks(course, hasSharedTheme ? rule : null, taskGrades, features.grades) : [];
+      const sourceTasks = !selectedTasks.length && canQuote && hasSharedTheme && !commonGrades.length
+        ? matchingTasks(course, null, taskGrades, features.grades) : selectedTasks;
       const sourceOutputs = { 探究: '观察或调查记录', 制作: '整理或试作记录', 展示: '展示与反馈记录' };
+      const evidenceOutput = task => /泥塑|捏塑|陶泥/.test(task.text) && task.stage === '制作' ? '泥塑小样' :
+        /切片|煎制|晾晒|去皮|切块|拌匀/.test(task.text) ? '食材处理与配方记录' : sourceOutputs[task.stage];
       const roles = sourceTasks.length ? sourceTasks.map(task => ({
         stage: task.stage || stage, task: task.stage ? task.text : task.text + '；' + roleTask,
         output: task.stage && (task.stage !== stage || (output === '统计图' && !/制图|绘制|做统计图/.test(task.text)))
-          ? sourceOutputs[task.stage] : output
+          ? evidenceOutput(task) : output
       })) : [{ stage, task: roleTask, output }];
       roles.forEach(role => {
         const pos = phases.findIndex(p => p.title === role.stage);
         if (pos < 3) productionInputs.add(role.output);
         phases[pos].roles.push({
           id: course.id,
-          text: '《' + (clean(course.name) || clean(course.id)) + '》：' +
+          text: '《' + courseName(course) + '》：' +
             (courseTheme && courseTheme.name !== focus ? '从' + courseTheme.name + '切入，' : '') +
-            role.task + '；交付' + role.output + '，标明它怎样支持小组结论。'
+          role.task + '；交付' + role.output + '，标明它怎样支持小组结论。'
         });
         load[pos] += features.hours >= 6 ? 2 : 1;
       });
     });
     const inputs = [...productionInputs].join('、') || '探究阶段的证据';
     const ownerIds = unique([2, 1, 0].flatMap(i => phases[i].roles.map(role => role.id)).concat(courses.map(course => course.id)));
-    const assignments = product.split(/[与和]/).map((component, i) => {
+    const components = joint ? product.split(/[与和]/) : [product];
+    const assignments = components.map((component, i) => {
       const owner = courses.find(course => course.id === ownerIds[i % ownerIds.length]);
       const action = component === '数据看板' ? '把可比较的数据绘制成统计图，制作' :
         component === '建议卡' ? '根据证据写出一条建议，制作' : '制作';
-      return '《' + (clean(owner.name) || clean(owner.id)) + '》组' + action + '「' + component + '」';
+      return '《' + courseName(owner) + '》组' + action + '「' + component + '」';
     });
+    const comparison = joint
+      ? '每组在成品中标明自己的材料用于哪一处、能证明什么；用另一组的做法复核其中一项结论。'
+      : '各组把来源任务、实际结果和适用条件放在自己的展位；交换试读，标记一处可互证和一处不能类比的发现。';
     phases[2].task = '先完成本阶段分工，再将「' + inputs + '」用于完成「' + product + '」：' +
-      assignments.join('；') + '。请同伴试读或试用一次，再据反馈修改。';
-    if (rankedThemes.some(theme => theme.i === 0)) {
+      assignments.join('；') + '。' + comparison + '请同伴试读或试用一次，再据反馈修改。';
+    if (rankedThemes.some(theme => ['情绪与心理', '同伴沟通', '家庭教育'].includes(theme.name))) {
       phases[3].task += ' 涉及情绪和心理的材料请使用虚构情境，不展示个人经历或隐私。';
     }
     phases.forEach((phase, i) => { phase.hours = Math.max(1, load[i]) + (i === 2 && load[i] ? 1 : 0); });
@@ -273,7 +349,7 @@
       names, drivingQuestion, phases, hours: phases.reduce((sum, p) => sum + p.hours, 0), product, gradeNote,
       connection: common ? '以「' + focus + '」为共同主题，各门课程交付的证据汇入同一成果。' +
         (common.count < entries.length ? ' 部分来源没有直接主题关联，请明确这些课程能提供的工具或表达方式。' : '')
-        : '所选课程没有明确的共同主题，请先选定一个本校情境，再用各门课的不同方法解决同一个问题。'
+        : '所选课程没有明确的共同主题，共同题材待人工确认。先保留各组活动，用“做法／结果／适用条件”展签并排呈现。'
     };
   }
 

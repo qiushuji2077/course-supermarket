@@ -104,6 +104,19 @@ test('removed cart sources are pruned without discarding fusion ideas, including
   assert.equal(app().st().fusions[0].sources.length,0);
 });
 
+test('statistics course terminology survives preview, save, reload and the printed receipt', () => {
+  const {app} = setup(), a = app();
+  const ids = ['XK-101','XL-002','SX-010'];
+  a.setState({screen:'checkout', cart:ids, fuseSel:Object.fromEntries(ids.map(id => [id,true])), school:{name:'测试学校'}});
+  a.renderVals().previewFusion();
+  assert.match(JSON.stringify(a.renderVals().fusionPreview), /统计推断任务阶梯/);
+  a.renderVals().addFusion();
+  assert.match(JSON.stringify(a.st().fusions[0].plan), /《统计推断任务阶梯》/);
+  const restored = app();
+  restored.renderVals().submit();
+  assert.match(JSON.stringify(restored.renderVals().fusions[0].planRows), /《统计推断任务阶梯》/);
+});
+
 test('a recommendation joins the cart and selection; only the current preview can be saved', () => {
   const {app, store} = setup(), a = app();
   a.setState({screen:'checkout', cart:['LD-002'], school:{name:'测试学校'}});

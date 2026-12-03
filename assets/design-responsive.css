@@ -67,6 +67,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .fusion-suggested-names { display: flex; flex-wrap: wrap; gap: 8px; }
 .fusion-suggested-names button[aria-pressed="true"] { border-color: #1F5B4A; background: #DDECE4; }
 .fusion-primary { min-height: 46px; padding: 8px 20px; border: none; border-radius: 9px; color: #FFFFFF; background: #1F5B4A; font-weight: 700; }
+.fusion-secondary { min-height: 46px; padding: 8px 12px; border: 1px solid #B7CABF; border-radius: 9px; background: #FFFDF8; color: #194A3D; font-weight: 700; }
+.fusion-preview-detail summary { min-height: 44px; padding: 10px 0; color: #194A3D; font-weight: 700; cursor: pointer; }
+.fusion-preview-detail[open] summary { margin-bottom: 8px; }
 .fusion-saved-card { gap: 10px; border-top: 3px solid #1F5B4A; background: #FFFDF8; overflow-wrap: anywhere; }
 .fusion-saved-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .fusion-delete { flex-shrink: 0; min-height: 44px; padding: 0 12px; border: 1px solid #DDD5C6; border-radius: 8px; color: #8E2E2A; background: transparent; font-size: 13px; }
