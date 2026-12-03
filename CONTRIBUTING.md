@@ -8,6 +8,7 @@
 - `assets/design-catalog.js`：本版公开课程数据。
 - `assets/suggestion-catalog.js`：年级、课时与材料建议层，全部标为“建议 · 未经原校确认”，不改写原始课程字段。
 - `assets/outline-catalog.js` 与 `assets/outlines/f1.js`–`f6.js`：一页纲要层，标为“一页纲要 · 建议，未经原校确认”，只覆盖尚无分步方案的原始课程；格式见下方「一页纲要格式标准」。
+- `assets/expansion/f1.js`–`f6.js`：经逐门核对公开案例后新增的课程；每个条目为 `[课程记录, 一页纲要]`，遵循相同的楼层、编号和纲要标准。改编活动不作为原案例实施记录。
 - `assets/design-responsive.css`：小屏幕适配。
 - `assets/design-support.js`、`assets/vendor/`：页面运行脚本。
 - `sw.js`、`manifest.webmanifest`：主屏幕和离线缓存。
@@ -27,7 +28,7 @@
 
 ## 一页纲要格式标准
 
-纲要依据本站公开的课程名称、简介与做法整理，未经原校确认，也未经试教。每门课写在它所在楼层的文件里（`assets/outlines/f1.js` 至 `f6.js`，楼层取课程记录的第一个字段），不改原始课程字段，也不改 `index.html`、`sw.js` 和缓存版本号。`tests/outline.test.cjs` 会逐条检查下列规则，`node --test tests/*.test.cjs` 必须全部通过。
+纲要依据公开课程资料或实践方法编写，供备课参考，不是原案例实施实录。为原始课程补写的纲要放在 `assets/outlines/f1.js` 至 `f6.js`；扩充课程的纲要随新记录放在 `assets/expansion/f1.js` 至 `f6.js`，楼层取课程记录的第一个字段。只编辑课程数据和纲要时不改原始课程字段、`index.html`、`sw.js` 或缓存版本号。`tests/outline.test.cjs` 会逐条检查下列规则，`node --test tests/*.test.cjs` 必须全部通过。
 
 | 字段 | 要求 |
 | --- | --- |
@@ -45,4 +46,3 @@
 - 不写链接、学校名称、人名、评分或“待补”类占位。
 - 全部使用简体中文；字符串内不用英文单引号。
 - 页面上显示的标签、说明和课程文字不写“推断”二字（学科内容本身的“推断”除外）；保留“建议”和“未经原校确认”。
-

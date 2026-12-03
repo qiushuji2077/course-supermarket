@@ -64,10 +64,12 @@ test('teacher references remain viewable without becoming student selections',()
 });
 test('service-worker update completes new cache before activation and preserves unrelated caches',async()=>{
  const sw=fs.readFileSync('sw.js','utf8');
+ const currentCache='cs-'+html.match(/data-release="([^"]+)"/)[1];
  async function check(fail){
   const events={},log=[],requests=[];
-  const context={URL,Request,fetch:async()=>{},caches:{open:async()=>({addAll:async(rs)=>{requests.push(...rs.map(r=>r.url));log.push('cache');if(fail)throw Error('network failed');}}),keys:async()=>['cs-old','other-app','cs-20261203-offline-fusion-v8'],delete:async(k)=>log.push('delete:'+k)},self:{location:{href:'https://example.test/site/sw.js',origin:'https://example.test'},addEventListener:(k,v)=>events[k]=v,skipWaiting:async()=>log.push('takeover'),clients:{claim:async()=>log.push('claim')}}};
-  vm.runInNewContext(sw,context);let pending;events.install({waitUntil:p=>pending=p});if(fail){await assert.rejects(pending,/network failed/);assert.ok(!log.includes('takeover'));return;}await pending;assert.deepEqual(log,['cache','takeover']);assert.ok(requests.includes('https://example.test/site/assets/forum-catalog.js?v=20260930-forum-v1'));events.activate({waitUntil:p=>pending=p});await pending;assert.ok(log.includes('delete:cs-old'));assert.ok(!log.includes('delete:other-app'));assert.ok(!log.includes('delete:cs-20261203-offline-fusion-v8'));
+  const context={URL,Request,fetch:async()=>{},caches:{open:async()=>({addAll:async(rs)=>{requests.push(...rs.map(r=>r.url));log.push('cache');if(fail)throw Error('network failed');}}),keys:async()=>['cs-old','other-app',currentCache],delete:async(k)=>log.push('delete:'+k)},self:{location:{href:'https://example.test/site/sw.js',origin:'https://example.test'},addEventListener:(k,v)=>events[k]=v,skipWaiting:async()=>log.push('takeover'),clients:{claim:async()=>log.push('claim')}}};
+  vm.runInNewContext(sw,context);assert.equal(vm.runInNewContext('PRECACHE',context),currentCache);
+  let pending;events.install({waitUntil:p=>pending=p});if(fail){await assert.rejects(pending,/network failed/);assert.ok(!log.includes('takeover'));return;}await pending;assert.deepEqual(log,['cache','takeover']);assert.ok(requests.includes('https://example.test/site/assets/forum-catalog.js?v=20260930-forum-v1'));assert.ok(requests.includes('https://example.test/site/assets/fusion-engine.js?v='+currentCache.slice(3)));events.activate({waitUntil:p=>pending=p});await pending;assert.ok(log.includes('delete:cs-old'));assert.ok(!log.includes('delete:other-app'));assert.ok(!log.includes('delete:'+currentCache));
  }
  await check(false);await check(true);
 });

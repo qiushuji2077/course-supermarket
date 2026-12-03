@@ -38,6 +38,15 @@ test('extracts topic, teaching method, artifact, grade range and outline signals
   assert.deepEqual(engine.extract({ grade: '初中八年级起' }).grades, [8, 9]);
 });
 
+test('stage-prefixed secondary grades use the secondary grade band', () => {
+  for (const [grade, expected] of [
+    ['高中一年级', 10], ['高中二年级', 11], ['高中3年级', 12],
+    ['初中一年级', 7], ['初中七年级', 7], ['小学一年级', 1]
+  ]) {
+    assert.deepEqual(engine.extract({ grade }).grades, [expected], grade);
+  }
+});
+
 test('grade ranges span stage endpoints and compare 数字公民素养 with 科普与人工智能', () => {
   const citizenship = catalogCourse('XK-006');
   const science = catalogCourse('KX-026');

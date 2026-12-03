@@ -4,14 +4,14 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const html = fs.readFileSync('index.html', 'utf8');
 const code = html.match(/<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/)[1];
-function setup() {
-  const store = {};
+function setup({ store = {}, floors = [] } = {}) {
   class DCLogic { constructor() { this.state = {}; this.props = {}; } setState(n) { Object.assign(this.state, n); } }
   const context = { DCLogic, Date, Math, window: { scrollY: 5300, scrollTo() {}, FusionEngine: require('../assets/fusion-engine.js') }, localStorage: {
     getItem: k => store[k] || null, setItem: (k,v) => { store[k] = v; }
   }};
   vm.runInNewContext(fs.readFileSync('assets/design-catalog.js','utf8'), context);
   vm.runInNewContext(fs.readFileSync('assets/forum-catalog.js','utf8'), context);
+  for (const floor of floors) vm.runInNewContext(fs.readFileSync(`assets/expansion/f${floor}.js`,'utf8'), context);
   vm.runInNewContext(code + '\nthis.App = Component;', context);
   return { app: () => new context.App(), store };
 }
@@ -44,6 +44,56 @@ test('restoring a shortened cart or fusion selection discards receipt identity',
     assert.equal(a.st().orderNo,''); assert.equal(a.st().orderDate,'');
     assert.equal(a.stateOfHash('#receipt').screen,'checkout');
   }
+});
+test('an unavailable expansion floor does not erase saved courses, notes or fusion groups', () => {
+  const key = 'course-market-cart-v2';
+  const floors = [1,2,3,4,5,6];
+  const {app,store} = setup({ floors });
+  const a = app();
+  a.setState({
+    cart: ['YW-001','YW-002','XL-121'],
+    notes: {'XL-121':'保留这条备注'},
+    fusions: [{id:'fu1',name:'跨楼层融合',sources:['YW-001','YW-002','XL-121']}],
+    fusionSeq: 1,
+    school: {name:'测试学校'}
+  });
+  a.renderVals().submit();
+  const partial = setup({store, floors: floors.slice(0, -1)}).app();
+  assert.equal(partial.renderVals().courseTotal, 663);
+  assert.equal(partial.stateOfHash('#receipt').screen, 'checkout');
+  assert.equal(partial.renderVals().cartCount, 2);
+  partial.renderVals().onQ({target:{value:'新查询'}});
+  const saved = JSON.parse(store[key]);
+  assert.deepEqual(saved.cart, ['YW-001','YW-002','XL-121']);
+  assert.equal(saved.notes['XL-121'], '保留这条备注');
+  assert.deepEqual(saved.fusions[0].sources, ['YW-001','YW-002','XL-121']);
+  partial.renderVals().cartItems[0].remove();
+  partial.renderVals().submit();
+  const restored = app();
+  assert.equal(restored.renderVals().cartCount, 2);
+  assert.equal(restored.st().notes['XL-121'], '保留这条备注');
+  assert.deepEqual(Array.from(restored.st().fusions[0].sources), ['YW-002','XL-121']);
+  assert.equal(restored.st().fusions[0].name, '跨楼层融合');
+  assert.equal(restored.stateOfHash('#receipt').screen, 'checkout');
+  partial.renderVals().reset();
+  assert.deepEqual(JSON.parse(store[key]).cart, []);
+  assert.deepEqual(JSON.parse(store[key]).notes, {});
+  assert.deepEqual(JSON.parse(store[key]).fusions, []);
+});
+test('fusion recommendations include expansion courses and use their outlines', () => {
+  const a = setup({ floors: [1,2,3,4,5,6] }).app();
+  a.setState({screen:'checkout',cart:['XL-121']});
+  const v = a.renderVals();
+  assert.ok(v.fusionRecommendations.length > 0);
+  const entry = a._fusionLibrary.find(({ course }) => course.id === 'XL-121');
+  assert.equal(entry.course.outline, a.db().expansionOutlines['XL-121']);
+  assert.deepEqual(entry.features.grades, [10]);
+  const elementary = a._fusionLibrary.find(({ course }) => course.id === 'DY-058');
+  assert.match(require('../assets/fusion-engine.js').buildPlan([entry.course, elementary.course]).gradeNote,
+    /没有共同适用年级/);
+  v.fusionRecommendations[0].add();
+  a.renderVals().previewFusion();
+  assert.ok(a.st().fuseDraft.plan.phases.length > 0);
 });
 test('removed cart sources are pruned without discarding fusion ideas, including on reload', () => {
   const {app,store} = setup(), a = app();
