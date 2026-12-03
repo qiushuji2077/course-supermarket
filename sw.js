@@ -28,6 +28,7 @@ const APP_SHELL = [
   './assets/fusion-tags/batch-04.js?v=20261203-catalog-1000-v14',
   './assets/fusion-tags/batch-05.js?v=20261203-catalog-1000-v14',
   './assets/fusion-tags/batch-06.js?v=20261203-catalog-1000-v14',
+  './assets/fusion-tags/batch-07.js?v=20261203-catalog-1000-v14',
   './assets/fusion-pairs.js?v=20261203-catalog-1000-v14',
   './assets/fusion-pairs/batch-01.js?v=20261203-catalog-1000-v14',
   './assets/fusion-pairs/pairs-01.js?v=20261203-catalog-1000-v14',
