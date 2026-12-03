@@ -14,7 +14,6 @@
     core: [{ type: '电路与电磁现象', lesson: 2, grades: [11], text: '标出各采样点的电场箭头，连出零等势线' },
       { type: '基于观察的说明写作', lesson: 3, grades: [11], text: '对一条把零电势写成零电场的报告逐条批注，用中垂线的一个读数和一个箭头提交反例' }],
     outputs: [{ type: '测量数据表', lesson: 1, grades: [11], text: '用探头在中垂线上采三个电势读数' },
-      { type: '图像草稿', lesson: 2, grades: [11], text: '标出各采样点的电场箭头，连出零等势线' },
       { type: '论证稿', lesson: 3, grades: [11] }],
     skills: [],
     school_only: []
@@ -28,7 +27,7 @@
   'KX-093': {
     core: [{ type: '电路与电磁现象', lesson: 1, grades: [11] }, { type: '电路与电磁现象', lesson: 2, grades: [11] },
       { type: '电路与电磁现象', lesson: 3, grades: [11] }],
-    outputs: [{ type: '条件试验记录', lesson: 1, grades: [11] }, { type: '说明或研究报告', lesson: 3, grades: [11] }],
+    outputs: [{ type: '条件试验记录', lesson: 1, grades: [11] }],
     skills: [],
     school_only: []
   },
@@ -36,7 +35,6 @@
     core: [{ type: '电路与电磁现象', lesson: 1, grades: [10] }, { type: '电路与电磁现象', lesson: 2, grades: [10] },
       { type: '电路与电磁现象', lesson: 3, grades: [10] }],
     outputs: [{ type: '数字模型', lesson: 1, grades: [10], text: '用相同虚拟电池和两个同规格灯泡搭串联和并联' },
-      { type: '图像草稿', lesson: 1, grades: [10], text: '给各电路画一张节点简图' },
       { type: '测量数据表', lesson: 2, grades: [10] },
       { type: '说明或研究报告', lesson: 3, grades: [10], text: '圈出仍闭合的完整路径后交付选型说明' }],
     skills: [],
@@ -103,8 +101,7 @@
     core: [{ type: '力与运动', lesson: 2, grades: [10] },
       { type: '力与运动', lesson: 3, grades: [10], text: '用最后一次安全读数定课堂载重' }],
     outputs: [{ type: '测量数据表', lesson: 1, grades: [10], text: '记空船的重量与浸入位置' },
-      { type: '测量数据表', lesson: 2, grades: [10], text: '逐件加入同规格货块，记录浮稳时的水线' },
-      { type: '说明或研究报告', lesson: 3, grades: [10] }],
+      { type: '测量数据表', lesson: 2, grades: [10], text: '逐件加入同规格货块，记录浮稳时的水线' }],
     skills: [],
     school_only: []
   },
@@ -144,7 +141,7 @@
   'KX-107': {
     core: [{ type: '电路与电磁现象', lesson: 1, grades: [11] }, { type: '电路与电磁现象', lesson: 2, grades: [11] },
       { type: '光声与能量', lesson: 3, grades: [11] }],
-    outputs: [{ type: '条件试验记录', lesson: 1, grades: [11] }, { type: '条件试验记录', lesson: 2, grades: [11] }],
+    outputs: [{ type: '条件试验记录', lesson: 1, grades: [11] }],
     skills: [],
     school_only: []
   },
@@ -158,8 +155,7 @@
   'KX-109': {
     core: [{ type: '光声与能量', lesson: 1, grades: [11] }, { type: '光声与能量', lesson: 2, grades: [11] },
       { type: '基于观察的说明写作', lesson: 3, grades: [11] }],
-    outputs: [{ type: '测量数据表', lesson: 2, grades: [11], text: '取低、中、高三档温度，记相同单位的峰值波长' },
-      { type: '说明或研究报告', lesson: 3, grades: [11] }],
+    outputs: [{ type: '测量数据表', lesson: 2, grades: [11], text: '取低、中、高三档温度，记相同单位的峰值波长' }],
     skills: [],
     school_only: []
   },
@@ -189,18 +185,10 @@
     school_only: []
   },
   'KX-113': {
-    core: [{ type: '统计与抽样', lesson: 2, grades: [10], text: '各算深色占比，按栖地画并排比例图' },
-      { type: '生物多样性', lesson: 3, grades: [10] }],
+    core: [{ type: '统计与抽样', lesson: 2, grades: [10], text: '各算深色占比，按栖地画并排比例图' }],
     outputs: [{ type: '分类计数表', lesson: 1, grades: [10], text: '分别统计每幅图中的深、浅色个体，把岩地底色单列' },
       { type: '统计图', lesson: 2, grades: [10], text: '各算深色占比，按栖地画并排比例图' }],
     skills: [{ type: '分析分类计数', lesson: 2, grades: [10], text: '各算深色占比，按栖地画并排比例图' }],
-    school_only: []
-  },
-  'KX-114': {
-    core: [{ type: '生物多样性', lesson: 2, grades: [11] }, { type: '统计与抽样', lesson: 3, grades: [11] }],
-    outputs: [{ type: '测量数据表', lesson: 1, grades: [11], text: '记录藻类生物量' },
-      { type: '统计图', lesson: 2, grades: [11], text: '用单位分别标记同一河池的生物量和生产力' }],
-    skills: [{ type: '绘制统计图', lesson: 2, grades: [11] }],
     school_only: []
   },
   'LD-001': {
@@ -364,8 +352,7 @@
     core: [{ type: '公共参与', lesson: 1, grades: [1, 2, 3, 4, 5, 6] },
       { type: '工程原型', lesson: 3, grades: [1, 2, 3, 4, 5, 6] },
       { type: '烹饪与营养', lesson: 5, grades: [1, 2, 3, 4, 5, 6], text: '和面、发酵' }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [1, 2, 3, 4, 5, 6], text: '提出菜园方案' },
-      { type: '工艺样件', lesson: 2, grades: [1, 2, 3, 4, 5, 6], text: '用马赛克铺出菜园小路' },
+    outputs: [{ type: '工艺样件', lesson: 2, grades: [1, 2, 3, 4, 5, 6], text: '用马赛克铺出菜园小路' },
       { type: '规则或流程卡', lesson: 4, grades: [1, 2, 3, 4, 5, 6], text: '记录材料与搭建步骤' },
       { type: '食物制品', lesson: 5, grades: [1, 2, 3, 4, 5, 6], text: '和面、发酵' },
       { type: '收支台账', lesson: 5, grades: [1, 2, 3, 4, 5, 6], text: '计算成本定价并售卖面包' }],
@@ -387,7 +374,7 @@
       { type: '职业与生涯', lesson: 3, grades: [3, 4], text: '了解交通指挥工作' },
       { type: '职业与生涯', lesson: 4, grades: [5, 6], text: '了解农业研究工作' },
       { type: '健康与急救', lesson: 4, grades: [5, 6], text: '在医院学习简单急救并体验中医' }],
-    outputs: [{ type: '说明或研究报告', lesson: 5, grades: [1, 2, 3, 4, 5, 6], text: '分组汇报所见所学' }],
+    outputs: [],
     skills: [],
     school_only: [{ section: 'lessons', index: 1, text: '讲清出行规则' }, { section: 'safety', index: 1 }]
   },
@@ -439,7 +426,6 @@
       { type: '烹饪与营养', lesson: 3, grades: [5, 6], text: '设计创意菜品，制作成品' },
       { type: '预算与交易', lesson: 4, grades: [5, 6], text: '为菜品定价并模拟销售' }],
     outputs: [{ type: '食物制品', lesson: 2, grades: [3, 4], text: '学习基本烹饪操作' },
-      { type: '条件试验记录', lesson: 2, grades: [3, 4], text: '开展如面团发酵、蛋白凝固等食品科学小实验' },
       { type: '食物制品', lesson: 3, grades: [5, 6], text: '设计创意菜品，制作成品' }],
     skills: [],
     school_only: [{ section: 'lessons', index: 5, text: '举办食育节' },
@@ -638,8 +624,7 @@
   },
   'LD-048': {
     core: [{ type: '器具与设施检修', lesson: 1, grades: [6] }, { type: '器具与设施检修', lesson: 3, grades: [6] }],
-    outputs: [{ type: '说明或研究报告', lesson: 1, grades: [6], text: '记录松动、脱钉、桌面破损等情况' },
-      { type: '说明或研究报告', lesson: 4, grades: [6], text: '汇报修了哪些、用了什么方法和工具' }],
+    outputs: [],
     skills: [],
     school_only: [{ section: 'lessons', index: 2 }, { section: 'safety', index: 2, text: '工具用后清点' }]
   },
@@ -654,8 +639,7 @@
     core: [{ type: '电路与电磁现象', lesson: 2, grades: [5] },
       { type: '电路与电磁现象', lesson: 3, grades: [5] },
       { type: '工程原型', lesson: 4, grades: [5], text: '排查不转的原因，用铁丝弯成支架固定风扇' }],
-    outputs: [{ type: '图像草稿', lesson: 2, grades: [5], text: '画出电池、开关与电动机的回路图' },
-      { type: '机电原型', lesson: 3, grades: [5], text: '连接导线，装叶片测试风扇能否转动' },
+    outputs: [{ type: '机电原型', lesson: 3, grades: [5], text: '连接导线，装叶片测试风扇能否转动' },
       { type: '机电原型', lesson: 4, grades: [5], text: '用铁丝弯成支架固定风扇并展示' },
       { type: '工艺样件', lesson: 4, grades: [5], text: '用铁丝弯成支架' }],
     skills: [],
@@ -666,7 +650,7 @@
       { type: '地图与导航', lesson: 2, grades: [8], text: '画出派送路线' },
       { type: '职业与生涯', lesson: 3, grades: [8], text: '跟随快递员派送，注意交通安全与礼貌用语' },
       { type: '职业与生涯', lesson: 4, grades: [8], text: '写一段对这份职业的感受' }],
-    outputs: [{ type: '图像草稿', lesson: 2, grades: [8], text: '画出派送路线' }],
+    outputs: [],
     skills: [],
     school_only: [{ section: 'safety', index: 1, text: '跟随派送由教师带队' }]
   },
@@ -742,9 +726,7 @@
     core: [{ type: '电路与电磁现象', lesson: 1, grades: [7] }, { type: '电路与电磁现象', lesson: 2, grades: [7] },
       { type: '工程原型', lesson: 3, grades: [7] }],
     outputs: [{ type: '图像草稿', lesson: 1, grades: [7], text: '沿卡纸画好正负两条铜箔路线' },
-      { type: '机电原型', lesson: 2, grades: [7] },
-      { type: '条件试验记录', lesson: 3, grades: [7], text: '记录三次绿色通过或红色失效的开合结果' },
-      { type: '图像草稿', lesson: 3, grades: [7], text: '给下一位使用者画清开关朝向和断电位置' }],
+      { type: '机电原型', lesson: 2, grades: [7] }],
     skills: [],
     school_only: [{ section: 'safety', index: 1, text: '教师统一装卸电池座，不发散装纽扣电池' }]
   },
@@ -772,12 +754,9 @@
   'LD-084': {
     core: [{ type: '手工与材料', lesson: 2, grades: [10] }, { type: '实验检证', lesson: 2, grades: [10], text: '两人交替抄纸，只改变抬帘速度' },
       { type: '实验检证', lesson: 4, grades: [10] }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [10], text: '用箭头标出水和纤维的不同去向' },
-      { type: '工艺样件', lesson: 2, grades: [10], text: '将湿页转到吸水布后压水' },
+    outputs: [{ type: '工艺样件', lesson: 2, grades: [10], text: '将湿页转到吸水布后压水' },
       { type: '条件试验记录', lesson: 2, grades: [10] },
-      { type: '展签', lesson: 3, grades: [10], text: '为每张湿纸在晾架上挂工序牌' },
-      { type: '图像草稿', lesson: 3, grades: [10], text: '绘制湿页薄厚分布' },
-      { type: '说明或研究报告', lesson: 4, grades: [10], text: '对照干样背光图和自己的记录，写一条抬帘或转移时可实际做到的改进' }],
+      { type: '展签', lesson: 3, grades: [10], text: '为每张湿纸在晾架上挂工序牌' }],
     skills: [],
     school_only: [{ section: 'lessons', index: 1, text: '教师示范抄帘提起及倾水' },
       { section: 'lessons', index: 3, text: '教师预先晾干的同法纸样' }, { section: 'safety', index: 1, text: '教师预制的冷水纸浆' }]
@@ -804,16 +783,14 @@
   },
   'LD-087': {
     core: [{ type: '比例与量感', lesson: 2, grades: [10] }, { type: '器具与设施检修', lesson: 3, grades: [10] }],
-    outputs: [{ type: '测量数据表', lesson: 2, grades: [10], text: '各组先从不同端边读数，再交换记录' },
-      { type: '说明或研究报告', lesson: 3, grades: [10], text: '将零件编号、实际孔距与退件原因写在卡上' }],
+    outputs: [{ type: '测量数据表', lesson: 2, grades: [10], text: '各组先从不同端边读数，再交换记录' }],
     skills: [],
     school_only: [{ section: 'lessons', index: 1, text: '教师已验收' }, { section: 'safety', index: 1, text: '学生接触的条料须经教师验收' }]
   },
   'LD-088': {
     core: [{ type: '手工与材料', lesson: 1, grades: [8] }, { type: '手工与材料', lesson: 2, grades: [8] },
       { type: '手工与材料', lesson: 3, grades: [8] }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [8], text: '把同一折法画在纸上' },
-      { type: '工艺样件', lesson: 2, grades: [8], text: '分别固定平带和已起褶的丝带，拍下侧面高度或用纸线标记' },
+    outputs: [{ type: '工艺样件', lesson: 2, grades: [8], text: '分别固定平带和已起褶的丝带，拍下侧面高度或用纸线标记' },
       { type: '工艺样件', lesson: 3, grades: [8], text: '对照前后两面找出一处松脱点，补牢后给邻组说明哪个表面变化是褶皱带来的' }],
     skills: [],
     school_only: []
@@ -833,9 +810,7 @@
   'LD-090': {
     core: [{ type: '器具与设施检修', lesson: 1, grades: [11] }, { type: '器具与设施检修', lesson: 2, grades: [11] },
       { type: '器具与设施检修', lesson: 3, grades: [11] }, { type: '器具与设施检修', lesson: 4, grades: [11] }],
-    outputs: [{ type: '说明或研究报告', lesson: 1, grades: [11], text: '把不能由课堂处理的两类另放，并写理由' },
-      { type: '说明或研究报告', lesson: 2, grades: [11], text: '把漏点与气嘴相对位置写上工单' },
-      { type: '工艺样件', lesson: 3, grades: [11], text: '用样片演示补片压合' }],
+    outputs: [{ type: '工艺样件', lesson: 3, grades: [11], text: '用样片演示补片压合' }],
     skills: [],
     school_only: [{ section: 'safety', index: 1, text: '拆装车轮由成人完成' }]
   },
@@ -845,8 +820,7 @@
     outputs: [{ type: '实体结构模型', lesson: 2, grades: [11], text: '在限宽底板放缩尺箱盒和门扇纸片' },
       { type: '测量数据表', lesson: 2, grades: [11], text: '用画出的开启轮廓量余量' },
       { type: '分类计数表', lesson: 3, grades: [11], text: '设计者计数哪些箱子必须先挪' },
-      { type: '图像草稿', lesson: 4, grades: [11], text: '把调整后的布局和不能再加箱的位置标成两种颜色' },
-      { type: '说明或研究报告', lesson: 4, grades: [11], text: '用留下的取箱证据解释为什么少摆一列' }],
+      { type: '图像草稿', lesson: 4, grades: [11], text: '把调整后的布局和不能再加箱的位置标成两种颜色' }],
     skills: [],
     school_only: []
   },
@@ -893,7 +867,6 @@
     core: [{ type: '实验检证', lesson: 2, grades: [10] }, { type: '实验检证', lesson: 3, grades: [10] },
       { type: '工程原型', lesson: 4, grades: [10] }],
     outputs: [{ type: '图像草稿', lesson: 1, grades: [10], text: '以两种风雨方向画水线，并提前标出想保持干燥的范围' },
-      { type: '图像草稿', lesson: 3, grades: [10], text: '把铺纸湿痕描到方格纸上' },
       { type: '条件试验记录', lesson: 3, grades: [10] },
       { type: '展签', lesson: 4, grades: [10], text: '用湿痕和用料说明保留哪个方案' }],
     skills: [],
@@ -912,8 +885,7 @@
     core: [{ type: '植物生长与养护', lesson: 1, grades: [11] }, { type: '植物生长与养护', lesson: 2, grades: [11] },
       { type: '植物生长与养护', lesson: 4, grades: [11] }],
     outputs: [{ type: '植物特征记录', lesson: 1, grades: [11], text: '对照蒜苗和示例杂草图，给浅盘模拟苗贴保留、移除和不确定三种旗' },
-      { type: '实体结构模型', lesson: 2, grades: [11], text: '用小铲在盘里修出畦面和边沟' },
-      { type: '图像草稿', lesson: 3, grades: [11], text: '在地图标出没有动的苗和下一次查验的节点' }],
+      { type: '实体结构模型', lesson: 2, grades: [11], text: '用小铲在盘里修出畦面和边沟' }],
     skills: [],
     school_only: [{ section: 'safety', index: 1, text: '教师准备洁净基质' }]
   },
@@ -929,9 +901,7 @@
   'LD-100': {
     core: [{ type: '器具与设施检修', lesson: 1, grades: [10] }, { type: '器具与设施检修', lesson: 2, grades: [10] },
       { type: '器具与设施检修', lesson: 3, grades: [10] }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [10], text: '先用红牌圈出应封闭范围' },
-      { type: '图像草稿', lesson: 2, grades: [10], text: '分别在看台和遮雨棚图上标出定位点、观察信息与需要的专业角色' },
-      { type: '说明或研究报告', lesson: 3, grades: [10], text: '用照片编号签回找到或找不到，原组据此重写最难执行的一条' }],
+    outputs: [],
     skills: [],
     school_only: []
   },
@@ -940,17 +910,14 @@
       { type: '协作版本与复核', lesson: 4, grades: [11] }],
     outputs: [{ type: '图像草稿', lesson: 1, grades: [11], text: '在空房纸图留出无物区' },
       { type: '实体结构模型', lesson: 2, grades: [11], text: '用等比例家具纸块沿门、走道和转角移动' },
-      { type: '规则或流程卡', lesson: 2, grades: [11], text: '按搬入顺序编号' },
-      { type: '图像草稿', lesson: 4, grades: [11], text: '给新组一张没有人名的平面图' }],
+      { type: '规则或流程卡', lesson: 2, grades: [11], text: '按搬入顺序编号' }],
     skills: [],
     school_only: []
   },
   'LD-102': {
     core: [{ type: '器具与设施检修', lesson: 1, grades: [11] }, { type: '地图与导航', lesson: 2, grades: [11] },
       { type: '器具与设施检修', lesson: 4, grades: [11] }],
-    outputs: [{ type: '图像草稿', lesson: 2, grades: [11], text: '给不同天气任务卡画围挡和绕行路线' },
-      { type: '说明或研究报告', lesson: 3, grades: [11], text: '以图示和标签把已观察、未知和不准操作分开' },
-      { type: '说明或研究报告', lesson: 4, grades: [11], text: '把风险简报改成一页交接记录' }],
+    outputs: [{ type: '说明或研究报告', lesson: 3, grades: [11], text: '以图示和标签把已观察、未知和不准操作分开' }],
     skills: [],
     school_only: []
   },
@@ -996,7 +963,7 @@
   'SX-023': {
     core: [{ type: '数学推理与表达', lesson: 1, grades: [1, 2, 3, 4, 5, 6] },
       { type: '数学推理与表达', lesson: 5, grades: [1, 2, 3, 4, 5, 6] }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [1, 2, 3, 4, 5, 6], text: '用图示梳理新旧概念的联系和区别' }],
+    outputs: [],
     skills: [],
     school_only: []
   },
@@ -1006,13 +973,6 @@
     outputs: [{ type: '说明或研究报告', lesson: 2, grades: [3, 4, 5, 6], text: '按提示卡用自己的话写：这个方法是什么、为什么这样做、我用它解决了什么题' }],
     skills: [],
     school_only: [{ section: 'lessons', index: 4, text: '教师选几篇周记在课内讲评' }]
-  },
-  'SX-025': {
-    core: [{ type: '数学推理与表达', lesson: 1, grades: [3, 4, 5, 6], text: '尝试解决新课的核心问题，写下不懂的地方' },
-      { type: '数学推理与表达', lesson: 3, grades: [3, 4, 5, 6] }],
-    outputs: [{ type: '图像草稿', lesson: 3, grades: [3, 4, 5, 6], text: '用结构整理单把本课要点和与旧知识的联系画成图或表' }],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 2, text: '教师针对共同疑问讲解' }]
   },
   'SX-026': {
     core: [{ type: '比例与量感', lesson: 1, grades: [3] }, { type: '比例与量感', lesson: 2, grades: [3] },
@@ -1231,15 +1191,14 @@
   },
   'SX-054': {
     core: [{ type: '几何与空间', lesson: 2, grades: [7] }, { type: '数学推理与表达', lesson: 3, grades: [7] }],
-    outputs: [{ type: '图像草稿', lesson: 2, grades: [7], text: '画出辅助线' }, { type: '论证稿', lesson: 3, grades: [7] }],
+    outputs: [{ type: '论证稿', lesson: 3, grades: [7] }],
     skills: [],
     school_only: []
   },
   'SX-055': {
     core: [{ type: '几何与空间', lesson: 1, grades: [8] }, { type: '几何与空间', lesson: 2, grades: [8] },
       { type: '数学推理与表达', lesson: 3, grades: [8] }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [8], text: '用圆规画出两个形状不同的三角形' },
-      { type: '图像草稿', lesson: 2, grades: [8], text: '画出三个角对应相等但大小不同的两个三角形' }],
+    outputs: [],
     skills: [],
     school_only: []
   },
@@ -1290,14 +1249,13 @@
   },
   'SX-063': {
     core: [{ type: '数与运算', lesson: 2, grades: [3] }, { type: '数与运算', lesson: 3, grades: [3] }],
-    outputs: [{ type: '数学关系式', lesson: 2, grades: [3] },
-      { type: '图像草稿', lesson: 3, grades: [3], text: '画出长方形面积图，标出两部分面积' }],
+    outputs: [{ type: '数学关系式', lesson: 2, grades: [3] }],
     skills: [],
     school_only: []
   },
   'SX-064': {
     core: [{ type: '几何与空间', lesson: 2, grades: [3] }, { type: '比例与量感', lesson: 3, grades: [3] }],
-    outputs: [{ type: '图像草稿', lesson: 2, grades: [3], text: '再依次接上第二、第三条边' }],
+    outputs: [],
     skills: [],
     school_only: []
   },
@@ -1311,7 +1269,7 @@
   },
   'SX-066': {
     core: [{ type: '几何与空间', lesson: 1, grades: [5] }, { type: '比例与量感', lesson: 3, grades: [5] }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [5], text: '把树叶等曲线图形描在方格纸上' }],
+    outputs: [],
     skills: [],
     school_only: []
   },
@@ -1364,8 +1322,7 @@
   },
   'SX-092': {
     core: [{ type: '几何与空间', lesson: 1, grades: [9] }, { type: '几何与空间', lesson: 2, grades: [9] }, { type: '数学推理与表达', lesson: 3, grades: [9] }],
-    outputs: [{ type: '图像草稿', lesson: 2, grades: [9], text: '在边长为四的分层纸格标出各类块' },
-      { type: '数学关系式', lesson: 3, grades: [9], text: '将尺寸写为 n，列出 n≥2 时四类数量' }],
+    outputs: [{ type: '数学关系式', lesson: 3, grades: [9], text: '将尺寸写为 n，列出 n≥2 时四类数量' }],
     skills: [], school_only: []
   },
   'SX-093': {
@@ -1380,19 +1337,16 @@
   },
   'SX-095': {
     core: [{ type: '代数建模', lesson: 2, grades: [10] }, { type: '数学推理与表达', lesson: 3, grades: [10] }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [10], text: '在方格上分别取两组横坐标并画弦' },
-      { type: '数学关系式', lesson: 2, grades: [10], text: '用平方差化简弦斜率' }],
+    outputs: [{ type: '数学关系式', lesson: 2, grades: [10], text: '用平方差化简弦斜率' }],
     skills: [], school_only: []
   },
   'SX-096': {
     core: [{ type: '代数建模', lesson: 2, grades: [10] }, { type: '数学推理与表达', lesson: 3, grades: [10] }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [10], text: '在同一尺度画出四条直线的局部' },
-      { type: '说明或研究报告', lesson: 3, grades: [10] }], skills: [], school_only: []
+    outputs: [{ type: '说明或研究报告', lesson: 3, grades: [10] }], skills: [], school_only: []
   },
   'SX-097': {
     core: [{ type: '代数建模', lesson: 2, grades: [10] }, { type: '数学推理与表达', lesson: 3, grades: [10] }],
-    outputs: [{ type: '数学关系式', lesson: 2, grades: [10], text: '用周期和过原点方向确定各线方程' },
-      { type: '图像草稿', lesson: 3, grades: [10], text: '以正确振幅、错误周期画一段干扰曲线' }], skills: [], school_only: []
+    outputs: [{ type: '数学关系式', lesson: 2, grades: [10], text: '用周期和过原点方向确定各线方程' }], skills: [], school_only: []
   },
   'SX-098': {
     core: [{ type: '代数建模', lesson: 1, grades: [10] }, { type: '数学推理与表达', lesson: 3, grades: [10] }],
@@ -1401,8 +1355,7 @@
   },
   'SX-099': {
     core: [{ type: '几何与空间', lesson: 1, grades: [11] }, { type: '数学推理与表达', lesson: 2, grades: [11] }, { type: '数学推理与表达', lesson: 3, grades: [11] }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [11], text: '在案例散点周围各画半径 1 的圆' },
-      { type: '论证稿', lesson: 3, grades: [11], text: '汇总六个见证点和距离' }], skills: [], school_only: []
+    outputs: [{ type: '论证稿', lesson: 3, grades: [11], text: '汇总六个见证点和距离' }], skills: [], school_only: []
   },
   'SX-100': {
     core: [{ type: '代数建模', lesson: 2, grades: [10] }, { type: '数学推理与表达', lesson: 3, grades: [10] }],
@@ -1416,8 +1369,7 @@
   'SX-102': {
     core: [{ type: '几何与空间', lesson: 1, grades: [11] }, { type: '几何与空间', lesson: 2, grades: [11] },
       { type: '比例与量感', lesson: 3, grades: [11] }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [11], text: '在案例图描出中央区域，连接四个交点得内接正方形' },
-      { type: '数学关系式', lesson: 2, grades: [11], text: '用四个相同弓形补足内接正方形' },
+    outputs: [{ type: '数学关系式', lesson: 2, grades: [11], text: '用四个相同弓形补足内接正方形' },
       { type: '数学关系式', lesson: 3, grades: [11], text: '与下界和精确式比较' }],
     skills: [], school_only: []
   },
@@ -1431,19 +1383,18 @@
   'SX-104': {
     core: [{ type: '几何与空间', lesson: 1, grades: [11] }, { type: '数学推理与表达', lesson: 2, grades: [11] },
       { type: '数学推理与表达', lesson: 3, grades: [11] }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [11], text: '改变铰接角并描两次对角线' },
-      { type: '数学关系式', lesson: 2, grades: [11], text: '用四条边的长度平方交错相减并展开坐标' }],
+    outputs: [{ type: '数学关系式', lesson: 2, grades: [11], text: '用四条边的长度平方交错相减并展开坐标' }],
     skills: [], school_only: []
   },
   'SX-105': {
     core: [{ type: '比例与量感', lesson: 1, grades: [10] }, { type: '代数建模', lesson: 2, grades: [10] }, { type: '代数建模', lesson: 3, grades: [10] }],
-    outputs: [{ type: '图像草稿', lesson: 3, grades: [10], text: '顺手画一条普通尺作反例' }],
+    outputs: [],
     skills: [], school_only: []
   },
   'SX-106': {
     core: [{ type: '代数建模', lesson: 1, grades: [11] }, { type: '代数建模', lesson: 2, grades: [11] },
       { type: '数学推理与表达', lesson: 3, grades: [11] }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [11], text: '画出两个首项系数不同的同根三次函数' }],
+    outputs: [],
     skills: [], school_only: []
   },
   'SX-107': {
@@ -1455,21 +1406,18 @@
   'SX-108': {
     core: [{ type: '几何与空间', lesson: 1, grades: [11] }, { type: '代数建模', lesson: 2, grades: [11] },
       { type: '代数建模', lesson: 3, grades: [11] }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [11], text: '在 60 度角画两个都与两边相切的圆' },
-      { type: '数学关系式', lesson: 2, grades: [11], text: '列出中央圆和第一圈之后每一代圆的周长及面积' }],
+    outputs: [{ type: '数学关系式', lesson: 2, grades: [11], text: '列出中央圆和第一圈之后每一代圆的周长及面积' }],
     skills: [], school_only: []
   },
   'SX-109': {
     core: [{ type: '图论与网络结构', lesson: 1, grades: [11] }, { type: '图论与网络结构', lesson: 2, grades: [11] },
       { type: '图论与网络结构', lesson: 3, grades: [11] }],
-    outputs: [{ type: '图像草稿', lesson: 2, grades: [11], text: '在复印图上画分隔 A 和 B 的断面' },
-      { type: '论证稿', lesson: 3, grades: [11], text: '出示边容量、节点守恒和割容量三项校验证据' }],
+    outputs: [{ type: '论证稿', lesson: 3, grades: [11], text: '出示边容量、节点守恒和割容量三项校验证据' }],
     skills: [], school_only: []
   },
   'SX-110': {
     core: [{ type: '代数建模', lesson: 2, grades: [11] }, { type: '代数建模', lesson: 3, grades: [11] }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [11], text: '以初始空仓画一周加货和售货时间线' },
-      { type: '数学关系式', lesson: 2, grades: [11], text: '以每周销售前库存写递推' },
+    outputs: [{ type: '数学关系式', lesson: 2, grades: [11], text: '以每周销售前库存写递推' },
       { type: '数学关系式', lesson: 3, grades: [11], text: '改用每周销售后的库存重写递推' }],
     skills: [], school_only: []
   },
@@ -1481,32 +1429,28 @@
   'SX-112': {
     core: [{ type: '图论与网络结构', lesson: 1, grades: [10] }, { type: '图论与网络结构', lesson: 2, grades: [10], text: '把经过每个中转点的边成对标记，解释奇数度为何只能出现在起终点' },
       { type: '图论与网络结构', lesson: 3, grades: [10], text: '在一个失败图添加或去掉一条合适的边并保持连通' }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [10], text: '断笔时圈出笔尖停住的节点并保留已走路径' },
-      { type: '图像草稿', lesson: 3, grades: [10], text: '报出起终点后实际画出合法路线' }],
+    outputs: [],
     skills: [], school_only: []
   },
   'SX-113': {
     core: [{ type: '图论与网络结构', lesson: 2, grades: [10] }, { type: '图论与网络结构', lesson: 3, grades: [10] }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [10], text: '以伦敦为固定首尾画纸上环线' }],
+    outputs: [],
     skills: [], school_only: []
   },
   'SX-114': {
     core: [{ type: '图论与网络结构', lesson: 1, grades: [10] }, { type: '图论与网络结构', lesson: 2, grades: [10] },
       { type: '图论与网络结构', lesson: 3, grades: [10] }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [10], text: '为一条拟删边画出替代路径' },
-      { type: '分类计数表', lesson: 2, grades: [10], text: '记录顶点数和剩余边数' }],
+    outputs: [{ type: '分类计数表', lesson: 2, grades: [10], text: '记录顶点数和剩余边数' }],
     skills: [], school_only: []
   },
   'SX-115': {
     core: [{ type: '数学推理与表达', lesson: 2, grades: [11] }, { type: '数学推理与表达', lesson: 3, grades: [11] }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [11], text: '在原题的三组端点之间各画平滑曲线' },
-      { type: '图像草稿', lesson: 3, grades: [11], text: '造一条由斜率 0 和 2 的两段拼成的折线' }],
+    outputs: [],
     skills: [], school_only: []
   },
   'SX-116': {
     core: [{ type: '代数建模', lesson: 2, grades: [11] }, { type: '数学推理与表达', lesson: 3, grades: [11] }],
-    outputs: [{ type: '图像草稿', lesson: 1, grades: [11], text: '给案例示意图用圆圈标曲线与横轴的交点、用短横标水平切点' },
-      { type: '数学关系式', lesson: 2, grades: [11], text: '造一条恰有一个零点、两个水平切点的连续可导曲线' },
+    outputs: [{ type: '数学关系式', lesson: 2, grades: [11], text: '造一条恰有一个零点、两个水平切点的连续可导曲线' },
       { type: '分类计数表', lesson: 3, grades: [11], text: '分别以导数因式和单调区间验证计数' }],
     skills: [], school_only: []
   },
@@ -1542,7 +1486,7 @@
     core: [{ type: '地图与导航', lesson: 1, grades: [7], text: '用校园地图完成小路线导航' },
       { type: '地图与导航', lesson: 2, grades: [8], text: '在10至20点标地图上画出并比较不同路线' },
       { type: '地图与导航', lesson: 3, grades: [9] }],
-    outputs: [{ type: '图像草稿', lesson: 2, grades: [8], text: '在10至20点标地图上画出并比较不同路线' }],
+    outputs: [],
     skills: [], school_only: [{ section: 'safety', index: 1 }]
   },
   'TY-006': {
