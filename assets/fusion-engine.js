@@ -192,21 +192,25 @@
     }).sort((a, b) => b.weight - a.weight);
   }
 
-  function recommend(anchorId, library, excludedIds = [], limit = 3) {
+  function recommend(anchorId, library, excludedIds = [], limit = 3, selectedIds = []) {
     const anchor = library.find(entry => entry.course.id === anchorId);
     if (!anchor) return [];
+    const selected = [anchor, ...library.filter(entry => entry !== anchor && selectedIds.includes(entry.course.id))];
     const counts = libraryThemeCounts.get(library);
     const diversify = library.length >= 30;
-    return library.filter(entry => entry !== anchor && !excludedIds.includes(entry.course.id)).map(({ course, features }) => {
-      if (!sharedGrade([anchor.features, features]).eligible) return null;
-      const shared = sharedTopics([anchor, { features }]);
+    return library.filter(entry => !selected.includes(entry) && !excludedIds.includes(entry.course.id)).map(candidate => {
+      const { course, features } = candidate;
+      const group = [...selected, candidate];
+      const grade = sharedGrade(group.map(entry => entry.features));
+      if (!grade.eligible) return null;
+      const shared = sharedTopics(group);
       if (!shared.length) return null;
       const crossSubject = anchor.course.subject && course.subject && anchor.course.subject !== course.subject;
       const sameSubject = anchor.course.subject && anchor.course.subject === course.subject;
       const crossFloor = anchor.course.floor && course.floor && anchor.course.floor !== course.floor;
       const activity = features.activities.slice(0, 2).find(x => !anchor.features.activities.slice(0, 2).includes(x));
-      const comparableGrades = anchor.features.grades.length && features.grades.length;
-      const sameGrade = intersection(anchor.features.grades, features.grades).length > 0;
+      const comparableGrades = grade.known.length === group.length;
+      const sameGrade = comparableGrades && grade.grades.length > 0;
       const themes = shared.slice(0, 2).map(x => x.name);
       const details = [crossSubject ? '跨学科：' + [clean(anchor.course.subject), clean(course.subject)].join(' × ') : crossFloor ? '跨楼层' : '',
         activity ? '补充' + activity : '', !comparableGrades ? '部分来源年级待核对' : ''].filter(Boolean);
@@ -242,9 +246,9 @@
   }
 
   function sourceStage(task) {
-    const action = /称重|监测|观察|调查|样线行走|采集|收集|访谈|测量|记录看到|整理|分析|统计|计算|设计|制作|泥塑|捏塑|切片|煎制|晾晒|修改|调整.{0,4}参数|数出|绘制|编写/.exec(task);
+    const action = /称重|监测|观察|调查|样线行走|采集|收集|访谈|测量|测出|记录(?:看到|感受|识别结果)|整理|分析|统计|计算|设计|制作|泥塑|捏塑|切片|煎制|晾晒|修改|调整.{0,4}参数|数出|绘制|编写|讲一个.{0,4}故事/.exec(task);
     if (action) {
-      return /^(?:称重|监测|观察|调查|样线行走|采集|收集|访谈|测量|记录看到)$/.test(action[0]) ? '探究' : '制作';
+      return /^(?:称重|监测|观察|调查|样线行走|采集|收集|访谈|测量|测出|记录.*)$/.test(action[0]) ? '探究' : '制作';
     }
     return /上传|汇报|发表|分享|推介|发布|展示/.test(task) ? '展示' : '';
   }
@@ -275,13 +279,18 @@
         }
       }
     }
-    const related = eligible.filter(task => pattern.test(task.text) && !/^(?:介绍|了解|听教师|学生报名)/.test(task.text));
-    const match = related.find(task => task.stage === '探究' || task.stage === '制作') || related[0];
-    if (!match) return [];
+    const active = eligible.filter(task => !/^(?:介绍|了解|听教师|学生报名)/.test(task.text));
+    const related = active.filter(task => pattern.test(task.text));
+    const prototype = rule[0] === '科技制作' && active.find(task => /^(?:搭建|组装)/.test(task.text));
+    const match = prototype || related.find(task => task.stage === '探究' || task.stage === '制作') || related[0];
+    if (!match) {
+      const fallback = active.find(task => task.stage === '探究' || task.stage === '制作') || active[0];
+      return { tasks: fallback ? [fallback] : [], related: false };
+    }
     const collection = (match.stage === '制作' || match.stage === '展示') &&
-      eligible.find(task => task.stage === '探究');
-    if (collection && match.stage === '展示') return [collection, match];
-    return [collection || match];
+      active.find(task => task.stage === '探究');
+    if (collection && (match.stage === '展示' || /讲一个.{0,4}故事/.test(match.text))) return { tasks: [collection, match], related: true };
+    return { tasks: [collection || match], related: true };
   }
 
   function buildPlan(courses) {
@@ -315,6 +324,7 @@
     ];
     const load = [0, 0, 0, 0];
     const productionInputs = new Set();
+    const themeOwners = new Set();
     entries.forEach(({ course, features }) => {
       const candidates = features.activities.slice(0, 2).map(name => activities.find(a => a[0] === name));
       const activity = candidates.find(a => !phases.find(p => p.title === a[2]).roles.length) || candidates[0];
@@ -324,17 +334,26 @@
         activity ? (activity[5] && features.products.find(product => activity[5].test(product))) || activity[4] : '来源证据卡'
       ];
       const canQuote = !features.contribution && !features.themes.some(theme => ['情绪与心理', '同伴沟通', '家庭教育'].includes(theme.name));
-      const sourceTasks = canQuote ? matchingTasks(course, rule, commonGrades, features.grades) : [];
+      const selected = canQuote ? matchingTasks(course, rule, commonGrades, features.grades) : { tasks: [], related: true };
+      const sourceTasks = selected.tasks;
+      if (selected.related) themeOwners.add(course.id);
       const sourceOutputs = { 探究: '观察或调查记录', 制作: '整理或试作记录', 展示: '展示与反馈记录' };
-      const evidenceOutput = task => /(?:完成|捏出|制作|塑造)[^，。]{0,12}(?:泥塑|陶泥|泥偶)/.test(task.text) && task.stage === '制作' ? '泥塑小样' :
-        ['厨房与食材', '食物与营养'].includes(focus) && /切片|煎制|去皮|切块|拌匀|蒸熟/.test(task.text) ? '食材处理与配方记录' : sourceOutputs[task.stage];
+      const evidenceOutput = task => {
+        if (/(?:绘制|制作|画出)[^，。]{0,10}(?:统计图|对比图)/.test(task.text)) return '对比图表';
+        if (/讲一个.{0,4}故事/.test(task.text)) return '短故事';
+        if (/(?:完成|捏出|制作|塑造)[^，。]{0,12}(?:泥塑|陶泥|泥偶)/.test(task.text) && task.stage === '制作') return '泥塑小样';
+        if (['厨房与食材', '食物与营养'].includes(focus) && /切片|煎制|去皮|切块|拌匀|蒸熟/.test(task.text)) return '食材处理与配方记录';
+        if (/(?:设计|搭建|制作|组装)[^，。]{0,16}模型/.test(task.text) && task.stage === '制作') return '模型';
+        if (/^(?:搭建|组装).*(?:测试|试用)/.test(task.text)) return '样件或原型';
+        return sourceOutputs[task.stage] || '活动要点';
+      };
       const roles = sourceTasks.length ? sourceTasks.map(task => ({
         stage: task.stage || stage, task: task.text,
-        output: evidenceOutput(task) || output
-      })) : [{ stage, task: canQuote && clean(course.intro) ? '围绕课程简介所列任务试做：' + clean(course.intro).replace(/。$/, '') : roleTask, output }];
+        output: evidenceOutput(task)
+      })) : [{ stage, task: roleTask, output }];
       roles.forEach(role => {
         const pos = phases.findIndex(p => p.title === role.stage);
-        if (pos < 3) productionInputs.add(role.output);
+        if (pos < 3 && (focus !== '财务与理财' || selected.related)) productionInputs.add(role.output);
         phases[pos].roles.push({
           id: course.id,
           text: '《' + courseName(course) + '》：' + role.task + '；交付' + role.output + '。'
@@ -345,8 +364,10 @@
     const inputs = [...productionInputs].join('、') || '探究阶段的证据';
     const ownerIds = unique([2, 1, 0].flatMap(i => phases[i].roles.map(role => role.id)).concat(courses.map(course => course.id)));
     const components = product.split(/[与和]/);
+    const eligibleOwners = focus === '财务与理财' ? ownerIds.filter(id => themeOwners.has(id)) : ownerIds;
     const assignments = components.map((component, i) => {
-      const owner = courses.find(course => course.id === ownerIds[i % ownerIds.length]);
+      const owners = eligibleOwners.length ? eligibleOwners : ownerIds;
+      const owner = courses.find(course => course.id === owners[i % owners.length]);
       const action = component === '数据看板' ? '把可比较的数据绘制成统计图，制作' :
         component === '建议卡' ? '根据证据写出一条建议，制作' : '制作';
       return '《' + courseName(owner) + '》组' + action + '「' + component + '」';

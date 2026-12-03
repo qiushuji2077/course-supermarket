@@ -121,6 +121,22 @@ test('manual combinations preserve original course names without presenting a fa
   assert.match(receipt.receiptText, /手动组合（未生成方案）.*《统计推断任务阶梯》/);
 });
 
+test('removing a saved manual source removes stale compatibility text from the card and receipt', () => {
+  const {app} = setup(), a = app();
+  const ids = ['SX-002','SX-001'];
+  a.setState({screen:'checkout', cart:ids, fuseSel:Object.fromEntries(ids.map(id => [id,true])), school:{name:'测试学校'}});
+  a.renderVals().previewFusion();
+  a.renderVals().addFusion();
+  assert.match(a.renderVals().fusions[0].manualNote, /不建议/);
+  a.setState({cart:[ids[1]]});
+  const b = app();
+  b.renderVals().submit();
+  const v = b.renderVals();
+  assert.match(v.fusions[0].manualNote, /来源课程已变更/);
+  assert.match(v.receiptText, /来源课程已变更/);
+  assert.doesNotMatch(v.receiptText, /不建议合班|《数学与音乐》/);
+});
+
 test('a recommendation joins the cart and selection; only the current preview can be saved', () => {
   const {app, store} = setup(), a = app();
   a.setState({screen:'checkout', cart:['LD-002'], school:{name:'测试学校'}});

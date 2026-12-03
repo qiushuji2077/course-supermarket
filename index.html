@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-release="20261203-fusion-quality-v12">
+<html lang="zh-CN" data-release="20261203-fusion-quality-v13">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="./assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
-<link rel="stylesheet" href="./assets/design-responsive.css?v=20261203-fusion-quality-v12">
+<link rel="stylesheet" href="./assets/design-responsive.css?v=20261203-fusion-quality-v13">
 <title>课程超市</title>
 <script src="./assets/vendor/react.js"></script>
 <script src="./assets/vendor/react-dom.js"></script>
@@ -23,13 +23,13 @@
 <script src="./assets/outlines/f4.js?v=20261202-wording-v1"></script>
 <script src="./assets/outlines/f5.js?v=20261202-wording-v1"></script>
 <script src="./assets/outlines/f6.js?v=20261202-wording-v1"></script>
-<script src="./assets/expansion/f1.js?v=20261203-fusion-quality-v12"></script>
-<script src="./assets/expansion/f2.js?v=20261203-fusion-quality-v12"></script>
-<script src="./assets/expansion/f3.js?v=20261203-fusion-quality-v12"></script>
-<script src="./assets/expansion/f4.js?v=20261203-fusion-quality-v12"></script>
-<script src="./assets/expansion/f5.js?v=20261203-fusion-quality-v12"></script>
-<script src="./assets/expansion/f6.js?v=20261203-fusion-quality-v12"></script>
-<script src="./assets/fusion-engine.js?v=20261203-fusion-quality-v12"></script>
+<script src="./assets/expansion/f1.js?v=20261203-fusion-quality-v13"></script>
+<script src="./assets/expansion/f2.js?v=20261203-fusion-quality-v13"></script>
+<script src="./assets/expansion/f3.js?v=20261203-fusion-quality-v13"></script>
+<script src="./assets/expansion/f4.js?v=20261203-fusion-quality-v13"></script>
+<script src="./assets/expansion/f5.js?v=20261203-fusion-quality-v13"></script>
+<script src="./assets/expansion/f6.js?v=20261203-fusion-quality-v13"></script>
+<script src="./assets/fusion-engine.js?v=20261203-fusion-quality-v13"></script>
 <script src="./assets/design-support.js"></script>
 </head>
 <body>
@@ -750,7 +750,7 @@ class Component extends DCLogic {
           }
         }
         var fusions = savedFusions.filter(function (f) { return f.sources.every(function (id) { return known.has(id); }); });
-        fusions = fusions.map(function (f) { return Object.assign({}, f, { sources: f.sources.filter(function (id) { return cart.indexOf(id) >= 0; }) }); });
+        fusions = fusions.map(function (f) { return this.keepFusionSources(f, cart); }, this);
         this._savedState = { cart: cart, notes: notes, fusions: fusions, fusionSeq: Number(saved.fusionSeq) || 0 };
         ['school', 'orderNo', 'orderDate', 'floor', 'counter', 'stage', 'kind', 'q', 'limit', 'updatedOnly', 'forumSection'].forEach(function (key) {
           if (typeof saved[key] === typeof d[key] && saved[key] !== null) this._savedState[key] = saved[key];
@@ -765,13 +765,18 @@ class Component extends DCLogic {
     return Object.assign(d, this._savedState, this.state || {});
   }
 
+  keepFusionSources(fusion, cart) {
+    var sources = fusion.sources.filter(function (id) { return cart.indexOf(id) >= 0; });
+    var plan = fusion.plan;
+    if (plan && plan.manual && sources.length !== fusion.sources.length) plan = { manual: true, sourcesChanged: true };
+    return Object.assign({}, fusion, { sources: sources, ...(plan === fusion.plan ? {} : { plan: plan }) });
+  }
+
   setState(next) {
     var prev = this.st();
     next = Object.assign({}, next);
     if (next.cart) {
-      next.fusions = (next.fusions || prev.fusions).map(function (f) {
-        return Object.assign({}, f, { sources: f.sources.filter(function (id) { return next.cart.indexOf(id) >= 0; }) });
-      });
+      next.fusions = (next.fusions || prev.fusions).map(function (f) { return this.keepFusionSources(f, next.cart); }, this);
     }
     if (prev.orderNo && ['cart', 'notes', 'fusions', 'school'].some(function (key) {
       return Object.prototype.hasOwnProperty.call(next, key) && JSON.stringify(next[key]) !== JSON.stringify(prev[key]);
@@ -786,9 +791,7 @@ class Component extends DCLogic {
     if (unavailable) {
       merged.cart = merged.cart.concat(unavailable.cart);
       merged.notes = Object.assign({}, merged.notes, unavailable.notes);
-      unavailable.fusions = unavailable.fusions.map(function (f) {
-        return Object.assign({}, f, { sources: f.sources.filter(function (id) { return merged.cart.includes(id); }) });
-      });
+      unavailable.fusions = unavailable.fusions.map(function (f) { return this.keepFusionSources(f, merged.cart); }, this);
       merged.fusions = merged.fusions.concat(unavailable.fusions);
       merged.orderNo = ''; merged.orderDate = '';
     }
@@ -1149,7 +1152,7 @@ class Component extends DCLogic {
     var fusionRecommendations = [];
     if (anchorId) {
       if (!this._fusionLibrary) this._fusionLibrary = engine.prepare(D.courses.map(function (c) { return fusionCourse(c.id); }));
-      fusionRecommendations = engine.recommend(anchorId, this._fusionLibrary, selIds).map(function (rec) {
+      fusionRecommendations = engine.recommend(anchorId, this._fusionLibrary, selIds, 3, selIds).map(function (rec) {
         var course = byId[rec.id];
         return { name: course.name, subject: course.subject, themes: rec.themes,
           reason: rec.details.join(' · ') || '同一主题，可用作另一份课程素材。', add: function () {
@@ -1202,7 +1205,8 @@ class Component extends DCLogic {
       return { idx: i + 1, name: f.name, ideaText: (f.idea || '').trim() || '（未填写融合思路）',
         sourcesText: f.sources.filter(function (id) { return byId[id]; }).map(function (id) { return byId[id].name; }).join('、'),
         planRows: planRows, hasPlan: planRows.length > 0, planView: displayPlan(f.plan),
-        manual: !!(f.plan && f.plan.manual), manualNote: f.plan && f.plan.manual ? '手动组合（未生成方案）。' + f.plan.connection + f.plan.gradeNote : '',
+        manual: !!(f.plan && f.plan.manual), manualNote: f.plan && f.plan.manual ? '手动组合（未生成方案）。' +
+          (f.plan.sourcesChanged ? '来源课程已变更，原搭配建议不再适用。' : f.plan.connection + f.plan.gradeNote) : '',
         hasSourceChange: !!changed, sourceChange: changed ? planRows[0].text : '',
         remove: function () { self.setState({ fusions: self.st().fusions.filter(function (x) { return x.id !== f.id; }) }); } };
     });

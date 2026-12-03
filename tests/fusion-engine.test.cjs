@@ -122,6 +122,19 @@ test('cross-subject data work ranks among the algorithm courses’ top recommend
   }
 });
 
+test('a third recommendation needs a shared theme and year with the entire selected group', () => {
+  const anchor = { id: 'a', name: '植物与水资源', grade: '小学三至五年级' };
+  const selected = { id: 'b', name: '种植观察', grade: '小学四至五年级' };
+  const early = { id: 'early', name: '植物发芽', grade: '小学三年级' };
+  const water = { id: 'water', name: '雨水收集', grade: '小学五年级' };
+  const compatible = { id: 'works', name: '种子观察', grade: '小学五年级' };
+  const library = engine.prepare([anchor, selected, early, water, compatible]);
+  assert.ok(engine.recommend(anchor.id, library, [selected.id]).some(result => result.id === early.id));
+  assert.ok(engine.recommend(anchor.id, library, [selected.id]).some(result => result.id === water.id));
+  assert.deepEqual(engine.recommend(anchor.id, library, [], 3, [anchor.id, selected.id]).map(result => result.id), [compatible.id]);
+  assert.ok(engine.buildPlan([anchor, selected, compatible]).phases);
+});
+
 test('does not hide a third, unrelated source inside a pair’s shared theme; psychological plans stay impersonal', () => {
   const emotion = { id: 'emotion', name: '情绪漂流瓶', subject: '心理安全', grade: '小学五年级' };
   assert.equal(engine.buildPlan([plant, signs, emotion]).manual, true);
@@ -137,8 +150,8 @@ test('索道运输大比拼 and 智能垃圾分类系统 deliver artifacts that 
   const wasteRole = enquiry.roles.find(role => role.id === 'XK-005');
   assert.match(wasteRole.text, /记录识别结果.*交付(?:统计图|对比图表|观察或调查记录)/);
   assert.doesNotMatch(wasteRole.text, /交付模型/);
-  assert.match(production.roles.find(role => role.id === 'KX-065').text, /索道模型.*交付模型/);
-  assert.match(production.task, /模型.*(?:统计图|对比图表|观察或调查记录).*可试用原型与迭代记录/);
+  assert.match(production.roles.find(role => role.id === 'KX-065').text, /搭建低位桌面索道.*交付样件或原型/);
+  assert.match(production.task, /样件或原型.*(?:统计图|对比图表|观察或调查记录).*可试用原型与迭代记录/);
 });
 
 test('catalog coverage includes orienteering and managing school stress, with useful matches', () => {
@@ -254,6 +267,8 @@ test('shared grade bands exclude out-of-band outline lessons and catalog steps',
     assert.match(plan.gradeNote, /三年级、四年级/);
     const role = plan.phases.flatMap(phase => phase.roles).find(entry => entry.id === source.id);
     assert.doesNotMatch(role.text, /计算(?:食材)?成本|按预算采购/);
+    assert.doesNotMatch(role.text, /餐食预算|餐费预算/);
+    assert.doesNotMatch(plan.phases[2].task, /《烹饪技能六年进阶》组制作「预算方案」/);
   }
   const older = engine.buildPlan([cooking, { ...payments, grade: '小学五至六年级', outline: undefined }]);
   assert.match(older.phases.flatMap(phase => phase.roles).find(entry => entry.id === cooking.id).text, /计算食材成本/);
@@ -302,6 +317,14 @@ test('the measurement and algorithm dashboard assigns chart-making in production
   assert.doesNotMatch(phases[1].roles.map(role => role.text).join(' '), /交付统计图/);
   assert.match(phases[2].task, /《[^》]+》组把可比较的数据绘制成统计图，制作「数据看板」/);
   assert.match(phases[2].task, /《[^》]+》组根据证据写出一条建议，制作「建议卡」/);
+});
+
+test('data storytelling contributes an actual temperature record and a story, not a phantom chart', () => {
+  const {phases} = engine.buildPlan(['XK-033', 'SX-004'].map(catalogCourse));
+  const roles = phases.flatMap(phase => phase.roles).filter(role => role.id === 'XK-033').map(role => role.text).join('\n');
+  assert.match(roles, /测出温度.*交付观察或调查记录/);
+  assert.match(roles, /讲一个短故事.*交付短故事/);
+  assert.doesNotMatch(phases[2].task, /再将「[^」]*对比图表/);
 });
 
 test('recommended pairs across 50 catalog anchors produce evidence before assembly and assign every product component', () => {
