@@ -655,12 +655,6 @@
     skills: [],
     school_only: [{ section: 'safety', index: 2, text: '走访茶园由教师带队' }]
   },
-  'ZH-006': {
-    core: [{ type: '学习与时间管理', lesson: 5, grades: [7, 8, 9], text: '学生完成复习并自测' }],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 4 }, { section: 'lessons', index: 5, text: '汇总错题、导图和拓展材料形成复习包，' }]
-  },
   'ZH-007': {
     core: [{ type: '资源与废物', lesson: 2, grades: [7, 8, 9] }, { type: '公共参与', lesson: 2, grades: [7, 8, 9] }, { type: '公共参与', lesson: 3, grades: [7, 8, 9] }],
     outputs: [{ type: '测量数据表', lesson: 2, grades: [7, 8, 9] }, { type: '说明或研究报告', lesson: 5, grades: [7, 8, 9] }],
@@ -704,7 +698,7 @@
     school_only: [{ section: 'safety', index: 2, text: '校外职业体验由教师或家长陪同' }]
   },
   'ZH-014': {
-    core: [{ type: '职业与生涯', lesson: 1, grades: [7, 8, 9], text: '学生完成自我探索和职业认识任务' }, { type: '职业与生涯', lesson: 3, grades: [7, 8, 9] }, { type: '预算与交易', lesson: 3, grades: [7, 8, 9] }, { type: '采访与口述史', lesson: 5, grades: [7, 8, 9] }],
+    core: [{ type: '职业与生涯', lesson: 1, grades: [7], text: '学生完成自我探索和职业认识任务' }, { type: '职业与生涯', lesson: 3, grades: [7, 8, 9] }, { type: '预算与交易', lesson: 3, grades: [7, 8, 9] }, { type: '采访与口述史', lesson: 5, grades: [7, 8, 9] }],
     outputs: [{ type: '收支台账', lesson: 3, grades: [7, 8, 9] }, { type: '说明或研究报告', lesson: 5, grades: [7, 8, 9] }],
     skills: [],
     school_only: [{ section: 'lessons', index: 1, text: '专职生涯教师讲授生涯通识，' }, { section: 'lessons', index: 2 }, { section: 'safety', index: 1, text: '体验店钱款由教师核对管理' }]
@@ -728,8 +722,8 @@
     school_only: [{ section: 'safety', index: 1, text: '城市行走全程教师带队' }]
   },
   'ZH-018': {
-    core: [{ type: '地方文化', lesson: 1, grades: [1, 2, 3, 4, 5, 6] }, { type: '地方文化', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }, { type: '实验检证', lesson: 3, grades: [1, 2, 3, 4, 5, 6] }],
-    outputs: [{ type: '条件试验记录', lesson: 3, grades: [1, 2, 3, 4, 5, 6] }],
+    core: [{ type: '地方文化', lesson: 1, grades: [1, 2, 3, 4, 5, 6] }, { type: '地方文化', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }],
+    outputs: [],
     skills: [],
     school_only: [{ section: 'safety', index: 1, text: '外出研学教师带队' }]
   },
@@ -769,18 +763,6 @@
     skills: [],
     school_only: [{ section: 'safety', index: 2, text: '科学节实验由教师审核方案后进行' }]
   },
-  'ZH-025': {
-    core: [{ type: '人际沟通', lesson: 5, grades: [1, 2, 3, 4, 5, 6], text: '各组分享收获，说出本次学到的一个知识点' }],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 1 }, { section: 'lessons', index: 2 }, { section: 'safety', index: 2, text: '低年级由高年级或教师陪同闯关' }]
-  },
-  'ZH-026': {
-    core: [{ type: '手工与材料', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }, { type: '工程原型', lesson: 3, grades: [1, 2, 3, 4, 5, 6] }, { type: '展览与导览', lesson: 4, grades: [1, 2, 3, 4, 5, 6] }],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 1 }, { section: 'safety', index: 1, text: '有教师看护' }, { section: 'safety', index: 2, text: '在教师指导下使用' }]
-  },
   'ZH-027': {
     core: [{ type: '情绪识别与调节', lesson: 2, grades: [7, 8, 9, 10, 11, 12], text: '心理节开展心理剧和情绪主题活动' }, { type: '戏剧与舞台', lesson: 3, grades: [7, 8, 9, 10, 11, 12], text: '展演音乐、美术、戏剧等作品' }, { type: '展览与导览', lesson: 5, grades: [7, 8, 9, 10, 11, 12], text: '汇总五节作品，作为课程成果展示与总结' }],
     outputs: [],
@@ -806,16 +788,16 @@
     school_only: [{ section: 'lessons', index: 4 }, { section: 'safety', index: 2, text: '上下学高峰有教师维持秩序' }]
   },
   'ZH-031': {
-    core: [{ type: '生物多样性', lesson: 1, grades: [1, 2, 3, 4, 5, 6] }, { type: '资料查证与研究', lesson: 3, grades: [1, 2, 3, 4, 5, 6] }, { type: '植物生长与养护', lesson: 4, grades: [1, 2, 3, 4, 5, 6] }],
-    outputs: [{ type: '图像草稿', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }, { type: '实体结构模型', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }, { type: '植物特征记录', lesson: 4, grades: [1, 2, 3, 4, 5, 6] }],
+    core: [{ type: '生物多样性', lesson: 1, grades: [1, 2] }, { type: '资料查证与研究', lesson: 3, grades: [5, 6] }, { type: '植物生长与养护', lesson: 4, grades: [1, 2, 3, 4] }],
+    outputs: [{ type: '图像草稿', lesson: 2, grades: [3, 4] }, { type: '实体结构模型', lesson: 2, grades: [3, 4] }, { type: '植物特征记录', lesson: 4, grades: [1, 2, 3, 4] }],
     skills: [],
     school_only: [{ section: 'safety', index: 2, text: '公益行动外出由教师带队' }]
   },
   'ZH-032': {
-    core: [{ type: '物质与变化', lesson: 3, grades: [4], text: '探究燃烧条件' }, { type: '健康与急救', lesson: 3, grades: [4], text: '学习火灾逃生方法' }, { type: '工程原型', lesson: 5, grades: [4] }],
+    core: [{ type: '物质与变化', lesson: 3, grades: [4], text: '探究燃烧条件，观察' }, { type: '健康与急救', lesson: 3, grades: [4], text: '学习火灾逃生方法' }, { type: '工程原型', lesson: 5, grades: [4] }],
     outputs: [{ type: '实体结构模型', lesson: 5, grades: [4] }],
     skills: [],
-    school_only: [{ section: 'lessons', index: 3, text: '观察教师演示的灭火实验，' }, { section: 'safety', index: 1, text: '燃烧与灭火实验由教师演示' }]
+    school_only: [{ section: 'lessons', index: 3, text: '教师演示的灭火实验' }, { section: 'safety', index: 1, text: '燃烧与灭火实验由教师演示，学生不自行点火' }]
   },
   'ZH-033': {
     core: [{ type: '汉字与语音', lesson: 1, grades: [1] }, { type: '光声与能量', lesson: 2, grades: [2] }, { type: '光声与能量', lesson: 3, grades: [3] }, { type: '光声与能量', lesson: 4, grades: [4], text: '制作并染制色轮' }, { type: '光声与能量', lesson: 5, grades: [5] }, { type: '职业与生涯', lesson: 6, grades: [6] }],
@@ -861,7 +843,7 @@
   },
   'ZH-040': {
     core: [{ type: '地图与导航', lesson: 1, grades: [7, 8] }, { type: '公共参与', lesson: 2, grades: [7, 8] }, { type: '公共参与', lesson: 3, grades: [7, 8] }],
-    outputs: [{ type: '路线地标记录', lesson: 2, grades: [7, 8] }, { type: '说明或研究报告', lesson: 3, grades: [7, 8] }],
+    outputs: [{ type: '说明或研究报告', lesson: 3, grades: [7, 8] }],
     skills: [],
     school_only: [{ section: 'safety', index: 1, text: '实地步行由教师带队' }]
   },
@@ -873,7 +855,7 @@
   },
   'ZH-042': {
     core: [{ type: '健康与急救', lesson: 1, grades: [7, 8] }, { type: '统计与抽样', lesson: 2, grades: [7, 8] }, { type: '体能与动作', lesson: 4, grades: [7, 8] }, { type: '体能与动作', lesson: 5, grades: [7, 8] }],
-    outputs: [{ type: '测量数据表', lesson: 1, grades: [7, 8] }, { type: '分类计数表', lesson: 2, grades: [7, 8] }],
+    outputs: [{ type: '分类计数表', lesson: 2, grades: [7, 8] }],
     skills: [],
     school_only: []
   },
@@ -908,10 +890,10 @@
     school_only: [{ section: 'safety', index: 1, text: '考察餐馆由教师带队' }]
   },
   'ZH-048': {
-    core: [{ type: '公共参与', lesson: 1, grades: [7, 8] }, { type: '统计与抽样', lesson: 1, grades: [7, 8] }, { type: '公共参与', lesson: 3, grades: [7, 8], text: '协助维护路口秩序，劝阻不文明行为，提示安全' }],
+    core: [{ type: '公共参与', lesson: 1, grades: [7, 8] }, { type: '统计与抽样', lesson: 1, grades: [7, 8] }],
     outputs: [{ type: '分类计数表', lesson: 1, grades: [7, 8] }],
     skills: [],
-    school_only: [{ section: 'lessons', index: 3, text: '在交警指导下' }]
+    school_only: [{ section: 'lessons', index: 3 }, { section: 'safety', index: 1, text: '只在交警指定的人行道位置站岗' }]
   },
   'ZH-049': {
     core: [{ type: '公共参与', lesson: 3, grades: [7, 8] }, { type: '公共参与', lesson: 4, grades: [7, 8] }],
@@ -1013,7 +995,7 @@
     core: [{ type: '地方文化', lesson: 1, grades: [6, 7] }, { type: '手工与材料', lesson: 2, grades: [6, 7], text: '按驱蚊、提神等用途认识常用药材' }, { type: '手工与材料', lesson: 3, grades: [6, 7] }],
     outputs: [{ type: '图像草稿', lesson: 1, grades: [6, 7] }, { type: '工艺样件', lesson: 3, grades: [6, 7] }],
     skills: [],
-    school_only: [{ section: 'lessons', index: 2, text: '在教师指导下' }, { section: 'safety', index: 1, text: '只选教师确认安全的品种' }]
+    school_only: [{ section: 'lessons', index: 2, text: '在教师指导下设计安全配比' }, { section: 'safety', index: 1, text: '只选教师确认安全的品种' }]
   },
   'ZH-066': {
     core: [{ type: '采访与口述史', lesson: 1, grades: [5] }, { type: '公共参与', lesson: 2, grades: [5] }, { type: '公共参与', lesson: 3, grades: [5] }],
@@ -1034,15 +1016,8 @@
     skills: [],
     school_only: [{ section: 'lessons', index: 2, text: '教师8分钟示范安全操作与少量均匀上色；' }, { section: 'lessons', index: 2, text: '教师提醒比较条件未完全相同时不能断言唯一原因。' }]
   },
-  'ZH-069': {
-    source: 'forum',
-    core: [{ type: '人际沟通', lesson: 1, grades: [4, 5, 6, 7], text: '学生根据图卡判断见面或告别，再模仿问候并两两轮换' }, { type: '人际沟通', lesson: 2, grades: [4, 5, 6, 7] }, { type: '地方文化', lesson: 3, grades: [4, 5, 6, 7] }, { type: '人际沟通', lesson: 4, grades: [4, 5, 6, 7] }],
-    outputs: [{ type: '展签', lesson: 3, grades: [4, 5, 6, 7] }],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 1, text: '从教师示范的两段短对话开始，' }]
-  },
   'ZH-086': {
-    core: [{ type: '气象与水循环', lesson: 1, grades: [8] }, { type: '气象与水循环', lesson: 2, grades: [8] }, { type: '实验检证', lesson: 2, grades: [8] }, { type: '实验检证', lesson: 3, grades: [8] }],
+    core: [{ type: '气象与水循环', lesson: 1, grades: [8] }, { type: '气象与水循环', lesson: 2, grades: [8] }],
     outputs: [{ type: '测量数据表', lesson: 2, grades: [8] }, { type: '说明或研究报告', lesson: 3, grades: [8] }],
     skills: [],
     school_only: []
@@ -1067,7 +1042,7 @@
   },
   'ZH-090': {
     core: [{ type: '公共参与', lesson: 1, grades: [10] }, { type: '公共参与', lesson: 2, grades: [10] }, { type: '工程原型', lesson: 2, grades: [10] }, { type: '公共参与', lesson: 3, grades: [10] }],
-    outputs: [{ type: '路线地标记录', lesson: 2, grades: [10] }, { type: '说明或研究报告', lesson: 4, grades: [10] }],
+    outputs: [{ type: '说明或研究报告', lesson: 4, grades: [10] }],
     skills: [],
     school_only: []
   },
@@ -1085,7 +1060,7 @@
   },
   'ZH-093': {
     core: [{ type: '地图与导航', lesson: 1, grades: [11] }, { type: '公共参与', lesson: 2, grades: [11] }, { type: '预算与交易', lesson: 2, grades: [11] }],
-    outputs: [{ type: '路线地标记录', lesson: 1, grades: [11] }, { type: '说明或研究报告', lesson: 4, grades: [11] }],
+    outputs: [{ type: '说明或研究报告', lesson: 4, grades: [11] }],
     skills: [],
     school_only: []
   },
@@ -1096,7 +1071,7 @@
     school_only: []
   },
   'ZH-095': {
-    core: [{ type: '物质与变化', lesson: 1, grades: [11] }, { type: '实验检证', lesson: 1, grades: [11] }, { type: '统计与抽样', lesson: 2, grades: [11] }, { type: '实验检证', lesson: 3, grades: [11] }],
+    core: [{ type: '物质与变化', lesson: 1, grades: [11] }, { type: '统计与抽样', lesson: 2, grades: [11] }, { type: '资料查证与研究', lesson: 3, grades: [11] }],
     outputs: [{ type: '统计图', lesson: 2, grades: [11] }, { type: '说明或研究报告', lesson: 4, grades: [11] }],
     skills: [{ type: '绘制统计图', lesson: 2, grades: [11] }],
     school_only: []
