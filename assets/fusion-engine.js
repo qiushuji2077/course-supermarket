@@ -246,12 +246,16 @@
   }
 
   function sourceStage(task) {
-    const action = /称重|监测|观察|调查|样线行走|采集|收集|访谈|测量|测出|记录(?:看到|感受|识别结果)|整理|分析|统计|计算|设计|制作|泥塑|捏塑|切片|煎制|晾晒|修改|调整.{0,4}参数|数出|绘制|编写|讲一个.{0,4}故事/.exec(task);
+    const action = /称重|监测|观察|调查|样线行走|采集|收集|访谈|测量|测出|记录(?:看到|感受|识别结果)|整理|分析|统计|计算|设计|制作|搭建|组装|调试|创作|泥塑|捏塑|切片|煎制|晾晒|修改|调整.{0,4}参数|数出|绘制|编写|讲一个.{0,4}故事/.exec(task);
     if (action) {
       return /^(?:称重|监测|观察|调查|样线行走|采集|收集|访谈|测量|测出|记录.*)$/.test(action[0]) ? '探究' : '制作';
     }
     return /上传|汇报|发表|分享|推介|发布|展示/.test(task) ? '展示' : '';
   }
+
+  const reconciliation = /核对销售记录|佣金结算|对账/;
+  const prototypeWork = /(?:搭建|组装)(?=、|.{0,16}(?:模型|原型|装置|系统|索道))|调试(?:模型|原型|装置|系统)/;
+  const revision = /(?:根据|依据|按照|听取).{0,10}(?:反馈|意见|建议).{0,6}(?:修改|改进|修订)|(?:反馈|意见|建议)后(?:修改|改进|修订)/;
 
   function matchingTasks(course, rule, commonGrades, courseGrades) {
     const pattern = rule[5] || rule[1];
@@ -280,8 +284,26 @@
       }
     }
     const active = eligible.filter(task => !/^(?:介绍|了解|听教师|学生报名)/.test(task.text));
+    const focus = rule[0];
+    const settlement = focus === '财务与理财' && active.find(task => reconciliation.test(task.text) && task.stage === '制作');
+    if (settlement) return { tasks: [settlement], related: true };
+
+    if (focus === '艺术创作') {
+      const revise = active.find(task => revision.test(task.text));
+      if (revise) {
+        const draft = active.find(task => /^(?:小组)?(?:创作|绘制|编创|排练)/.test(task.text));
+        const feedback = active.find(task => /(?:试演|试读|初稿|草稿).{0,30}(?:听取|收集|请).{0,12}(?:反馈|意见|建议)/.test(task.text));
+        return { tasks: [
+          draft ? { ...draft, stage: '制作', output: '作品初稿' } :
+            { stage: '制作', text: '先创作一份围绕共同主题的作品初稿', output: '作品初稿' },
+          feedback ? { ...feedback, stage: '制作', output: '同伴反馈' } :
+            { stage: '制作', text: '向同伴试演或展示初稿，请他们指出一处表达清楚的细节及一项改进建议', output: '同伴反馈' },
+          { ...revise, stage: '制作', output: '修订版作品' }
+        ], related: true };
+      }
+    }
     const related = active.filter(task => pattern.test(task.text));
-    const prototype = rule[0] === '科技制作' && active.find(task => /^(?:搭建|组装)/.test(task.text));
+    const prototype = focus === '科技制作' && active.find(task => prototypeWork.test(task.text) && task.stage === '制作');
     const match = prototype || related.find(task => task.stage === '探究' || task.stage === '制作') || related[0];
     if (!match) {
       const fallback = active.find(task => task.stage === '探究' || task.stage === '制作') || active[0];
@@ -289,7 +311,7 @@
     }
     const collection = (match.stage === '制作' || match.stage === '展示') &&
       active.find(task => task.stage === '探究');
-    if (collection && (match.stage === '展示' || /讲一个.{0,4}故事/.test(match.text))) return { tasks: [collection, match], related: true };
+    if (collection && (prototype || match.stage === '展示' || /讲一个.{0,4}故事/.test(match.text))) return { tasks: [collection, match], related: true };
     return { tasks: [collection || match], related: true };
   }
 
@@ -325,6 +347,7 @@
     const load = [0, 0, 0, 0];
     const productionInputs = new Set();
     const themeOwners = new Set();
+    const ledgerOwners = new Set();
     entries.forEach(({ course, features }) => {
       const candidates = features.activities.slice(0, 2).map(name => activities.find(a => a[0] === name));
       const activity = candidates.find(a => !phases.find(p => p.title === a[2]).roles.length) || candidates[0];
@@ -339,21 +362,24 @@
       if (selected.related) themeOwners.add(course.id);
       const sourceOutputs = { 探究: '观察或调查记录', 制作: '整理或试作记录', 展示: '展示与反馈记录' };
       const evidenceOutput = task => {
+        if (focus === '财务与理财' && reconciliation.test(task.text) && task.stage === '制作') return '销售对账记录';
         if (/(?:绘制|制作|画出)[^，。]{0,10}(?:统计图|对比图)/.test(task.text)) return '对比图表';
         if (/讲一个.{0,4}故事/.test(task.text)) return '短故事';
         if (/(?:完成|捏出|制作|塑造)[^，。]{0,12}(?:泥塑|陶泥|泥偶)/.test(task.text) && task.stage === '制作') return '泥塑小样';
         if (['厨房与食材', '食物与营养'].includes(focus) && /切片|煎制|去皮|切块|拌匀|蒸熟/.test(task.text)) return '食材处理与配方记录';
         if (/(?:设计|搭建|制作|组装)[^，。]{0,16}模型/.test(task.text) && task.stage === '制作') return '模型';
         if (/^(?:搭建|组装).*(?:测试|试用)/.test(task.text)) return '样件或原型';
+        if (focus === '科技制作' && prototypeWork.test(task.text) && task.stage === '制作') return '样件或原型';
         return sourceOutputs[task.stage] || '活动要点';
       };
       const roles = sourceTasks.length ? sourceTasks.map(task => ({
         stage: task.stage || stage, task: task.text,
-        output: evidenceOutput(task)
+        output: task.output || evidenceOutput(task)
       })) : [{ stage, task: roleTask, output }];
       roles.forEach(role => {
         const pos = phases.findIndex(p => p.title === role.stage);
         if (pos < 3 && (focus !== '财务与理财' || selected.related)) productionInputs.add(role.output);
+        if (role.output === '销售对账记录') ledgerOwners.add(course.id);
         phases[pos].roles.push({
           id: course.id,
           text: '《' + courseName(course) + '》：' + role.task + '；交付' + role.output + '。'
@@ -367,9 +393,14 @@
     const eligibleOwners = focus === '财务与理财' ? ownerIds.filter(id => themeOwners.has(id)) : ownerIds;
     const assignments = components.map((component, i) => {
       const owners = eligibleOwners.length ? eligibleOwners : ownerIds;
-      const owner = courses.find(course => course.id === owners[i % owners.length]);
+      const ledgerOwner = owners.find(id => ledgerOwners.has(id));
+      const ownerId = component === '收支记录表' && ledgerOwner ? ledgerOwner :
+        component === '预算方案' && ledgerOwner ? owners.find(id => id !== ledgerOwner) || ledgerOwner : owners[i % owners.length];
+      const owner = courses.find(course => course.id === ownerId);
       const action = component === '数据看板' ? '把可比较的数据绘制成统计图，制作' :
-        component === '建议卡' ? '根据证据写出一条建议，制作' : '制作';
+        component === '建议卡' ? '根据证据写出一条建议，制作' :
+        component === '迭代记录' ? '对照试用前后的结果，把改动及效果写入记录，制作' :
+        component === '收支记录表' && ledgerOwner ? '汇总销售金额、佣金与结算金额，制作' : '制作';
       return '《' + courseName(owner) + '》组' + action + '「' + component + '」';
     });
     const comparison = '每组在成品中标明自己的材料用于哪一处、能证明什么；用另一组的做法复核其中一项结论。';

@@ -165,6 +165,37 @@ test('catalog coverage includes orienteering and managing school stress, with us
   assert.match(plan.product, /定向路线图/);
 });
 
+test('recommended math and waste sorting groups build and test a model before writing up iteration', () => {
+  const library = engine.prepare([...allRows.keys()].map(catalogCourse));
+  assert.ok(engine.recommend('SX-005', library).some(result => result.id === 'XK-005'));
+  const { phases } = engine.buildPlan(['SX-005', 'XK-005'].map(catalogCourse));
+  const { roles, task } = phases[2];
+  assert.match(roles.find(role => role.id === 'XK-005').text, /调试模型.*交付样件或原型/);
+  assert.ok(phases[3].roles.every(role => !/搭建|调试/.test(role.text)));
+  assert.match(task, /《智能垃圾分类系统》组对照试用前后的结果.*制作「迭代记录」/);
+});
+
+test('store reconciliation supplies the ledger while the savings group owns the budget', () => {
+  for (const ids of [['SX-009', 'SX-008'], ['SX-008', 'SX-009']]) {
+    const { phases } = engine.buildPlan(ids.map(catalogCourse));
+    const { roles, task } = phases[2];
+    assert.match(roles.find(role => role.id === 'SX-009').text, /核对销售记录.*计算.*佣金.*交付销售对账记录/);
+    assert.match(task, /《金钱五问与储蓄社》组制作「预算方案」/);
+    assert.match(task, /《学生商店财务运营》组汇总销售金额、佣金与结算金额，制作「收支记录表」/);
+  }
+});
+
+test('recommended drawing and music groups draft and get feedback before revising', () => {
+  const library = engine.prepare([...allRows.keys()].map(catalogCourse));
+  assert.ok(engine.recommend('XL-012', library).some(result => result.id === 'YS-040'));
+  const { phases } = engine.buildPlan(['XL-012', 'YS-040'].map(catalogCourse));
+  const musicRoles = phases[2].roles.filter(role => role.id === 'YS-040').map(role => role.text);
+  assert.equal(musicRoles.length, 3);
+  assert.match(musicRoles[0], /创作一段节奏、旋律或伴奏.*交付作品初稿/);
+  assert.match(musicRoles[1], /小组试演作品.*听取同学意见.*交付同伴反馈/);
+  assert.match(musicRoles[2], /根据评价意见修改作品.*交付修订版作品/);
+});
+
 test('physical replicas do not give a plant course a digital theme; computer simulations still do', () => {
   const plantLife = catalogCourse('KX-054');
   const online = catalogCourse('XK-007');
