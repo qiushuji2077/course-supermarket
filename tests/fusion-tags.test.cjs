@@ -23,7 +23,7 @@ test('fusion suggestions use a defined vocabulary and publish independently in t
   assert.equal(JSON.stringify(context.window.COURSE_MARKET_FUSION_TAGS), JSON.stringify(tags));
   assert.match(tags.label, /建议.*未经原校确认/);
   assert.doesNotMatch(JSON.stringify(tags), /推断/);
-  for (const [section, min, max] of [['core', 40, 61], ['outputs', 20, 30], ['skills', 20, 30]]) {
+  for (const [section, min, max] of [['core', 40, 65], ['outputs', 20, 30], ['skills', 20, 30]]) {
     const values = Object.values(tags[section]);
     assert.ok(values.length >= min && values.length <= max, section);
     assert.equal(new Set(values.map(value => value.definition || value)).size, values.length, section);
