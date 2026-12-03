@@ -87,6 +87,10 @@ test('fusion recommendations include expansion courses and use their outlines', 
   assert.ok(v.fusionRecommendations.length > 0);
   const entry = a._fusionLibrary.find(({ course }) => course.id === 'XL-121');
   assert.equal(entry.course.outline, a.db().expansionOutlines['XL-121']);
+  assert.deepEqual(entry.features.grades, [10]);
+  const elementary = a._fusionLibrary.find(({ course }) => course.id === 'DY-058');
+  assert.match(require('../assets/fusion-engine.js').buildPlan([entry.course, elementary.course]).gradeNote,
+    /没有共同适用年级/);
   v.fusionRecommendations[0].add();
   a.renderVals().previewFusion();
   assert.ok(a.st().fuseDraft.plan.phases.length > 0);
