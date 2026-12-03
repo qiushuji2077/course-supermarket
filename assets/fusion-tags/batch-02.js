@@ -2,12 +2,6 @@
   if (typeof module === 'object' && module.exports) module.exports = items;
   else if (root.COURSE_MARKET_FUSION_TAGS) Object.assign(root.COURSE_MARKET_FUSION_TAGS.items, items);
 })(typeof window === 'undefined' ? globalThis : window, {
-  'DY-001': {
-    core: [{ type: '人际沟通', lesson: 2, grades: [1, 2, 3, 4, 5, 6], text: '同学与班主任说三句夸赞' }, { type: '人际沟通', lesson: 4, grades: [1, 2, 3, 4, 5, 6] }],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 1, text: '班主任为当月生日的学生授生日纪念卡' }, { section: 'safety', index: 1 }, { section: 'safety', index: 2 }]
-  },
   'DY-002': {
     core: [{ type: '地方文化', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }, { type: '公共参与', lesson: 4, grades: [1, 2, 3, 4, 5, 6], text: '参与校园或村里的公益劳动' }, { type: '公共参与', lesson: 5, grades: [1, 2, 3, 4, 5, 6] }],
     outputs: [],
@@ -26,12 +20,6 @@
     skills: [],
     school_only: [{ section: 'lessons', index: 2, text: '入学时举行入学礼，入队时举行入队礼，六年级举行毕业礼' }, { section: 'safety', index: 1 }, { section: 'safety', index: 2 }]
   },
-  'DY-005': {
-    core: [{ type: '公共参与', lesson: 3, grades: [7, 8, 9, 10, 11, 12], text: '新团员参与策划一次主题团日活动' }],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 3, text: '举行入团仪式' }, { section: 'safety', index: 1 }, { section: 'safety', index: 2 }]
-  },
   'DY-006': {
     core: [{ type: '戏剧与舞台', lesson: 2, grades: [1, 2, 3, 4, 5, 6], text: '表演短剧' }],
     outputs: [],
@@ -45,8 +33,8 @@
     school_only: []
   },
   'DY-008': {
-    core: [{ type: '地图与导航', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }, { type: '叙事写作', lesson: 3, grades: [1, 2, 3, 4, 5, 6], text: '小组把红色故事创作成绘本' }, { type: '戏剧与舞台', lesson: 4, grades: [1, 2, 3, 4, 5, 6], text: '把故事排成短剧演出' }],
-    outputs: [{ type: '导览地图', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }, { type: '故事原稿', lesson: 3, grades: [1, 2, 3, 4, 5, 6], text: '小组把红色故事创作成绘本' }, { type: '排演片段', lesson: 4, grades: [1, 2, 3, 4, 5, 6], text: '把故事排成短剧演出' }],
+    core: [{ type: '地图与导航', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }],
+    outputs: [{ type: '导览地图', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }],
     skills: [],
     school_only: [{ section: 'safety', index: 1 }]
   },
@@ -129,20 +117,20 @@
     school_only: [{ section: 'lessons', index: 1 }, { section: 'safety', index: 1 }, { section: 'safety', index: 2 }]
   },
   'DY-022': {
-    core: [{ type: '地图与导航', lesson: 2, grades: [1, 2, 3, 4], text: '绘制公共生活地图' }, { type: '地方文化', lesson: 5, grades: [5, 6], text: '制作家乡文化名片' }, { type: '口语论证', lesson: 5, grades: [5, 6], text: '开展模拟法庭' }],
-    outputs: [{ type: '导览地图', lesson: 2, grades: [1, 2, 3, 4] }, { type: '植物特征记录', lesson: 2, grades: [1, 2, 3, 4] }],
+    core: [{ type: '地方文化', lesson: 5, grades: [5, 6], text: '制作家乡文化名片' }, { type: '口语论证', lesson: 5, grades: [5, 6], text: '开展模拟法庭' }],
+    outputs: [],
     skills: [],
     school_only: [{ section: 'safety', index: 1, text: '法院旁听须有教师带队' }]
   },
   'DY-023': {
-    core: [{ type: '学习与时间管理', lesson: 3, grades: [7], text: '学习时间管理' }, { type: '人际沟通', lesson: 3, grades: [7] }, { type: '学习与时间管理', lesson: 4, grades: [7] }],
+    core: [{ type: '学习与时间管理', lesson: 3, grades: [7], text: '学习时间管理' }, { type: '学习与时间管理', lesson: 4, grades: [7] }],
     outputs: [],
     skills: [],
     school_only: [{ section: 'lessons', index: 1, text: '开展家长培训' }, { section: 'lessons', index: 2, text: '举行入学仪式' }, { section: 'safety', index: 1 }, { section: 'safety', index: 2 }]
   },
   'DY-024': {
-    core: [{ type: '诗歌阅读与创作', lesson: 4, grades: [1, 2, 3, 4, 5, 6], text: '举办毕业诗会' }],
-    outputs: [{ type: '诗稿', lesson: 4, grades: [1, 2, 3, 4, 5, 6] }],
+    core: [{ type: '诗歌阅读与创作', lesson: 4, grades: [6], text: '举办毕业诗会' }],
+    outputs: [{ type: '诗稿', lesson: 4, grades: [6] }],
     skills: [],
     school_only: [{ section: 'lessons', index: 1 }, { section: 'lessons', index: 2, text: '邀请家长参与' }, { section: 'safety', index: 1 }, { section: 'safety', index: 2 }]
   },
@@ -159,7 +147,7 @@
     school_only: [{ section: 'lessons', index: 2, text: '按学科设计研学任务单' }, { section: 'lessons', index: 3, text: '举行成长礼' }, { section: 'lessons', index: 4, text: '举行十八岁成人礼' }, { section: 'safety', index: 1 }, { section: 'safety', index: 2 }]
   },
   'DY-027': {
-    core: [{ type: '职业与生涯', lesson: 3, grades: [5, 6], text: '学生写下对未来职业的设想' }, { type: '职业与生涯', lesson: 4, grades: [1, 2, 3, 4, 5, 6] }],
+    core: [{ type: '职业与生涯', lesson: 3, grades: [6], text: '学生写下对未来职业的设想' }, { type: '职业与生涯', lesson: 4, grades: [1, 2, 3, 4, 5, 6] }],
     outputs: [],
     skills: [],
     school_only: [{ section: 'lessons', index: 1, text: '举行新生礼和入队礼' }, { section: 'lessons', index: 2, text: '举行成长礼' }, { section: 'lessons', index: 3, text: '举行毕业礼' }, { section: 'safety', index: 1 }, { section: 'safety', index: 2 }]
@@ -171,14 +159,14 @@
     school_only: [{ section: 'lessons', index: 1, text: '结合当月节点讲一类安全知识' }]
   },
   'DY-029': {
-    core: [{ type: '家务与照护', lesson: 2, grades: [1, 2, 3, 4, 5, 6, 7, 8, 9] }, { type: '烹饪与营养', lesson: 3, grades: [1, 2, 3, 4, 5, 6, 7, 8, 9], text: '收获后学做一道简单菜肴' }, { type: '职业与生涯', lesson: 4, grades: [1, 2, 3, 4, 5, 6, 7, 8, 9] }],
+    core: [{ type: '家务与照护', lesson: 2, grades: [1, 2, 3, 4, 5, 6, 7, 8, 9] }, { type: '烹饪与营养', lesson: 3, grades: [1, 2, 3, 4, 5, 6, 7, 8, 9], text: '收获后学做一道简单菜肴' }],
     outputs: [{ type: '植物特征记录', lesson: 3, grades: [1, 2, 3, 4, 5, 6, 7, 8, 9] }, { type: '食物制品', lesson: 3, grades: [1, 2, 3, 4, 5, 6, 7, 8, 9] }],
     skills: [],
     school_only: [{ section: 'lessons', index: 1, text: '班主任每周查看' }, { section: 'lessons', index: 2, text: '家长签字确认' }, { section: 'safety', index: 2 }]
   },
   'DY-030': {
-    core: [{ type: '体能与动作', lesson: 3, grades: [2] }, { type: '人际沟通', lesson: 5, grades: [2], text: '学习礼貌用语' }, { type: '诗歌阅读与创作', lesson: 5, grades: [2], text: '创作一首大雁主题的小诗或一个小故事' }],
-    outputs: [{ type: '诗稿', lesson: 5, grades: [2] }, { type: '故事原稿', lesson: 5, grades: [2] }],
+    core: [{ type: '体能与动作', lesson: 3, grades: [2] }],
+    outputs: [],
     skills: [],
     school_only: [{ section: 'safety', index: 1 }]
   },
@@ -224,18 +212,6 @@
     skills: [],
     school_only: [{ section: 'lessons', index: 4, text: '教师小结' }, { section: 'safety', index: 1 }, { section: 'safety', index: 2 }]
   },
-  'DY-038': {
-    core: [{ type: '人际沟通', lesson: 3, grades: [7, 8] }],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 2 }, { section: 'safety', index: 2 }]
-  },
-  'DY-039': {
-    core: [{ type: '人际沟通', lesson: 2, grades: [7, 8] }, { type: '人际沟通', lesson: 3, grades: [7, 8] }],
-    outputs: [],
-    skills: [],
-    school_only: []
-  },
   'DY-040': {
     core: [{ type: '公共参与', lesson: 2, grades: [7, 8] }, { type: '公共参与', lesson: 3, grades: [7, 8] }],
     outputs: [],
@@ -278,41 +254,11 @@
     skills: [],
     school_only: [{ section: 'safety', index: 1 }, { section: 'safety', index: 2 }]
   },
-  'DY-047': {
-    core: [{ type: '人际沟通', lesson: 4, grades: [7] }],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'safety', index: 1 }]
-  },
-  'DY-048': {
-    core: [{ type: '人际沟通', lesson: 3, grades: [7] }],
-    outputs: [],
-    skills: [],
-    school_only: []
-  },
-  'DY-049': {
-    core: [{ type: '人际沟通', lesson: 2, grades: [7] }, { type: '人际沟通', lesson: 3, grades: [7] }],
-    outputs: [],
-    skills: [],
-    school_only: []
-  },
   'DY-050': {
     core: [{ type: '公共参与', lesson: 3, grades: [1, 2] }, { type: '公共参与', lesson: 4, grades: [1, 2] }],
     outputs: [],
     skills: [],
     school_only: [{ section: 'lessons', index: 4, text: '把公约告知家长' }]
-  },
-  'DY-051': {
-    core: [{ type: '人际沟通', lesson: 2, grades: [7] }],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 2, text: '投影同学们的童年照片' }, { section: 'safety', index: 1 }]
-  },
-  'DY-052': {
-    core: [{ type: '人际沟通', lesson: 1, grades: [7] }, { type: '人际沟通', lesson: 3, grades: [7] }],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'safety', index: 1 }]
   },
   'DY-053': {
     core: [{ type: '情绪识别与调节', lesson: 1, grades: [9] }, { type: '情绪识别与调节', lesson: 2, grades: [9] }],
@@ -338,14 +284,8 @@
     skills: [],
     school_only: []
   },
-  'DY-057': {
-    core: [{ type: '人际沟通', lesson: 1, grades: [6] }, { type: '人际沟通', lesson: 2, grades: [6] }],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'safety', index: 2 }]
-  },
   'DY-059': {
-    core: [{ type: '人际沟通', lesson: 2, grades: [7] }, { type: '人际沟通', lesson: 3, grades: [7] }],
+    core: [{ type: '人际沟通', lesson: 2, grades: [7] }],
     outputs: [],
     skills: [],
     school_only: [{ section: 'lessons', index: 1, text: '班主任示范说一位学生的优点' }, { section: 'lessons', index: 4, text: '班主任总结' }, { section: 'safety', index: 1 }]
@@ -455,7 +395,7 @@
   },
   'JX-001': {
     core: [{ type: '职业与生涯', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }],
-    outputs: [{ type: '说明或研究报告', lesson: 3, grades: [1, 2, 3, 4, 5, 6] }],
+    outputs: [],
     skills: [],
     school_only: [{ section: 'safety', index: 1 }]
   },
@@ -476,12 +416,6 @@
     outputs: [],
     skills: [],
     school_only: [{ section: 'lessons', index: 1 }, { section: 'lessons', index: 2, text: '教师按阅读水平推荐书单' }, { section: 'safety', index: 1 }]
-  },
-  'JX-010': {
-    core: [{ type: '情绪识别与调节', lesson: 1, grades: [7] }, { type: '人际沟通', lesson: 2, grades: [8] }],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 4 }, { section: 'safety', index: 1 }, { section: 'safety', index: 2 }]
   },
   'JX-011': {
     core: [{ type: '戏剧与舞台', lesson: 3, grades: [1, 2, 3, 4, 5, 6] }, { type: '展览与导览', lesson: 5, grades: [1, 2, 3, 4, 5, 6] }],
@@ -514,7 +448,7 @@
     school_only: []
   },
   'JX-018': {
-    core: [{ type: '健康与急救', lesson: 1, grades: [1, 2, 3] }, { type: '地图与导航', lesson: 3, grades: [1, 2, 3] }, { type: '地图与导航', lesson: 4, grades: [1, 2, 3], text: '孩子向家人介绍路线图' }],
+    core: [{ type: '健康与急救', lesson: 1, grades: [1, 2, 3] }, { type: '地图与导航', lesson: 4, grades: [1, 2, 3], text: '孩子向家人介绍路线图' }],
     outputs: [],
     skills: [],
     school_only: []
@@ -736,7 +670,7 @@
     school_only: [{ section: 'safety', index: 2 }]
   },
   'KX-010': {
-    core: [{ type: '植物生长与养护', lesson: 1, grades: [1, 2] }, { type: '植物生长与养护', lesson: 3, grades: [3, 4] }, { type: '动物生活史与观察', lesson: 4, grades: [3, 4] }, { type: '生物多样性', lesson: 6, grades: [5, 6] }],
+    core: [{ type: '植物生长与养护', lesson: 1, grades: [1, 2] }, { type: '植物生长与养护', lesson: 3, grades: [3, 4] }, { type: '动物生活史与观察', lesson: 4, grades: [3, 4] }],
     outputs: [{ type: '植物特征记录', lesson: 1, grades: [1, 2] }, { type: '植物特征记录', lesson: 3, grades: [3, 4] }, { type: '测量数据表', lesson: 3, grades: [3, 4] }, { type: '说明或研究报告', lesson: 5, grades: [5, 6] }],
     skills: [],
     school_only: []
@@ -796,14 +730,14 @@
     school_only: [{ section: 'lessons', index: 2, text: '按多学科教师共同设计的活动单' }, { section: 'safety', index: 1, text: '实验后由教师整盒处理' }]
   },
   'KX-020': {
-    core: [{ type: '实验检证', lesson: 1, grades: [1, 2, 3, 4, 5, 6] }, { type: '资源与废物', lesson: 3, grades: [3, 4, 5, 6] }],
+    core: [{ type: '实验检证', lesson: 1, grades: [1, 2, 3, 4, 5, 6] }],
     outputs: [],
     skills: [],
     school_only: [{ section: 'safety', index: 1 }, { section: 'safety', index: 2 }]
   },
   'KX-021': {
-    core: [{ type: '实验检证', lesson: 1, grades: [1, 2, 3, 4, 5, 6, 7, 8, 9] }, { type: '工程原型', lesson: 4, grades: [7, 8, 9] }, { type: '展览与导览', lesson: 5, grades: [1, 2, 3, 4, 5, 6, 7, 8, 9] }],
-    outputs: [{ type: '说明或研究报告', lesson: 4, grades: [4, 5, 6, 7, 8, 9] }],
+    core: [{ type: '实验检证', lesson: 1, grades: [1, 2, 3, 4, 5, 6, 7, 8, 9] }, { type: '工程原型', lesson: 4, grades: [7, 8, 9], text: '七至九年级做创新设计项目' }, { type: '展览与导览', lesson: 5, grades: [1, 2, 3, 4, 5, 6, 7, 8, 9] }],
+    outputs: [],
     skills: [],
     school_only: [{ section: 'safety', index: 1 }, { section: 'safety', index: 2 }]
   },
@@ -814,15 +748,15 @@
     school_only: [{ section: 'lessons', index: 1 }, { section: 'safety', index: 1, text: '教师在场时飞行' }, { section: 'safety', index: 2 }]
   },
   'KX-023': {
-    core: [{ type: '展览与导览', lesson: 1, grades: [1, 2, 3, 4, 5, 6] }, { type: '展览与导览', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }, { type: '健康与急救', lesson: 4, grades: [1, 2, 3, 4, 5, 6], text: '逃生' }],
+    core: [{ type: '展览与导览', lesson: 1, grades: [1, 2, 3, 4, 5, 6] }, { type: '展览与导览', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }],
     outputs: [],
     skills: [],
     school_only: [{ section: 'safety', index: 2, text: '制作区工具由教师管理' }]
   },
   'KX-024': {
     core: [{ type: '机器识别', lesson: 2, grades: [1, 2] }, { type: '统计与抽样', lesson: 3, grades: [3, 4] }, { type: '工程原型', lesson: 4, grades: [5, 6] }],
-    outputs: [{ type: '测量数据表', lesson: 3, grades: [3, 4] }, { type: '统计图', lesson: 3, grades: [3, 4] }, { type: '机电原型', lesson: 4, grades: [5, 6] }],
-    skills: [{ type: '绘制统计图', lesson: 3, grades: [3, 4] }, { type: '编写装置控制', lesson: 4, grades: [5, 6] }],
+    outputs: [{ type: '测量数据表', lesson: 3, grades: [3, 4] }, { type: '统计图', lesson: 3, grades: [3, 4] }],
+    skills: [{ type: '绘制统计图', lesson: 3, grades: [3, 4] }],
     school_only: []
   },
   'KX-025': {
