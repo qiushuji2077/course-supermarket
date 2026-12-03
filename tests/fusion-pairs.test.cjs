@@ -69,6 +69,29 @@ test('reviewed roles can complete their work after a partner hands results back'
   assert.match(production.roles[2].text.split('」，').at(-1), /收到.*写进专题分析文章/);
 });
 
+test('reviewed timing preserves both source slots and authored phases are never synthesized', () => {
+  const record = table.items.get('KX-027/ZH-053');
+  const plan = engine.generate(['KX-027', 'ZH-053'].map(id => catalog.get(id)));
+  assert.match(plan.timing, /^跨周安排；.*每周半天内.*学年末/);
+  assert.deepEqual(plan.phases.map(phase => phase.title), ['导入', '探究', '制作', '展示']);
+  assert.equal(plan.phases[0].task, record.phaseTasks.intro);
+  assert.equal(plan.phases[1].task, record.phaseTasks.inquiry);
+  assert.equal(plan.phases[3].task, record.phaseTasks.showcase);
+  assert.equal(plan.hours, undefined);
+  assert.match(engine.generate(['XK-116', 'XK-119'].map(id => catalog.get(id))).timing, /^顺序安排约45分钟/);
+  assert.match(engine.generate(sampleCourses).timing, /课前持续.*1课时/);
+  assert.deepEqual(engine.generate(['SX-023', 'SX-036'].map(id => catalog.get(id))).phases.map(phase => phase.title), ['制作']);
+});
+
+test('replacements move a same-topic reviewed partner ahead of alphabetical matches', () => {
+  const anchor = 'DY-002', replaced = 'ZH-019';
+  const selected = [anchor, replaced];
+  assert.equal(engine.recommend(anchor, library, selected, 1)[0].id, 'LD-017');
+  const suggested = engine.recommend(anchor, library, selected, 1, [], replaced);
+  assert.equal(suggested[0].id, 'YW-004');
+  assert.ok(table.items.has(table.key([anchor, suggested[0].id])));
+});
+
 test('the landscape group revises its drawing after receiving the debate response', () => {
   const plan = engine.generate(['KX-061', 'YW-007'].map(id => catalog.get(id)));
   const {roles} = plan.phases.find(phase => phase.title === '制作');
