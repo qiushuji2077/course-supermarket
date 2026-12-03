@@ -93,3 +93,13 @@ test('release marker, service-worker cache and stylesheet version move together'
  const css=html.match(/design-responsive\.css\?v=([\w-]+)/)[1];
  assert.ok(sw.includes('./assets/design-responsive.css?v='+css));
 });
+
+test('the page palette no longer carries the dark green theme',()=>{
+ const css=fs.readFileSync('assets/design-responsive.css','utf8');
+ const manifest=fs.readFileSync('manifest.webmanifest','utf8');
+ for(const [name,text] of [['index.html',html],['design-responsive.css',css],['manifest.webmanifest',manifest]]){
+  assert.doesNotMatch(text,/#(1F5B4A|174639|194A3D|153F33|1E2522|E6EFEA)\b/i,name);
+ }
+ assert.doesNotMatch(html,/Noto Serif SC/);
+ assert.match(css,/--cs-sun: #FFD84A;/);
+});
