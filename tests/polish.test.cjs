@@ -87,6 +87,17 @@ test('courses with step-by-step plans are ranked first by default and can be fil
  assert.match(html,/class="plan-badge"[^>]*未经试教/);
 });
 
+test('floor directory exposes the visually selected floor as pressed',()=>{
+ const a=app();
+ const selected=()=>Array.from(a.renderVals().floorNav.filter(f=>f.pressed==='true'),f=>f.id);
+ assert.match(html,/onClick="\{\{f\.pick\}\}" aria-pressed="\{\{f\.pressed\}\}"/);
+ assert.deepEqual(selected(),['all']);
+ a.renderVals().floorNav.find(f=>f.id==='f2').pick();
+ assert.deepEqual(selected(),['f2']);
+ a.renderVals().showAllCourses();
+ assert.deepEqual(selected(),['all']);
+});
+
 test('release marker, service-worker cache and stylesheet version move together',()=>{
  const release=html.match(/data-release="([^"]+)"/)[1];
  assert.equal(sw.match(/SHELF_VERSION = '([^']+)'/)[1],release);

@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="zh-CN" data-release="20261203-catalog-1000-v10">
+<html lang="zh-CN" data-release="20261203-market-print-v1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1F5B4A">
+<meta name="theme-color" content="#a23624">
 <meta name="description" content="浏览六层课程场馆，挑选课程、规划融合课程并生成可打印回执。">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="./assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
-<link rel="stylesheet" href="./assets/design-responsive.css?v=20261203-catalog-1000-v10">
+<link rel="stylesheet" href="./assets/design-responsive.css?v=20261203-market-print-v1">
 <title>课程超市</title>
 <script src="./assets/vendor/react.js"></script>
 <script src="./assets/vendor/react-dom.js"></script>
@@ -23,13 +23,13 @@
 <script src="./assets/outlines/f4.js?v=20261202-wording-v1"></script>
 <script src="./assets/outlines/f5.js?v=20261202-wording-v1"></script>
 <script src="./assets/outlines/f6.js?v=20261202-wording-v1"></script>
-<script src="./assets/expansion/f1.js?v=20261203-catalog-1000-v10"></script>
-<script src="./assets/expansion/f2.js?v=20261203-catalog-1000-v10"></script>
-<script src="./assets/expansion/f3.js?v=20261203-catalog-1000-v10"></script>
-<script src="./assets/expansion/f4.js?v=20261203-catalog-1000-v10"></script>
-<script src="./assets/expansion/f5.js?v=20261203-catalog-1000-v10"></script>
-<script src="./assets/expansion/f6.js?v=20261203-catalog-1000-v10"></script>
-<script src="./assets/fusion-engine.js?v=20261203-catalog-1000-v10"></script>
+<script src="./assets/expansion/f1.js?v=20261203-market-print-v1"></script>
+<script src="./assets/expansion/f2.js?v=20261203-market-print-v1"></script>
+<script src="./assets/expansion/f3.js?v=20261203-market-print-v1"></script>
+<script src="./assets/expansion/f4.js?v=20261203-market-print-v1"></script>
+<script src="./assets/expansion/f5.js?v=20261203-market-print-v1"></script>
+<script src="./assets/expansion/f6.js?v=20261203-market-print-v1"></script>
+<script src="./assets/fusion-engine.js?v=20261203-market-print-v1"></script>
 <script src="./assets/design-support.js"></script>
 </head>
 <body>
@@ -39,11 +39,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap">
 <style>
 body{margin:0;background:#F4EFE6;color:#1E2522;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
-a{color:#1F5B4A}a:hover{color:#153F33}
 button{font-family:inherit;cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:0.45}
 input,textarea{font-family:inherit}
-textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
+textarea:focus,input:focus{outline:2px solid var(--cs-accent);outline-offset:1px}
 .clamp3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 @media print{
   .no-print{display:none !important}
@@ -111,7 +110,7 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 <span style="font-size: 13px; color: #5B625D;">点选楼层，只逛这一层</span>
 </div>
 <sc-for list="{{floorNav}}" as="f" hint-placeholder-count="7">
-<button onClick="{{f.pick}}" style="min-height: 50px; padding: 6px 14px; border-radius: 10px; border: 1px solid {{f.bd}}; background: {{f.bg}}; color: #1E2522; display: flex; align-items: center; gap: 14px; font-size: 15px; text-align: left;">
+<button onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" style="min-height: 50px; padding: 6px 14px; background: transparent; color: #1E2522; display: flex; align-items: center; gap: 14px; font-size: 15px; text-align: left;">
 <span style="width: 40px; height: 28px; flex-shrink: 0; border-radius: 6px; background: {{f.tint}}; color: {{f.deep}}; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center;">{{f.code}}</span>
 <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px;">
 <span style="font-weight: {{f.weight}};">{{f.name}}</span>
@@ -123,11 +122,11 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 </div>
 </div>
 
-<div class="forum-update" style="padding: 20px; background: #FFFDF8; border: 1px solid #1F5B4A; border-radius: 14px;">
+<div class="forum-update" style="padding: 20px; background: #FFFDF8; border: 1px solid var(--cs-accent); border-radius: 14px;">
 <h2 style="margin: 0 0 10px; font-size: 21px;">课程资料补全 · 2026年9月30日</h2>
 <sc-if value="{{forumUnavailable}}"><p role="alert">更新资料未能加载，请联网刷新后重试。当前显示原有案例货架。</p></sc-if>
 <p style="line-height: 1.8;">本次整理24个资料板块，为{{enrichmentCount}}项课程补充分步教学建议，其中{{additionCount}}项新增入架；另保留{{referenceCount}}项教师研修、课程体系或活动实践参考，不计入学生课程货架。已查证内容与原创推演分开呈现；建议方案尚未经试教。</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px;"><button onClick="{{showForumOnly}}" style="padding: 12px 16px; background: #1F5B4A; color: white; border: 0; border-radius: 8px;">查看本次补全（{{enrichmentCount}}项）</button><button onClick="{{showAllCourses}}" style="padding: 12px 16px; background: transparent; border: 1px solid #C9C0AE; border-radius: 8px;">全部案例</button></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px;"><button onClick="{{showForumOnly}}" style="padding: 12px 16px; background: var(--cs-accent); color: white; border: 0; border-radius: 8px;">查看本次补全（{{enrichmentCount}}项）</button><button onClick="{{showAllCourses}}" style="padding: 12px 16px; background: transparent; border: 1px solid #C9C0AE; border-radius: 8px;">全部案例</button></div>
 <details style="margin-top: 16px;"><summary style="cursor: pointer; font-weight: 700;">展开24个板块索引</summary><div class="forum-index"><sc-for list="{{forumSections}}" as="section"><article><h3>{{section.title}}</h3><p>{{section.summary}}</p><sc-for list="{{section.practices}}" as="practice"><p>{{practice}}</p></sc-for><sc-if value="{{section.hasCourses}}"><button onClick="{{section.pick}}">查看对应课程（{{section.count}}项）</button></sc-if><sc-for list="{{section.referenceItems}}" as="reference"><button onClick="{{reference.open}}" style="margin: 6px 6px 0 0;">实践参考：{{reference.title}}</button></sc-for></article></sc-for></div></details>
 </div>
 
@@ -182,13 +181,13 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 <div style="height: 108px; background: {{item.tint}}; padding: 14px 16px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between;">
 <div style="display: flex; justify-content: space-between; align-items: center;">
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: {{item.deep}};">货架 {{item.code}}</span>
-<span style="display: flex; gap: 6px; align-items: center;"><sc-if value="{{item.hasEnrichment}}"><span class="plan-badge" title="含目标、学生任务、材料、分步课时、评价与安全提示；方案为教学推演，未经试教" style="font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #1F5B4A; color: #FFFFFF;">分步方案</span></sc-if><span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: #FFFDF8; color: {{item.deep}};">{{item.type}}</span></span>
+<span style="display: flex; gap: 6px; align-items: center;"><sc-if value="{{item.hasEnrichment}}"><span class="plan-badge" title="含目标、学生任务、材料、分步课时、评价与安全提示；方案为教学推演，未经试教" style="font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--cs-accent); color: #FFFFFF;">分步方案</span></sc-if><span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: #FFFDF8; color: {{item.deep}};">{{item.type}}</span></span>
 </div>
 <span style="font-family: 'Noto Serif SC', serif; font-size: 28px; font-weight: 900; letter-spacing: 0.06em; color: {{item.deep}};">{{item.subject}}</span>
 </div>
 <div style="padding: 16px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1;">
 <h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.45;">{{item.name}}</h3>
-<sc-if value="{{item.hasEnrichment}}"><span style="font-size: 12px; color: #1F5B4A; font-weight: 700;">{{item.updateLabel}}</span></sc-if>
+<sc-if value="{{item.hasEnrichment}}"><span style="font-size: 12px; color: var(--cs-accent); font-weight: 700;">{{item.updateLabel}}</span></sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 6px;">
 <span style="font-size: 12px; padding: 3px 8px; border-radius: 6px; background: #EFE9DD; color: #3F4642;">{{item.stageText}}</span>
 <sc-if value="{{item.hasGrade}}" hint-placeholder-val="{{ true }}">
@@ -198,7 +197,7 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 <span class="suggest-chip" title="{{item.suggestLabel}}" style="font-size: 12px; padding: 2px 8px; border-radius: 6px; border: 1px dashed #A99E88; background: transparent; color: #5B625D;">建议：{{item.suggestGrade}}</span>
 </sc-if>
 <sc-if value="{{item.hasOutline}}">
-<span class="outline-chip" title="{{item.outlineLabel}}" style="font-size: 12px; padding: 2px 8px; border-radius: 6px; border: 1px dashed #1F5B4A; background: transparent; color: #1F5B4A;">一页纲要</span>
+<span class="outline-chip" title="{{item.outlineLabel}}" style="font-size: 12px; padding: 2px 8px; border-radius: 6px; border: 1px dashed var(--cs-accent); background: transparent; color: var(--cs-accent);">一页纲要</span>
 </sc-if>
 </div>
 <p class="clamp3" style="margin: 0; font-size: 14px; line-height: 1.7; color: #4A514D;">{{item.intro}}</p>
@@ -297,7 +296,7 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 <div class="fusion-grid" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
 <sc-for list="{{cartItems}}" as="item" hint-placeholder-count="4">
 <label for="fuse-{{item.id}}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px; box-sizing: border-box; border: 1px solid {{item.fuseBd}}; background: {{item.fuseBg}}; border-radius: 10px; cursor: pointer;">
-<input id="fuse-{{item.id}}" type="checkbox" checked="{{item.fuseChecked}}" onChange="{{item.toggleFuse}}" style="width: 18px; height: 18px; accent-color: #1F5B4A;">
+<input id="fuse-{{item.id}}" type="checkbox" checked="{{item.fuseChecked}}" onChange="{{item.toggleFuse}}" style="width: 18px; height: 18px; accent-color: var(--cs-accent);">
 <span style="width: 36px; height: 24px; border-radius: 6px; background: {{item.tint}}; color: {{item.deep}}; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{item.subject}}</span>
 <span style="font-size: 14px; flex-grow: 1;">{{item.name}}</span>
 </label>
@@ -485,7 +484,7 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 <sc-if value="{{isReceipt}}" hint-placeholder-val="{{ false }}">
 <section style="display: flex; flex-direction: column; align-items: center; gap: 20px;">
 <div class="no-print receipt-toolbar" style="width: 820px; display: flex; align-items: center; gap: 12px;">
-<span style="font-size: 15px; color: #1F5B4A; font-weight: 700; flex-grow: 1;">回执已生成，可打印或存为 PDF</span>
+<span style="font-size: 15px; color: var(--cs-accent); font-weight: 700; flex-grow: 1;">回执已生成，可打印或存为 PDF</span>
 <button onClick="{{goCheckout}}" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #1E2522; background: transparent; color: #1E2522; font-size: 14px;">返回修改</button>
 <button onClick="{{reset}}" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #1E2522; background: transparent; color: #1E2522; font-size: 14px;">重新选课</button>
 <button onClick="{{copyReceipt}}" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #1E2522; background: transparent; color: #1E2522; font-size: 14px;"><span aria-live="polite">{{copyReceiptLabel}}</span></button>
@@ -637,8 +636,8 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 </section>
 </sc-if>
 <sc-if value="{{detail.hasOutline}}">
-<section class="outline-box" aria-label="一页纲要" style="padding: 14px 16px; border-radius: 10px; border: 1px dashed #1F5B4A; background: #F7FBF8; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.7;">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;"><strong style="font-size: 15px;">一页纲要</strong><span style="font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #E6EFEA; color: #1F5B4A;">{{detail.outlineLabel}}</span></div>
+<section class="outline-box" aria-label="一页纲要" style="padding: 14px 16px; border-radius: 10px; border: 1px dashed var(--cs-accent); background: var(--cs-indigo-wash); display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.7;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;"><strong style="font-size: 15px;">一页纲要</strong><span style="font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--cs-indigo-wash); color: var(--cs-accent);">{{detail.outlineLabel}}</span></div>
 <div><span style="color: #5B625D;">适用年级：</span>{{detail.outline.grades}}<br><span style="color: #5B625D;">课时安排：</span>{{detail.outline.duration}}</div>
 <h4 style="margin: 4px 0 0;">学习目标</h4><ul style="margin: 0; padding-left: 20px;"><sc-for list="{{detail.outline.objectives}}" as="goal"><li>{{goal}}</li></sc-for></ul>
 <h4 style="margin: 4px 0 0;">课程流程</h4><sc-for list="{{detail.outline.lessons}}" as="lesson"><div><strong>{{lesson.title}} · {{lesson.minutes}}</strong><p style="margin: 2px 0 0;">{{lesson.activity}}</p></div></sc-for>
@@ -663,9 +662,9 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 </sc-for>
 </div>
 <sc-if value="{{detail.hasEnrichment}}">
-<section class="forum-detail" style="display: flex; flex-direction: column; gap: 18px; border-top: 2px solid #1F5B4A; padding-top: 20px;">
+<section class="forum-detail" style="display: flex; flex-direction: column; gap: 18px; border-top: 2px solid var(--cs-accent); padding-top: 20px;">
 <h3 style="margin: 0; font-size: 20px;">本次补全 · 查证与教学推演</h3>
-<p style="margin: 0; padding: 12px; background: #E6EFEA; line-height: 1.8; font-size: 14px;">{{detail.enrichment.evidenceBoundary}}</p>
+<p style="margin: 0; padding: 12px; background: var(--cs-indigo-wash); line-height: 1.8; font-size: 14px;">{{detail.enrichment.evidenceBoundary}}</p>
 <div><h4>源资料明确内容</h4><p>{{detail.enrichment.originalBrief}}</p></div>
 <div><h4>网络查证结果与参考依据</h4>
 <sc-if value="{{detail.enrichment.hasVerified}}"><ul><sc-for list="{{detail.enrichment.verifiedPractice}}" as="fact"><li>{{fact}}</li></sc-for></ul></sc-if>
@@ -695,7 +694,7 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1F5B4A","options":["#1F5B4A","#23466B","#6B3A2E"]},"pageSize":{"editor":"int","default":24,"min":8,"max":96,"step":4},"$preview":{"width":1440,"height":3200}}'>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#a23624","options":["#a23624","#23466B","#6B3A2E"]},"pageSize":{"editor":"int","default":24,"min":8,"max":96,"step":4},"$preview":{"width":1440,"height":3200}}'>
 class Component extends DCLogic {
   st() {
     var d = {
@@ -949,7 +948,7 @@ class Component extends DCLogic {
     var self = this;
     var s = this.st();
     var D = this.db();
-    var accent = this.props.accent ?? '#1F5B4A';
+    var accent = this.props.accent ?? '#a23624';
     var pageSize = this.props.pageSize ?? 24;
     var limit = s.limit || pageSize;
     var fmap = {}; D.floors.forEach(function (f) { fmap[f.id] = f; });
@@ -1008,7 +1007,7 @@ class Component extends DCLogic {
       .map(function (f) {
         var on = s.floor === f.id;
         return Object.assign({}, f, {
-          bg: on ? '#F4EFE6' : '#FFFDF8', bd: on ? '#1E2522' : '#E6DFD2', weight: on ? 700 : 500,
+          pressed: on ? 'true' : 'false', weight: on ? 700 : 500,
           pick: function () { self.setState({ floor: f.id, counter: 'all', limit: 0 }); }
         });
       });
@@ -1073,7 +1072,7 @@ class Component extends DCLogic {
         note: s.notes[id] || '',
         setNote: function (e) { var v = e.target.value; var n = Object.assign({}, self.st().notes); n[id] = v; self.setState({ notes: n }); },
         remove: toggleCart(id),
-        fuseChecked: chk, fuseBg: chk ? '#E6EFEA' : '#FFFFFF', fuseBd: chk ? '#1F5B4A' : '#DDD5C6',
+        fuseChecked: chk, fuseBg: chk ? 'var(--cs-indigo-wash)' : '#FFFFFF', fuseBd: chk ? 'var(--cs-indigo)' : '#DDD5C6',
         toggleFuse: function () { var sel = Object.assign({}, self.st().fuseSel); sel[id] = !sel[id]; self.setState({ fuseSel: sel }); }
       });
     });
