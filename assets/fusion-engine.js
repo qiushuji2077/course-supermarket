@@ -821,7 +821,7 @@
       { title: '展示', hours: 1, task: '展示「' + product + '」，说明它如何完成共同任务及用了哪些证据。', roles: [] }
     ];
     return {
-      names: [task], drivingQuestion: '怎样' + task + '？',
+      names: [record.name], drivingQuestion: '怎样' + task + '？',
       connection: pairs.label + '。共同任务：' + task + '。',
       product, gradeNote: '共同适用年级：' + grades.map(gradeLabel).join('、') + '。',
       phases, hours: phases.reduce((sum, phase) => sum + phase.hours, 0)

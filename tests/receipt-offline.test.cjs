@@ -163,6 +163,20 @@ test('a rejected pairing offers replacements for each course and previews the sw
   assert.ok(!a.st().fuseSel['YS-017']);
   assert.deepEqual(Array.from(a.st().fuseDraft.ids), ['YY-016', 'YW-026']);
   assert.equal(a.renderVals().hasGeneratedFusion, true);
+  assert.equal(a.renderVals().fuseName, '菜园英文植物标识');
+});
+test('the reviewed short name is used in the name field, saved card and receipt', () => {
+  const a = setup({ outlines: true }).app();
+  const ids = ['YY-016', 'YW-026'];
+  a.setState({ screen: 'checkout', cart: ids, fuseSel: Object.fromEntries(ids.map(id => [id, true])),
+    school: { name: '测试学校' } });
+  a.renderVals().previewFusion();
+  assert.equal(a.renderVals().fuseName, '菜园英文植物标识');
+  a.renderVals().addFusion();
+  assert.equal(a.renderVals().fusions[0].name, '菜园英文植物标识');
+  a.renderVals().submit();
+  assert.match(a.renderVals().receiptText, /融合 1｜菜园英文植物标识\n/);
+  assert.match(a.renderVals().receiptText, /怎样用种植观察日记里的作物高度、颜色和叶片记录编写英文植物标识/);
 });
 test('removing a saved manual source removes stale compatibility text from the card and receipt', () => {
   const {app} = setup(), a = app();

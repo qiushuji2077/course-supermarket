@@ -3,6 +3,7 @@
   else root.COURSE_MARKET_FUSION_PAIRS.register(records);
 })(typeof window === 'undefined' ? globalThis : window, [
   {
+    name: "菜园英文植物标识",
     grades: [6],
     task: '用种植观察日记里的作物高度、颜色和叶片记录编写英文植物标识，帮助参观者辨认种植地的作物',
     product: '有观察记录可核对的英文植物标识',
@@ -14,6 +15,7 @@
     ]
   },
   {
+    name: "纸桥承重试验展台",
     grades: [4],
     task: '把桥梁力学课的不同形状纸桥承重试验做成科学市集展台，让参观者先预测再核对形状和承重结果',
     product: '纸桥承重展台说明与预测核对卡',
@@ -25,6 +27,7 @@
       ]
     },
     {
+      name: "家乡人物口述史短片",
       grades: [6],
       task: '把记录家乡长辈讲述的口述史微视频剪成带采访、空镜和现场声音的人物短片，供家乡文化数字博物馆展出',
       product: '经受访者同意可展出的家乡人物短片',

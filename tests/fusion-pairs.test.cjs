@@ -15,6 +15,9 @@ test('reviewed pairs cite distinct catalog courses and exact eligible lesson fra
   for (const [key, record] of table.items) {
     assert.equal(key, table.key(record.roles.map(role => role.id)));
     assert.deepEqual(engine.pairRecordErrors(record, catalog), [], key);
+    assert.equal(typeof record.name, 'string', key);
+    assert.ok(record.name.trim() && [...record.name].length <= 15, key);
+    assert.ok(!record.task.startsWith(record.name), key);
   }
   const errorsWith = edit => {
     const record = structuredClone(sample);
@@ -48,8 +51,9 @@ test('recommendations and automatic plans match the reviewed table, not shared t
   }
   const plan = engine.generate([partner, anchor]);
   assert.deepEqual(plan, engine.generate([anchor, partner]));
-  assert.equal(plan.names[0], sample.task);
+  assert.equal(plan.names[0], sample.name);
   assert.ok(plan.drivingQuestion.includes(sample.task));
+  assert.ok(plan.connection.includes(sample.task));
   for (const {id, work} of sample.roles) {
     assert.ok(plan.phases.flatMap(phase => phase.roles).some(role =>
       role.id === id && role.text.includes(work) && role.text.includes(sample.task)));
