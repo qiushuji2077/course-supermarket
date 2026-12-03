@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="zh-CN" data-release="20261203-catalog-1000-v10">
+<html lang="zh-CN" data-release="20261203-catalog-1000-v11">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1F5B4A">
+<meta name="theme-color" content="#FFD84A">
 <meta name="description" content="浏览六层课程场馆，挑选课程、规划融合课程并生成可打印回执。">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="./assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
-<link rel="stylesheet" href="./assets/design-responsive.css?v=20261203-catalog-1000-v10">
+<link rel="stylesheet" href="./assets/design-responsive.css?v=20261203-catalog-1000-v11">
 <title>课程超市</title>
 <script src="./assets/vendor/react.js"></script>
 <script src="./assets/vendor/react-dom.js"></script>
@@ -23,27 +23,27 @@
 <script src="./assets/outlines/f4.js?v=20261202-wording-v1"></script>
 <script src="./assets/outlines/f5.js?v=20261202-wording-v1"></script>
 <script src="./assets/outlines/f6.js?v=20261202-wording-v1"></script>
-<script src="./assets/expansion/f1.js?v=20261203-catalog-1000-v10"></script>
-<script src="./assets/expansion/f2.js?v=20261203-catalog-1000-v10"></script>
-<script src="./assets/expansion/f3.js?v=20261203-catalog-1000-v10"></script>
-<script src="./assets/expansion/f4.js?v=20261203-catalog-1000-v10"></script>
-<script src="./assets/expansion/f5.js?v=20261203-catalog-1000-v10"></script>
-<script src="./assets/expansion/f6.js?v=20261203-catalog-1000-v10"></script>
-<script src="./assets/fusion-engine.js?v=20261203-catalog-1000-v10"></script>
+<script src="./assets/expansion/f1.js?v=20261203-catalog-1000-v11"></script>
+<script src="./assets/expansion/f2.js?v=20261203-catalog-1000-v11"></script>
+<script src="./assets/expansion/f3.js?v=20261203-catalog-1000-v11"></script>
+<script src="./assets/expansion/f4.js?v=20261203-catalog-1000-v11"></script>
+<script src="./assets/expansion/f5.js?v=20261203-catalog-1000-v11"></script>
+<script src="./assets/expansion/f6.js?v=20261203-catalog-1000-v11"></script>
+<script src="./assets/fusion-engine.js?v=20261203-catalog-1000-v11"></script>
 <script src="./assets/design-support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap">
 <style>
-body{margin:0;background:#F4EFE6;color:#1E2522;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
-a{color:#1F5B4A}a:hover{color:#153F33}
+body{margin:0;background:#F4F3EF;color:#17181C;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:#2B4EEA}a:hover{color:#1D38B8}
 button{font-family:inherit;cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:0.45}
 input,textarea{font-family:inherit}
-textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
+textarea:focus,input:focus{outline:2px solid #2B4EEA;outline-offset:1px}
 .clamp3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 @media print{
   .no-print{display:none !important}
@@ -54,18 +54,18 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 }
 </style>
 </helmet>
-<div class="print-root" style="width: 100%; min-height: 3200px; background: #F4EFE6; box-sizing: border-box;">
+<div class="print-root" style="width: 100%; min-height: 3200px; background: #F4F3EF; box-sizing: border-box;">
 
 <!-- 顶栏 -->
-<header class="no-print" style="position: sticky; top: 0; z-index: 20; background: #FFFDF8; border-bottom: 1px solid #DDD5C6;">
+<header class="no-print" style="position: sticky; top: 0; z-index: 20; background: #FFFFFF; border-bottom: 1px solid #E2E1DB;">
 <div class="site-header-inner" style="max-width: 1320px; margin: 0 auto; padding: 14px 40px; box-sizing: border-box; display: flex; align-items: center; gap: 28px;">
 <div style="display: flex; align-items: center; gap: 12px;">
 <div style="width: 44px; height: 44px; border-radius: 10px; background: {{accent}}; display: flex; align-items: center; justify-content: center;">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"></path><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"></path><path d="M5 13v7h14v-7"></path><path d="M10 20v-4h4v4"></path></svg>
 </div>
 <div style="display: flex; flex-direction: column;">
-<span style="font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: 22px; letter-spacing: 0.06em;">课程超市</span>
-<span style="font-size: 11px; letter-spacing: 0.24em; color: #5B625D;">COURSE MARKET</span>
+<span style="font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-weight: 900; font-size: 22px; letter-spacing: 0.06em;">课程超市</span>
+<span style="font-size: 11px; letter-spacing: 0.24em; color: #62646C;">COURSE MARKET</span>
 </div>
 </div>
 <nav class="step-nav" aria-label="选课步骤" style="display: flex; align-items: center; gap: 8px; flex-grow: 1; justify-content: center;">
@@ -76,10 +76,10 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 </button>
 </sc-for>
 </nav>
-<button onClick="{{goCart}}" aria-label="查看购物车" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #1E2522; background: #FFFDF8; color: #1E2522; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 10px;">
+<button onClick="{{goCart}}" aria-label="查看购物车" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #17181C; background: #FFFFFF; color: #17181C; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 10px;">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2 3h3l2.6 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 7H6"></path></svg>
 <span>购物车</span>
-<span style="min-width: 24px; height: 24px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: #B8432F; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{cartCount}}</span>
+<span style="min-width: 24px; height: 24px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: #E5482D; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{cartCount}}</span>
 </button>
 </div>
 </header>
@@ -91,64 +91,64 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 <section style="display: flex; flex-direction: column; gap: 28px;">
 
 <div class="hero-layout" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px;">
-<div class="hero-card" style="grid-column: span 7; background: #1E2522; color: #F4EFE6; border-radius: 20px; padding: 44px 48px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 32px;">
+<div class="hero-card" style="grid-column: span 7; background: #FFD84A; color: #17181C; border-radius: 20px; padding: 44px 48px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 32px;">
 <div style="display: flex; flex-direction: column; gap: 18px;">
-<span style="font-size: 13px; letter-spacing: 0.3em; color: #C9C2B3;">学校课程选购平台</span>
-<h1 style="margin: 0; font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: 64px; line-height: 1.1; letter-spacing: 0.04em;">逛货架，挑课程<br>带回自己的学校</h1>
-<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #D9D3C6; max-width: 580px;">六层场馆、十二个学科专柜，陈列课程案例摘要与课例做法；原分类不代表已提供整套教学资源。学校逐层浏览，把合适的课程放入购物车并写下本校想法，再将几门课程组合为融合课程，在本机生成可打印的开课回执。</p>
+<span style="font-size: 13px; letter-spacing: 0.3em; color: #3B3D45;">学校课程选购平台</span>
+<h1 style="margin: 0; font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-weight: 900; font-size: 64px; line-height: 1.1; letter-spacing: 0.04em;">逛货架，挑课程<br>带回自己的学校</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #2A2B31; max-width: 580px;">六层场馆、十二个学科专柜，陈列课程案例摘要与课例做法；原分类不代表已提供整套教学资源。学校逐层浏览，把合适的课程放入购物车并写下本校想法，再将几门课程组合为融合课程，在本机生成可打印的开课回执。</p>
 </div>
 <div class="hero-stats" style="display: flex; gap: 40px;">
-<div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-family: 'Noto Serif SC', serif; font-size: 36px; font-weight: 900;">{{courseTotal}}</span><span style="font-size: 13px; color: #C9C2B3;">条案例摘要</span></div>
-<div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-family: 'Noto Serif SC', serif; font-size: 36px; font-weight: 900;">{{kitTotal}}</span><span style="font-size: 13px; color: #C9C2B3;">条原标“整套”</span></div>
-<div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-family: 'Noto Serif SC', serif; font-size: 36px; font-weight: 900;">{{practiceTotal}}</span><span style="font-size: 13px; color: #C9C2B3;">个课例做法</span></div>
-<div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-family: 'Noto Serif SC', serif; font-size: 36px; font-weight: 900;">{{counterTotal}}</span><span style="font-size: 13px; color: #C9C2B3;">个学科专柜</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 36px; font-weight: 900;">{{courseTotal}}</span><span style="font-size: 13px; color: #3B3D45;">条案例摘要</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 36px; font-weight: 900;">{{kitTotal}}</span><span style="font-size: 13px; color: #3B3D45;">条原标“整套”</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 36px; font-weight: 900;">{{practiceTotal}}</span><span style="font-size: 13px; color: #3B3D45;">个课例做法</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 36px; font-weight: 900;">{{counterTotal}}</span><span style="font-size: 13px; color: #3B3D45;">个学科专柜</span></div>
 </div>
 </div>
 
-<div class="floor-panel" style="grid-column: span 5; background: #FFFDF8; border: 1px solid #DDD5C6; border-radius: 20px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px;">
+<div class="floor-panel" style="grid-column: span 5; background: #FFFFFF; border: 1px solid #E2E1DB; border-radius: 20px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px;">
 <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px 6px;">
-<h2 style="margin: 0; font-family: 'Noto Serif SC', serif; font-size: 22px;">楼层导览</h2>
-<span style="font-size: 13px; color: #5B625D;">点选楼层，只逛这一层</span>
+<h2 style="margin: 0; font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 22px;">楼层导览</h2>
+<span style="font-size: 13px; color: #62646C;">点选楼层，只逛这一层</span>
 </div>
 <sc-for list="{{floorNav}}" as="f" hint-placeholder-count="7">
-<button onClick="{{f.pick}}" style="min-height: 50px; padding: 6px 14px; border-radius: 10px; border: 1px solid {{f.bd}}; background: {{f.bg}}; color: #1E2522; display: flex; align-items: center; gap: 14px; font-size: 15px; text-align: left;">
+<button onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" style="min-height: 50px; padding: 6px 14px; border-radius: 10px; border: 1px solid {{f.bd}}; background: {{f.bg}}; color: #17181C; display: flex; align-items: center; gap: 14px; font-size: 15px; text-align: left;">
 <span style="width: 40px; height: 28px; flex-shrink: 0; border-radius: 6px; background: {{f.tint}}; color: {{f.deep}}; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center;">{{f.code}}</span>
 <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px;">
 <span style="font-weight: {{f.weight}};">{{f.name}}</span>
-<span style="font-size: 12px; color: #5B625D;">{{f.sub}}</span>
+<span style="font-size: 12px; color: #62646C;">{{f.sub}}</span>
 </span>
-<span style="font-size: 13px; color: #5B625D; flex-shrink: 0;">{{f.count}} 件</span>
+<span style="font-size: 13px; color: #62646C; flex-shrink: 0;">{{f.count}} 件</span>
 </button>
 </sc-for>
 </div>
 </div>
 
-<div class="forum-update" style="padding: 20px; background: #FFFDF8; border: 1px solid #1F5B4A; border-radius: 14px;">
+<div class="forum-update" style="padding: 20px; background: #FFFFFF; border: 1px solid #2B4EEA; border-radius: 14px;">
 <h2 style="margin: 0 0 10px; font-size: 21px;">课程资料补全 · 2026年9月30日</h2>
 <sc-if value="{{forumUnavailable}}"><p role="alert">更新资料未能加载，请联网刷新后重试。当前显示原有案例货架。</p></sc-if>
 <p style="line-height: 1.8;">本次整理24个资料板块，为{{enrichmentCount}}项课程补充分步教学建议，其中{{additionCount}}项新增入架；另保留{{referenceCount}}项教师研修、课程体系或活动实践参考，不计入学生课程货架。已查证内容与原创推演分开呈现；建议方案尚未经试教。</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px;"><button onClick="{{showForumOnly}}" style="padding: 12px 16px; background: #1F5B4A; color: white; border: 0; border-radius: 8px;">查看本次补全（{{enrichmentCount}}项）</button><button onClick="{{showAllCourses}}" style="padding: 12px 16px; background: transparent; border: 1px solid #C9C0AE; border-radius: 8px;">全部案例</button></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px;"><button onClick="{{showForumOnly}}" style="padding: 12px 16px; background: #2B4EEA; color: white; border: 0; border-radius: 8px;">查看本次补全（{{enrichmentCount}}项）</button><button onClick="{{showAllCourses}}" style="padding: 12px 16px; background: transparent; border: 1px solid #CFCEC8; border-radius: 8px;">全部案例</button></div>
 <details style="margin-top: 16px;"><summary style="cursor: pointer; font-weight: 700;">展开24个板块索引</summary><div class="forum-index"><sc-for list="{{forumSections}}" as="section"><article><h3>{{section.title}}</h3><p>{{section.summary}}</p><sc-for list="{{section.practices}}" as="practice"><p>{{practice}}</p></sc-for><sc-if value="{{section.hasCourses}}"><button onClick="{{section.pick}}">查看对应课程（{{section.count}}项）</button></sc-if><sc-for list="{{section.referenceItems}}" as="reference"><button onClick="{{reference.open}}" style="margin: 6px 6px 0 0;">实践参考：{{reference.title}}</button></sc-for></article></sc-for></div></details>
 </div>
 
-<div class="filters" style="display: flex; flex-direction: column; gap: 12px; background: #FFFDF8; border: 1px solid #DDD5C6; border-radius: 14px; padding: 14px 16px;">
+<div class="filters" style="display: flex; flex-direction: column; gap: 12px; background: #FFFFFF; border: 1px solid #E2E1DB; border-radius: 14px; padding: 14px 16px;">
 <div class="filter-line" style="display: flex; align-items: center; gap: 14px;">
-<span style="font-size: 14px; color: #5B625D; width: 56px; flex-shrink: 0;">学科专柜</span>
+<span style="font-size: 14px; color: #62646C; width: 56px; flex-shrink: 0;">学科专柜</span>
 <div style="display: flex; flex-wrap: wrap; gap: 8px;">
 <sc-for list="{{counterNav}}" as="cn" hint-placeholder-count="6">
 <button onClick="{{cn.pick}}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid {{cn.bd}}; background: {{cn.bg}}; color: {{cn.fg}}; font-size: 14px; display: flex; align-items: center; gap: 6px;"><span>{{cn.label}}</span><span style="font-size: 12px; opacity: 0.75;">{{cn.count}}</span></button>
 </sc-for>
 </div>
 </div>
-<div style="height: 1px; background: #EAE3D6;"></div>
+<div style="height: 1px; background: #EAE9E4;"></div>
 <div class="filter-line" style="display: flex; align-items: center; gap: 14px;">
-<span style="font-size: 14px; color: #5B625D; width: 56px; flex-shrink: 0;">适用学段</span>
+<span style="font-size: 14px; color: #62646C; width: 56px; flex-shrink: 0;">适用学段</span>
 <div style="display: flex; gap: 8px;">
 <sc-for list="{{stageNav}}" as="sg" hint-placeholder-count="4">
 <button onClick="{{sg.pick}}" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid {{sg.bd}}; background: {{sg.bg}}; color: {{sg.fg}}; font-size: 14px;">{{sg.label}}</button>
 </sc-for>
 </div>
-<span style="font-size: 14px; color: #5B625D; margin-left: 20px;">商品规格</span>
+<span style="font-size: 14px; color: #62646C; margin-left: 20px;">商品规格</span>
 <div style="display: flex; gap: 8px;">
 <sc-for list="{{kindNav}}" as="kd" hint-placeholder-count="3">
 <button onClick="{{kd.pick}}" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid {{kd.bd}}; background: {{kd.bg}}; color: {{kd.fg}}; font-size: 14px;">{{kd.label}}</button>
@@ -156,54 +156,54 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 </div>
 <button class="plan-toggle" aria-pressed="{{planOnlyPressed}}" onClick="{{togglePlanOnly}}" style="height: 40px; padding: 0 16px; margin-left: 12px; border-radius: 999px; border: 1px solid {{planPill.bd}}; background: {{planPill.bg}}; color: {{planPill.fg}}; font-size: 14px;">只看含分步方案（{{enrichmentCount}}）</button>
 <div style="flex-grow: 1;"></div>
-<div class="course-search" style="display: flex; align-items: center; gap: 8px; height: 44px; width: 320px; padding: 0 14px; box-sizing: border-box; border: 1px solid #C9C0AE; border-radius: 10px; background: #FFFFFF;">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B625D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
-<input type="search" aria-label="搜索课程" value="{{q}}" onChange="{{onQ}}" placeholder="搜索编号、名称或做法，可用空格分隔多个词" style="border: none; outline: none; flex-grow: 1; font-size: 14px; background: transparent; color: #1E2522;">
+<div class="course-search" style="display: flex; align-items: center; gap: 8px; height: 44px; width: 320px; padding: 0 14px; box-sizing: border-box; border: 1px solid #CFCEC8; border-radius: 10px; background: #FFFFFF;">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#62646C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input type="search" aria-label="搜索课程" value="{{q}}" onChange="{{onQ}}" placeholder="搜索编号、名称或做法，可用空格分隔多个词" style="border: none; outline: none; flex-grow: 1; font-size: 14px; background: transparent; color: #17181C;">
 </div>
 </div>
 </div>
 
 <div class="shelf-head" style="display: flex; justify-content: space-between; align-items: baseline;">
-<h2 style="margin: 0; font-family: 'Noto Serif SC', serif; font-size: 28px;">{{shelfTitle}}</h2>
+<h2 style="margin: 0; font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 28px;">{{shelfTitle}}</h2>
 <div class="shelf-count" style="display: flex; align-items: center; gap: 12px;">
-<sc-if value="{{hasFilters}}" hint-placeholder-val="{{ false }}"><button onClick="{{showAllCourses}}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #C9C0AE; background: #FFFDF8; color: #1E2522; font-size: 13px;">清除筛选</button></sc-if>
-<button class="sort-toggle" onClick="{{toggleSort}}" title="切换排序方式" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #C9C0AE; background: #FFFDF8; color: #1E2522; font-size: 13px;">排序：{{sortLabel}}</button>
-<span role="status" style="font-size: 14px; color: #5B625D;">共 {{matchCount}} 件，已展示 {{visibleCount}} 件</span>
+<sc-if value="{{hasFilters}}" hint-placeholder-val="{{ false }}"><button onClick="{{showAllCourses}}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #CFCEC8; background: #FFFFFF; color: #17181C; font-size: 13px;">清除筛选</button></sc-if>
+<button class="sort-toggle" onClick="{{toggleSort}}" title="切换排序方式" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #CFCEC8; background: #FFFFFF; color: #17181C; font-size: 13px;">排序：{{sortLabel}}</button>
+<span role="status" style="font-size: 14px; color: #62646C;">共 {{matchCount}} 件，已展示 {{visibleCount}} 件</span>
 </div>
 </div>
 
 <sc-if value="{{noResult}}" hint-placeholder-val="{{ false }}">
-<div style="padding: 64px; text-align: center; background: #FFFDF8; border: 1px dashed #C9C0AE; border-radius: 14px; color: #5B625D; font-size: 15px; display: flex; flex-direction: column; align-items: center; gap: 16px;"><span>没有符合当前条件的课程，换个学段或关键词试试；多个关键词请用空格分开。</span><button onClick="{{showAllCourses}}" style="height: 44px; padding: 0 22px; border-radius: 10px; border: 1px solid #1E2522; background: transparent; color: #1E2522; font-size: 14px;">清除筛选，查看全部课程</button></div>
+<div style="padding: 64px; text-align: center; background: #FFFFFF; border: 1px dashed #CFCEC8; border-radius: 14px; color: #62646C; font-size: 15px; display: flex; flex-direction: column; align-items: center; gap: 16px;"><span>没有符合当前条件的课程，换个学段或关键词试试；多个关键词请用空格分开。</span><button onClick="{{showAllCourses}}" style="height: 44px; padding: 0 22px; border-radius: 10px; border: 1px solid #17181C; background: transparent; color: #17181C; font-size: 14px;">清除筛选，查看全部课程</button></div>
 </sc-if>
 
 <div class="course-grid" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px;">
 <sc-for list="{{visible}}" as="item" hint-placeholder-count="8">
-<article style="display: flex; flex-direction: column; background: #FFFDF8; border: 1px solid #DDD5C6; border-radius: 14px; overflow: hidden;">
+<article style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E2E1DB; border-radius: 14px; overflow: hidden;">
 <div style="height: 108px; background: {{item.tint}}; padding: 14px 16px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between;">
 <div style="display: flex; justify-content: space-between; align-items: center;">
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: {{item.deep}};">货架 {{item.code}}</span>
-<span style="display: flex; gap: 6px; align-items: center;"><sc-if value="{{item.hasEnrichment}}"><span class="plan-badge" title="含目标、学生任务、材料、分步课时、评价与安全提示；方案为教学推演，未经试教" style="font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #1F5B4A; color: #FFFFFF;">分步方案</span></sc-if><span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: #FFFDF8; color: {{item.deep}};">{{item.type}}</span></span>
+<span style="display: flex; gap: 6px; align-items: center;"><sc-if value="{{item.hasEnrichment}}"><span class="plan-badge" title="含目标、学生任务、材料、分步课时、评价与安全提示；方案为教学推演，未经试教" style="font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #2B4EEA; color: #FFFFFF;">分步方案</span></sc-if><span style="font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: #FFFFFF; color: {{item.deep}};">{{item.type}}</span></span>
 </div>
-<span style="font-family: 'Noto Serif SC', serif; font-size: 28px; font-weight: 900; letter-spacing: 0.06em; color: {{item.deep}};">{{item.subject}}</span>
+<span style="font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 28px; font-weight: 900; letter-spacing: 0.06em; color: {{item.deep}};">{{item.subject}}</span>
 </div>
 <div style="padding: 16px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1;">
 <h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.45;">{{item.name}}</h3>
-<sc-if value="{{item.hasEnrichment}}"><span style="font-size: 12px; color: #1F5B4A; font-weight: 700;">{{item.updateLabel}}</span></sc-if>
+<sc-if value="{{item.hasEnrichment}}"><span style="font-size: 12px; color: #2B4EEA; font-weight: 700;">{{item.updateLabel}}</span></sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-<span style="font-size: 12px; padding: 3px 8px; border-radius: 6px; background: #EFE9DD; color: #3F4642;">{{item.stageText}}</span>
+<span style="font-size: 12px; padding: 3px 8px; border-radius: 6px; background: #EEEDE8; color: #3B3D45;">{{item.stageText}}</span>
 <sc-if value="{{item.hasGrade}}" hint-placeholder-val="{{ true }}">
-<span style="font-size: 12px; padding: 3px 8px; border-radius: 6px; background: #EFE9DD; color: #3F4642;">{{item.grade}}</span>
+<span style="font-size: 12px; padding: 3px 8px; border-radius: 6px; background: #EEEDE8; color: #3B3D45;">{{item.grade}}</span>
 </sc-if>
 <sc-if value="{{item.hasSuggestion}}">
-<span class="suggest-chip" title="{{item.suggestLabel}}" style="font-size: 12px; padding: 2px 8px; border-radius: 6px; border: 1px dashed #A99E88; background: transparent; color: #5B625D;">建议：{{item.suggestGrade}}</span>
+<span class="suggest-chip" title="{{item.suggestLabel}}" style="font-size: 12px; padding: 2px 8px; border-radius: 6px; border: 1px dashed #A3A29C; background: transparent; color: #62646C;">建议：{{item.suggestGrade}}</span>
 </sc-if>
 <sc-if value="{{item.hasOutline}}">
-<span class="outline-chip" title="{{item.outlineLabel}}" style="font-size: 12px; padding: 2px 8px; border-radius: 6px; border: 1px dashed #1F5B4A; background: transparent; color: #1F5B4A;">一页纲要</span>
+<span class="outline-chip" title="{{item.outlineLabel}}" style="font-size: 12px; padding: 2px 8px; border-radius: 6px; border: 1px dashed #2B4EEA; background: transparent; color: #2B4EEA;">一页纲要</span>
 </sc-if>
 </div>
-<p class="clamp3" style="margin: 0; font-size: 14px; line-height: 1.7; color: #4A514D;">{{item.intro}}</p>
+<p class="clamp3" style="margin: 0; font-size: 14px; line-height: 1.7; color: #4A4C55;">{{item.intro}}</p>
 <div style="margin-top: auto; padding-top: 6px; display: flex; gap: 8px;">
-<button onClick="{{item.open}}" style="height: 44px; flex-grow: 1; border-radius: 10px; border: 1px solid #C9C0AE; background: transparent; color: #1E2522; font-size: 14px;">看做法</button>
+<button onClick="{{item.open}}" style="height: 44px; flex-grow: 1; border-radius: 10px; border: 1px solid #CFCEC8; background: transparent; color: #17181C; font-size: 14px;">看做法</button>
 <button onClick="{{item.toggle}}" aria-pressed="{{item.inCart}}" style="height: 44px; flex-grow: 1; border-radius: 10px; border: 1px solid {{item.btnBd}}; background: {{item.btnBg}}; color: {{item.btnFg}}; font-size: 14px; font-weight: 500;">{{item.cartLabel}}</button>
 </div>
 </div>
@@ -212,7 +212,7 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 </div>
 <sc-if value="{{hasMore}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; justify-content: center; padding-top: 8px;">
-<button onClick="{{loadMore}}" style="height: 52px; padding: 0 36px; border-radius: 999px; border: 1px solid #1E2522; background: #FFFDF8; color: #1E2522; font-size: 15px; font-weight: 500;">继续往里逛，再看 {{moreCount}} 件（还剩 {{restCount}} 件）</button>
+<button onClick="{{loadMore}}" style="height: 52px; padding: 0 36px; border-radius: 999px; border: 1px solid #17181C; background: #FFFFFF; color: #17181C; font-size: 15px; font-weight: 500;">继续往里逛，再看 {{moreCount}} 件（还剩 {{restCount}} 件）</button>
 </div>
 </sc-if>
 </section>
@@ -222,13 +222,13 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 <sc-if value="{{isCart}}" hint-placeholder-val="{{ false }}">
 <section style="display: flex; flex-direction: column; gap: 24px;">
 <div style="display: flex; flex-direction: column; gap: 8px;">
-<h1 style="margin: 0; font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: 40px;">购物车</h1>
-<p style="margin: 0; font-size: 15px; color: #5B625D;">逐门写下本校的想法：拟在哪些年级开设、如何结合已有特色、需要哪些师资与场地支持。</p>
+<h1 style="margin: 0; font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-weight: 900; font-size: 40px;">购物车</h1>
+<p style="margin: 0; font-size: 15px; color: #62646C;">逐门写下本校的想法：拟在哪些年级开设、如何结合已有特色、需要哪些师资与场地支持。</p>
 </div>
 
 <sc-if value="{{cartEmpty}}" hint-placeholder-val="{{ false }}">
-<div style="padding: 72px; text-align: center; background: #FFFDF8; border: 1px dashed #C9C0AE; border-radius: 16px; display: flex; flex-direction: column; align-items: center; gap: 18px;">
-<span style="font-size: 16px; color: #5B625D;">购物车还是空的，先去货架上挑几门课程。</span>
+<div style="padding: 72px; text-align: center; background: #FFFFFF; border: 1px dashed #CFCEC8; border-radius: 16px; display: flex; flex-direction: column; align-items: center; gap: 18px;">
+<span style="font-size: 16px; color: #62646C;">购物车还是空的，先去货架上挑几门课程。</span>
 <button onClick="{{goBrowse}}" style="height: 48px; padding: 0 28px; border-radius: 10px; border: none; background: {{accent}}; color: #FFFFFF; font-size: 15px; font-weight: 500;">去逛货架</button>
 </div>
 </sc-if>
@@ -237,37 +237,37 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 <div class="cart-layout" style="display: flex; gap: 28px; align-items: flex-start;">
 <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 14px;">
 <sc-for list="{{cartItems}}" as="item" hint-placeholder-count="3">
-<div class="cart-item" style="display: flex; gap: 20px; background: #FFFDF8; border: 1px solid #DDD5C6; border-radius: 14px; padding: 18px;">
+<div class="cart-item" style="display: flex; gap: 20px; background: #FFFFFF; border: 1px solid #E2E1DB; border-radius: 14px; padding: 18px;">
 <div style="width: 112px; flex-shrink: 0; border-radius: 10px; background: {{item.tint}}; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 132px;">
 <span style="font-size: 12px; font-weight: 700; color: {{item.deep}};">{{item.code}}</span>
-<span style="font-family: 'Noto Serif SC', serif; font-size: 24px; font-weight: 900; color: {{item.deep}};">{{item.subject}}</span>
+<span style="font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 24px; font-weight: 900; color: {{item.deep}};">{{item.subject}}</span>
 </div>
 <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 10px;">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
 <div style="display: flex; flex-direction: column; gap: 4px;">
 <h3 style="margin: 0; font-size: 19px; font-weight: 700;">{{item.name}}</h3>
-<span style="font-size: 13px; color: #5B625D;">{{item.floorCode}} {{item.floorName}} · {{item.type}} · {{item.gradeText}}</span>
+<span style="font-size: 13px; color: #62646C;">{{item.floorCode}} {{item.floorName}} · {{item.type}} · {{item.gradeText}}</span>
 </div>
-<button onClick="{{item.remove}}" aria-label="移出购物车" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #DDD5C6; background: transparent; color: #8E2E2A; font-size: 13px; flex-shrink: 0;">移出</button>
+<button onClick="{{item.remove}}" aria-label="移出购物车" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #E2E1DB; background: transparent; color: #8E2E2A; font-size: 13px; flex-shrink: 0;">移出</button>
 </div>
-<label for="note-{{item.id}}" style="font-size: 13px; font-weight: 500; color: #3F4642;">本校想法</label>
-<textarea id="note-{{item.id}}" value="{{item.note}}" onChange="{{item.setNote}}" rows="3" placeholder="如：拟在三、四年级开设；结合学校书法特色；需要外聘一名非遗教师" style="width: 100%; box-sizing: border-box; border: 1px solid #C9C0AE; border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.6; resize: vertical; background: #FFFFFF; color: #1E2522;"></textarea>
+<label for="note-{{item.id}}" style="font-size: 13px; font-weight: 500; color: #3B3D45;">本校想法</label>
+<textarea id="note-{{item.id}}" value="{{item.note}}" onChange="{{item.setNote}}" rows="3" placeholder="如：拟在三、四年级开设；结合学校书法特色；需要外聘一名非遗教师" style="width: 100%; box-sizing: border-box; border: 1px solid #CFCEC8; border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.6; resize: vertical; background: #FFFFFF; color: #17181C;"></textarea>
 </div>
 </div>
 </sc-for>
 </div>
 
-<aside class="cart-summary" style="width: 360px; flex-shrink: 0; position: sticky; top: 96px; background: #FFFDF8; border: 1px solid #DDD5C6; border-radius: 16px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px;">
-<h2 style="margin: 0; font-family: 'Noto Serif SC', serif; font-size: 22px;">选购小结</h2>
+<aside class="cart-summary" style="width: 360px; flex-shrink: 0; position: sticky; top: 96px; background: #FFFFFF; border: 1px solid #E2E1DB; border-radius: 16px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px;">
+<h2 style="margin: 0; font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 22px;">选购小结</h2>
 <div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px;">
-<div style="display: flex; justify-content: space-between;"><span style="color: #5B625D;">已选课程</span><span style="font-weight: 700;">{{cartCount}} 门</span></div>
-<div style="display: flex; justify-content: space-between;"><span style="color: #5B625D;">覆盖学科</span><span style="font-weight: 700;">{{subjectCount}} 个</span></div>
-<div style="display: flex; justify-content: space-between;"><span style="color: #5B625D;">覆盖楼层</span><span style="font-weight: 700;">{{floorCount}} 层</span></div>
-<div style="display: flex; justify-content: space-between;"><span style="color: #5B625D;">已写想法</span><span style="font-weight: 700;">{{noteCount}} 门</span></div>
+<div style="display: flex; justify-content: space-between;"><span style="color: #62646C;">已选课程</span><span style="font-weight: 700;">{{cartCount}} 门</span></div>
+<div style="display: flex; justify-content: space-between;"><span style="color: #62646C;">覆盖学科</span><span style="font-weight: 700;">{{subjectCount}} 个</span></div>
+<div style="display: flex; justify-content: space-between;"><span style="color: #62646C;">覆盖楼层</span><span style="font-weight: 700;">{{floorCount}} 层</span></div>
+<div style="display: flex; justify-content: space-between;"><span style="color: #62646C;">已写想法</span><span style="font-weight: 700;">{{noteCount}} 门</span></div>
 </div>
-<div style="height: 1px; background: #DDD5C6;"></div>
+<div style="height: 1px; background: #E2E1DB;"></div>
 <button onClick="{{goCheckout}}" style="height: 50px; border-radius: 10px; border: none; background: {{accent}}; color: #FFFFFF; font-size: 16px; font-weight: 500;">下一步：融合与回执</button>
-<button onClick="{{goBrowse}}" style="height: 46px; border-radius: 10px; border: 1px solid #1E2522; background: transparent; color: #1E2522; font-size: 15px;">继续逛货架</button>
+<button onClick="{{goBrowse}}" style="height: 46px; border-radius: 10px; border: 1px solid #17181C; background: transparent; color: #17181C; font-size: 15px;">继续逛货架</button>
 </aside>
 </div>
 </sc-if>
@@ -278,8 +278,8 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 <sc-if value="{{isCheckout}}" hint-placeholder-val="{{ false }}">
 <section style="display: flex; flex-direction: column; gap: 24px;">
 <div style="display: flex; flex-direction: column; gap: 8px;">
-<h1 style="margin: 0; font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: 40px;">融合与回执</h1>
-<p style="margin: 0; font-size: 15px; color: #5B625D;">可将购物车中的几门课程组合为一门融合课程，再填写学校信息生成回执。融合为可选步骤。</p>
+<h1 style="margin: 0; font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-weight: 900; font-size: 40px;">融合与回执</h1>
+<p style="margin: 0; font-size: 15px; color: #62646C;">可将购物车中的几门课程组合为一门融合课程，再填写学校信息生成回执。融合为可选步骤。</p>
 </div>
 
 <div class="checkout-layout" style="display: flex; gap: 28px; align-items: flex-start;">
@@ -287,17 +287,17 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 
 <div class="fusion-workbench">
 <div class="fusion-heading">
-<h2 style="margin: 0; font-family: 'Noto Serif SC', serif; font-size: 22px;">课程融合台</h2>
+<h2 style="margin: 0; font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 22px;">课程融合台</h2>
 <span>本机生成 · 无需联网</span>
 </div>
 <p class="fusion-intro">勾选至少两门来源课程，预览它们如何围绕一个问题分工，并合成一份可展示的成果。</p>
 <sc-if value="{{cartEmpty}}" hint-placeholder-val="{{ false }}">
-<div style="font-size: 14px; color: #5B625D;">购物车为空，暂无可融合课程。</div>
+<div style="font-size: 14px; color: #62646C;">购物车为空，暂无可融合课程。</div>
 </sc-if>
 <div class="fusion-grid" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
 <sc-for list="{{cartItems}}" as="item" hint-placeholder-count="4">
 <label for="fuse-{{item.id}}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px; box-sizing: border-box; border: 1px solid {{item.fuseBd}}; background: {{item.fuseBg}}; border-radius: 10px; cursor: pointer;">
-<input id="fuse-{{item.id}}" type="checkbox" checked="{{item.fuseChecked}}" onChange="{{item.toggleFuse}}" style="width: 18px; height: 18px; accent-color: #1F5B4A;">
+<input id="fuse-{{item.id}}" type="checkbox" checked="{{item.fuseChecked}}" onChange="{{item.toggleFuse}}" style="width: 18px; height: 18px; accent-color: #2B4EEA;">
 <span style="width: 36px; height: 24px; border-radius: 6px; background: {{item.tint}}; color: {{item.deep}}; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{item.subject}}</span>
 <span style="font-size: 14px; flex-grow: 1;">{{item.name}}</span>
 </label>
@@ -376,11 +376,11 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 </sc-for>
 </div>
 <div class="fusion-field">
-<label for="fuse-name" style="font-size: 13px; font-weight: 500; color: #3F4642;">融合课程名称</label>
+<label for="fuse-name" style="font-size: 13px; font-weight: 500; color: #3B3D45;">融合课程名称</label>
 <input id="fuse-name" type="text" value="{{fuseName}}" onChange="{{onFuseName}}" placeholder="如：节气里的自然观察">
 </div>
 <div class="fusion-field">
-<label for="fuse-idea" style="font-size: 13px; font-weight: 500; color: #3F4642;">本校融合思路（选填）</label>
+<label for="fuse-idea" style="font-size: 13px; font-weight: 500; color: #3B3D45;">本校融合思路（选填）</label>
 <textarea id="fuse-idea" value="{{fuseIdea}}" onChange="{{onFuseIdea}}" rows="2" placeholder="如：请学生在每个节气记录一次植物变化，期末汇编成班级观察册。"></textarea>
 </div>
 </div>
@@ -394,7 +394,7 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 
 <sc-if value="{{hasFusions}}" hint-placeholder-val="{{ false }}">
 <section class="fusion-saved-list">
-<h2 style="margin: 0; font-family: 'Noto Serif SC', serif; font-size: 20px;">已生成的融合课程</h2>
+<h2 style="margin: 0; font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 20px;">已生成的融合课程</h2>
 <sc-for list="{{fusions}}" as="fu" hint-placeholder-count="1">
 <article class="fusion-saved-card">
 <div class="fusion-saved-heading">
@@ -443,24 +443,24 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 </sc-if>
 </div>
 
-<aside class="checkout-form" style="width: 440px; flex-shrink: 0; background: #FFFDF8; border: 1px solid #DDD5C6; border-radius: 16px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px;">
-<h2 style="margin: 0; font-family: 'Noto Serif SC', serif; font-size: 22px;">学校信息</h2>
+<aside class="checkout-form" style="width: 440px; flex-shrink: 0; background: #FFFFFF; border: 1px solid #E2E1DB; border-radius: 16px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px;">
+<h2 style="margin: 0; font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 22px;">学校信息</h2>
 <div style="display: flex; flex-direction: column; gap: 6px;">
-<label for="s-name" style="font-size: 13px; font-weight: 500; color: #3F4642;">学校名称（必填）</label>
-<input id="s-name" type="text" value="{{school.name}}" onChange="{{onSchoolName}}" placeholder="[学校全称]" style="height: 44px; box-sizing: border-box; border: 1px solid #C9C0AE; border-radius: 10px; padding: 0 12px; font-size: 14px; background: #FFFFFF; color: #1E2522;">
+<label for="s-name" style="font-size: 13px; font-weight: 500; color: #3B3D45;">学校名称（必填）</label>
+<input id="s-name" type="text" value="{{school.name}}" onChange="{{onSchoolName}}" placeholder="[学校全称]" style="height: 44px; box-sizing: border-box; border: 1px solid #CFCEC8; border-radius: 10px; padding: 0 12px; font-size: 14px; background: #FFFFFF; color: #17181C;">
 </div>
 <div class="school-contact-grid" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
 <div style="display: flex; flex-direction: column; gap: 6px;">
-<label for="s-contact" style="font-size: 13px; font-weight: 500; color: #3F4642;">联系人</label>
-<input id="s-contact" type="text" value="{{school.contact}}" onChange="{{onSchoolContact}}" placeholder="姓名 / 职务" style="height: 44px; box-sizing: border-box; border: 1px solid #C9C0AE; border-radius: 10px; padding: 0 12px; font-size: 14px; background: #FFFFFF; color: #1E2522;">
+<label for="s-contact" style="font-size: 13px; font-weight: 500; color: #3B3D45;">联系人</label>
+<input id="s-contact" type="text" value="{{school.contact}}" onChange="{{onSchoolContact}}" placeholder="姓名 / 职务" style="height: 44px; box-sizing: border-box; border: 1px solid #CFCEC8; border-radius: 10px; padding: 0 12px; font-size: 14px; background: #FFFFFF; color: #17181C;">
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px;">
-<label for="s-phone" style="font-size: 13px; font-weight: 500; color: #3F4642;">联系电话</label>
-<input id="s-phone" type="tel" value="{{school.phone}}" onChange="{{onSchoolPhone}}" placeholder="手机或座机" style="height: 44px; box-sizing: border-box; border: 1px solid #C9C0AE; border-radius: 10px; padding: 0 12px; font-size: 14px; background: #FFFFFF; color: #1E2522;">
+<label for="s-phone" style="font-size: 13px; font-weight: 500; color: #3B3D45;">联系电话</label>
+<input id="s-phone" type="tel" value="{{school.phone}}" onChange="{{onSchoolPhone}}" placeholder="手机或座机" style="height: 44px; box-sizing: border-box; border: 1px solid #CFCEC8; border-radius: 10px; padding: 0 12px; font-size: 14px; background: #FFFFFF; color: #17181C;">
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px;">
-<span style="font-size: 13px; font-weight: 500; color: #3F4642;">计划实施时间</span>
+<span style="font-size: 13px; font-weight: 500; color: #3B3D45;">计划实施时间</span>
 <div style="display: flex; flex-wrap: wrap; gap: 8px;">
 <sc-for list="{{terms}}" as="t" hint-placeholder-count="3">
 <button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}; font-size: 13px;">{{t.label}}</button>
@@ -468,14 +468,14 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px;">
-<label for="s-vision" style="font-size: 13px; font-weight: 500; color: #3F4642;">学校整体设想</label>
-<textarea id="s-vision" value="{{school.vision}}" onChange="{{onSchoolVision}}" rows="5" placeholder="如：以“自然与生活”为主线统整本学期选修课程，每周三下午集中走班，期末举办一次课程成果展" style="box-sizing: border-box; border: 1px solid #C9C0AE; border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.6; resize: vertical; background: #FFFFFF; color: #1E2522;"></textarea>
+<label for="s-vision" style="font-size: 13px; font-weight: 500; color: #3B3D45;">学校整体设想</label>
+<textarea id="s-vision" value="{{school.vision}}" onChange="{{onSchoolVision}}" rows="5" placeholder="如：以“自然与生活”为主线统整本学期选修课程，每周三下午集中走班，期末举办一次课程成果展" style="box-sizing: border-box; border: 1px solid #CFCEC8; border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.6; resize: vertical; background: #FFFFFF; color: #17181C;"></textarea>
 </div>
-<div style="height: 1px; background: #DDD5C6;"></div>
-<div style="display: flex; justify-content: space-between; font-size: 14px;"><span style="color: #5B625D;">回执内容</span><span style="font-weight: 700;">{{cartCount}} 门课程 · {{fusionCount}} 组融合</span></div>
-<button onClick="{{submit}}" disabled="{{cannotSubmit}}" style="height: 52px; border-radius: 10px; border: none; background: #B8432F; color: #FFFFFF; font-size: 16px; font-weight: 700;">在本机生成回执</button>
-<span style="font-size: 13px; color: #5B625D; text-align: center;">{{submitHint}}</span>
-<button onClick="{{goCart}}" style="height: 44px; border-radius: 10px; border: 1px solid #1E2522; background: transparent; color: #1E2522; font-size: 14px;">返回购物车</button>
+<div style="height: 1px; background: #E2E1DB;"></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px;"><span style="color: #62646C;">回执内容</span><span style="font-weight: 700;">{{cartCount}} 门课程 · {{fusionCount}} 组融合</span></div>
+<button onClick="{{submit}}" disabled="{{cannotSubmit}}" style="height: 52px; border-radius: 10px; border: none; background: #E5482D; color: #FFFFFF; font-size: 16px; font-weight: 700;">在本机生成回执</button>
+<span style="font-size: 13px; color: #62646C; text-align: center;">{{submitHint}}</span>
+<button onClick="{{goCart}}" style="height: 44px; border-radius: 10px; border: 1px solid #17181C; background: transparent; color: #17181C; font-size: 14px;">返回购物车</button>
 </aside>
 </div>
 </section>
@@ -485,23 +485,23 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 <sc-if value="{{isReceipt}}" hint-placeholder-val="{{ false }}">
 <section style="display: flex; flex-direction: column; align-items: center; gap: 20px;">
 <div class="no-print receipt-toolbar" style="width: 820px; display: flex; align-items: center; gap: 12px;">
-<span style="font-size: 15px; color: #1F5B4A; font-weight: 700; flex-grow: 1;">回执已生成，可打印或存为 PDF</span>
-<button onClick="{{goCheckout}}" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #1E2522; background: transparent; color: #1E2522; font-size: 14px;">返回修改</button>
-<button onClick="{{reset}}" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #1E2522; background: transparent; color: #1E2522; font-size: 14px;">重新选课</button>
-<button onClick="{{copyReceipt}}" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #1E2522; background: transparent; color: #1E2522; font-size: 14px;"><span aria-live="polite">{{copyReceiptLabel}}</span></button>
+<span style="font-size: 15px; color: #2B4EEA; font-weight: 700; flex-grow: 1;">回执已生成，可打印或存为 PDF</span>
+<button onClick="{{goCheckout}}" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #17181C; background: transparent; color: #17181C; font-size: 14px;">返回修改</button>
+<button onClick="{{reset}}" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #17181C; background: transparent; color: #17181C; font-size: 14px;">重新选课</button>
+<button onClick="{{copyReceipt}}" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #17181C; background: transparent; color: #17181C; font-size: 14px;"><span aria-live="polite">{{copyReceiptLabel}}</span></button>
 <button onClick="{{printIt}}" style="height: 44px; padding: 0 22px; border-radius: 10px; border: none; background: {{accent}}; color: #FFFFFF; font-size: 15px; font-weight: 500; display: flex; align-items: center; gap: 8px;">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"></path><rect x="3" y="9" width="18" height="8" rx="2"></rect><path d="M6 14h12v7H6z"></path></svg>
 <span>打印回执</span>
 </button>
 </div>
 
-<div class="receipt-paper" style="width: 820px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #DDD5C6; box-shadow: 0 10px 30px rgba(30,37,34,0.08); padding: 64px 68px; display: flex; flex-direction: column; gap: 26px; color: #1E2522;">
-<div style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #1E2522; padding-bottom: 16px;">
+<div class="receipt-paper" style="width: 820px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E2E1DB; box-shadow: 0 10px 30px rgba(30,37,34,0.08); padding: 64px 68px; display: flex; flex-direction: column; gap: 26px; color: #17181C;">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #17181C; padding-bottom: 16px;">
 <div style="display: flex; flex-direction: column; gap: 6px;">
-<span style="font-size: 13px; letter-spacing: 0.3em; color: #4A514D;">课程超市 · COURSE MARKET</span>
-<h1 style="margin: 0; font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: 34px; letter-spacing: 0.1em;">课程选购回执单</h1>
+<span style="font-size: 13px; letter-spacing: 0.3em; color: #4A4C55;">课程超市 · COURSE MARKET</span>
+<h1 style="margin: 0; font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-weight: 900; font-size: 34px; letter-spacing: 0.1em;">课程选购回执单</h1>
 </div>
-<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 13px; color: #3F4642;">
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 13px; color: #3B3D45;">
 <span>回执编号：{{orderNo}}</span>
 <span>生成日期：{{orderDate}}</span>
 </div>
@@ -510,20 +510,20 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 <table class="receipt-info" style="width: 100%; border-collapse: collapse; font-size: 14px;">
 <tbody>
 <tr>
-<th style="width: 110px; text-align: left; padding: 9px 12px; background: #F4EFE6; border: 1px solid #BDB4A2; font-weight: 500;">学校名称</th>
-<td colspan="3" style="padding: 9px 12px; border: 1px solid #BDB4A2; font-weight: 700;">{{school.name}}</td>
+<th style="width: 110px; text-align: left; padding: 9px 12px; background: #F4F3EF; border: 1px solid #C4C3BD; font-weight: 500;">学校名称</th>
+<td colspan="3" style="padding: 9px 12px; border: 1px solid #C4C3BD; font-weight: 700;">{{school.name}}</td>
 </tr>
 <tr>
-<th style="text-align: left; padding: 9px 12px; background: #F4EFE6; border: 1px solid #BDB4A2; font-weight: 500;">联系人</th>
-<td style="padding: 9px 12px; border: 1px solid #BDB4A2;">{{rc.contact}}</td>
-<th style="width: 110px; text-align: left; padding: 9px 12px; background: #F4EFE6; border: 1px solid #BDB4A2; font-weight: 500;">联系电话</th>
-<td style="padding: 9px 12px; border: 1px solid #BDB4A2;">{{rc.phone}}</td>
+<th style="text-align: left; padding: 9px 12px; background: #F4F3EF; border: 1px solid #C4C3BD; font-weight: 500;">联系人</th>
+<td style="padding: 9px 12px; border: 1px solid #C4C3BD;">{{rc.contact}}</td>
+<th style="width: 110px; text-align: left; padding: 9px 12px; background: #F4F3EF; border: 1px solid #C4C3BD; font-weight: 500;">联系电话</th>
+<td style="padding: 9px 12px; border: 1px solid #C4C3BD;">{{rc.phone}}</td>
 </tr>
 <tr>
-<th style="text-align: left; padding: 9px 12px; background: #F4EFE6; border: 1px solid #BDB4A2; font-weight: 500;">计划实施</th>
-<td style="padding: 9px 12px; border: 1px solid #BDB4A2;">{{rc.term}}</td>
-<th style="text-align: left; padding: 9px 12px; background: #F4EFE6; border: 1px solid #BDB4A2; font-weight: 500;">选购规模</th>
-<td style="padding: 9px 12px; border: 1px solid #BDB4A2;">{{cartCount}} 门课程 · {{fusionCount}} 组融合</td>
+<th style="text-align: left; padding: 9px 12px; background: #F4F3EF; border: 1px solid #C4C3BD; font-weight: 500;">计划实施</th>
+<td style="padding: 9px 12px; border: 1px solid #C4C3BD;">{{rc.term}}</td>
+<th style="text-align: left; padding: 9px 12px; background: #F4F3EF; border: 1px solid #C4C3BD; font-weight: 500;">选购规模</th>
+<td style="padding: 9px 12px; border: 1px solid #C4C3BD;">{{cartCount}} 门课程 · {{fusionCount}} 组融合</td>
 </tr>
 </tbody>
 </table>
@@ -533,24 +533,24 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 <div class="receipt-scroll" role="region" aria-label="拟开设课程表" tabindex="0">
 <table style="width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.6;">
 <thead>
-<tr style="background: #F4EFE6;">
-<th style="padding: 8px; border: 1px solid #BDB4A2; width: 36px;">序号</th>
-<th style="padding: 8px; border: 1px solid #BDB4A2; width: 56px;">货架号</th>
-<th style="padding: 8px; border: 1px solid #BDB4A2; text-align: left;">课程名称</th>
-<th style="padding: 8px; border: 1px solid #BDB4A2; width: 64px;">学段</th>
-<th style="padding: 8px; border: 1px solid #BDB4A2; width: 110px;">适用年级</th>
-<th style="padding: 8px; border: 1px solid #BDB4A2; text-align: left; width: 250px;">学校想法与调整</th>
+<tr style="background: #F4F3EF;">
+<th style="padding: 8px; border: 1px solid #C4C3BD; width: 36px;">序号</th>
+<th style="padding: 8px; border: 1px solid #C4C3BD; width: 56px;">货架号</th>
+<th style="padding: 8px; border: 1px solid #C4C3BD; text-align: left;">课程名称</th>
+<th style="padding: 8px; border: 1px solid #C4C3BD; width: 64px;">学段</th>
+<th style="padding: 8px; border: 1px solid #C4C3BD; width: 110px;">适用年级</th>
+<th style="padding: 8px; border: 1px solid #C4C3BD; text-align: left; width: 250px;">学校想法与调整</th>
 </tr>
 </thead>
 <tbody>
 <sc-for list="{{receiptRows}}" as="r" hint-placeholder-count="3">
 <tr>
-<td style="padding: 8px; border: 1px solid #BDB4A2; text-align: center;">{{r.idx}}</td>
-<td style="padding: 8px; border: 1px solid #BDB4A2; text-align: center;">{{r.code}}</td>
-<td style="padding: 8px; border: 1px solid #BDB4A2;"><div style="font-weight: 700;">{{r.name}}</div><div style="font-size: 12px; color: #4A514D;">{{r.subject}} · {{r.type}}{{r.fusedTag}}</div></td>
-<td style="padding: 8px; border: 1px solid #BDB4A2; text-align: center;">{{r.stageText}}</td>
-<td style="padding: 8px; border: 1px solid #BDB4A2; text-align: center;">{{r.gradeText}}</td>
-<td style="padding: 8px; border: 1px solid #BDB4A2; white-space: pre-wrap;">{{r.noteText}}</td>
+<td style="padding: 8px; border: 1px solid #C4C3BD; text-align: center;">{{r.idx}}</td>
+<td style="padding: 8px; border: 1px solid #C4C3BD; text-align: center;">{{r.code}}</td>
+<td style="padding: 8px; border: 1px solid #C4C3BD;"><div style="font-weight: 700;">{{r.name}}</div><div style="font-size: 12px; color: #4A4C55;">{{r.subject}} · {{r.type}}{{r.fusedTag}}</div></td>
+<td style="padding: 8px; border: 1px solid #C4C3BD; text-align: center;">{{r.stageText}}</td>
+<td style="padding: 8px; border: 1px solid #C4C3BD; text-align: center;">{{r.gradeText}}</td>
+<td style="padding: 8px; border: 1px solid #C4C3BD; white-space: pre-wrap;">{{r.noteText}}</td>
 </tr>
 </sc-for>
 </tbody>
@@ -561,12 +561,12 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 <div style="display: flex; flex-direction: column; gap: 10px;">
 <h2 style="margin: 0; font-size: 17px; font-weight: 700;">二、融合课程</h2>
 <sc-if value="{{noFusions}}" hint-placeholder-val="{{ true }}">
-<div style="font-size: 14px; color: #4A514D; padding: 10px 12px; border: 1px solid #BDB4A2;">本次未设置融合课程。</div>
+<div style="font-size: 14px; color: #4A4C55; padding: 10px 12px; border: 1px solid #C4C3BD;">本次未设置融合课程。</div>
 </sc-if>
 <sc-for list="{{fusions}}" as="fu" hint-placeholder-count="1">
-<div style="border: 1px solid #BDB4A2; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 14px;">
+<div style="border: 1px solid #C4C3BD; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 14px;">
 <div style="display: flex; gap: 10px; align-items: baseline;"><span style="font-weight: 700;">融合 {{fu.idx}}｜{{fu.name}}</span></div>
-<div style="font-size: 13px; color: #3F4642;">融合来源：{{fu.sourcesText}}</div>
+<div style="font-size: 13px; color: #3B3D45;">融合来源：{{fu.sourcesText}}</div>
 <div style="font-size: 13px; line-height: 1.7; white-space: pre-wrap;">融合思路：{{fu.ideaText}}</div>
 <sc-if value="{{fu.hasPlan}}">
 <div class="fusion-plan fusion-plan-print">
@@ -581,7 +581,7 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 
 <div style="display: flex; flex-direction: column; gap: 10px;">
 <h2 style="margin: 0; font-size: 17px; font-weight: 700;">三、学校整体设想</h2>
-<div style="font-size: 14px; line-height: 1.8; padding: 12px 14px; border: 1px solid #BDB4A2; min-height: 64px; white-space: pre-wrap;">{{rc.vision}}</div>
+<div style="font-size: 14px; line-height: 1.8; padding: 12px 14px; border: 1px solid #C4C3BD; min-height: 64px; white-space: pre-wrap;">{{rc.vision}}</div>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 14px;">
@@ -598,12 +598,12 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 </div>
 </div>
 
-<div style="border-top: 1px solid #BDB4A2; padding-top: 12px; font-size: 12px; color: #4A514D; display: flex; justify-content: space-between;">
+<div style="border-top: 1px solid #C4C3BD; padding-top: 12px; font-size: 12px; color: #4A4C55; display: flex; justify-content: space-between;">
 <span>本回执由课程超市生成，作为学校课程规划与后续方案对接的依据。</span>
 <span>{{orderNo}}</span>
 </div>
 </div>
-<span class="no-print" style="font-size: 13px; color: #5B625D;">可通过浏览器的打印功能将回执保存为 PDF；“复制回执文字”只复制到本机剪贴板，不会发送给任何人。</span>
+<span class="no-print" style="font-size: 13px; color: #62646C;">可通过浏览器的打印功能将回执保存为 PDF；“复制回执文字”只复制到本机剪贴板，不会发送给任何人。</span>
 </section>
 </sc-if>
 </main>
@@ -611,67 +611,67 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 <!-- 课程详情 -->
 <sc-if value="{{detailOpen}}" hint-placeholder-val="{{ false }}">
 <div class="no-print detail-overlay" onClick="{{overlayClick}}" style="position: fixed; inset: 0; z-index: 50; background: rgba(30,37,34,0.5); display: flex; align-items: center; justify-content: center; padding: 32px; box-sizing: border-box;">
-<div class="detail-dialog" role="dialog" aria-modal="true" aria-label="课程详情" style="width: 680px; max-height: 88vh; overflow: auto; background: #FFFDF8; border-radius: 18px; display: flex; flex-direction: column;">
+<div class="detail-dialog" role="dialog" aria-modal="true" aria-label="课程详情" style="width: 680px; max-height: 88vh; overflow: auto; background: #FFFFFF; border-radius: 18px; display: flex; flex-direction: column;">
 <div style="background: {{detail.tint}}; padding: 26px 30px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
 <div style="display: flex; flex-direction: column; gap: 8px;">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: {{detail.deep}};">货架 {{detail.code}} · {{detail.floorCode}} {{detail.floorName}} · {{detail.subject}}</span>
-<h2 style="margin: 0; font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: 30px; color: #1E2522;">{{detail.name}}</h2>
+<h2 style="margin: 0; font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-weight: 900; font-size: 30px; color: #17181C;">{{detail.name}}</h2>
 </div>
-<button onClick="{{closeDetail}}" aria-label="关闭详情" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 999px; border: 1px solid {{detail.deep}}; background: #FFFDF8; color: {{detail.deep}}; display: flex; align-items: center; justify-content: center;">
+<button onClick="{{closeDetail}}" aria-label="关闭详情" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 999px; border: 1px solid {{detail.deep}}; background: #FFFFFF; color: {{detail.deep}}; display: flex; align-items: center; justify-content: center;">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
 </button>
 </div>
 <div style="padding: 26px 30px 30px; display: flex; flex-direction: column; gap: 22px;">
 <div class="detail-meta" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;">
-<div style="padding: 12px 14px; border-radius: 10px; background: #F4EFE6; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; color: #5B625D;">学科专柜</span><span style="font-size: 15px; font-weight: 700;">{{detail.counter}}</span></div>
-<div style="padding: 12px 14px; border-radius: 10px; background: #F4EFE6; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; color: #5B625D;">商品规格</span><span style="font-size: 15px; font-weight: 700;">{{detail.type}}</span></div>
-<div style="padding: 12px 14px; border-radius: 10px; background: #F4EFE6; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; color: #5B625D;">适用年级</span><span style="font-size: 15px; font-weight: 700;">{{detail.gradeText}}</span></div>
+<div style="padding: 12px 14px; border-radius: 10px; background: #F4F3EF; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; color: #62646C;">学科专柜</span><span style="font-size: 15px; font-weight: 700;">{{detail.counter}}</span></div>
+<div style="padding: 12px 14px; border-radius: 10px; background: #F4F3EF; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; color: #62646C;">商品规格</span><span style="font-size: 15px; font-weight: 700;">{{detail.type}}</span></div>
+<div style="padding: 12px 14px; border-radius: 10px; background: #F4F3EF; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; color: #62646C;">适用年级</span><span style="font-size: 15px; font-weight: 700;">{{detail.gradeText}}</span></div>
 </div>
 <sc-if value="{{detail.hasSuggestion}}">
-<section class="suggest-box" aria-label="年级、课时与材料建议" style="padding: 14px 16px; border-radius: 10px; border: 1px dashed #A99E88; background: #FFFDF8; display: flex; flex-direction: column; gap: 8px;">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;"><strong style="font-size: 14px;">年级、课时与材料建议</strong><span style="font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #EFE9DD; color: #5B625D;">{{detail.suggestLabel}}</span></div>
-<div style="font-size: 14px; line-height: 1.7;"><span style="color: #5B625D;">建议年级：</span>{{detail.suggestGrade}}</div>
-<div style="font-size: 14px; line-height: 1.7;"><span style="color: #5B625D;">建议课时：</span>{{detail.suggestHours}}</div>
-<div style="font-size: 14px; line-height: 1.7;"><span style="color: #5B625D;">建议材料：</span>{{detail.suggestMaterials}}</div>
-<p style="margin: 0; font-size: 12px; line-height: 1.6; color: #5B625D;">{{detail.suggestNote}}</p>
+<section class="suggest-box" aria-label="年级、课时与材料建议" style="padding: 14px 16px; border-radius: 10px; border: 1px dashed #A3A29C; background: #FFFFFF; display: flex; flex-direction: column; gap: 8px;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;"><strong style="font-size: 14px;">年级、课时与材料建议</strong><span style="font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #EEEDE8; color: #62646C;">{{detail.suggestLabel}}</span></div>
+<div style="font-size: 14px; line-height: 1.7;"><span style="color: #62646C;">建议年级：</span>{{detail.suggestGrade}}</div>
+<div style="font-size: 14px; line-height: 1.7;"><span style="color: #62646C;">建议课时：</span>{{detail.suggestHours}}</div>
+<div style="font-size: 14px; line-height: 1.7;"><span style="color: #62646C;">建议材料：</span>{{detail.suggestMaterials}}</div>
+<p style="margin: 0; font-size: 12px; line-height: 1.6; color: #62646C;">{{detail.suggestNote}}</p>
 </section>
 </sc-if>
 <sc-if value="{{detail.hasOutline}}">
-<section class="outline-box" aria-label="一页纲要" style="padding: 14px 16px; border-radius: 10px; border: 1px dashed #1F5B4A; background: #F7FBF8; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.7;">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;"><strong style="font-size: 15px;">一页纲要</strong><span style="font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #E6EFEA; color: #1F5B4A;">{{detail.outlineLabel}}</span></div>
-<div><span style="color: #5B625D;">适用年级：</span>{{detail.outline.grades}}<br><span style="color: #5B625D;">课时安排：</span>{{detail.outline.duration}}</div>
+<section class="outline-box" aria-label="一页纲要" style="padding: 14px 16px; border-radius: 10px; border: 1px dashed #2B4EEA; background: #F7F8FF; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.7;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;"><strong style="font-size: 15px;">一页纲要</strong><span style="font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #EAEEFF; color: #2B4EEA;">{{detail.outlineLabel}}</span></div>
+<div><span style="color: #62646C;">适用年级：</span>{{detail.outline.grades}}<br><span style="color: #62646C;">课时安排：</span>{{detail.outline.duration}}</div>
 <h4 style="margin: 4px 0 0;">学习目标</h4><ul style="margin: 0; padding-left: 20px;"><sc-for list="{{detail.outline.objectives}}" as="goal"><li>{{goal}}</li></sc-for></ul>
 <h4 style="margin: 4px 0 0;">课程流程</h4><sc-for list="{{detail.outline.lessons}}" as="lesson"><div><strong>{{lesson.title}} · {{lesson.minutes}}</strong><p style="margin: 2px 0 0;">{{lesson.activity}}</p></div></sc-for>
 <h4 style="margin: 4px 0 0;">材料与准备</h4><ul style="margin: 0; padding-left: 20px;"><sc-for list="{{detail.outline.materials}}" as="material"><li>{{material}}</li></sc-for></ul>
 <h4 style="margin: 4px 0 0;">评价方式</h4><ul style="margin: 0; padding-left: 20px;"><sc-for list="{{detail.outline.assessment}}" as="evidence"><li>{{evidence}}</li></sc-for></ul>
 <h4 style="margin: 4px 0 0;">安全提示</h4><ul style="margin: 0; padding-left: 20px;"><sc-for list="{{detail.outline.safety}}" as="warning"><li>{{warning}}</li></sc-for></ul>
-<p style="margin: 0; font-size: 12px; line-height: 1.6; color: #5B625D;">{{detail.outlineNote}}</p>
+<p style="margin: 0; font-size: 12px; line-height: 1.6; color: #62646C;">{{detail.outlineNote}}</p>
 </section>
 </sc-if>
 <div style="display: flex; flex-direction: column; gap: 8px;">
 <h3 style="margin: 0; font-size: 16px;">课程简介</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3F4642;">{{detail.intro}}</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3B3D45;">{{detail.intro}}</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px;">
 <h3 style="margin: 0; font-size: 16px;">做法要点</h3>
-<sc-if value="{{detail.enrichment.isNew}}"><p style="margin: 0; color: #5B625D; font-size: 13px; line-height: 1.8;">本条简介与做法是基于原始线索形成的教学推演摘要，未经试教；下方单列源资料和查证范围。</p></sc-if>
+<sc-if value="{{detail.enrichment.isNew}}"><p style="margin: 0; color: #62646C; font-size: 13px; line-height: 1.8;">本条简介与做法是基于原始线索形成的教学推演摘要，未经试教；下方单列源资料和查证范围。</p></sc-if>
 <sc-for list="{{detail.stepList}}" as="s" hint-placeholder-count="3">
 <div style="display: flex; gap: 14px; align-items: flex-start;">
 <span style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 999px; background: {{detail.deep}}; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{s.n}}</span>
-<span style="font-size: 15px; line-height: 1.75; color: #1E2522; padding-top: 2px;">{{s.text}}</span>
+<span style="font-size: 15px; line-height: 1.75; color: #17181C; padding-top: 2px;">{{s.text}}</span>
 </div>
 </sc-for>
 </div>
 <sc-if value="{{detail.hasEnrichment}}">
-<section class="forum-detail" style="display: flex; flex-direction: column; gap: 18px; border-top: 2px solid #1F5B4A; padding-top: 20px;">
+<section class="forum-detail" style="display: flex; flex-direction: column; gap: 18px; border-top: 2px solid #2B4EEA; padding-top: 20px;">
 <h3 style="margin: 0; font-size: 20px;">本次补全 · 查证与教学推演</h3>
-<p style="margin: 0; padding: 12px; background: #E6EFEA; line-height: 1.8; font-size: 14px;">{{detail.enrichment.evidenceBoundary}}</p>
+<p style="margin: 0; padding: 12px; background: #EAEEFF; line-height: 1.8; font-size: 14px;">{{detail.enrichment.evidenceBoundary}}</p>
 <div><h4>源资料明确内容</h4><p>{{detail.enrichment.originalBrief}}</p></div>
 <div><h4>网络查证结果与参考依据</h4>
 <sc-if value="{{detail.enrichment.hasVerified}}"><ul><sc-for list="{{detail.enrichment.verifiedPractice}}" as="fact"><li>{{fact}}</li></sc-for></ul></sc-if>
 <sc-if value="{{detail.enrichment.noVerified}}"><p>暂未找到足以补全实际课堂过程的公开证据；以下方案为教学推演。</p></sc-if>
 </div>
-<div style="padding: 14px; background: #F4EFE6; border-radius: 10px;"><h4 style="margin-top: 0;">教学推演 · 未经试教</h4><sc-if value="{{detail.isReference}}"><p><strong>对象边界：</strong>{{detail.referenceBoundary}} 以下学生迁移方案仅作参考，不改变原资料的对象分类。</p></sc-if><p>以下目标、课时、材料、活动与评价是供教师调整的建议方案，不是原学校已实施的完整教案。</p>
+<div style="padding: 14px; background: #F4F3EF; border-radius: 10px;"><h4 style="margin-top: 0;">教学推演 · 未经试教</h4><sc-if value="{{detail.isReference}}"><p><strong>对象边界：</strong>{{detail.referenceBoundary}} 以下学生迁移方案仅作参考，不改变原资料的对象分类。</p></sc-if><p>以下目标、课时、材料、活动与评价是供教师调整的建议方案，不是原学校已实施的完整教案。</p>
 <p><strong>适用年级：</strong>{{detail.enrichment.plan.suitableGrades}}<br><strong>建议时长：</strong>{{detail.enrichment.plan.duration}}<br><strong>先备经验：</strong>{{detail.enrichment.plan.prerequisites}}</p>
 <h4>学习目标</h4><ul><sc-for list="{{detail.enrichment.plan.objectives}}" as="goal"><li>{{goal}}</li></sc-for></ul>
 <h4>学生任务与交付</h4><ul><sc-for list="{{detail.enrichment.plan.studentTasks}}" as="task"><li>{{task}}</li></sc-for></ul>
@@ -685,8 +685,8 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 </sc-if>
 <div class="detail-actions" style="display: flex; gap: 12px;">
 <sc-if value="{{detail.canSelect}}"><button onClick="{{detail.toggle}}" style="height: 50px; flex-grow: 1; border-radius: 10px; border: 1px solid {{detail.btnBd}}; background: {{detail.btnBg}}; color: {{detail.btnFg}}; font-size: 16px; font-weight: 500;">{{detail.cartLabel}}</button></sc-if>
-<button onClick="{{copyLink}}" style="height: 50px; padding: 0 18px; border-radius: 10px; border: 1px solid #C9C0AE; background: transparent; color: #1E2522; font-size: 15px;"><span aria-live="polite">{{copyLinkLabel}}</span></button>
-<button onClick="{{closeDetail}}" style="height: 50px; padding: 0 28px; border-radius: 10px; border: 1px solid #C9C0AE; background: transparent; color: #1E2522; font-size: 15px;">继续逛</button>
+<button onClick="{{copyLink}}" style="height: 50px; padding: 0 18px; border-radius: 10px; border: 1px solid #CFCEC8; background: transparent; color: #17181C; font-size: 15px;"><span aria-live="polite">{{copyLinkLabel}}</span></button>
+<button onClick="{{closeDetail}}" style="height: 50px; padding: 0 28px; border-radius: 10px; border: 1px solid #CFCEC8; background: transparent; color: #17181C; font-size: 15px;">继续逛</button>
 </div>
 </div>
 </div>
@@ -695,7 +695,7 @@ textarea:focus,input:focus{outline:2px solid #1F5B4A;outline-offset:1px}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1F5B4A","options":["#1F5B4A","#23466B","#6B3A2E"]},"pageSize":{"editor":"int","default":24,"min":8,"max":96,"step":4},"$preview":{"width":1440,"height":3200}}'>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2B4EEA","options":["#2B4EEA","#17181C","#E5482D"]},"pageSize":{"editor":"int","default":24,"min":8,"max":96,"step":4},"$preview":{"width":1440,"height":3200}}'>
 class Component extends DCLogic {
   st() {
     var d = {
@@ -949,7 +949,7 @@ class Component extends DCLogic {
     var self = this;
     var s = this.st();
     var D = this.db();
-    var accent = this.props.accent ?? '#1F5B4A';
+    var accent = this.props.accent ?? '#2B4EEA';
     var pageSize = this.props.pageSize ?? 24;
     var limit = s.limit || pageSize;
     var fmap = {}; D.floors.forEach(function (f) { fmap[f.id] = f; });
@@ -988,17 +988,17 @@ class Component extends DCLogic {
         outline: ol ? { grades: ol.grades, duration: ol.duration, objectives: ol.objectives || [], materials: ol.materials || [], assessment: ol.assessment || [], safety: ol.safety || [],
           lessons: (ol.lessons || []).map(function (l) { return { title: l[0], minutes: l[1], activity: l[2] }; }) } : {},
         inCart: on, cartLabel: on ? '✓ 已加入' : '加入购物车',
-        btnBg: on ? f.deep : '#1E2522', btnFg: '#FFFFFF', btnBd: on ? f.deep : '#1E2522',
+        btnBg: on ? f.deep : '#17181C', btnFg: '#FFFFFF', btnBd: on ? f.deep : '#17181C',
         toggle: toggleCart(c.id),
         open: function () { self.setState({ detail: c.id }); }
       });
     };
     var pill = function (on) {
-      return { bg: on ? accent : '#FFFDF8', fg: on ? '#FFFFFF' : '#1E2522', bd: on ? accent : '#C9C0AE' };
+      return { bg: on ? accent : '#FFFFFF', fg: on ? '#FFFFFF' : '#17181C', bd: on ? accent : '#CFCEC8' };
     };
 
     // 楼层导览
-    var floorNav = [{ id: 'all', code: '全', name: '全部楼层', tint: '#E4DDCF', deep: '#1E2522', sub: '12 个学科专柜一次逛完', count: D.courses.length }]
+    var floorNav = [{ id: 'all', code: '全', name: '全部楼层', tint: '#E6E5DF', deep: '#17181C', sub: '12 个学科专柜一次逛完', count: D.courses.length }]
       .concat(D.floors.map(function (f) {
         var list = D.courses.filter(function (c) { return c.floor === f.id; });
         var subs = [];
@@ -1008,7 +1008,7 @@ class Component extends DCLogic {
       .map(function (f) {
         var on = s.floor === f.id;
         return Object.assign({}, f, {
-          bg: on ? '#F4EFE6' : '#FFFDF8', bd: on ? '#1E2522' : '#E6DFD2', weight: on ? 700 : 500,
+          bg: on ? '#F4F3EF' : '#FFFFFF', bd: on ? '#17181C' : '#E6E5E0', weight: on ? 700 : 500, pressed: on ? 'true' : 'false',
           pick: function () { self.setState({ floor: f.id, counter: 'all', limit: 0 }); }
         });
       });
@@ -1062,7 +1062,7 @@ class Component extends DCLogic {
     var steps = stepDefs.map(function (p, i) {
       var on = s.screen === p[0];
       return { n: i + 1, label: p[1], disabled: p[0] === 'receipt' && !s.orderNo,
-        bg: on ? accent : 'transparent', fg: on ? '#FFFFFF' : '#1E2522', bd: on ? accent : '#DDD5C6', go: go(p[0]) };
+        bg: on ? accent : 'transparent', fg: on ? '#FFFFFF' : '#17181C', bd: on ? accent : '#E2E1DB', go: go(p[0]) };
     });
 
     // 购物车
@@ -1073,7 +1073,7 @@ class Component extends DCLogic {
         note: s.notes[id] || '',
         setNote: function (e) { var v = e.target.value; var n = Object.assign({}, self.st().notes); n[id] = v; self.setState({ notes: n }); },
         remove: toggleCart(id),
-        fuseChecked: chk, fuseBg: chk ? '#E6EFEA' : '#FFFFFF', fuseBd: chk ? '#1F5B4A' : '#DDD5C6',
+        fuseChecked: chk, fuseBg: chk ? '#EAEEFF' : '#FFFFFF', fuseBd: chk ? '#2B4EEA' : '#E2E1DB',
         toggleFuse: function () { var sel = Object.assign({}, self.st().fuseSel); sel[id] = !sel[id]; self.setState({ fuseSel: sel }); }
       });
     });
@@ -1243,7 +1243,7 @@ class Component extends DCLogic {
         enrichment: reference.enrichment, canSelect: false, isReference: true, toggle: function () {} };
     }
     var detail = dc ? Object.assign(dc, { stepList: dc.steps.map(function (t, i) { return { n: i + 1, text: t }; }) })
-      : { name: '', code: '', subject: '', counter: '', floorName: '', floorCode: '', tint: '#FFFDF8', deep: '#1E2522', stageText: '', gradeText: '', type: '', intro: '', stepList: [], cartLabel: '', btnBg: '#1E2522', btnFg: '#FFFFFF', btnBd: '#1E2522', toggle: function () {} };
+      : { name: '', code: '', subject: '', counter: '', floorName: '', floorCode: '', tint: '#FFFFFF', deep: '#17181C', stageText: '', gradeText: '', type: '', intro: '', stepList: [], cartLabel: '', btnBg: '#17181C', btnFg: '#FFFFFF', btnBd: '#17181C', toggle: function () {} };
 
     var reset = function () {
       self._unavailableSelection = null;
