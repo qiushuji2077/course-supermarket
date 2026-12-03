@@ -27,7 +27,7 @@
     ['安全与急救', /急救|心肺复苏|安全实境|应急撤离|应急处置|应急演练|防灾|消防|防溺水|避险|交通安全/, '遇到校园意外时，怎样识别风险、及时求助并清楚传递关键信息', '校园求助情境卡与行动流程图', '用纸面情境比较风险识别和求助顺序，实操仅在有资质教师指导下开展'],
     ['英语与跨文化沟通', /英语剧|英文介绍|英语口语|拼写|英文标识|跨文化|模拟联合国|英文海报|双语导览|异国文化|国际理解/, '怎样让不同语言背景的同伴都能理解同一则校园信息', '双语信息卡与交流示例', '请同伴试读两种表达，记下容易误解的词句并用例子补充'],
     ['生涯与职业探索', /生涯|职业体验|职业规划|职业访谈|职业角色|专业选择|岗位体验/, '怎样用真实的工作任务了解一个岗位，而不只记住职业名称', '职业任务体验卡与访谈纪要', '比较两个岗位的典型任务、所需技能和常见难点，并标明资料来源'],
-    ['经典与故事', /文言|英文结尾|故事线索|国学|经典(?:诵读|篇目|六年)|成语故事|寓言|神话|童话|民间故事|莎士比亚/, '同一个故事如何用不同方式讲清关键转折', '故事场景展', '选取一段文本，找出推动情节的细节'],
+    ['经典与故事', /文言|英文结尾|故事线索|国学|经典(?:诵读|篇目|六年)|成语故事|寓言|神话|童话|民间故事|莎士比亚/, '同一个故事如何用不同方式讲清关键转折', '故事场景展', '选取一段文本，找出推动情节的细节', /文言|英文结尾|故事线索|国学|经典(?:诵读|篇目|六年)|成语故事|寓言|神话|童话|民间故事|莎士比亚|四格故事/],
     ['材料与手作', /泥塑|陶艺|陶泥|捏塑|木工|纸艺|编织|布艺|石膏|黏土|版画/, '材料和技法怎样改变作品能呈现的细节', '材料试样与说明', '用两种材料或做法各做一块小样，比较效果'],
     ['厨房与食材', /凉拌|荷包蛋|红薯干|食材|配方|烘焙|下厨|清蒸|做饭|三明治/, '怎样把不同做法变成同伴可复做的配方', '厨房配方与操作记录', '对比切配、加热或干燥怎样改变食材'],
     ['网络与软件系统', /位图|读屏|数据包|丢包|有限状态机|校验位|HTTPS|TLS|网站证书|服务器证书|证书续期|证书链|密码泄露|密码管理|加密|网络协议|路由|版本库|版本控制|代码审查|软件测试|网络攻防/, '怎样用测试记录说明系统在什么条件下可靠', '系统测试与说明卡', '在教师准备的示例中比较两种设置的结果'],
@@ -256,6 +256,8 @@
   const reconciliation = /核对销售记录|佣金结算|对账/;
   const prototypeWork = /(?:搭建|组装)(?=、|.{0,16}(?:模型|原型|装置|系统|索道))|调试(?:模型|原型|装置|系统)/;
   const revision = /(?:根据|依据|按照|听取).{0,10}(?:反馈|意见|建议).{0,6}(?:修改|改进|修订)|(?:反馈|意见|建议)后(?:修改|改进|修订)/;
+  const creation = /^(?:小组)?(?:先)?(?:创作|绘制|编创|排练|制作)(?!前|后)/;
+  const standaloneRevision = text => !creation.test(text) && revision.test(text);
   const dependencyActions = [
     [/搭建采集|安装.{0,10}传感器/, [], '采集端'],
     [/(?:发送.{0,8}数据|数据.{0,12}发送)/, ['采集端'], '采集与收发记录'],
@@ -272,6 +274,7 @@
 
   function orderSourceTasks(active, selected) {
     const typed = active.map(task => {
+      if (creation.test(task.text) && revision.test(task.text)) return { ...task, requires: [], output: '修订版作品' };
       const action = dependencyActions.find(([pattern]) => pattern.test(task.text));
       return action ? { ...task, requires: action[1], output: action[2] } : task;
     });
@@ -279,6 +282,7 @@
     const available = new Set();
     function add(task) {
       if (ordered.some(step => step.text === task.text)) return true;
+      if (task.output === '采集端' && available.has(task.output)) return true;
       for (const input of task.requires || []) {
         if (available.has(input)) continue;
         const producer = typed.slice(0, typed.indexOf(task)).find(step => step.output === input);
@@ -338,7 +342,7 @@
     if (settlement) return schedule([settlement]);
 
     if (focus === '艺术创作') {
-      const revise = active.find(task => revision.test(task.text));
+      const revise = active.find(task => standaloneRevision(task.text));
       if (revise) {
         const scheduled = schedule([revise]);
         if (scheduled.tasks.length) return scheduled;
@@ -346,13 +350,16 @@
     }
     const related = active.filter(task => pattern.test(task.text));
     related.sort((a, b) => Number(pattern.test(b.title)) - Number(pattern.test(a.title)));
+    const titled = active.filter(task => pattern.test(task.title));
     const prototype = focus === '科技制作' && active.find(task => prototypeWork.test(task.text) && task.stage === '制作');
-    const match = prototype || related.find(task => task.stage === '探究' || task.stage === '制作') || related[0];
+    const match = prototype || related.find(task => task.stage === '探究' || task.stage === '制作') || related[0] ||
+      titled.find(task => task.stage === '探究' || task.stage === '制作') || titled[0];
     if (!match) {
       const fallback = active.find(task => task.stage === '探究' || task.stage === '制作') || active[0];
       return schedule(fallback ? [fallback] : [], false);
     }
-    const collection = (match.stage === '制作' || match.stage === '展示') &&
+    const collection = !(creation.test(match.text) && revision.test(match.text)) &&
+      (match.stage === '制作' || match.stage === '展示') &&
       active.find(task => task.stage === '探究');
     if (collection && (prototype || match.stage === '展示' || /讲一个.{0,4}故事/.test(match.text))) return schedule([collection, match]);
     return schedule([collection || match]);

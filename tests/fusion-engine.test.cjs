@@ -207,7 +207,28 @@ test('source activities provide their own prerequisites before summarizing, revi
     const workItems = phases.flatMap(phase => phase.roles).filter(role => role.id === source);
     assert.match(workItems.map(role => role.text).join(' '), work, ids.join('/'));
     assert.ok(!phases[1].roles.some(role => role.id === source && role.requires.length), ids.join('/'));
+    if (source === 'XK-022') {
+      assert.deepEqual(workItems.map(role => role.output), ['采集端', '采集与收发记录', '传感器数据汇总表']);
+      assert.deepEqual(engine.buildPlan(ids.slice().reverse().map(catalogCourse)).phases.flatMap(phase => phase.roles)
+        .filter(role => role.id === source).map(role => role.output), workItems.map(role => role.output));
+    }
   }
+});
+
+test('the culture recommendation uses the eligible traditions lesson matched by title', () => {
+  const library = engine.prepare([...allRows.keys()].map(catalogCourse));
+  assert.ok(engine.recommend('DY-002', library).some(result => result.id === 'YS-032'));
+  const plan = engine.buildPlan(['DY-002', 'YS-032'].map(catalogCourse));
+  const role = plan.phases.flatMap(phase => phase.roles).find(role => role.id === 'DY-002');
+  assert.match(role.text, /开展本地节令习俗体验.*学民间游戏/);
+  assert.doesNotMatch(role.text, /学习礼貌待人/);
+});
+
+test('creating and revising a four-panel story is a complete source activity', () => {
+  const plan = engine.buildPlan(['YW-067', 'YW-042'].map(catalogCourse));
+  const role = plan.phases[2].roles.find(role => role.id === 'YW-067');
+  assert.match(role.text, /制作四格故事并根据听众反馈修订.*交付修订版作品/);
+  assert.deepEqual(role.requires, []);
 });
 
 function assertPlanDependencies(plan, label) {
