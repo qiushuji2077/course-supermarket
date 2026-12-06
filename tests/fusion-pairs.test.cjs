@@ -141,6 +141,24 @@ test('recovered pairs have authored phases and withdrawn pairs remain reviewed b
   }
 });
 
+test('audit follow-ups preserve reviewed status and carry eligibility conditions into the plan', () => {
+  const grove = table.items.get('LD-011/ZH-050');
+  assert.match(grove.task, /^仅当校内认养绿地与作物畦相邻，/);
+  assert.deepEqual(table.items.get('LD-029/YS-032').grades, [4]);
+
+  const key = 'TY-016/ZH-042';
+  const reviewed = require('../scripts/fusion-reviewed-keys.json');
+  assert.ok(reviewed.includes(key));
+  assert.ok(reviewed.includes('DY-034/ZH-017'));
+  assert.ok(!table.items.has('DY-034/ZH-017'));
+  const record = table.items.get(key);
+  assert.deepEqual(record.grades, [7, 8]);
+  const plan = engine.generate(key.split('/').map(id => catalog.get(id)));
+  assert.equal(plan.names[0], record.name);
+  assert.match(plan.connection, /本人获准使用.*同一体测项目.*原测条件.*私下复测.*不公开任何个人健康数据/);
+  assert.match(plan.phases.find(phase => phase.title === '展示').task, /只用空表或虚构数据/);
+});
+
 test('browser loads the same offline pair batches and does not expose offline ranking', () => {
   const context = vm.createContext({window: {}, self: {addEventListener() {}}});
   const html = fs.readFileSync('index.html', 'utf8');
