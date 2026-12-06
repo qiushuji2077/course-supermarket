@@ -104,6 +104,19 @@ test('timing never invents an unspecified duration or adds incompatible units', 
   assert.equal(engine.planTiming({timing: '《甲》第1课次（每学年末）；《乙》第1课次（每学年约10个）'}).summary, '原文未注明时长');
 });
 
+test('the seasonal dish plan budgets before cooking and uses tasting feedback only after cooking', () => {
+  const {intro, inquiry, showcase} = table.items.get('LD-023/ZH-002').phaseTasks;
+  assert.match(intro, /选定.*一道菜/);
+  assert.match(inquiry, /制作前.*总成本.*待成品做好.*才组织品尝和收集意见/);
+  const plan = engine.generate(['LD-023', 'ZH-002'].map(id => catalog.get(id)));
+  const production = plan.phases.find(phase => phase.title === '制作');
+  assert.deepEqual(production.roles.map(role => role.id), ['LD-023', 'ZH-002', 'LD-023']);
+  assert.match(production.roles[0].text, /完成制作.*交给品鉴组/);
+  assert.match(production.roles[1].text, /组织品鉴会.*交回烹饪组/);
+  assert.match(production.roles[2].text, /收到品鉴会.*修订配方单/);
+  assert.match(showcase, /首次品鉴会.*下一次试做建议.*不把未复做的配方说成已经改善了口味/);
+});
+
 test('timing preserves before-class and after-class periods without converting them to lesson hours', () => {
   for (const period of ['课后21天', '课前两个月', '课外约一周']) {
     const timing = '《甲》第1课次（' + period + '）；《乙》第1课次（课内）';
