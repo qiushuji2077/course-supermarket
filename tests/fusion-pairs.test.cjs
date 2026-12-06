@@ -104,6 +104,13 @@ test('timing never invents an unspecified duration or adds incompatible units', 
   assert.equal(engine.planTiming({timing: '《甲》第1课次（每学年末）；《乙》第1课次（每学年约10个）'}).summary, '原文未注明时长');
 });
 
+test('timing preserves before-class and after-class periods without converting them to lesson hours', () => {
+  for (const period of ['课后21天', '课前两个月', '课外约一周']) {
+    const timing = '《甲》第1课次（' + period + '）；《乙》第1课次（课内）';
+    assert.deepEqual(engine.planTiming({timing}), {summary: period + '；另一门未注明', detail: timing});
+  }
+});
+
 test('replacements move a same-topic reviewed partner ahead of alphabetical matches', () => {
   const anchor = 'DY-002', replaced = 'ZH-019';
   const selected = [anchor, replaced];
