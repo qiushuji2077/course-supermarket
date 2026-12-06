@@ -73,14 +73,17 @@ test('reviewed roles can complete their work after a partner hands results back'
 test('reviewed timing preserves both source slots and authored phases are never synthesized', () => {
   const record = table.items.get('KX-027/ZH-053');
   const plan = engine.generate(['KX-027', 'ZH-053'].map(id => catalog.get(id)));
-  assert.match(plan.timing, /^跨周安排；.*每周半天内.*学年末/);
+  assert.equal(plan.timing, '每周半天内；另一门未注明');
+  assert.match(plan.timingDetail, /课次（每周半天内）；.*课次（学年末）/);
   assert.deepEqual(plan.phases.map(phase => phase.title), ['导入', '探究', '制作', '展示']);
   assert.equal(plan.phases[0].task, record.phaseTasks.intro);
   assert.equal(plan.phases[1].task, record.phaseTasks.inquiry);
   assert.equal(plan.phases[3].task, record.phaseTasks.showcase);
   assert.equal(plan.hours, undefined);
-  assert.match(engine.generate(['XK-116', 'XK-119'].map(id => catalog.get(id))).timing, /^顺序安排约45分钟/);
-  assert.match(engine.generate(sampleCourses).timing, /课前持续.*1课时/);
+  assert.equal(engine.generate(['XK-116', 'XK-119'].map(id => catalog.get(id))).timing, '约 45 分钟');
+  const samplePlan = engine.generate(sampleCourses);
+  assert.equal(samplePlan.timing, '1 课时；另一门未注明');
+  assert.match(samplePlan.timingDetail, /课前持续.*1课时/);
   const {phaseTasks, ...withoutPhases} = record;
   const context = vm.createContext({window: {
     COURSE_MARKET_FUSION_TAGS: require('../assets/fusion-tags.js'),
@@ -89,6 +92,15 @@ test('reviewed timing preserves both source slots and authored phases are never 
   vm.runInContext(fs.readFileSync('assets/fusion-engine.js', 'utf8'), context);
   const fallbackPlan = context.window.FusionEngine.generate(['KX-027', 'ZH-053'].map(id => catalog.get(id)));
   assert.deepEqual(Array.from(fallbackPlan.phases, phase => phase.title), ['制作']);
+});
+
+test('timing never invents an unspecified duration or adds incompatible units', () => {
+  const cutouts = engine.generate(['YS-021', 'YS-023'].map(id => catalog.get(id)));
+  assert.equal(cutouts.timing, '原文未注明时长');
+  assert.match(cutouts.timingDetail, /第2课次（阶梯课程）；《剪纸六年进阶》第2课次（原文未注明时长）/);
+  const timing = '《甲》第2课次（20分钟）；《乙》第2课次（1课时）';
+  assert.deepEqual(engine.planTiming({timing}), {summary: '20 分钟；1 课时', detail: timing});
+  assert.equal(engine.planTiming({timing: '《甲》第1课次（第6周）；《乙》第1课次（学年末）'}).summary, '原文未注明时长');
 });
 
 test('replacements move a same-topic reviewed partner ahead of alphabetical matches', () => {

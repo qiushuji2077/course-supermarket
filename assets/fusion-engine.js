@@ -806,20 +806,46 @@
       .map(({id, themes, reason, grades}) => ({id, themes, reason, grades}));
   }
 
+  const unspecifiedTime = '原文未注明时长';
+  const clockAmount = /^(约)?\s*(\d+(?:\.\d+)?)\s*(分钟|课时|小时|节)$/;
+  const cycleTime = /每(?:[一二三四五六七八九十两\d]+)?(?:周|日|天|月|季|学期|学年|年|个模块|学段|个节气)|^(?:(?:约|持续|跨|各)?[一二三四五六七八九十两\d]+(?:至[一二三四五六七八九十两\d]+)?(?:周|个月|学期)|全(?:学年|年)|(?:一个.+|跨)周期)/;
+  const explicitTime = /(?:[\d一二三四五六七八九十两半]+(?:\.\d+)?(?:至[\d一二三四五六七八九十两]+)?\s*(?:课时|分钟|小时|节(?!气|课)))|半天|一分半|同一节?课内/;
+
+  function timingSummary(times) {
+    times = times.map(time => time.replace(taskGradeTag, '').trim());
+    const amounts = times.map(time => clockAmount.exec(time));
+    if (amounts.every(Boolean) && amounts.every(amount => amount[3] === amounts[0][3])) {
+      return '约 ' + amounts.reduce((sum, amount) => sum + Number(amount[2]), 0) + ' ' + amounts[0][3];
+    }
+    const known = times.flatMap(time => {
+      if (cycleTime.test(time)) return [time];
+      return explicitTime.test(time) ? [time.replace(/(\d)(课时|分钟|小时|节)/g, '$1 $2')] : [];
+    });
+    if (!known.length) return unspecifiedTime;
+    const summary = known.join('；');
+    return known.length < times.length ? summary + '；另一门未注明' : summary;
+  }
+
   function reviewedTiming(roles, byId) {
     const slots = roles.map(({id, source, lesson}) => {
       const course = byId.get(id);
       const raw = (source === 'forum' ? course.forumSteps : course.outline.lessons)[lesson - 1];
       const when = clean(Array.isArray(raw) ? raw[1] : raw.minutes ?? raw.duration ?? raw.time);
-      const time = when && !taskGrades(when, extract(course).grades) ? when : '';
+      const time = when.replace(taskGradeTag, '').trim() ? when : '';
       return { time, label: '《' + clean(course.name) + '》第' + lesson + '课次' };
     });
-    const weekly = slots.some(({time}) => /每(?:两|\d+)?周|跨周/.test(time));
-    const amounts = slots.map(({time}) => /^(约)?\s*(\d+(?:\.\d+)?)\s*(分钟|课时)$/.exec(time));
-    const total = amounts.every(Boolean) && amounts.every(amount => amount[3] === amounts[0][3]) ?
-      '顺序安排约' + amounts.reduce((sum, amount) => sum + Number(amount[2]), 0) + amounts[0][3] + '；' : '';
-    return (weekly ? '跨周安排；' : '') + total +
-      slots.map(({label, time}) => label + '（' + (time || '原文未注明时长') + '）').join('；');
+    return {
+      timing: timingSummary(slots.map(({time}) => time)),
+      timingDetail: slots.map(({label, time}) => label + '（' + (time || unspecifiedTime) + '）').join('；')
+    };
+  }
+
+  function planTiming(plan) {
+    if (plan.timingDetail) return { summary: plan.timing, detail: plan.timingDetail };
+    if (!plan.timing) return { summary: plan.hours ? plan.hours + ' 课时' : unspecifiedTime };
+    const slots = [...plan.timing.matchAll(/《[^》]+》第\d+课次（([^）]*)）/g)];
+    return { summary: slots.length === 2 ? timingSummary(slots.map(slot => slot[1])) : unspecifiedTime,
+      detail: slots.length ? slots.map(slot => slot[0]).join('；') : plan.timing };
   }
 
   function buildPlan(courses) {
@@ -852,7 +878,7 @@
       names: [record.name], drivingQuestion: '怎样' + task + '？',
       connection: pairs.label + '。共同任务：' + task + '。',
       product, gradeNote: '共同适用年级：' + grades.map(gradeLabel).join('、') + '。',
-      phases, timing: reviewedTiming(record.roles, new Map(courses.map(course => [course.id, course])))
+      phases, ...reviewedTiming(record.roles, new Map(courses.map(course => [course.id, course])))
     };
   }
 
@@ -867,6 +893,6 @@
   }
 
   return { extract, prepare, recommend, buildPlan, generate, setProvider, hasAnnotation, unannotatedMessage,
-    noReviewedPartner, noReviewedCombination,
+    noReviewedPartner, noReviewedCombination, planTiming,
     ...(authoring ? { rankCandidates, buildCandidatePlan, pairRecordErrors } : {}) };
 });
