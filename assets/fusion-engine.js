@@ -789,19 +789,23 @@
     const byId = new Map(library.map(({ course }) => [course.id, course]));
     const anchor = byId.get(anchorId);
     if (!anchor) return [];
-    const coreAtGrades = (id, grades) => new Set((annotations?.items?.[id]?.core || [])
-      .filter(ref => ref.grades.some(grade => grades.includes(grade))).map(ref => ref.type));
+    const coreAtGrades = (id, grades) => (annotations?.items?.[id]?.core || [])
+      .filter(ref => ref.grades.some(grade => grades.includes(grade))).map(ref => ref.type);
     const excluded = new Set(excludedIds);
     return [...pairs.items.values()].flatMap(record => {
       const ids = record.roles.map(role => role.id);
       const id = ids.includes(anchorId) && ids.find(id => id !== anchorId);
       if (!id || excluded.has(id) || !byId.has(id) || !findReviewedPair([anchor, byId.get(id)])) return [];
       const candidateThemes = coreAtGrades(id, record.grades);
-      const sharedCount = otherId => [...coreAtGrades(otherId, record.grades)].filter(theme => candidateThemes.has(theme)).length;
+      const anchorThemes = new Set(coreAtGrades(anchorId, record.grades));
+      const sharedCount = otherId => new Set(coreAtGrades(otherId, record.grades).filter(theme => candidateThemes.includes(theme))).size;
       return [{ id, themes: [], reason: record.task, grades: record.grades,
         replacementTopics: replacingId ? sharedCount(replacingId) : 0,
-        anchorTopics: replacingId ? sharedCount(anchorId) : 0 }];
+        anchorTopics: sharedCount(anchorId),
+        topicFocus: candidateThemes.filter(theme => anchorThemes.has(theme)).length / (candidateThemes.length || 1),
+        sameSubject: anchor.subject === byId.get(id).subject }];
     }).sort((a, b) => b.replacementTopics - a.replacementTopics || b.anchorTopics - a.anchorTopics ||
+      b.topicFocus - a.topicFocus || Number(b.sameSubject) - Number(a.sameSubject) ||
       (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)).slice(0, limit)
       .map(({id, themes, reason, grades}) => ({id, themes, reason, grades}));
   }
@@ -818,7 +822,7 @@
       return '约 ' + amounts.reduce((sum, amount) => sum + Number(amount[2]), 0) + ' ' + amounts[0][3];
     }
     const known = times.flatMap(time => {
-      if (cycleTime.test(time)) return [time];
+      if (cycleTime.test(time) && !/^每(?:学期|学年|周|月|季)(?:初|中段|末|约?\d+[个人篇本份])/.test(time)) return [time];
       return explicitTime.test(time) ? [time.replace(/(\d)(课时|分钟|小时|节)/g, '$1 $2')] : [];
     });
     if (!known.length) return unspecifiedTime;
@@ -871,7 +875,7 @@
     const phases = [
       ...(phaseTasks ? [{ title: '导入', task: phaseTasks.intro, roles: [] },
         { title: '探究', task: phaseTasks.inquiry, roles: [] }] : []),
-      { title: '制作', task: '依次完成分工，并一起核对「' + product + '」。', roles, steps: [] },
+      { title: '制作', roles, steps: [] },
       ...(phaseTasks ? [{ title: '展示', task: phaseTasks.showcase, roles: [] }] : [])
     ];
     return {

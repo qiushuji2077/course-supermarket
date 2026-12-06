@@ -101,6 +101,7 @@ test('timing never invents an unspecified duration or adds incompatible units', 
   const timing = '《甲》第2课次（20分钟）；《乙》第2课次（1课时）';
   assert.deepEqual(engine.planTiming({timing}), {summary: '20 分钟；1 课时', detail: timing});
   assert.equal(engine.planTiming({timing: '《甲》第1课次（第6周）；《乙》第1课次（学年末）'}).summary, '原文未注明时长');
+  assert.equal(engine.planTiming({timing: '《甲》第1课次（每学年末）；《乙》第1课次（每学年约10个）'}).summary, '原文未注明时长');
 });
 
 test('replacements move a same-topic reviewed partner ahead of alphabetical matches', () => {
@@ -108,10 +109,15 @@ test('replacements move a same-topic reviewed partner ahead of alphabetical matc
   const selected = [anchor, replaced];
   const comparison = new Set([...selected, 'LD-017', 'YW-004']);
   const comparisonLibrary = library.filter(({course}) => comparison.has(course.id));
-  assert.equal(engine.recommend(anchor, comparisonLibrary, selected, 1)[0].id, 'LD-017');
   const suggested = engine.recommend(anchor, comparisonLibrary, selected, 1, [], replaced);
   assert.equal(suggested[0].id, 'YW-004');
   assert.ok(table.items.has(table.key([anchor, suggested[0].id])));
+});
+
+test('recommendations favor courses focused on the anchor topic without creating new pairings', () => {
+  assert.equal(engine.recommend('YS-017', library, [], 1)[0].id, 'LD-055');
+  assert.equal(engine.recommend('KX-017', library, [], 1)[0].id, 'XK-001');
+  assert.deepEqual(engine.recommend('XK-107', library).map(rec => rec.id), ['JX-107']);
 });
 
 test('the landscape group revises its drawing after receiving the debate response', () => {
@@ -137,7 +143,7 @@ test('a reviewed but unlisted combination offers table partners without misrepor
 
 test('recovered pairs have authored phases and withdrawn pairs remain reviewed but unlisted', () => {
   const reviewed = new Set(require('../scripts/fusion-reviewed-keys.json'));
-  for (const key of ['XL-018/XL-039', 'YS-021/YS-023', 'YY-004/YY-013']) {
+  for (const key of ['XL-018/XL-039', 'YS-021/YS-023', 'YY-004/YY-013', 'DY-045/DY-049', 'YW-046/YW-061']) {
     const record = table.items.get(key);
     const plan = engine.generate(key.split('/').map(id => catalog.get(id)));
     assert.ok(reviewed.has(key));

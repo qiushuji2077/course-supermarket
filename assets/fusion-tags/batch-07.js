@@ -8,6 +8,12 @@
     skills: [],
     school_only: [{ section: 'safety', index: 1 }, { section: 'safety', index: 2 }]
   },
+  'DY-049': {
+    core: [{ type: '人际沟通', lesson: 2, grades: [7], text: '每人介绍姓名和一项爱好或特长' }],
+    outputs: [],
+    skills: [],
+    school_only: []
+  },
   'ZH-006': {
     core: [{ type: '学习与时间管理', lesson: 5, grades: [7, 8, 9], text: '学生完成复习并自测' }],
     outputs: [],

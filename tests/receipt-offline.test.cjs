@@ -214,7 +214,7 @@ test('a recommendation joins the cart and selection; only the current preview ca
   const preview = a.renderVals().fusionPreview;
   assert.deepEqual(Array.from(preview.summary, x => x.label), ['建议课时','适用年级','最终成果']);
   assert.deepEqual(Array.from(preview.phases, x => x.number), ['01','02','03','04']);
-  assert.equal(preview.phases[2].taskAfterRoles, true);
+  assert.equal(preview.phases[2].taskAfterRoles, false);
   assert.ok(preview.phases.some(phase => Array.from(phase.roles).some(role => role.name === '种植观察日记' && role.task.includes('交给标识组'))));
   assert.equal(JSON.parse(store['course-market-cart-v2']).fuseDraft, undefined);
   a.renderVals().cartItems[0].toggleFuse();
@@ -234,7 +234,7 @@ test('a recommendation joins the cart and selection; only the current preview ca
   assert.equal(fusion.hasPlan, true);
   assert.deepEqual(JSON.stringify(fusion.planView), JSON.stringify(preview));
   const production = fusion.planRows.find(row => row.label.startsWith('制作'));
-  assert.match(production.text, /^《种植观察日记》：.*交给标识组。\n《英文植物标识》：.*收到观察记录后.*\n依次完成分工/);
+  assert.match(production.text, /^《种植观察日记》：.*交给标识组。\n《英文植物标识》：.*收到观察记录后[^\n]+$/);
   b.renderVals().submit();
   const {receiptText} = b.renderVals();
   for (const row of fusion.planRows) assert.ok(receiptText.includes(row.label + '：' + row.text.replace(/\n/g, '\n   ')));
