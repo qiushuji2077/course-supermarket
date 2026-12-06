@@ -18,6 +18,7 @@ test('reviewed pairs cite distinct catalog courses and exact eligible lesson fra
     assert.equal(typeof record.name, 'string', key);
     assert.ok(record.name.trim() && [...record.name].length <= 15, key);
     assert.ok(!record.task.startsWith(record.name), key);
+    assert.ok(['intro', 'inquiry', 'showcase'].every(part => record.phaseTasks?.[part]?.trim()), key);
   }
   const errorsWith = edit => {
     const record = structuredClone(sample);
@@ -80,7 +81,14 @@ test('reviewed timing preserves both source slots and authored phases are never 
   assert.equal(plan.hours, undefined);
   assert.match(engine.generate(['XK-116', 'XK-119'].map(id => catalog.get(id))).timing, /^顺序安排约45分钟/);
   assert.match(engine.generate(sampleCourses).timing, /课前持续.*1课时/);
-  assert.deepEqual(engine.generate(['SX-023', 'SX-036'].map(id => catalog.get(id))).phases.map(phase => phase.title), ['制作']);
+  const {phaseTasks, ...withoutPhases} = record;
+  const context = vm.createContext({window: {
+    COURSE_MARKET_FUSION_TAGS: require('../assets/fusion-tags.js'),
+    COURSE_MARKET_FUSION_PAIRS: {...table, items: new Map([['KX-027/ZH-053', withoutPhases]])},
+  }});
+  vm.runInContext(fs.readFileSync('assets/fusion-engine.js', 'utf8'), context);
+  const fallbackPlan = context.window.FusionEngine.generate(['KX-027', 'ZH-053'].map(id => catalog.get(id)));
+  assert.deepEqual(Array.from(fallbackPlan.phases, phase => phase.title), ['制作']);
 });
 
 test('replacements move a same-topic reviewed partner ahead of alphabetical matches', () => {
