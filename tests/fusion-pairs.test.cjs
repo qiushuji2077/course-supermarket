@@ -86,8 +86,10 @@ test('reviewed timing preserves both source slots and authored phases are never 
 test('replacements move a same-topic reviewed partner ahead of alphabetical matches', () => {
   const anchor = 'DY-002', replaced = 'ZH-019';
   const selected = [anchor, replaced];
-  assert.equal(engine.recommend(anchor, library, selected, 1)[0].id, 'LD-017');
-  const suggested = engine.recommend(anchor, library, selected, 1, [], replaced);
+  const comparison = new Set([...selected, 'LD-017', 'YW-004']);
+  const comparisonLibrary = library.filter(({course}) => comparison.has(course.id));
+  assert.equal(engine.recommend(anchor, comparisonLibrary, selected, 1)[0].id, 'LD-017');
+  const suggested = engine.recommend(anchor, comparisonLibrary, selected, 1, [], replaced);
   assert.equal(suggested[0].id, 'YW-004');
   assert.ok(table.items.has(table.key([anchor, suggested[0].id])));
 });
@@ -100,7 +102,7 @@ test('the landscape group revises its drawing after receiving the debate respons
 });
 
 test('a reviewed but unlisted combination offers table partners without misreporting its review history', () => {
-  const ids = ['XL-018', 'XL-039'];
+  const ids = ['KX-039', 'KX-043'];
   const key = table.key(ids);
   assert.ok(require('../scripts/fusion-reviewed-keys.json').includes(key));
   assert.ok(!table.items.has(key));
@@ -111,6 +113,24 @@ test('a reviewed but unlisted combination offers table partners without misrepor
   const replacements = ids.flatMap(id => engine.recommend(id, library, ids).map(other => [id, other.id]));
   assert.ok(replacements.length);
   assert.ok(replacements.every(pair => table.items.has(table.key(pair))));
+});
+
+test('recovered pairs have authored phases and withdrawn pairs remain reviewed but unlisted', () => {
+  const reviewed = new Set(require('../scripts/fusion-reviewed-keys.json'));
+  for (const key of ['XL-018/XL-039', 'YS-021/YS-023', 'YY-004/YY-013']) {
+    const record = table.items.get(key);
+    const plan = engine.generate(key.split('/').map(id => catalog.get(id)));
+    assert.ok(reviewed.has(key));
+    assert.equal(plan.names[0], record.name);
+    assert.ok(plan.drivingQuestion.includes(record.task));
+    assert.deepEqual(Object.keys(record.phaseTasks).sort(), ['inquiry', 'intro', 'showcase']);
+    assert.deepEqual(plan.phases.map(phase => phase.title), ['导入', '探究', '制作', '展示']);
+  }
+  for (const key of ['KX-002/ZH-002', 'LD-029/YY-018', 'XK-017/ZH-086', 'XK-018/ZH-086']) {
+    assert.ok(reviewed.has(key));
+    assert.ok(!table.items.has(key));
+    assert.equal(engine.generate(key.split('/').map(id => catalog.get(id))).manual, true);
+  }
 });
 
 test('browser loads the same offline pair batches and does not expose offline ranking', () => {
