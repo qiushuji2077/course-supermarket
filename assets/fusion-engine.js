@@ -891,6 +891,7 @@
         connection: courses.some(course => !hasAnnotation(course.id)) ? unannotatedMessage : noReviewedCombination };
     }
     const { task, product, grades, phaseTasks } = record;
+    const taskStem = task.trimEnd().replace(/[。！？.!?]+$/, '');
     const namesById = new Map(courses.map(course => [course.id, clean(course.name) || course.id]));
     const assignment = (id, work) => ({
       id, text: '《' + namesById.get(id) + '》：为完成「' + task + '」，' + work
@@ -904,8 +905,8 @@
       ...(phaseTasks ? [{ title: '展示', task: phaseTasks.showcase, roles: [] }] : [])
     ];
     return {
-      names: [record.name], drivingQuestion: '怎样' + task + '？',
-      connection: pairs.label + '。共同任务：' + task + '。',
+      names: [record.name], drivingQuestion: '怎样' + taskStem + '？',
+      connection: pairs.label + '。共同任务：' + taskStem + '。',
       product, gradeNote: '共同适用年级：' + grades.map(gradeLabel).join('、') + '。',
       phases, ...reviewedTiming(record.roles, new Map(courses.map(course => [course.id, course])))
     };

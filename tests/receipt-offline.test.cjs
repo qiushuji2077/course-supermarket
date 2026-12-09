@@ -178,6 +178,21 @@ test('the reviewed short name is used in the name field, saved card and receipt'
   assert.match(a.renderVals().receiptText, /融合 1｜菜园英文植物标识\n/);
   assert.match(a.renderVals().receiptText, /怎样用种植观察日记里的作物高度、颜色和叶片记录编写英文植物标识/);
 });
+test('reviewed task punctuation is composed once in the preview and receipt', () => {
+  const a = setup({ outlines: true, floors: [4] }).app();
+  const ids = ['YW-012', 'YS-103'];
+  a.setState({ screen: 'checkout', cart: ids, fuseSel: Object.fromEntries(ids.map(id => [id, true])),
+    school: { name: '测试学校' } });
+  a.renderVals().previewFusion();
+  const {question, connection} = a.renderVals().fusionPreview;
+  assert.match(question, /调整其中一处应答时点？$/);
+  assert.match(connection, /调整其中一处应答时点。$/);
+  a.renderVals().addFusion();
+  a.renderVals().submit();
+  const {receiptText} = a.renderVals();
+  assert.ok(receiptText.includes('驱动问题：' + question + '\n'));
+  assert.ok(receiptText.includes('组合思路：' + connection + '\n'));
+});
 test('removing a saved manual source removes stale compatibility text from the card and receipt', () => {
   const {app} = setup(), a = app();
   const ids = ['SX-002','SX-001'];
