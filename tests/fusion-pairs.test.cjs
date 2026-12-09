@@ -84,6 +84,21 @@ test('the coloring-page showcase compares trials without assuming a revised prin
   assert.doesNotMatch(showcase, /改版|重印/);
 });
 
+test('the reviewed tree-sampling pair keeps both estimates separate in its shared audit', () => {
+  const ids = ['SX-061', 'SX-129'];
+  const record = table.items.get(table.key(ids));
+  assert.deepEqual(record.grades, [7]);
+  assert.deepEqual(record.roles.map(role => role.lesson), [2, 4]);
+  for (const order of [ids, [...ids].reverse()]) {
+    const plan = engine.generate(order.map(id => catalog.get(id)));
+    assert.ok(!plan.manual);
+    assert.equal(plan.names[0], '抽样步骤换桌复走');
+    assert.equal(plan.timing, '约 31 分钟');
+    assert.match(plan.phases.find(phase => phase.title === '探究').task, /记1张数除以抽取张数.*按样本面积占比分别放大/);
+    assert.match(plan.phases.find(phase => phase.title === '展示').task, /不查真实名单、学号，不访问学生，不实地数树/);
+  }
+});
+
 test('an unreviewed poetry pair stays manual in both selection orders', () => {
   const ids = ['YW-012', 'YW-027'];
   const key = table.key(ids);
@@ -171,10 +186,10 @@ test('replacements move a same-topic reviewed partner ahead of alphabetical matc
 });
 
 test('a replacement prefers reviewed mathematics partners for a mathematics course', () => {
-  const anchor = 'SX-061', replaced = 'SX-129';
+  const anchor = 'SX-061', replaced = 'SX-128';
   const selected = [anchor, replaced];
   const results = engine.recommend(anchor, library, selected, 4, [], replaced);
-  assert.deepEqual(results.map(row => row.id), ['SX-010', 'SX-059', 'ZH-043', 'ZH-061']);
+  assert.deepEqual(results.map(row => row.id), ['SX-010', 'SX-059', 'SX-129', 'KX-063']);
   assert.ok(results.every(row => table.items.has(table.key([anchor, row.id]))));
   assert.equal(engine.generate(selected.map(id => catalog.get(id))).manual, true);
 });
