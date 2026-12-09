@@ -185,11 +185,23 @@ test('replacements move a same-topic reviewed partner ahead of alphabetical matc
   assert.ok(table.items.has(table.key([anchor, suggested[0].id])));
 });
 
+test('replacement slots keep the original shared grade before preferring subject matches', () => {
+  const anchor = 'KX-066', replaced = 'LD-107';
+  const selected = [anchor, replaced];
+  assert.equal(engine.generate(selected.map(id => catalog.get(id)), library).manual, true);
+  const results = engine.recommend(anchor, library, selected, 2, [], replaced);
+  assert.deepEqual(results.map(row => row.id), ['KX-020', 'SX-015']);
+  assert.ok(results.every(row => row.grades.includes(3)));
+  const fallback = engine.recommend(anchor, library, [...selected, 'SX-015', 'XK-031'], 2, [], replaced);
+  assert.deepEqual(fallback.map(row => row.id), ['KX-020', 'LD-003']);
+  assert.deepEqual(fallback[1].grades, [5, 6]);
+});
+
 test('a replacement prefers reviewed mathematics partners for a mathematics course', () => {
   const anchor = 'SX-061', replaced = 'SX-128';
   const selected = [anchor, replaced];
   const results = engine.recommend(anchor, library, selected, 4, [], replaced);
-  assert.deepEqual(results.map(row => row.id), ['SX-010', 'SX-059', 'SX-129', 'KX-063']);
+  assert.deepEqual(results.map(row => row.id), ['SX-010', 'SX-059', 'KX-063', 'ZH-043']);
   assert.ok(results.every(row => table.items.has(table.key([anchor, row.id]))));
   assert.equal(engine.generate(selected.map(id => catalog.get(id))).manual, true);
 });
