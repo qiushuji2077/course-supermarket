@@ -150,7 +150,10 @@ test('2F math and science case courses are browsable in the high school filter',
 
 test('the arts and sports floor includes its 45 new outlines, filterable by high school',()=>{
  const floorItems=byFloor.find(([f])=>f==='f4')[1];
- const newItems=floorItems.filter(([c])=>!['TY-068','TY-069','YS-073','YS-074'].includes(c[2]));
+ const newItems=floorItems.filter(([c])=>{
+  const [prefix,number]=c[2].split('-');
+  return prefix==='TY'&&number>='070'&&number<='091'||prefix==='YS'&&number>='075'&&number<='097';
+ });
  assert.equal(newItems.length,45);
  assert.equal(newItems.filter(([c])=>c[1]==='体育').length,22);
  assert.equal(newItems.filter(([c])=>c[1]==='艺术').length,23);

@@ -687,7 +687,7 @@ test('unrelated courses have no fake learning plan, driving question or default 
 
 test('the full catalog spreads relevant, grade-compatible recommendations and produces pair-specific plans', () => {
   const library = engine.prepare([...allRows.keys()].map(catalogCourse));
-  assert.equal(library.length, 1000);
+  assert.equal(library.length, catalogRows.length + COURSE_MARKET_EXPANSION.length);
   const byId = new Map(library.map(entry => [entry.course.id, entry]));
   const received = new Map();
   const titles = new Set();
@@ -715,7 +715,7 @@ test('the full catalog spreads relevant, grade-compatible recommendations and pr
       assert.ok(plan.phases.flatMap(phase => phase.roles).some(role => role.id === result.id), result.id);
     }
   }
-  assert.ok(empty <= 490, empty + ' anchors without suggestions');
+  assert.ok(empty / library.length <= 0.49, empty + ' anchors without suggestions');
   assert.ok(received.size >= 300, received.size + ' unique targets');
   assert.ok(Math.max(...received.values()) < 50);
   assert.ok(titles.size > 30);
