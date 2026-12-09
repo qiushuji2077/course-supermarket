@@ -61,6 +61,19 @@ test('recommendations and automatic plans match the reviewed table, not shared t
   }
 });
 
+test('the wordless hat route collects trial feedback before revising the map and symbols', () => {
+  const ids = ['JX-108', 'YS-073'];
+  for (const order of [ids, [...ids].reverse()]) {
+    const {phases} = engine.generate(order.map(id => catalog.get(id)));
+    const [draft, trial, mapRevision, signRevision] = phases.find(phase => phase.title === '制作').roles;
+    assert.match(draft.text, /交出校内六站路线底图/);
+    assert.match(trial.text, /把不清楚的图标位置交回路线组/);
+    assert.match(mapRevision.text, /根据标识组交回的试走标记，修正/);
+    assert.match(signRevision.text, /根据同一份试走标记，重做/);
+    assert.match(phases.find(phase => phase.title === '展示').task, /从第三站复走/);
+  }
+});
+
 test('an unreviewed poetry pair stays manual in both selection orders', () => {
   const ids = ['YW-012', 'YW-027'];
   const key = table.key(ids);
