@@ -995,7 +995,7 @@
       duration: "1课时",
       objectives: ["识别聊天者共同目的","区分聊天缩写与常用书面形式","用提议句保留原来的活动目标"],
       lessons: [["彩笔找两条线","12分钟","从纸面气泡找应用名称、聊天功能和练舞提议，用彩笔区分应用话题与练舞目标；圈出 Do u 并还原为 Do you。"],["不催同伴下载","13分钟","在一位角色表达顾虑后停住，工作台列出练舞需要的地方和时间，挑一个不依赖该应用的办法，用 We could… 接话。"],["配成可接下去的一来一回","15分钟","新回复在纸上交换，搭档以另一角色回一条确认时间或地点的话；核对两条消息是否仍然指向练舞。"]],
-      materials: ["气泡卡写 I want the music video app. / Can people chat on it? / Yes. / Do u want to practise our dance in the hall instead?；再印邀请、顾虑、替代三栏","活动情境卡"],
+      materials: ["气泡卡写 I want the music video app. / Can people chat on it? / Yes. / But I can’t download it. / Do u want to practise our dance in the hall instead?；再印邀请、顾虑、替代三栏","活动情境卡"],
       assessment: ["回复不要求对方绕开限制","能用一句话说明共同目标并把缩写还原"],
       safety: ["只在纸面用虚构角色，不开社交应用，不交换帐号或真实地址。"]
     }],
