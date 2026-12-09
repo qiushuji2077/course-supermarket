@@ -649,6 +649,30 @@ test('a shared topic containing a conjunction still produces one comparison reco
   assertPlanDependencies(plan, courses.map(course => course.id).join('/'));
 });
 
+test('tag quotes can end with a full stop removed from student tasks', () => {
+  const courses = ['XL-229', 'DY-083'].map(catalogCourse);
+  const [match] = engine.recommend(courses[0].id, engine.prepare(courses));
+  assert.equal(match.id, courses[1].id);
+  assert.deepEqual(match.grades, [10]);
+});
+
+test('a tag quote can span eligible clauses but not lessons or ineligible tasks', () => {
+  const [course, partner] = ['YY-143', 'YY-109'].map(catalogCourse);
+  const quote = tags.items[course.id].core[0].text;
+  const [first, second] = quote.split('；');
+  const recommend = (...activities) => engine.recommend(course.id, engine.prepare([
+    { ...course, outline: { ...course.outline, lessons: activities.map(activity => ['活动', '1课时', activity]) } },
+    partner
+  ]));
+  const [match] = recommend(first + ';' + second);
+  assert.equal(match.id, partner.id);
+  assert.deepEqual(match.grades, [8]);
+  assert.ok([first, second].every(part => match.evidence[0].some(task => task.text.includes(part))));
+  assert.deepEqual(recommend(first, second), []);
+  assert.deepEqual(recommend(first + '；教师演示；' + second), []);
+  assert.deepEqual(recommend(first + '；七年级：' + second), []);
+});
+
 test('the enrichment survey matches its modeling lesson, not unsupported reasoning in contest prep', () => {
   const survey = catalogCourse('ZH-023');
   const reasoning = catalogCourse('SX-048');

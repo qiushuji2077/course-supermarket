@@ -208,10 +208,10 @@
         const grades = scope.length ? scope : intersection(ref.grades, features.grades);
         if (!grades.length) return [];
         const active = sourceTasks(course, grades, features.grades, tags[index]);
-        const chosen = active.find(task => task.lesson === ref.lesson && (!ref.text || task.text.includes(ref.text)));
-        if (!chosen) return [];
-        const ordered = orderSourceTasks(active, [chosen], clean(course.name));
-        if (!ordered.some(task => task.text === chosen.text && task.lesson === chosen.lesson)) return [];
+        const chosen = quoteTasks(course, tags[index], active, ref.lesson, ref.text, scope.length > 0);
+        if (!chosen.length) return [];
+        const ordered = orderSourceTasks(active, chosen, clean(course.name));
+        if (!chosen.every(target => ordered.some(task => task.text === target.text && task.lesson === target.lesson))) return [];
         return [{ active, chosen, ordered, grades }];
       });
     };
@@ -225,7 +225,7 @@
           if (!first) return null;
           const eligible = refs.filter(ref => ref.active === first.active);
           return { grades: first.grades, ordered: orderSourceTasks(first.active,
-            eligible.map(ref => ref.chosen), clean(entry.course.name)) };
+            eligible.flatMap(ref => ref.chosen), clean(entry.course.name)) };
         });
         if (!roles.every(Boolean)) return [];
         return [{ name, tagged: true, grades: scope, sourceGrades: roles.map(role => role.grades),
@@ -340,6 +340,30 @@
     }
     segments.push(text.slice(start));
     return segments;
+  }
+
+  function lessonActivity(course, source, lesson) {
+    const raw = (source === 'forum' ? course.forumSteps : course.outline?.lessons)?.[lesson - 1];
+    return Array.isArray(raw) ? raw[2] : raw?.activity;
+  }
+
+  function quoteTasks(course, tag, active, lesson, quote, normalize = true) {
+    const tasks = active.filter(task => task.lesson === lesson);
+    const exact = tasks.find(task => !quote || task.text.includes(quote));
+    if (exact) return [exact];
+    if (!normalize || !quote) return [];
+
+    const punctuation = text => clean(text).replace(/[，；：！？．.]/g,
+      mark => ({ '，': ',', '；': ';', '：': ':', '！': '!', '？': '?', '．': '。', '.': '。' })[mark]);
+    const clause = text => punctuation(text).replace(/[。.!?]+$/, '');
+    const normalized = punctuation(quote);
+    if (!punctuation(lessonActivity(course, tag.source, lesson)).includes(normalized)) return [];
+    const parts = taskSegments(normalized).map(clause);
+    if (parts.some(part => !part)) return [];
+    const index = tasks.findIndex((_, start) => parts.every((part, offset) =>
+      tasks[start + offset]?.segment === tasks[start].segment + offset &&
+      clause(tasks[start + offset].text).includes(part)));
+    return index < 0 ? [] : tasks.slice(index, index + parts.length);
   }
 
   function taskGrades(text, courseGrades) {
@@ -493,14 +517,16 @@
       const titleGrades = taskGrades(task?.title, courseGrades);
       const lessonGrades = taskGrades(task?.grade, courseGrades);
       let segmentGrades = null;
-      for (const segment of taskSegments(text)) {
+      for (const [index, segment] of taskSegments(text).entries()) {
         const explicitGrades = taskGrades(segment, courseGrades);
         if (explicitGrades) segmentGrades = explicitGrades;
         const tags = [titleGrades, lessonGrades, segmentGrades].filter(Boolean);
         if (tags.every(grades => commonGrades.length && commonGrades.every(grade => grades.includes(grade)))) {
           const text = segment.trim().replace(/。+$/, '');
           if (text && !/^(?:学校|教师(?!核对)|教研组|各校)|按年级(?:建立|开设)|每学期安排/.test(text)) {
-            eligible.push({ text, stage: sourceStage(text), title: clean(task?.title), ...(reviewed ? { lesson: task.lesson } : {}) });
+            const entry = { text, stage: sourceStage(text), title: clean(task?.title), ...(reviewed ? { lesson: task.lesson } : {}) };
+            if (reviewed) Object.defineProperty(entry, 'segment', { value: index });
+            eligible.push(entry);
           }
         }
       }
@@ -760,9 +786,7 @@
         errors.push(id + ': unknown or unannotated course');
         continue;
       }
-      const lessons = source === 'forum' ? course.forumSteps : course.outline?.lessons;
-      const raw = lessons?.[lesson - 1];
-      const activity = Array.isArray(raw) ? raw[2] : raw?.activity;
+      const activity = lessonActivity(course, source, lesson);
       if ((tag.source || 'outline') !== source || !Number.isInteger(lesson) || lesson < 1 || typeof activity !== 'string') {
         errors.push(id + ': invalid source lesson');
         continue;
@@ -770,7 +794,7 @@
       const features = extract(course);
       if (features.gradeConflict || record.grades.some(grade => !features.grades.includes(grade)) ||
           typeof quote !== 'string' || !quote.trim() || !activity.includes(quote) ||
-          !sourceTasks(course, record.grades, features.grades, tag).some(task => task.lesson === lesson && task.text.includes(clean(quote)))) {
+          !quoteTasks(course, tag, sourceTasks(course, record.grades, features.grades, tag), lesson, clean(quote)).length) {
         errors.push(id + ': quote is not eligible student evidence at the cited lesson and grades');
       }
       if (typeof work !== 'string' || !work.trim()) errors.push(id + ': student role required');
