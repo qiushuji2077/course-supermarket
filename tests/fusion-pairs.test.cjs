@@ -99,6 +99,14 @@ test('the reviewed tree-sampling pair keeps both estimates separate in its share
   }
 });
 
+test('the sugar-cube exhibit treats thirty shakes as cumulative', () => {
+  const ids = ['KX-115', 'KX-066'];
+  const plan = engine.generate(ids.map(id => catalog.get(id)));
+  assert.equal(plan.names[0], '方糖磨损展台');
+  const visitorTrial = plan.phases.find(phase => phase.title === '制作').roles.find(role => role.id === 'KX-066');
+  assert.match(visitorTrial.text, /摇十次后误以为要再摇三十次.*应再摇二十次、累计三十次/);
+});
+
 test('an unreviewed poetry pair stays manual in both selection orders', () => {
   const ids = ['YW-012', 'YW-027'];
   const key = table.key(ids);
