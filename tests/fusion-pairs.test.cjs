@@ -74,6 +74,16 @@ test('the wordless hat route collects trial feedback before revising the map and
   }
 });
 
+test('the coloring-page showcase compares trials without assuming a revised print', () => {
+  const {phases} = engine.generate(['YS-005', 'ZH-060'].map(id => catalog.get(id)));
+  const production = phases.find(phase => phase.title === '制作');
+  assert.match(production.roles[0].text, /交给绘画组在装订前试色/);
+  assert.match(production.roles[1].text, /反馈给线稿组/);
+  const showcase = phases.find(phase => phase.title === '展示').task;
+  assert.match(showcase, /同一张线稿的两种试色.*原试页旁记下装订前可调整的位置/);
+  assert.doesNotMatch(showcase, /改版|重印/);
+});
+
 test('an unreviewed poetry pair stays manual in both selection orders', () => {
   const ids = ['YW-012', 'YW-027'];
   const key = table.key(ids);
