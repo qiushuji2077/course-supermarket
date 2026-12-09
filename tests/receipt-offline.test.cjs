@@ -301,6 +301,21 @@ test('a multi-sentence reviewed task stays intact in the explanation and reads a
   assert.ok(a.renderVals().receiptText.includes('驱动问题：' + question + '\n'));
 });
 
+test('printed and copied fusion sources distinguish title punctuation from the list separator', () => {
+  const a = setup({ outlines: true, floors: [2] }).app();
+  const ids = ['SX-141', 'KX-112'];
+  a.setState({ screen: 'checkout', cart: ids, fuseSel: Object.fromEntries(ids.map(id => [id, true])),
+    school: { name: '测试学校' } });
+  a.renderVals().previewFusion();
+  a.renderVals().addFusion();
+  a.renderVals().submit();
+  const {fusions, receiptText} = a.renderVals();
+  const names = '《一只母猫十八个月有两千个后代？》、《两个族群起跑一样，为什么一个刹住了》';
+  assert.equal(fusions[0].receiptSourcesText, names);
+  assert.ok(receiptText.includes('融合来源：' + names + '\n'));
+  assert.match(html, /融合来源：\{\{fu\.receiptSourcesText\}\}/);
+});
+
 test('old local fusion records are rendered and copied even without a structured plan', () => {
   const {app, store} = setup();
   store['course-market-cart-v2'] = JSON.stringify({cart:['YW-001','YW-002'], school:{name:'测试学校'},

@@ -676,7 +676,7 @@ textarea:focus,input:focus{outline:2px solid #2B4EEA;outline-offset:1px}
 <sc-for list="{{fusions}}" as="fu" hint-placeholder-count="1">
 <div style="border: 1px solid #C4C3BD; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 14px;">
 <div style="display: flex; gap: 10px; align-items: baseline;"><span style="font-weight: 700;">融合 {{fu.idx}}｜{{fu.name}}</span></div>
-<div style="font-size: 13px; color: #3B3D45;">融合来源：{{fu.sourcesText}}</div>
+<div style="font-size: 13px; color: #3B3D45;">融合来源：{{fu.receiptSourcesText}}</div>
 <div style="font-size: 13px; line-height: 1.7; white-space: pre-wrap;">融合思路：{{fu.ideaText}}</div>
 <sc-if value="{{fu.manual}}">
 <div>{{fu.manualNote}}</div>
@@ -1333,8 +1333,12 @@ class Component extends DCLogic {
     var fusions = s.fusions.map(function (f, i) {
       var planRows = describePlan(f.plan, f.sources);
       var changed = planRows.length && planRows[0].label === '来源有变更';
+      var sourceNames = f.sources.filter(function (id) { return byId[id]; }).map(function (id) { return byId[id].name; });
+      var sourcesText = sourceNames.join('、');
+      var quoteSources = sourceNames.length > 1 && sourceNames.some(function (name) { return /[。！？.!?]\s*$/.test(name); });
       return { idx: i + 1, name: f.name, ideaText: (f.idea || '').trim() || '（未填写融合思路）',
-        sourcesText: f.sources.filter(function (id) { return byId[id]; }).map(function (id) { return byId[id].name; }).join('、'),
+        sourcesText: sourcesText, receiptSourcesText: quoteSources ?
+          sourceNames.map(function (name) { return '《' + name + '》'; }).join('、') : sourcesText,
         planRows: planRows, hasPlan: planRows.length > 0, planView: displayPlan(f.plan),
         manual: !!(f.plan && f.plan.manual), manualNote: f.plan && f.plan.manual ? '手动组合（未生成方案）。' +
           (f.plan.sourcesChanged ? '来源课程已变更，原搭配建议不再适用。' : f.plan.connection + f.plan.gradeNote) : '',
@@ -1387,7 +1391,7 @@ class Component extends DCLogic {
       lines.push('', '二、融合课程');
       if (!fusions.length) lines.push('本次未设置融合课程。');
       fusions.forEach(function (f) {
-        lines.push('融合 ' + f.idx + '｜' + f.name, '   融合来源：' + f.sourcesText, '   融合思路：' + f.ideaText);
+        lines.push('融合 ' + f.idx + '｜' + f.name, '   融合来源：' + f.receiptSourcesText, '   融合思路：' + f.ideaText);
         if (f.manual) lines.push('   ' + f.manualNote);
         f.planRows.forEach(function (row) { lines.push('   ' + row.label + '：' + row.text.replace(/\n/g, '\n   ')); });
       });
