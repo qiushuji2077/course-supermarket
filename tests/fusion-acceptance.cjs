@@ -4,6 +4,8 @@ const path = require('node:path');
 const vm = require('node:vm');
 const engine = require('../assets/fusion-engine.js');
 const tags = require('../assets/fusion-tags.js');
+const table = require('../assets/fusion-pairs.js');
+const reviewedKeys = require('../scripts/fusion-reviewed-keys.json');
 const reviewedLegacyManualOnly = [
   'DY-001', 'DY-038', 'DY-039', 'DY-047', 'DY-048', 'DY-051', 'DY-052', 'DY-057',
   'JX-004', 'JX-005', 'JX-006', 'JX-007', 'JX-009', 'JX-010', 'JX-012', 'JX-015',
@@ -66,9 +68,18 @@ if (process.argv[2] === '--list-unreviewed') {
   }
   // 古诗吟唱不接收现代私人诗稿；朗读也不等于共同练习格律。
   const poetry = ['YW-012', 'YW-027'];
-  if (!engine.buildCandidatePlan(poetry.map(id => byId.get(id))).manual ||
-      engine.rankCandidates(poetry[0], library, [], byId.size).some(result => result.id === poetry[1])) {
-    failures.push(poetry.join('/') + ' lacks an evidenced shared task or handoff');
+  const poetryKey = table.key(poetry);
+  if (table.items.has(poetryKey) || reviewedKeys.includes(poetryKey)) {
+    failures.push(poetryKey + ' must be unreviewed and unlisted');
+  }
+  for (const order of [poetry, [...poetry].reverse()]) {
+    const courses = order.map(id => byId.get(id));
+    const plan = engine.generate(courses);
+    if (!plan?.manual || plan.phases !== undefined) failures.push(order.join('/') + ' must stay manual');
+    if (!engine.buildCandidatePlan(courses).manual ||
+        engine.rankCandidates(order[0], library, [], byId.size).some(result => result.id === order[1])) {
+      failures.push(order.join('/') + ' lacks an evidenced shared task or handoff');
+    }
   }
   // 班级家长课与家长减压沙龙面向家长，不得把家长活动推荐给学生。
   for (const id of ['JX-012', 'JX-015']) {
