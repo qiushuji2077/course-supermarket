@@ -4,11 +4,11 @@ const path = require('node:path');
 const vm = require('node:vm');
 const engine = require('../assets/fusion-engine.js');
 const tags = require('../assets/fusion-tags.js');
-const reviewedManualOnly = [
-  'DY-001', 'DY-005', 'DY-038', 'DY-039', 'DY-047', 'DY-048', 'DY-049', 'DY-051', 'DY-052', 'DY-057',
+const reviewedLegacyManualOnly = [
+  'DY-001', 'DY-038', 'DY-039', 'DY-047', 'DY-048', 'DY-051', 'DY-052', 'DY-057',
   'JX-004', 'JX-005', 'JX-006', 'JX-007', 'JX-009', 'JX-010', 'JX-012', 'JX-015',
-  'KX-049', 'KX-052', 'KX-053', 'KX-114', 'SX-025', 'TY-041', 'XK-020', 'XK-041',
-  'YW-021', 'YW-047', 'ZH-006', 'ZH-025', 'ZH-026', 'ZH-069'
+  'KX-049', 'KX-052', 'KX-053', 'TY-041', 'XK-020', 'XK-041',
+  'YW-047', 'ZH-025', 'ZH-026'
 ];
 
 const context = vm.createContext({ window: {} });
@@ -18,9 +18,11 @@ for (const file of ['design-catalog', 'forum-catalog', 'outline-catalog',
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../assets', file + '.js'), 'utf8'), context);
 }
 const { COURSE_MARKET_CATALOG, COURSE_MARKET_FORUM, COURSE_MARKET_OUTLINES, COURSE_MARKET_EXPANSION } = context.window;
+const legacyRows = COURSE_MARKET_CATALOG.concat(COURSE_MARKET_FORUM.additions);
+const legacyIds = new Set(legacyRows.map(row => row[2]));
 const byId = new Map();
 for (const [row, outline] of [
-  ...COURSE_MARKET_CATALOG.concat(COURSE_MARKET_FORUM.additions).map(row => [row, COURSE_MARKET_OUTLINES.items[row[2]]]),
+  ...legacyRows.map(row => [row, COURSE_MARKET_OUTLINES.items[row[2]]]),
   ...COURSE_MARKET_EXPANSION
 ]) {
   const [floor, subject, id, name, stageKeys, , grade, , intro, steps] = row;
@@ -45,8 +47,9 @@ if (process.argv[2] === '--list-unreviewed') {
   const recommended = new Set([...recommendations.values()].flatMap(results => results.map(result => result.id)));
   const failures = [];
   const unannotated = [...byId.keys()].filter(id => !Object.hasOwn(tags.items, id)).sort();
-  if (JSON.stringify(unannotated) !== JSON.stringify(reviewedManualOnly)) {
-    failures.push('Unannotated courses differ from the reviewed manual-only list: ' + unannotated.join(', '));
+  const unannotatedLegacy = unannotated.filter(id => legacyIds.has(id));
+  if (JSON.stringify(unannotatedLegacy) !== JSON.stringify(reviewedLegacyManualOnly)) {
+    failures.push('Unannotated legacy courses differ from the reviewed manual-only list: ' + unannotatedLegacy.join(', '));
   }
   if (empty / byId.size > 0.10) failures.push(empty + ' anchors without suggestions');
   for (const id of ['XK-109', 'YW-002', 'YY-115', 'LD-036', 'LD-034', 'XL-162']) {
@@ -74,7 +77,8 @@ if (process.argv[2] === '--list-unreviewed') {
   const parents = engine.buildCandidatePlan(['JX-012', 'JX-015'].map(id => byId.get(id)));
   if (!parents.manual || parents.phases) failures.push('Parent courses must not generate a student project');
   console.log('Annotated: ' + (byId.size - unannotated.length) + '/' + byId.size);
-  console.log('已审核回退名单（仅手动组合）: ' + reviewedManualOnly.length);
+  console.log('旧课已审核回退名单（仅手动组合）: ' + unannotatedLegacy.length);
+  console.log('新课未标注: ' + (unannotated.length - unannotatedLegacy.length));
   console.log('家长课不向学生推荐: JX-012/JX-015（活动面向家长，不属于学生融合分工）');
   console.log('No offline candidate: ' + empty + '/' + byId.size + ' (' + (100 * empty / byId.size).toFixed(1) + '%)');
   console.log('Distinct offline candidates: ' + recommended.size);

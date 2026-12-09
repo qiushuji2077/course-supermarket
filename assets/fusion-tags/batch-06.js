@@ -752,7 +752,7 @@
     school_only: [{ section: 'lessons', index: 2 }, { section: 'safety', index: 1, text: '校外活动须报学校审批并有教师带队' }]
   },
   'ZH-023': {
-    core: [{ type: '代数建模', lesson: 1, grades: [7, 8, 9, 10, 11, 12] }, { type: '实验检证', lesson: 2, grades: [7, 8, 9, 10, 11, 12] }, { type: '数学推理与表达', lesson: 4, grades: [7, 8, 9, 10, 11, 12] }],
+    core: [{ type: '代数建模', lesson: 1, grades: [7, 8, 9, 10, 11, 12] }, { type: '实验检证', lesson: 2, grades: [7, 8, 9, 10, 11, 12] }],
     outputs: [{ type: '数学关系式', lesson: 1, grades: [7, 8, 9, 10, 11, 12] }, { type: '说明或研究报告', lesson: 1, grades: [7, 8, 9, 10, 11, 12] }, { type: '条件试验记录', lesson: 2, grades: [7, 8, 9, 10, 11, 12] }],
     skills: [],
     school_only: []
