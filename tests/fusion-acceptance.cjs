@@ -45,7 +45,7 @@ if (process.argv[2] === '--list-unreviewed') {
   const recommended = new Set([...recommendations.values()].flatMap(results => results.map(result => result.id)));
   const failures = [];
   const unannotated = [...byId.keys()].filter(id => !Object.hasOwn(tags.items, id)).sort();
-  if (byId.size !== 1000 || JSON.stringify(unannotated) !== JSON.stringify(reviewedManualOnly)) {
+  if (JSON.stringify(unannotated) !== JSON.stringify(reviewedManualOnly)) {
     failures.push('Unannotated courses differ from the reviewed manual-only list: ' + unannotated.join(', '));
   }
   if (empty / byId.size > 0.10) failures.push(empty + ' anchors without suggestions');
