@@ -18,6 +18,7 @@ test('reviewed pairs cite distinct catalog courses and exact eligible lesson fra
     assert.equal(typeof record.name, 'string', key);
     assert.ok(record.name.trim() && [...record.name].length <= 15, key);
     assert.ok(!record.task.startsWith(record.name), key);
+    assert.ok(['intro', 'inquiry', 'showcase'].every(part => record.phaseTasks?.[part]?.trim()), key);
   }
   const errorsWith = edit => {
     const record = structuredClone(sample);
@@ -69,6 +70,76 @@ test('reviewed roles can complete their work after a partner hands results back'
   assert.match(production.roles[2].text.split('」，').at(-1), /收到.*写进专题分析文章/);
 });
 
+test('reviewed timing preserves both source slots and authored phases are never synthesized', () => {
+  const record = table.items.get('KX-027/ZH-053');
+  const plan = engine.generate(['KX-027', 'ZH-053'].map(id => catalog.get(id)));
+  assert.equal(plan.timing, '每周半天内；另一门未注明');
+  assert.match(plan.timingDetail, /课次（每周半天内）；.*课次（学年末）/);
+  assert.deepEqual(plan.phases.map(phase => phase.title), ['导入', '探究', '制作', '展示']);
+  assert.equal(plan.phases[0].task, record.phaseTasks.intro);
+  assert.equal(plan.phases[1].task, record.phaseTasks.inquiry);
+  assert.equal(plan.phases[3].task, record.phaseTasks.showcase);
+  assert.equal(plan.hours, undefined);
+  assert.equal(engine.generate(['XK-116', 'XK-119'].map(id => catalog.get(id))).timing, '约 45 分钟');
+  const samplePlan = engine.generate(sampleCourses);
+  assert.equal(samplePlan.timing, '1 课时；另一门未注明');
+  assert.match(samplePlan.timingDetail, /课前持续.*1课时/);
+  const {phaseTasks, ...withoutPhases} = record;
+  const context = vm.createContext({window: {
+    COURSE_MARKET_FUSION_TAGS: require('../assets/fusion-tags.js'),
+    COURSE_MARKET_FUSION_PAIRS: {...table, items: new Map([['KX-027/ZH-053', withoutPhases]])},
+  }});
+  vm.runInContext(fs.readFileSync('assets/fusion-engine.js', 'utf8'), context);
+  const fallbackPlan = context.window.FusionEngine.generate(['KX-027', 'ZH-053'].map(id => catalog.get(id)));
+  assert.deepEqual(Array.from(fallbackPlan.phases, phase => phase.title), ['制作']);
+});
+
+test('timing never invents an unspecified duration or adds incompatible units', () => {
+  const cutouts = engine.generate(['YS-021', 'YS-023'].map(id => catalog.get(id)));
+  assert.equal(cutouts.timing, '原文未注明时长');
+  assert.match(cutouts.timingDetail, /第2课次（阶梯课程）；《剪纸六年进阶》第2课次（原文未注明时长）/);
+  const timing = '《甲》第2课次（20分钟）；《乙》第2课次（1课时）';
+  assert.deepEqual(engine.planTiming({timing}), {summary: '20 分钟；1 课时', detail: timing});
+  assert.equal(engine.planTiming({timing: '《甲》第1课次（第6周）；《乙》第1课次（学年末）'}).summary, '原文未注明时长');
+  assert.equal(engine.planTiming({timing: '《甲》第1课次（每学年末）；《乙》第1课次（每学年约10个）'}).summary, '原文未注明时长');
+});
+
+test('the seasonal dish plan budgets before cooking and uses tasting feedback only after cooking', () => {
+  const {intro, inquiry, showcase} = table.items.get('LD-023/ZH-002').phaseTasks;
+  assert.match(intro, /选定.*一道菜/);
+  assert.match(inquiry, /制作前.*总成本.*待成品做好.*才组织品尝和收集意见/);
+  const plan = engine.generate(['LD-023', 'ZH-002'].map(id => catalog.get(id)));
+  const production = plan.phases.find(phase => phase.title === '制作');
+  assert.deepEqual(production.roles.map(role => role.id), ['LD-023', 'ZH-002', 'LD-023']);
+  assert.match(production.roles[0].text, /完成制作.*交给品鉴组/);
+  assert.match(production.roles[1].text, /组织品鉴会.*交回烹饪组/);
+  assert.match(production.roles[2].text, /收到品鉴会.*修订配方单/);
+  assert.match(showcase, /首次品鉴会.*下一次试做建议.*不把未复做的配方说成已经改善了口味/);
+});
+
+test('timing preserves before-class and after-class periods without converting them to lesson hours', () => {
+  for (const period of ['课后21天', '课前两个月', '课外约一周']) {
+    const timing = '《甲》第1课次（' + period + '）；《乙》第1课次（课内）';
+    assert.deepEqual(engine.planTiming({timing}), {summary: period + '；另一门未注明', detail: timing});
+  }
+});
+
+test('replacements move a same-topic reviewed partner ahead of alphabetical matches', () => {
+  const anchor = 'DY-002', replaced = 'ZH-019';
+  const selected = [anchor, replaced];
+  const comparison = new Set([...selected, 'LD-017', 'YW-004']);
+  const comparisonLibrary = library.filter(({course}) => comparison.has(course.id));
+  const suggested = engine.recommend(anchor, comparisonLibrary, selected, 1, [], replaced);
+  assert.equal(suggested[0].id, 'YW-004');
+  assert.ok(table.items.has(table.key([anchor, suggested[0].id])));
+});
+
+test('recommendations favor courses focused on the anchor topic without creating new pairings', () => {
+  assert.equal(engine.recommend('YS-017', library, [], 1)[0].id, 'LD-055');
+  assert.equal(engine.recommend('KX-017', library, [], 1)[0].id, 'XK-001');
+  assert.deepEqual(engine.recommend('XK-107', library).map(rec => rec.id), ['JX-107']);
+});
+
 test('the landscape group revises its drawing after receiving the debate response', () => {
   const plan = engine.generate(['KX-061', 'YW-007'].map(id => catalog.get(id)));
   const {roles} = plan.phases.find(phase => phase.title === '制作');
@@ -77,7 +148,7 @@ test('the landscape group revises its drawing after receiving the debate respons
 });
 
 test('a reviewed but unlisted combination offers table partners without misreporting its review history', () => {
-  const ids = ['XL-018', 'XL-039'];
+  const ids = ['KX-039', 'KX-043'];
   const key = table.key(ids);
   assert.ok(require('../scripts/fusion-reviewed-keys.json').includes(key));
   assert.ok(!table.items.has(key));
@@ -88,6 +159,42 @@ test('a reviewed but unlisted combination offers table partners without misrepor
   const replacements = ids.flatMap(id => engine.recommend(id, library, ids).map(other => [id, other.id]));
   assert.ok(replacements.length);
   assert.ok(replacements.every(pair => table.items.has(table.key(pair))));
+});
+
+test('recovered pairs have authored phases and withdrawn pairs remain reviewed but unlisted', () => {
+  const reviewed = new Set(require('../scripts/fusion-reviewed-keys.json'));
+  for (const key of ['XL-018/XL-039', 'YS-021/YS-023', 'YY-004/YY-013', 'DY-045/DY-049', 'YW-046/YW-061']) {
+    const record = table.items.get(key);
+    const plan = engine.generate(key.split('/').map(id => catalog.get(id)));
+    assert.ok(reviewed.has(key));
+    assert.equal(plan.names[0], record.name);
+    assert.ok(plan.drivingQuestion.includes(record.task));
+    assert.deepEqual(Object.keys(record.phaseTasks).sort(), ['inquiry', 'intro', 'showcase']);
+    assert.deepEqual(plan.phases.map(phase => phase.title), ['导入', '探究', '制作', '展示']);
+  }
+  for (const key of ['KX-002/ZH-002', 'LD-029/YY-018', 'XK-017/ZH-086', 'XK-018/ZH-086']) {
+    assert.ok(reviewed.has(key));
+    assert.ok(!table.items.has(key));
+    assert.equal(engine.generate(key.split('/').map(id => catalog.get(id))).manual, true);
+  }
+});
+
+test('audit follow-ups preserve reviewed status and carry eligibility conditions into the plan', () => {
+  const grove = table.items.get('LD-011/ZH-050');
+  assert.match(grove.task, /^仅当校内认养绿地与作物畦相邻，/);
+  assert.deepEqual(table.items.get('LD-029/YS-032').grades, [4]);
+
+  const key = 'TY-016/ZH-042';
+  const reviewed = require('../scripts/fusion-reviewed-keys.json');
+  assert.ok(reviewed.includes(key));
+  assert.ok(reviewed.includes('DY-034/ZH-017'));
+  assert.ok(!table.items.has('DY-034/ZH-017'));
+  const record = table.items.get(key);
+  assert.deepEqual(record.grades, [7, 8]);
+  const plan = engine.generate(key.split('/').map(id => catalog.get(id)));
+  assert.equal(plan.names[0], record.name);
+  assert.match(plan.connection, /本人获准使用.*同一体测项目.*原测条件.*私下复测.*不公开任何个人健康数据/);
+  assert.match(plan.phases.find(phase => phase.title === '展示').task, /只用空表或虚构数据/);
 });
 
 test('browser loads the same offline pair batches and does not expose offline ranking', () => {

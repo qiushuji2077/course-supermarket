@@ -214,7 +214,7 @@ test('a recommendation joins the cart and selection; only the current preview ca
   const preview = a.renderVals().fusionPreview;
   assert.deepEqual(Array.from(preview.summary, x => x.label), ['建议课时','适用年级','最终成果']);
   assert.deepEqual(Array.from(preview.phases, x => x.number), ['01','02','03','04']);
-  assert.equal(preview.phases[2].taskAfterRoles, true);
+  assert.equal(preview.phases[2].taskAfterRoles, false);
   assert.ok(preview.phases.some(phase => Array.from(phase.roles).some(role => role.name === '种植观察日记' && role.task.includes('交给标识组'))));
   assert.equal(JSON.parse(store['course-market-cart-v2']).fuseDraft, undefined);
   a.renderVals().cartItems[0].toggleFuse();
@@ -234,7 +234,7 @@ test('a recommendation joins the cart and selection; only the current preview ca
   assert.equal(fusion.hasPlan, true);
   assert.deepEqual(JSON.stringify(fusion.planView), JSON.stringify(preview));
   const production = fusion.planRows.find(row => row.label.startsWith('制作'));
-  assert.match(production.text, /^《种植观察日记》：.*交给标识组。\n《英文植物标识》：.*收到观察记录后.*\n依次完成分工/);
+  assert.match(production.text, /^《种植观察日记》：.*交给标识组。\n《英文植物标识》：.*收到观察记录后[^\n]+$/);
   b.renderVals().submit();
   const {receiptText} = b.renderVals();
   for (const row of fusion.planRows) assert.ok(receiptText.includes(row.label + '：' + row.text.replace(/\n/g, '\n   ')));
@@ -243,6 +243,33 @@ test('a recommendation joins the cart and selection; only the current preview ca
   assert.equal(b.st().orderNo, '');
   assert.equal(b.renderVals().fusions[0].planRows[0].label, '来源有变更');
   assert.equal(b.renderVals().fusions[0].hasSourceChange, true);
+});
+
+test('preview, saved card and receipt separate the timing summary from its evidence', () => {
+  const {app, store} = setup({outlines:true}), a = app();
+  const ids = ['YS-021','YS-023'];
+  a.setState({screen:'checkout', cart:ids, fuseSel:Object.fromEntries(ids.map(id => [id,true])), school:{name:'测试学校'}});
+  a.renderVals().previewFusion();
+  const preview = a.renderVals().fusionPreview;
+  assert.equal(preview.summary[0].value, '原文未注明时长');
+  assert.match(preview.timingDetail, /剪纸文化课程.*阶梯课程.*剪纸六年进阶/);
+  a.renderVals().addFusion();
+  const state = JSON.parse(store['course-market-cart-v2']);
+  const saved = state.fusions[0].plan;
+  assert.equal(saved.timing, preview.summary[0].value);
+  saved.timing = saved.timingDetail;
+  delete saved.timingDetail;
+  store['course-market-cart-v2'] = JSON.stringify(state);
+  const b = app();
+  const {planView, planRows} = b.renderVals().fusions[0];
+  assert.equal(planView.summary[0].value, preview.summary[0].value);
+  assert.equal(planView.timingDetail, preview.timingDetail);
+  assert.equal(planRows[0].label, '建议课时');
+  assert.equal(planRows[0].text, preview.summary[0].value);
+  assert.equal(planRows[1].label, '课时依据');
+  assert.equal(planRows[1].text, preview.timingDetail);
+  b.renderVals().submit();
+  assert.match(b.renderVals().receiptText, /建议课时：原文未注明时长\n   课时依据：《剪纸文化课程》/);
 });
 
 test('old local fusion records are rendered and copied even without a structured plan', () => {

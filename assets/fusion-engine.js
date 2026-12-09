@@ -748,6 +748,10 @@
         record.grades.some((grade, index) => !Number.isInteger(grade) || grade < 0 || grade > 12 ||
           (index > 0 && grade <= record.grades[index - 1]))) return ['Grades must be nonempty, unique, sorted and valid'];
     if (![record.task, record.product].every(value => typeof value === 'string' && value.trim())) errors.push('Task and product required');
+    if (record.phaseTasks !== undefined && (!record.phaseTasks ||
+        !['intro', 'inquiry', 'showcase'].every(key => typeof record.phaseTasks[key] === 'string' && record.phaseTasks[key].trim()))) {
+      errors.push('Authored introduction, inquiry and showcase tasks required together');
+    }
     for (const {id, source = 'outline', lesson, quote, work} of record.roles) {
       const course = byId.get(id);
       const tag = annotations?.items?.[id];
@@ -780,18 +784,72 @@
     return record && !pairRecordErrors(record, byId).length ? record : null;
   }
 
-  function recommend(anchorId, library, excludedIds = [], limit = 3, selectedIds = []) {
+  function recommend(anchorId, library, excludedIds = [], limit = 3, selectedIds = [], replacingId = null) {
     if (!pairs || selectedIds.some(id => id !== anchorId)) return [];
     const byId = new Map(library.map(({ course }) => [course.id, course]));
     const anchor = byId.get(anchorId);
     if (!anchor) return [];
+    const coreAtGrades = (id, grades) => (annotations?.items?.[id]?.core || [])
+      .filter(ref => ref.grades.some(grade => grades.includes(grade))).map(ref => ref.type);
     const excluded = new Set(excludedIds);
     return [...pairs.items.values()].flatMap(record => {
       const ids = record.roles.map(role => role.id);
       const id = ids.includes(anchorId) && ids.find(id => id !== anchorId);
       if (!id || excluded.has(id) || !byId.has(id) || !findReviewedPair([anchor, byId.get(id)])) return [];
-      return [{ id, themes: [], reason: record.task, grades: record.grades }];
-    }).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0).slice(0, limit);
+      const candidateThemes = coreAtGrades(id, record.grades);
+      const anchorThemes = new Set(coreAtGrades(anchorId, record.grades));
+      const sharedCount = otherId => new Set(coreAtGrades(otherId, record.grades).filter(theme => candidateThemes.includes(theme))).size;
+      return [{ id, themes: [], reason: record.task, grades: record.grades,
+        replacementTopics: replacingId ? sharedCount(replacingId) : 0,
+        anchorTopics: sharedCount(anchorId),
+        topicFocus: candidateThemes.filter(theme => anchorThemes.has(theme)).length / (candidateThemes.length || 1),
+        sameSubject: anchor.subject === byId.get(id).subject }];
+    }).sort((a, b) => b.replacementTopics - a.replacementTopics || b.anchorTopics - a.anchorTopics ||
+      b.topicFocus - a.topicFocus || Number(b.sameSubject) - Number(a.sameSubject) ||
+      (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)).slice(0, limit)
+      .map(({id, themes, reason, grades}) => ({id, themes, reason, grades}));
+  }
+
+  const unspecifiedTime = '原文未注明时长';
+  const clockAmount = /^(约)?\s*(\d+(?:\.\d+)?)\s*(分钟|课时|小时|节)$/;
+  const cycleTime = /每(?:[一二三四五六七八九十两\d]+)?(?:周|日|天|月|季|学期|学年|年|个模块|学段|个节气)|^(?:(?:课[前后外])?(?:约|持续|跨|各)?[一二三四五六七八九十两\d]+(?:至[一二三四五六七八九十两\d]+)?(?:天|周|个月|学期)|全(?:学年|年)|(?:一个.+|跨)周期)/;
+  const explicitTime = /(?:[\d一二三四五六七八九十两半]+(?:\.\d+)?(?:至[\d一二三四五六七八九十两]+)?\s*(?:课时|分钟|小时|节(?!气|课)))|半天|一分半|同一节?课内/;
+
+  function timingSummary(times) {
+    times = times.map(time => time.replace(taskGradeTag, '').trim());
+    const amounts = times.map(time => clockAmount.exec(time));
+    if (amounts.every(Boolean) && amounts.every(amount => amount[3] === amounts[0][3])) {
+      return '约 ' + amounts.reduce((sum, amount) => sum + Number(amount[2]), 0) + ' ' + amounts[0][3];
+    }
+    const known = times.flatMap(time => {
+      if (cycleTime.test(time) && !/^每(?:学期|学年|周|月|季)(?:初|中段|末|约?\d+[个人篇本份])/.test(time)) return [time];
+      return explicitTime.test(time) ? [time.replace(/(\d)(课时|分钟|小时|节)/g, '$1 $2')] : [];
+    });
+    if (!known.length) return unspecifiedTime;
+    const summary = known.join('；');
+    return known.length < times.length ? summary + '；另一门未注明' : summary;
+  }
+
+  function reviewedTiming(roles, byId) {
+    const slots = roles.map(({id, source, lesson}) => {
+      const course = byId.get(id);
+      const raw = (source === 'forum' ? course.forumSteps : course.outline.lessons)[lesson - 1];
+      const when = clean(Array.isArray(raw) ? raw[1] : raw.minutes ?? raw.duration ?? raw.time);
+      const time = when.replace(taskGradeTag, '').trim() ? when : '';
+      return { time, label: '《' + clean(course.name) + '》第' + lesson + '课次' };
+    });
+    return {
+      timing: timingSummary(slots.map(({time}) => time)),
+      timingDetail: slots.map(({label, time}) => label + '（' + (time || unspecifiedTime) + '）').join('；')
+    };
+  }
+
+  function planTiming(plan) {
+    if (plan.timingDetail) return { summary: plan.timing, detail: plan.timingDetail };
+    if (!plan.timing) return { summary: plan.hours ? plan.hours + ' 课时' : unspecifiedTime };
+    const slots = [...plan.timing.matchAll(/《[^》]+》第\d+课次（([^）]*)）/g)];
+    return { summary: slots.length === 2 ? timingSummary(slots.map(slot => slot[1])) : unspecifiedTime,
+      detail: slots.length ? slots.map(slot => slot[0]).join('；') : plan.timing };
   }
 
   function buildPlan(courses) {
@@ -807,7 +865,7 @@
       return { names: [], manual: true, gradeNote,
         connection: courses.some(course => !hasAnnotation(course.id)) ? unannotatedMessage : noReviewedCombination };
     }
-    const { task, product, grades } = record;
+    const { task, product, grades, phaseTasks } = record;
     const namesById = new Map(courses.map(course => [course.id, clean(course.name) || course.id]));
     const assignment = (id, work) => ({
       id, text: '《' + namesById.get(id) + '》：为完成「' + task + '」，' + work
@@ -815,16 +873,16 @@
     const roles = record.roles.map(role => assignment(role.id, role.work));
     roles.push(...record.roles.flatMap(role => role.followUp ? [assignment(role.id, role.followUp)] : []));
     const phases = [
-      { title: '导入', hours: 1, task: '确认共同任务和最终成果：' + task + '。', roles: [] },
-      { title: '探究', hours: 1, task: '核对双方可用于共同任务的材料和课次证据。', roles: [] },
-      { title: '制作', hours: 1, task: '依次完成分工，并一起核对「' + product + '」。', roles, steps: [] },
-      { title: '展示', hours: 1, task: '展示「' + product + '」，说明它如何完成共同任务及用了哪些证据。', roles: [] }
+      ...(phaseTasks ? [{ title: '导入', task: phaseTasks.intro, roles: [] },
+        { title: '探究', task: phaseTasks.inquiry, roles: [] }] : []),
+      { title: '制作', roles, steps: [] },
+      ...(phaseTasks ? [{ title: '展示', task: phaseTasks.showcase, roles: [] }] : [])
     ];
     return {
       names: [record.name], drivingQuestion: '怎样' + task + '？',
       connection: pairs.label + '。共同任务：' + task + '。',
       product, gradeNote: '共同适用年级：' + grades.map(gradeLabel).join('、') + '。',
-      phases, hours: phases.reduce((sum, phase) => sum + phase.hours, 0)
+      phases, ...reviewedTiming(record.roles, new Map(courses.map(course => [course.id, course])))
     };
   }
 
@@ -839,6 +897,6 @@
   }
 
   return { extract, prepare, recommend, buildPlan, generate, setProvider, hasAnnotation, unannotatedMessage,
-    noReviewedPartner, noReviewedCombination,
+    noReviewedPartner, noReviewedCombination, planTiming,
     ...(authoring ? { rankCandidates, buildCandidatePlan, pairRecordErrors } : {}) };
 });
