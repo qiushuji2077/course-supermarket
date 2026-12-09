@@ -170,6 +170,36 @@ test('replacements move a same-topic reviewed partner ahead of alphabetical matc
   assert.ok(table.items.has(table.key([anchor, suggested[0].id])));
 });
 
+test('a replacement prefers reviewed mathematics partners for a mathematics course', () => {
+  const anchor = 'SX-061', replaced = 'SX-129';
+  const selected = [anchor, replaced];
+  const results = engine.recommend(anchor, library, selected, 4, [], replaced);
+  assert.deepEqual(results.map(row => row.id), ['SX-010', 'SX-059', 'ZH-043', 'ZH-061']);
+  assert.ok(results.every(row => table.items.has(table.key([anchor, row.id]))));
+  assert.equal(engine.generate(selected.map(id => catalog.get(id))).manual, true);
+});
+
+test('reassessed proposals use concrete artifacts and hand off feedback before revision', () => {
+  const planFor = ids => {
+    assert.ok(require('../scripts/fusion-reviewed-keys.json').includes(table.key(ids)));
+    return engine.generate(ids.map(id => catalog.get(id)));
+  };
+  const uniforms = planFor(['LD-123', 'XL-238']);
+  assert.match(uniforms.phases.find(p => p.title === '探究').task, /同一张尺寸卡.*归位区.*重新加入/);
+  assert.match(uniforms.phases.at(-1).task, /两次走图记录/);
+  const poster = planFor(['ZH-102', 'XL-241']);
+  const essay = planFor(['YY-028', 'YY-173']);
+  for (const [plan, ids, handoff, revision] of [
+    [poster, ['ZH-102', 'XL-241', 'ZH-102'], /把记录交回海报组/, /根据主持组的试读记录/],
+    [essay, ['YY-028', 'YY-173', 'YY-028'], /圈一处误处交回写稿组/, /按听图组交回的错位标记/]
+  ]) {
+    const roles = plan.phases.find(p => p.title === '制作').roles;
+    assert.deepEqual(roles.map(role => role.id), ids);
+    assert.match(roles[1].text, handoff);
+    assert.match(roles[2].text, revision);
+  }
+});
+
 test('recommendations favor courses focused on the anchor topic without creating new pairings', () => {
   assert.equal(engine.recommend('YS-017', library, [], 1)[0].id, 'LD-055');
   assert.equal(engine.recommend('KX-017', library, [], 1)[0].id, 'XK-001');
