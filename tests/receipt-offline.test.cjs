@@ -287,6 +287,20 @@ test('preview, saved card and receipt separate the timing summary from its evide
   assert.match(b.renderVals().receiptText, /建议课时：原文未注明时长\n   课时依据：《剪纸文化课程》/);
 });
 
+test('a multi-sentence reviewed task stays intact in the explanation and reads as one driving question', () => {
+  const a = setup({ outlines: true, floors: [2] }).app();
+  const ids = ['KX-112', 'SX-141'];
+  a.setState({ screen: 'checkout', cart: ids, fuseSel: Object.fromEntries(ids.map(id => [id, true])),
+    school: { name: '测试学校' } });
+  a.renderVals().previewFusion();
+  const {question, connection} = a.renderVals().fusionPreview;
+  assert.match(question, /^这项共同任务怎样完成：.*交给虚拟族群组；族群组用[^。！？]+？$/);
+  assert.match(connection, /交给虚拟族群组。族群组用/);
+  a.renderVals().addFusion();
+  a.renderVals().submit();
+  assert.ok(a.renderVals().receiptText.includes('驱动问题：' + question + '\n'));
+});
+
 test('old local fusion records are rendered and copied even without a structured plan', () => {
   const {app, store} = setup();
   store['course-market-cart-v2'] = JSON.stringify({cart:['YW-001','YW-002'], school:{name:'测试学校'},

@@ -892,6 +892,8 @@
     }
     const { task, product, grades, phaseTasks } = record;
     const taskStem = task.trimEnd().replace(/[。！？.!?]+$/, '');
+    const drivingQuestion = /[。！？]/.test(taskStem) ?
+      '这项共同任务怎样完成：' + taskStem.replace(/[。！？]+/g, '；') + '？' : '怎样' + taskStem + '？';
     const namesById = new Map(courses.map(course => [course.id, clean(course.name) || course.id]));
     const assignment = (id, work) => ({
       id, text: '《' + namesById.get(id) + '》：为完成「' + task + '」，' + work
@@ -905,7 +907,7 @@
       ...(phaseTasks ? [{ title: '展示', task: phaseTasks.showcase, roles: [] }] : [])
     ];
     return {
-      names: [record.name], drivingQuestion: '怎样' + taskStem + '？',
+      names: [record.name], drivingQuestion,
       connection: pairs.label + '。共同任务：' + taskStem + '。',
       product, gradeNote: '共同适用年级：' + grades.map(gradeLabel).join('、') + '。',
       phases, ...reviewedTiming(record.roles, new Map(courses.map(course => [course.id, course])))
