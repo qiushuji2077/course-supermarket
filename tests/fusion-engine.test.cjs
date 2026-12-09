@@ -58,6 +58,15 @@ test('stage-prefixed secondary grades use the secondary grade band', () => {
   }
 });
 
+test('expanded sports grade ranges accept second-year high school courses', () => {
+  const companion = catalogCourse('XK-101');
+  for (const id of ['TY-121', 'TY-122', 'TY-127', 'TY-128']) {
+    const course = catalogCourse(id);
+    assert.deepEqual(pairEngine.extract(course).grades, [10, 11], id);
+    assert.equal(pairEngine.buildPlan([course, companion]).gradeNote, '', id);
+  }
+});
+
 test('grade ranges span stage endpoints and compare 数字公民素养 with 科普与人工智能', () => {
   const citizenship = catalogCourse('XK-006');
   const science = catalogCourse('KX-026');
