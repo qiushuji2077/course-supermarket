@@ -60,7 +60,13 @@ test('stage-prefixed secondary grades use the secondary grade band', () => {
 
 test('expanded sports grade ranges accept second-year high school courses', () => {
   const companion = catalogCourse('XK-101');
+  const sport = catalogCourse('TY-068');
+  const grade = '高中一年级至高中二年级';
+  const range = { ...sport, stageKeys: '高', grade, outline: { ...sport.outline, grades: grade } };
+  assert.deepEqual(pairEngine.extract(range).grades, [10, 11]);
+  assert.equal(pairEngine.buildPlan([range, companion]).gradeNote, '');
   for (const id of ['TY-121', 'TY-122', 'TY-127', 'TY-128']) {
+    if (!allRows.has(id)) continue;
     const course = catalogCourse(id);
     assert.deepEqual(pairEngine.extract(course).grades, [10, 11], id);
     assert.equal(pairEngine.buildPlan([course, companion]).gradeNote, '', id);
