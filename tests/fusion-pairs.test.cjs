@@ -84,6 +84,29 @@ test('the coloring-page showcase compares trials without assuming a revised prin
   assert.doesNotMatch(showcase, /改版|重印/);
 });
 
+test('the reviewed tree-sampling pair keeps both estimates separate in its shared audit', () => {
+  const ids = ['SX-061', 'SX-129'];
+  const record = table.items.get(table.key(ids));
+  assert.deepEqual(record.grades, [7]);
+  assert.deepEqual(record.roles.map(role => role.lesson), [2, 4]);
+  for (const order of [ids, [...ids].reverse()]) {
+    const plan = engine.generate(order.map(id => catalog.get(id)));
+    assert.ok(!plan.manual);
+    assert.equal(plan.names[0], '抽样步骤换桌复走');
+    assert.equal(plan.timing, '约 31 分钟');
+    assert.match(plan.phases.find(phase => phase.title === '探究').task, /记1张数除以抽取张数.*按样本面积占比分别放大/);
+    assert.match(plan.phases.find(phase => phase.title === '展示').task, /不查真实名单、学号，不访问学生，不实地数树/);
+  }
+});
+
+test('the sugar-cube exhibit treats thirty shakes as cumulative', () => {
+  const ids = ['KX-115', 'KX-066'];
+  const plan = engine.generate(ids.map(id => catalog.get(id)));
+  assert.equal(plan.names[0], '方糖磨损展台');
+  const visitorTrial = plan.phases.find(phase => phase.title === '制作').roles.find(role => role.id === 'KX-066');
+  assert.match(visitorTrial.text, /摇十次后误以为要再摇三十次.*应再摇二十次、累计三十次/);
+});
+
 test('an unreviewed poetry pair stays manual in both selection orders', () => {
   const ids = ['YW-012', 'YW-027'];
   const key = table.key(ids);
@@ -168,6 +191,48 @@ test('replacements move a same-topic reviewed partner ahead of alphabetical matc
   const suggested = engine.recommend(anchor, comparisonLibrary, selected, 1, [], replaced);
   assert.equal(suggested[0].id, 'YW-004');
   assert.ok(table.items.has(table.key([anchor, suggested[0].id])));
+});
+
+test('replacement slots keep the original shared grade before preferring subject matches', () => {
+  const anchor = 'KX-066', replaced = 'LD-107';
+  const selected = [anchor, replaced];
+  assert.equal(engine.generate(selected.map(id => catalog.get(id)), library).manual, true);
+  const results = engine.recommend(anchor, library, selected, 2, [], replaced);
+  assert.deepEqual(results.map(row => row.id), ['KX-020', 'SX-015']);
+  assert.ok(results.every(row => row.grades.includes(3)));
+  const fallback = engine.recommend(anchor, library, [...selected, 'SX-015', 'XK-031'], 2, [], replaced);
+  assert.deepEqual(fallback.map(row => row.id), ['KX-020', 'LD-003']);
+  assert.deepEqual(fallback[1].grades, [5, 6]);
+});
+
+test('a replacement prefers reviewed mathematics partners for a mathematics course', () => {
+  const anchor = 'SX-061', replaced = 'SX-128';
+  const selected = [anchor, replaced];
+  const results = engine.recommend(anchor, library, selected, 4, [], replaced);
+  assert.deepEqual(results.map(row => row.id), ['SX-010', 'SX-059', 'KX-063', 'ZH-043']);
+  assert.ok(results.every(row => table.items.has(table.key([anchor, row.id]))));
+  assert.equal(engine.generate(selected.map(id => catalog.get(id))).manual, true);
+});
+
+test('reassessed proposals use concrete artifacts and hand off feedback before revision', () => {
+  const planFor = ids => {
+    assert.ok(require('../scripts/fusion-reviewed-keys.json').includes(table.key(ids)));
+    return engine.generate(ids.map(id => catalog.get(id)));
+  };
+  const uniforms = planFor(['LD-123', 'XL-238']);
+  assert.match(uniforms.phases.find(p => p.title === '探究').task, /同一张尺寸卡.*归位区.*重新加入/);
+  assert.match(uniforms.phases.at(-1).task, /两次走图记录/);
+  const poster = planFor(['ZH-102', 'XL-241']);
+  const essay = planFor(['YY-028', 'YY-173']);
+  for (const [plan, ids, handoff, revision] of [
+    [poster, ['ZH-102', 'XL-241', 'ZH-102'], /把记录交回海报组/, /根据主持组的试读记录/],
+    [essay, ['YY-028', 'YY-173', 'YY-028'], /圈一处误处交回写稿组/, /按听图组交回的错位标记/]
+  ]) {
+    const roles = plan.phases.find(p => p.title === '制作').roles;
+    assert.deepEqual(roles.map(role => role.id), ids);
+    assert.match(roles[1].text, handoff);
+    assert.match(roles[2].text, revision);
+  }
 });
 
 test('recommendations favor courses focused on the anchor topic without creating new pairings', () => {

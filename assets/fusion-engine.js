@@ -814,6 +814,9 @@
     const byId = new Map(library.map(({ course }) => [course.id, course]));
     const anchor = byId.get(anchorId);
     if (!anchor) return [];
+    const replacing = byId.get(replacingId);
+    const originalGrade = replacing && sharedGrade([extract(anchor), extract(replacing)]);
+    const originalGrades = originalGrade?.eligible && originalGrade.known.length === 2 ? originalGrade.grades : [];
     const coreAtGrades = (id, grades) => (annotations?.items?.[id]?.core || [])
       .filter(ref => ref.grades.some(grade => grades.includes(grade))).map(ref => ref.type);
     const excluded = new Set(excludedIds);
@@ -824,12 +827,19 @@
       const candidateThemes = coreAtGrades(id, record.grades);
       const anchorThemes = new Set(coreAtGrades(anchorId, record.grades));
       const sharedCount = otherId => new Set(coreAtGrades(otherId, record.grades).filter(theme => candidateThemes.includes(theme))).size;
+      const replacementTopics = replacing ? sharedCount(replacingId) : 0;
+      const replacementSubject = !!replacing?.subject && replacing.subject === byId.get(id).subject;
       return [{ id, themes: [], reason: record.task, grades: record.grades,
-        replacementTopics: replacingId ? sharedCount(replacingId) : 0,
+        retainsGrade: record.grades.some(grade => originalGrades.includes(grade)),
+        replacementMatch: Number(replacementSubject) * 2 + Number(replacementTopics > 0),
+        replacementTopics,
+        replacementFocus: replacementTopics / (new Set(candidateThemes).size || 1),
         anchorTopics: sharedCount(anchorId),
         topicFocus: candidateThemes.filter(theme => anchorThemes.has(theme)).length / (candidateThemes.length || 1),
         sameSubject: anchor.subject === byId.get(id).subject }];
-    }).sort((a, b) => b.replacementTopics - a.replacementTopics || b.anchorTopics - a.anchorTopics ||
+    }).sort((a, b) => Number(b.retainsGrade) - Number(a.retainsGrade) ||
+      b.replacementMatch - a.replacementMatch || b.replacementTopics - a.replacementTopics ||
+      b.replacementFocus - a.replacementFocus || b.anchorTopics - a.anchorTopics ||
       b.topicFocus - a.topicFocus || Number(b.sameSubject) - Number(a.sameSubject) ||
       (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)).slice(0, limit)
       .map(({id, themes, reason, grades}) => ({id, themes, reason, grades}));
