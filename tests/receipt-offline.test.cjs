@@ -11,6 +11,7 @@ function setup({ store = {}, floors = [], outlines = false } = {}) {
   }};
   vm.runInNewContext(fs.readFileSync('assets/design-catalog.js','utf8'), context);
   vm.runInNewContext(fs.readFileSync('assets/forum-catalog.js','utf8'), context);
+  vm.runInNewContext(fs.readFileSync('assets/catalog-overrides.js','utf8'), context);
   if (outlines) {
     vm.runInNewContext(fs.readFileSync('assets/outline-catalog.js', 'utf8'), context);
     for (let i = 1; i <= 6; i++) vm.runInNewContext(fs.readFileSync(`assets/outlines/f${i}.js`, 'utf8'), context);
@@ -331,15 +332,15 @@ test('old local fusion records are rendered and copied even without a structured
 test('replacing fusion sources refreshes suggested names but keeps a typed custom name', () => {
   const { app } = setup({ outlines: true }), a = app();
   const plants = { 'YW-026': true, 'YY-016': true };
-  const interviews = { 'ZH-005': true, 'YS-011': true };
-  a.setState({ screen:'checkout', cart:[...Object.keys(plants), ...Object.keys(interviews)], fuseSel:plants });
+  const sampling = { 'SX-010': true, 'SX-061': true };
+  a.setState({ screen:'checkout', cart:[...Object.keys(plants), ...Object.keys(sampling)], fuseSel:plants });
   a.renderVals().previewFusion();
   const plantName = a.st().fuseName;
   assert.match(plantName, /植物/);
-  a.setState({ fuseSel:interviews });
+  a.setState({ fuseSel:sampling });
   a.renderVals().previewFusion();
   assert.notEqual(a.st().fuseName, plantName);
-  assert.equal(a.st().fuseName, '家乡人物口述史短片');
+  assert.equal(a.st().fuseName, '两个虚构班级的抽样范围');
   a.renderVals().fusionNameOptions[0].pick();
   const selected = a.st().fuseName;
   a.renderVals().previewFusion();
@@ -348,7 +349,7 @@ test('replacing fusion sources refreshes suggested names but keeps a typed custo
   a.renderVals().previewFusion();
   assert.equal(a.st().fuseName, plantName);
   a.renderVals().onFuseName({ target:{ value:'我校的探究课' } });
-  a.setState({ fuseSel:interviews });
+  a.setState({ fuseSel:sampling });
   a.renderVals().previewFusion();
   assert.equal(a.st().fuseName, '我校的探究课');
 });

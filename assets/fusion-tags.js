@@ -143,9 +143,9 @@
       core: [{ type: '植物生长与养护', lesson: 1, grades: [1, 2] },
         { type: '植物生长与养护', lesson: 2, grades: [3, 4] }, { type: '烹饪与营养', lesson: 4, grades: [5, 6] }],
       outputs: [{ type: '植物特征记录', lesson: 1, grades: [1, 2] }, { type: '测量数据表', lesson: 3, grades: [5, 6] },
-        { type: '食物制品', lesson: 4, grades: [5, 6] }],
+        { type: '工艺样件', lesson: 4, grades: [5, 6], text: '用纸盒模拟分装' }],
       skills: [],
-      school_only: [{ section: 'safety', index: 2, text: '有教师看护' }, { section: 'safety', index: 3, text: '防虫用药由教师配制' }]
+      school_only: [{ section: 'safety', index: 2, text: '不切辣椒或制作辣酱' }, { section: 'safety', index: 3, text: '防虫用药由教师配制' }]
     },
     'YY-016': {
       core: [{ type: '英语交流', lesson: 4, grades: [4, 5, 6] }],

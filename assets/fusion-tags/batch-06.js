@@ -576,7 +576,7 @@
     core: [{ type: '生物多样性', lesson: 2, grades: [1, 2] }, { type: '植物生长与养护', lesson: 3, grades: [3, 4] }, { type: '统计与抽样', lesson: 4, grades: [1, 2, 3, 4, 5, 6] }],
     outputs: [{ type: '图像草稿', lesson: 2, grades: [1, 2] }, { type: '植物特征记录', lesson: 3, grades: [3, 4] }, { type: '测量数据表', lesson: 3, grades: [3, 4] }, { type: '统计图', lesson: 4, grades: [1, 2, 3, 4, 5, 6] }],
     skills: [{ type: '绘制统计图', lesson: 4, grades: [1, 2, 3, 4, 5, 6] }],
-    school_only: [{ section: 'safety', index: 2, text: '在教师指导下进行' }]
+    school_only: [{ section: 'safety', index: 2, text: '测量时不踩根区' }]
   },
   'ZH-002': {
     core: [{ type: '地方文化', lesson: 1, grades: [1] }, { type: '植物生长与养护', lesson: 3, grades: [3] }, { type: '烹饪与营养', lesson: 4, grades: [4] }, { type: '烹饪与营养', lesson: 5, grades: [5] }],
@@ -671,10 +671,10 @@
     school_only: [{ section: 'safety', index: 1, text: '实地步行由教师带队' }]
   },
   'ZH-041': {
-    core: [{ type: '采访与口述史', lesson: 2, grades: [7, 8] }, { type: '采访与口述史', lesson: 3, grades: [7, 8] }, { type: '公共参与', lesson: 4, grades: [7, 8] }, { type: '家务与照护', lesson: 4, grades: [7, 8] }],
+    core: [{ type: '家务与照护', lesson: 2, grades: [7, 8] }, { type: '家务与照护', lesson: 4, grades: [7, 8] }],
     outputs: [{ type: '说明或研究报告', lesson: 4, grades: [7, 8] }],
     skills: [],
-    school_only: [{ section: 'safety', index: 1, text: '由教师带队' }]
+    school_only: [{ section: 'safety', index: 1, text: '不外访、不采集家庭或健康资料' }]
   },
   'ZH-042': {
     core: [{ type: '健康与急救', lesson: 1, grades: [7, 8] }, { type: '统计与抽样', lesson: 2, grades: [7, 8] }, { type: '体能与动作', lesson: 4, grades: [7, 8] }, { type: '体能与动作', lesson: 5, grades: [7, 8] }],
@@ -704,7 +704,7 @@
     core: [{ type: '资料查证与研究', lesson: 1, grades: [7, 8] }, { type: '地方文化', lesson: 2, grades: [7, 8] }, { type: '地方文化', lesson: 3, grades: [7, 8] }, { type: '戏剧与舞台', lesson: 4, grades: [7, 8], text: '用餐具道具表演用餐礼仪' }],
     outputs: [{ type: '排演片段', lesson: 4, grades: [7, 8], text: '用餐具道具表演用餐礼仪' }],
     skills: [],
-    school_only: [{ section: 'safety', index: 1, text: '考察餐馆由教师带队' }]
+    school_only: [{ section: 'safety', index: 1, text: '不外访餐馆' }]
   },
   'ZH-053': {
     core: [{ type: '植物生长与养护', lesson: 2, grades: [3, 4, 5, 6], text: '按节气观察植物、动物和天气' }, { type: '生物多样性', lesson: 2, grades: [3, 4, 5, 6], text: '按节气观察植物、动物和天气' }],

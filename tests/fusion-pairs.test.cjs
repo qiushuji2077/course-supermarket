@@ -74,14 +74,11 @@ test('the wordless hat route collects trial feedback before revising the map and
   }
 });
 
-test('the cooking showcase compares recipe cards without assuming an improved result', () => {
-  const {phases} = engine.generate(['LD-023', 'ZH-002'].map(id => catalog.get(id)));
-  const production = phases.find(phase => phase.title === '制作');
-  assert.match(production.roles[0].text, /交给品鉴组/);
-  assert.match(production.roles[1].text, /交回烹饪组/);
+test('the seasonal menu showcase checks a virtual substitution without assuming real meal changes', () => {
+  const {phases} = engine.generate(['LD-020', 'SX-028'].map(id => catalog.get(id)));
   const showcase = phases.find(phase => phase.title === '展示').task;
-  assert.match(showcase, /对照初版与修订版配方卡.*下一次试做建议/);
-  assert.match(showcase, /不把未复做的配方说成已经改善了口味/);
+  assert.match(showcase, /沿原表复算两项限制/);
+  assert.match(showcase, /不实际换餐或试吃/);
 });
 
 test('the reviewed tree-sampling pair keeps both estimates separate in its shared audit', () => {
@@ -124,9 +121,9 @@ test('reviewed roles can complete their work after a partner hands results back'
   const plan = engine.generate(['YS-043', 'ZH-062'].map(id => catalog.get(id)));
   const production = plan.phases.find(phase => phase.title === '制作');
   assert.deepEqual(production.roles.map(role => role.id), ['YS-043', 'ZH-062', 'YS-043']);
-  assert.match(production.roles[0].text.split('」，').at(-1), /交给纸模制作组/);
-  assert.match(production.roles[1].text.split('」，').at(-1), /展开为带粘贴边.*成立体纸模型交回展示组/);
-  assert.match(production.roles[2].text.split('」，').at(-1), /收到立体纸模型后.*回应实地考察发现的问题/);
+  assert.match(production.roles[0].text.split('」，').at(-1), /交同一通道的实测、角色动线和两版改图/);
+  assert.match(production.roles[1].text.split('」，').at(-1), /交接边展开图和用料支撑记录，比较两种材料/);
+  assert.match(production.roles[2].text.split('」，').at(-1), /收到纸模与打印件对照记录后.*同一套角色卡复走/);
 });
 
 test('reviewed timing preserves both source slots and authored phases are never synthesized', () => {
@@ -165,17 +162,13 @@ test('timing never invents an unspecified duration or adds incompatible units', 
   assert.equal(engine.planTiming({timing: '《甲》第1课次（每学年末）；《乙》第1课次（每学年约10个）'}).summary, '原文未注明时长');
 });
 
-test('the seasonal dish plan budgets before cooking and uses tasting feedback only after cooking', () => {
-  const {intro, inquiry, showcase} = table.items.get('LD-023/ZH-002').phaseTasks;
-  assert.match(intro, /选定.*一道菜/);
-  assert.match(inquiry, /制作前.*总成本.*待成品做好.*才组织品尝和收集意见/);
-  const plan = engine.generate(['LD-023', 'ZH-002'].map(id => catalog.get(id)));
-  const production = plan.phases.find(phase => phase.title === '制作');
-  assert.deepEqual(production.roles.map(role => role.id), ['LD-023', 'ZH-002', 'LD-023']);
-  assert.match(production.roles[0].text, /完成制作.*交给品鉴组/);
-  assert.match(production.roles[1].text, /组织品鉴会.*交回烹饪组/);
-  assert.match(production.roles[2].text, /收到品鉴会.*修订配方单/);
-  assert.match(showcase, /首次品鉴会.*下一次试做建议.*不把未复做的配方说成已经改善了口味/);
+test('the seasonal menu plan uses the same serving size and separates preference from nutrition', () => {
+  const record = table.items.get('LD-020/SX-028');
+  assert.match(record.task, /虚构午餐.*同一份量/);
+  assert.match(record.phaseTasks.intro, /定份量和预算/);
+  assert.match(record.phaseTasks.inquiry, /只换一项.*重算总数.*不当成营养数据/);
+  assert.match(record.roles.find(role => role.id === 'LD-020').work, /时令替换菜单和可购材料出处/);
+  assert.match(record.roles.find(role => role.id === 'SX-028').work, /按相同份量复算营养及成本/);
 });
 
 test('timing preserves before-class and after-class periods without converting them to lesson hours', () => {
@@ -186,32 +179,32 @@ test('timing preserves before-class and after-class periods without converting t
 });
 
 test('replacements move a same-topic reviewed partner ahead of alphabetical matches', () => {
-  const anchor = 'KX-066', replaced = 'LD-107';
+  const anchor = 'KX-011', replaced = 'SX-012';
   const selected = [anchor, replaced];
-  const comparison = new Set([...selected, 'LD-003', 'SX-015', 'XK-031']);
+  const comparison = new Set([...selected, 'SX-038', 'SX-042']);
   const comparisonLibrary = library.filter(({course}) => comparison.has(course.id));
   const suggested = engine.recommend(anchor, comparisonLibrary, selected, 1, [], replaced);
-  assert.equal(suggested[0].id, 'SX-015');
+  assert.equal(suggested[0].id, 'SX-042');
   assert.ok(table.items.has(table.key([anchor, suggested[0].id])));
 });
 
 test('replacement slots keep the original shared grade before preferring subject matches', () => {
-  const anchor = 'KX-066', replaced = 'LD-107';
+  const anchor = 'KX-011', replaced = 'SX-027';
   const selected = [anchor, replaced];
   assert.equal(engine.generate(selected.map(id => catalog.get(id)), library).manual, true);
   const results = engine.recommend(anchor, library, selected, 2, [], replaced);
-  assert.deepEqual(results.map(row => row.id), ['SX-015', 'XK-031']);
-  assert.ok(results.every(row => row.grades.includes(3)));
-  const fallback = engine.recommend(anchor, library, [...selected, 'SX-015', 'XK-031'], 2, [], replaced);
-  assert.deepEqual(fallback.map(row => row.id), ['LD-003', 'LD-115']);
-  assert.deepEqual(fallback[1].grades, [5, 6]);
+  assert.deepEqual(results.map(row => row.id), ['SX-042', 'SX-038']);
+  assert.ok(results.every(row => row.grades.includes(6)));
+  const fallback = engine.recommend(anchor, library, [...selected, 'SX-042', 'SX-038', 'YY-040'], 2, [], replaced);
+  assert.deepEqual(fallback.map(row => row.id), ['XK-038', 'XK-033']);
+  assert.ok(fallback.every(row => !row.grades.includes(6)));
 });
 
 test('a replacement prefers reviewed mathematics partners for a mathematics course', () => {
   const anchor = 'SX-061', replaced = 'SX-128';
   const selected = [anchor, replaced];
   const results = engine.recommend(anchor, library, selected, 4, [], replaced);
-  assert.deepEqual(results.map(row => row.id), ['SX-010', 'KX-063', 'SX-129']);
+  assert.deepEqual(results.map(row => row.id), ['SX-010', 'SX-129']);
   assert.ok(results.every(row => table.items.has(table.key([anchor, row.id]))));
   assert.equal(engine.generate(selected.map(id => catalog.get(id))).manual, true);
 });
@@ -266,7 +259,7 @@ test('a reviewed but unlisted combination offers table partners without misrepor
 
 test('recovered pairs have authored phases and withdrawn pairs remain reviewed but unlisted', () => {
   const reviewed = new Set(require('../scripts/fusion-reviewed-keys.json'));
-  for (const key of ['XL-018/XL-039', 'KX-001/ZH-053', 'TY-014/ZH-042', 'YW-015/YW-063', 'YW-046/YW-061']) {
+  for (const key of ['XL-018/XL-039', 'KX-001/ZH-053', 'SX-010/SX-061', 'YW-015/YW-063', 'YW-046/YW-061']) {
     const record = table.items.get(key);
     const plan = engine.generate(key.split('/').map(id => catalog.get(id)));
     assert.ok(reviewed.has(key));
@@ -275,7 +268,33 @@ test('recovered pairs have authored phases and withdrawn pairs remain reviewed b
     assert.deepEqual(Object.keys(record.phaseTasks).sort(), ['inquiry', 'intro', 'showcase']);
     assert.deepEqual(plan.phases.map(phase => phase.title), ['导入', '探究', '制作', '展示']);
   }
-  for (const key of ['KX-002/ZH-002', 'LD-029/YY-018', 'XK-017/ZH-086', 'XK-018/ZH-086']) {
+  for (const key of ['KX-002/ZH-002', 'LD-029/YY-018', 'XK-017/ZH-086', 'XK-018/ZH-086', 'KX-063/SX-061', 'TY-014/ZH-042']) {
+    assert.ok(reviewed.has(key));
+    assert.ok(!table.items.has(key));
+    assert.equal(engine.generate(key.split('/').map(id => catalog.get(id))).manual, true);
+  }
+});
+
+test('revised science and statistics pairs preserve their shared conditions', () => {
+  const recordFor = key => table.items.get(key);
+  assert.match(recordFor('SX-010/SX-061').task, /虚构.*邻座便利样本.*第二班/);
+  assert.match(recordFor('KX-018/KX-044').task, /仅当小组选.*第二处同面积/);
+  assert.match(recordFor('KX-017/XK-001').task, /查资料能答.*量测的卡退回实验组/);
+  assert.match(recordFor('LD-055/YS-015').task, /同一块泡沫版.*木版重测/);
+  assert.match(recordFor('KX-011/SX-042').task, /同一周.*缺测分开.*实际观测天数为分母/);
+  assert.match(recordFor('KX-039/KX-067').task, /徒手拉与等距节拍引导拉分开重复.*各组内算读数范围/);
+});
+
+test('revised model-based pairs use classroom evidence and keep incompatible pairs unlisted', () => {
+  const plantBottles = table.items.get('KX-051/KX-066');
+  assert.match(plantBottles.task, /只装同种植物.*光照时长/);
+  assert.match(plantBottles.phaseTasks.inquiry, /同日期的叶片数、颜色与水位/);
+  const nest = table.items.get('LD-056/ZH-062');
+  assert.match(nest.task, /纸板巢箱.*不做木版也不安装/);
+  const readout = table.items.get('XK-022/YS-042');
+  assert.match(readout.task, /虚构数值卡.*未送达不报成光线不足/);
+  const reviewed = new Set(require('../scripts/fusion-reviewed-keys.json'));
+  for (const key of ['LD-023/ZH-002', 'SX-028/XK-038', 'YW-010/ZH-004']) {
     assert.ok(reviewed.has(key));
     assert.ok(!table.items.has(key));
     assert.equal(engine.generate(key.split('/').map(id => catalog.get(id))).manual, true);
@@ -285,10 +304,12 @@ test('recovered pairs have authored phases and withdrawn pairs remain reviewed b
 test('audit follow-ups preserve reviewed status and carry eligibility conditions into the plan', () => {
   const planting = table.items.get('LD-002/YW-026');
   assert.match(planting.task, /^仅当认养的盆栽已列为语文课种植地里的观察作物时/);
-  assert.deepEqual(table.items.get('LD-029/YS-032').grades, [4]);
+  assert.ok(!table.items.has('LD-029/YS-032'));
+  assert.equal(engine.generate(['LD-029', 'YS-032'].map(id => catalog.get(id))).manual, true);
 
   const key = 'YS-011/ZH-035';
   const reviewed = require('../scripts/fusion-reviewed-keys.json');
+  assert.ok(reviewed.includes('LD-029/YS-032'));
   assert.ok(reviewed.includes(key));
   assert.ok(reviewed.includes('KX-006/KX-039'));
   assert.ok(!table.items.has('KX-006/KX-039'));
@@ -296,8 +317,18 @@ test('audit follow-ups preserve reviewed status and carry eligibility conditions
   assert.deepEqual(record.grades, [8]);
   const plan = engine.generate(key.split('/').map(id => catalog.get(id)));
   assert.equal(plan.names[0], record.name);
-  assert.match(plan.connection, /本人明确同意.*只公开获准片段.*匿名摘要/);
-  assert.match(plan.phases.find(phase => phase.title === '展示').task, /匿名摘要/);
+  assert.match(plan.connection, /十五小时内伙伴确认.*伙伴验收.*获准素材/);
+  assert.match(plan.phases.find(phase => phase.title === '展示').task, /沿日志与验收回查.*仍未改变/);
+  assert.match(plan.phases.find(phase => phase.title === '制作').roles.at(-1).text,
+    /明确获准公开.*经教师审阅的匿名摘要.*不公开原始过程日志/);
+});
+
+test('fruit photo comparisons and information checks do not claim a cause', () => {
+  const plan = engine.generate(['KX-019', 'XK-001'].map(id => catalog.get(id)));
+  assert.equal(plan.manual, undefined);
+  assert.match(plan.phases.find(phase => phase.title === '探究').task, /同网格记斑点.*查出处/);
+  assert.match(plan.phases.find(phase => phase.title === '展示').task, /可见比较和资料说法分开/);
+  assert.match(plan.phases.find(phase => phase.title === '制作').roles[1].text, /出处和未证因果/);
 });
 
 test('browser loads the same offline pair batches and does not expose offline ranking', () => {

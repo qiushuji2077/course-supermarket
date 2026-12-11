@@ -6,6 +6,7 @@ const pairEngine = require('../assets/fusion-engine.js');
 const engine = { ...pairEngine, recommend: (id, library, excluded, limit = 3, selected) =>
   pairEngine.rankCandidates(id, library, excluded, limit, selected), buildPlan: pairEngine.buildCandidatePlan };
 const tags = require('../assets/fusion-tags.js');
+const overrides = require('../assets/catalog-overrides.js');
 const fallbackModule = { exports: {} };
 vm.compileFunction(fs.readFileSync('assets/fusion-engine.js', 'utf8'), ['module', 'require'])(fallbackModule, () => undefined);
 const fallbackEngine = { ...fallbackModule.exports, recommend: (id, library, excluded, limit = 3, selected) =>
@@ -17,14 +18,22 @@ for (const file of ['design-catalog', 'forum-catalog', 'outline-catalog', ...Arr
 }
 for (let i = 1; i <= 6; i++) vm.runInNewContext(fs.readFileSync('assets/expansion/f' + i + '.js', 'utf8'), context);
 const { COURSE_MARKET_CATALOG, COURSE_MARKET_FORUM, COURSE_MARKET_OUTLINES, COURSE_MARKET_EXPANSION } = context.window;
-const catalogRows = COURSE_MARKET_CATALOG.concat(COURSE_MARKET_FORUM.additions);
+const catalogRows = overrides.applyRows(COURSE_MARKET_CATALOG.concat(COURSE_MARKET_FORUM.additions));
 const expansionOutlines = new Map(COURSE_MARKET_EXPANSION.map(([row, outline]) => [row[2], outline]));
-const allRows = new Map(catalogRows.concat(COURSE_MARKET_EXPANSION.map(([row]) => row)).map(row => [row[2], row]));
+const allRows = new Map(catalogRows.concat(overrides.applyRows(COURSE_MARKET_EXPANSION.map(([row]) => row))).map(row => [row[2], row]));
 function catalogCourse(id) {
   const [floor, subject, , name, stageKeys, , grade, , intro, steps] = allRows.get(id);
   return { id, floor, subject, name, stageKeys, grade, intro, steps, outline: expansionOutlines.get(id) || COURSE_MARKET_OUTLINES.items[id],
     forumSteps: COURSE_MARKET_FORUM.enrichments[id]?.plan?.steps };
 }
+
+test('removed courses cannot enter the fusion library or a plan', () => {
+  const removed = { id: 'YW-001' };
+  const live = catalogCourse('XK-025');
+  assert.deepEqual(pairEngine.prepare([removed, live]).map(entry => entry.course.id), ['XK-025']);
+  assert.deepEqual(pairEngine.prepare([removed]), []);
+  assert.equal(pairEngine.generate([removed, live]), null);
+});
 
 function lessonFixture(id, name, grade, activities, details = {}) {
   return { id, name, grade, steps: [], outline: { lessons: activities.map(([title, activity, time]) =>
@@ -244,6 +253,16 @@ test('store reconciliation supplies the ledger while the savings group owns the 
     assert.match(roles.find(role => role.id === 'SX-009').text, /核对销售记录.*计算.*佣金.*交付销售对账记录/);
     assert.match(task, /《金钱五问与储蓄社》组制作「预算方案」/);
     assert.match(task, /《学生商店财务运营》组汇总销售金额、佣金与结算金额，制作「收支记录表」/);
+  }
+});
+
+test('the simulated store hands the same net amount to the savings group for double entry', () => {
+  for (const ids of [['SX-009', 'SX-008'], ['SX-008', 'SX-009']]) {
+    const { phases } = pairEngine.buildPlan(ids.map(catalogCourse));
+    const { roles } = phases[2];
+    assert.match(roles.find(role => role.id === 'SX-009').text, /同一笔虚构寄售的原始售价、佣金和净款/);
+    assert.match(roles.find(role => role.id === 'SX-008').text, /代币办理存款.*存折和总账记数并互查/);
+    assert.match(phases[3].task, /核对收据与两账不符.*不比较真实储蓄/);
   }
 });
 
@@ -668,7 +687,7 @@ test('recommended pairs across 50 catalog anchors produce evidence before assemb
       const assignments = phases[2].steps.filter(step => productComponents.includes(step.output));
       assert.deepEqual(assignments.map(step => step.output), productComponents, pair);
       for (const {text} of assignments) {
-        const owner = /^《([^》]+)》组/.exec(text)?.[1];
+        const owner = [course.name, companion.name].find(name => text.startsWith('《' + name + '》组'));
         assert.ok(phases.some(phase => phase.roles.some(role => role.text.startsWith('《' + owner + '》'))),
           pair + ': ' + owner);
       }

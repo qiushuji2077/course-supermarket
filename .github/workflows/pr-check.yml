@@ -35,7 +35,7 @@ jobs:
           fi
       - name: 扫描明显的内部字段
         run: |
-          if grep -Eq '特色度|实施度|"主推"|"在库"|验证:' assets/design-catalog.js; then
+          if grep -Eq '特色度|实施度|"主推"|"在库"|验证:' assets/design-catalog.js assets/catalog-overrides.js; then
             echo "公开数据里出现了内部字段。"
             exit 1
           fi
@@ -50,13 +50,16 @@ jobs:
           }
           const forum = context.window.COURSE_MARKET_FORUM.additions;
           const expansion = context.window.COURSE_MARKET_EXPANSION;
-          const courses = [...original, ...forum, ...expansion.map(([course]) => course)];
-          if (original.length !== 370 || forum.length !== 26 || expansion.length !== 862 ||
-              courses.length !== 1258 || new Set(courses.map(c => c[2])).size !== courses.length ||
-              courses.some(c => !/^[A-Z]{2}-\d{3}$/.test(c[2]))) {
+          const sources = [...original, ...forum, ...expansion.map(([course]) => course)];
+          const overrides = require('./assets/catalog-overrides.js');
+          const courses = overrides.applyRows(sources);
+          if (original.length !== 612 || forum.length !== 26 || expansion.length !== 862 ||
+              new Set(sources.map(c => c[2])).size !== sources.length ||
+              sources.some(c => !/^[A-Z]{2}-\d{3}$/.test(c[2])) ||
+              overrides.removed.length !== 239 || courses.length !== 1261) {
             throw new Error('公开课程数量或编号有误');
           }
-          console.log('公开课程数量和唯一编号校验通过：370 + 26 + 862 = 1258。');
+          console.log('公开课程数量和唯一编号校验通过：612 + 26 + 862 - 239 = 1261。');
           JS
           echo "PR 检查通过。合并后才会发布到 GitHub Pages。"
 

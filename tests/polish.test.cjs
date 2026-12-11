@@ -7,6 +7,7 @@ const sw=fs.readFileSync('sw.js','utf8');
 const ctx={window:{}};
 vm.runInNewContext(fs.readFileSync('assets/design-catalog.js','utf8'),ctx);
 vm.runInNewContext(fs.readFileSync('assets/forum-catalog.js','utf8'),ctx);
+vm.runInNewContext(fs.readFileSync('assets/catalog-overrides.js','utf8'),ctx);
 const forum=ctx.window.COURSE_MARKET_FORUM;
 const code=html.match(/<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/)[1];
 function app(){

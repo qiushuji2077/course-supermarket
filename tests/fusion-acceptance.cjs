@@ -6,6 +6,7 @@ const engine = require('../assets/fusion-engine.js');
 const tags = require('../assets/fusion-tags.js');
 const table = require('../assets/fusion-pairs.js');
 const reviewedKeys = require('../scripts/fusion-reviewed-keys.json');
+const overrides = require('../assets/catalog-overrides.js');
 const reviewedLegacyManualOnly = [
   'DY-039', 'JX-006', 'JX-009', 'JX-010', 'JX-015', 'KX-052', 'XK-020', 'XK-041', 'ZH-025'
 ];
@@ -17,12 +18,12 @@ for (const file of ['design-catalog', 'forum-catalog', 'outline-catalog',
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../assets', file + '.js'), 'utf8'), context);
 }
 const { COURSE_MARKET_CATALOG, COURSE_MARKET_FORUM, COURSE_MARKET_OUTLINES, COURSE_MARKET_EXPANSION } = context.window;
-const legacyRows = COURSE_MARKET_CATALOG.concat(COURSE_MARKET_FORUM.additions);
+const legacyRows = overrides.applyRows(COURSE_MARKET_CATALOG.concat(COURSE_MARKET_FORUM.additions));
 const legacyIds = new Set(legacyRows.map(row => row[2]));
 const byId = new Map();
 for (const [row, outline] of [
   ...legacyRows.map(row => [row, COURSE_MARKET_OUTLINES.items[row[2]]]),
-  ...COURSE_MARKET_EXPANSION
+  ...COURSE_MARKET_EXPANSION.flatMap(([row, outline]) => overrides.applyRows([row]).map(course => [course, outline]))
 ]) {
   const [floor, subject, id, name, stageKeys, , grade, , intro, steps] = row;
   const forumPlan = COURSE_MARKET_FORUM.enrichments[id]?.plan;

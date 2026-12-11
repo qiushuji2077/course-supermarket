@@ -373,7 +373,7 @@
     skills: [],
     school_only: [{ section: 'lessons', index: 2 }, { section: 'safety', index: 1 }]
   },
-  'LD-054': {"core":[{"type":"烹饪与营养","lesson":1,"text":"用虚构订单核对口感偏好与过敏限制","grades":[1,2]}],"outputs":[],"skills":[],"school_only":[{"section":"safety","index":1}]},
+  'LD-054': {"core":[{"type":"烹饪与营养","lesson":1,"text":"用虚构订单核对造型偏好与配料限制","grades":[1,2]}],"outputs":[],"skills":[],"school_only":[{"section":"safety","index":1}]},
   'LD-055': {
     core: [{ type: '手工与材料', lesson: 1, grades: [5, 6] }, { type: '手工与材料', lesson: 2, grades: [5, 6] },
       { type: '手工与材料', lesson: 3, grades: [5, 6] }, { type: '手工与材料', lesson: 4, grades: [5, 6] }],
@@ -385,15 +385,12 @@
   },
   'LD-056': {
     core: [{ type: '工程原型', lesson: 1, grades: [7, 8] },
-      { type: '工程原型', lesson: 2, grades: [7, 8], text: '在木板上测量标记各板件' },
+      { type: '工程原型', lesson: 2, grades: [7, 8], text: '在前板描出洞口' },
       { type: '工程原型', lesson: 3, grades: [7, 8] }],
     outputs: [{ type: '说明或研究报告', lesson: 1, grades: [7, 8], text: '查阅资料确认本地常见鸟种，确定巢箱内部尺寸和洞口大小' },
-      { type: '实体结构模型', lesson: 3, grades: [7, 8], text: '钉合箱体，安装可打开清理的活动屋顶' }],
+      { type: '实体结构模型', lesson: 3, grades: [7, 8], text: '以纸胶带做顶盖铰链' }],
     skills: [],
-    school_only: [{ section: 'lessons', index: 2, text: '由成人锯切和开孔' },
-      { section: 'lessons', index: 4, text: '在成人指导下选位安装' },
-      { section: 'safety', index: 1, text: '锯切和开孔由成人完成' },
-      { section: 'safety', index: 2, text: '高处安装由成人操作' }]
+    school_only: [{ section: 'safety', index: 1, text: '由教师处理厚纸板开孔' }]
   },
   'LD-057': {
     source: 'forum',
@@ -848,9 +845,9 @@
   'SX-061': {
     core: [{ type: '统计与抽样', lesson: 2, grades: [7, 8] }, { type: '统计与抽样', lesson: 3, grades: [7, 8] },
       { type: '统计与抽样', lesson: 4, grades: [7, 8] }],
-    outputs: [{ type: '分类计数表', lesson: 2, grades: [7, 8], text: '抽取40至50人进行询问' }],
+    outputs: [{ type: '分类计数表', lesson: 2, grades: [7, 8], text: '每轮抄下抽中编号预设的0或1' }],
     skills: [],
-    school_only: [{ section: 'safety', index: 1, text: '须在教师安排的时段进行' }]
+    school_only: []
   },
   'SX-064': {
     core: [{ type: '几何与空间', lesson: 2, grades: [3] }, { type: '比例与量感', lesson: 3, grades: [3] }],
@@ -875,7 +872,7 @@
   'SX-068': {
     core: [{ type: '比例与量感', lesson: 1, grades: [2, 3] }, { type: '比例与量感', lesson: 2, grades: [2, 3] },
       { type: '比例与量感', lesson: 3, grades: [2, 3] }],
-    outputs: [{ type: '测量数据表', lesson: 2, grades: [2, 3], text: '每次先估再量，记录厚度' }],
+    outputs: [{ type: '测量数据表', lesson: 1, grades: [2, 3], text: '分别量不同张数的同类纸叠' }],
     skills: [],
     school_only: []
   },

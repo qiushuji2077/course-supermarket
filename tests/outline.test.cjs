@@ -9,12 +9,13 @@ const header=fs.readFileSync('assets/outline-catalog.js','utf8');
 const floors=['f1','f2','f3','f4','f5','f6'];
 const floorText=Object.fromEntries(floors.map(f=>[f,fs.readFileSync(`assets/outlines/${f}.js`,'utf8')]));
 const base={window:{}};
-for(const f of ['design-catalog','forum-catalog','suggestion-catalog'])vm.runInNewContext(fs.readFileSync(`assets/${f}.js`,'utf8'),base);
+for(const f of ['design-catalog','forum-catalog','suggestion-catalog','catalog-overrides'])vm.runInNewContext(fs.readFileSync(`assets/${f}.js`,'utf8'),base);
 const withLayer={window:{...base.window}};
 vm.runInNewContext(header,withLayer);
 for(const f of floors)vm.runInNewContext(floorText[f],withLayer);
 const layer=withLayer.window.COURSE_MARKET_OUTLINES;
-const original=base.window.COURSE_MARKET_CATALOG;
+const {applyRows}=base.window.COURSE_MARKET_OVERRIDES;
+const original=applyRows(base.window.COURSE_MARKET_CATALOG);
 const byId=new Map(original.map(c=>[c[2],c]));
 const enrich=base.window.COURSE_MARKET_FORUM.enrichments;
 const sugg=base.window.COURSE_MARKET_SUGGESTIONS.items;
@@ -24,7 +25,7 @@ const byFloor=floors.map(f=>{
  const ctx={window:{}};
  vm.runInNewContext(text,ctx);
  vm.runInNewContext(text,expanded);
- return [f,ctx.window.COURSE_MARKET_EXPANSION];
+ return [f,ctx.window.COURSE_MARKET_EXPANSION.flatMap(([row,outline])=>applyRows([row]).map(course=>[course,outline]))];
 });
 const additions=byFloor.flatMap(([,items])=>items);
 function app(win){
@@ -197,7 +198,7 @@ test('cards and details show the outline, receipt stays without it',()=>{
 test('page works without the outline layer, or with floor files but no header',()=>{
  let a=app(base.window);a.setState({limit:9999});
  let v=a.renderVals();
- assert.equal(v.matchCount,396);assert.ok(v.visible.every(c=>!c.hasOutline));
+ assert.equal(v.matchCount,399);assert.ok(v.visible.every(c=>!c.hasOutline));
  const only={window:{...base.window}};vm.runInNewContext(floorText.f2,only);
  a=app(only.window);a.setState(a.stateOfHash('#course=KX-004'));
  assert.match(a.renderVals().detail.outlineLabel,/未经原校确认/);

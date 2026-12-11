@@ -966,5 +966,21 @@
     skills: [],
     school_only: []
   },
-  'YW-053': {"core":[{"type":"文本细读","lesson":1,"grades":[3]},{"type":"文本细读","lesson":2,"grades":[3]},{"type":"文本细读","lesson":3,"grades":[3]}],"outputs":[],"skills":[],"school_only":[]}
+  'YW-053': {"core":[{"type":"文本细读","lesson":1,"grades":[3]},{"type":"文本细读","lesson":2,"grades":[3]},{"type":"文本细读","lesson":3,"grades":[3]}],"outputs":[],"skills":[],"school_only":[]},
+  'YW-034': {
+    core: [{ type: '文本细读', lesson: 1, grades: [7] },
+      { type: '绘画与版印', lesson: 3, grades: [7] }],
+    outputs: [{ type: '文本证据卡', lesson: 1, grades: [7] }],
+    skills: [],
+    school_only: []
+  },
+  'YW-036': {
+    core: [{ type: '汉字与语音', lesson: 1, grades: [7, 8] },
+      { type: '汉字与语音', lesson: 2, grades: [7, 8] },
+      { type: '汉字与语音', lesson: 3, grades: [7, 8] },
+      { type: '汉字与语音', lesson: 4, grades: [7, 8] }],
+    outputs: [],
+    skills: [],
+    school_only: []
+  }
 });

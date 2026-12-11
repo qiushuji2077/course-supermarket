@@ -460,7 +460,7 @@
   'XK-019': {
     core: [{ type: '统计与抽样', lesson: 2, grades: [8, 9] }, { type: '统计与抽样', lesson: 3, grades: [8, 9] }],
     outputs: [
-      { type: '测量数据表', lesson: 2, grades: [8, 9], text: '列出该同伴过去多次的到达时间记录' }
+      { type: '测量数据表', lesson: 2, grades: [8, 9], text: '对同一批待测样例记经验判断和频数判断' }
     ], skills: [], school_only: []
   },
   'XK-021': {
@@ -848,5 +848,10 @@
   'XL-022': {
     core: [{ type: '情绪识别与调节', lesson: 2, grades: [7] }, { type: '情绪识别与调节', lesson: 3, grades: [7] }, { type: '情绪识别与调节', lesson: 4, grades: [7] }],
     outputs: [{ type: '排演片段', lesson: 3, grades: [7] }], skills: [], school_only: []
+  },
+  'XK-025': {
+    core: [{ type: '程序与算法', lesson: 2, grades: [5, 6] }, { type: '实验检证', lesson: 3, grades: [5, 6] }],
+    outputs: [{ type: '条件试验记录', lesson: 3, grades: [5, 6] }],
+    skills: [], school_only: []
   }
 });

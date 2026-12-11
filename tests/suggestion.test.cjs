@@ -8,10 +8,11 @@ const text=fs.readFileSync('assets/suggestion-catalog.js','utf8');
 const base={window:{}};
 vm.runInNewContext(fs.readFileSync('assets/design-catalog.js','utf8'),base);
 vm.runInNewContext(fs.readFileSync('assets/forum-catalog.js','utf8'),base);
+vm.runInNewContext(fs.readFileSync('assets/catalog-overrides.js','utf8'),base);
 const withLayer={window:{...base.window}};
 vm.runInNewContext(text,withLayer);
 const layer=withLayer.window.COURSE_MARKET_SUGGESTIONS;
-const original=base.window.COURSE_MARKET_CATALOG;
+const original=base.window.COURSE_MARKET_OVERRIDES.applyRows(base.window.COURSE_MARKET_CATALOG);
 function app(win){
  class DCLogic{constructor(){this.state={};this.props={};}setState(n){this.state={...this.state,...n};}}
  const context={window:{...win,scrollTo(){}},localStorage:{getItem(){return null;},setItem(){}},DCLogic,Date,Math,setTimeout(){}};
@@ -20,7 +21,7 @@ function app(win){
 
 test('suggestion layer covers exactly the courses whose grade is only a school stage',()=>{
  const vague=original.filter(c=>/^(小学|初中|高中)$/.test(c[6]));
- assert.equal(vague.length,112);
+ assert.equal(vague.length,114);
  assert.equal(Object.keys(layer.items).sort().join(),vague.map(c=>c[2]).sort().join());
  for(const c of vague){
   const s=layer.items[c[2]];
@@ -41,7 +42,7 @@ test('cards and details show suggestions as a separate labelled block, original 
  const a=app(withLayer.window);a.setState({limit:9999});
  const v=a.renderVals();
  const tagged=v.visible.filter(c=>c.hasSuggestion);
- assert.equal(tagged.length,112);
+ assert.equal(tagged.length,114);
  const c=v.visible.find(x=>x.id==='KX-030');
  assert.equal(c.gradeText,'小学');assert.equal(c.grade,'小学');
  assert.equal(c.suggestGrade,'四至五年级');assert.match(c.suggestLabel,/未经原校确认/);
@@ -68,7 +69,7 @@ test('search finds a suggested grade, and the receipt keeps the original grade w
 test('page works without the suggestion layer',()=>{
  const a=app(base.window);a.setState({limit:9999});
  const v=a.renderVals();
- assert.equal(v.matchCount,396);
+ assert.equal(v.matchCount,399);
  assert.ok(v.visible.every(c=>!c.hasSuggestion));
  a.setState(a.stateOfHash('#course=KX-030'));
  assert.equal(a.renderVals().detail.hasSuggestion,false);

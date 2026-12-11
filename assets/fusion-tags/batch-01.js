@@ -118,10 +118,10 @@
     school_only: []
   },
   'SX-012': {
-    core: [{ type: '比例与量感', lesson: 2, grades: [3] }, { type: '比例与量感', lesson: 3, grades: [6] }, { type: '几何与空间', lesson: 3, grades: [5] }],
-    outputs: [{ type: '测量数据表', lesson: 2, grades: [3] }, { type: '实体结构模型', lesson: 3, grades: [6] }, { type: '说明或研究报告', lesson: 4, grades: [3, 5, 6] }],
+    core: [{ type: '比例与量感', lesson: 2, grades: [3, 4, 5, 6] }, { type: '实验检证', lesson: 3, grades: [3, 4, 5, 6] }],
+    outputs: [{ type: '测量数据表', lesson: 2, grades: [3, 4, 5, 6] }, { type: '说明或研究报告', lesson: 3, grades: [3, 4, 5, 6] }],
     skills: [],
-    school_only: [{ section: 'lessons', index: 1, text: '教师去重分类，' }, { section: 'safety', index: 2, text: '图形卡片裁剪由教师示范' }]
+    school_only: [{ section: 'lessons', index: 1, text: '教师去重分类，' }]
   },
   'SX-013': {
     core: [{ type: '地图与导航', lesson: 3, grades: [4] }, { type: '预算与交易', lesson: 4, grades: [4] }],

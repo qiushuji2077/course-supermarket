@@ -34,10 +34,10 @@
     school_only: [{ section: 'safety', index: 1, text: '社区调研须有成人带队' }, { section: 'safety', index: 2, text: '教师在场' }]
   },
   'DY-022': {
-    core: [{ type: '地方文化', lesson: 5, grades: [5, 6], text: '制作家乡文化名片' }, { type: '口语论证', lesson: 5, grades: [5, 6], text: '开展模拟法庭' }],
+    core: [{ type: '公共参与', lesson: 2, grades: [1, 2, 3, 4, 5, 6], text: '轮流演排队者、赶时间者和引导员' }],
     outputs: [],
     skills: [],
-    school_only: [{ section: 'safety', index: 1, text: '法院旁听须有教师带队' }]
+    school_only: []
   },
   'DY-023': {"core":[{"type":"学习与时间管理","lesson":4,"grades":[7]}],"outputs":[],"skills":[],"school_only":[{"section":"safety","index":1}]},
   'DY-024': {
