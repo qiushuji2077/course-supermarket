@@ -216,47 +216,7 @@
     school_only: [{ section: 'safety', index: 1, text: '在教师指导下' },
       { section: 'safety', index: 2, text: '传感器接电部分由教师检查' }]
   },
-  'LD-003': {
-    core: [{ type: '植物生长与养护', lesson: 1, grades: [1, 2], text: '画作物成长图' },
-      { type: '手工与材料', lesson: 2, grades: [3, 4] },
-      { type: '实验检证', lesson: 3, grades: [5, 6], text: '设计种植对比实验并记录数据' }],
-    outputs: [{ type: '植物特征记录', lesson: 1, grades: [1, 2], text: '画作物成长图' },
-      { type: '工艺样件', lesson: 2, grades: [3, 4], text: '用作物做手工' },
-      { type: '食物制品', lesson: 2, grades: [3, 4], text: '用作物做手工或简单食品' },
-      { type: '条件试验记录', lesson: 3, grades: [5, 6], text: '设计种植对比实验并记录数据' }],
-    skills: [],
-    school_only: [{ section: 'safety', index: 1, text: '品尝前确认无过敏' },
-      { section: 'safety', index: 2, text: '须有教师监督' }]
-  },
-  'LD-004': {
-    core: [{ type: '公共参与', lesson: 1, grades: [1, 2, 3, 4, 5, 6] }, { type: '公共参与', lesson: 3, grades: [1, 2, 3, 4, 5, 6] },
-      { type: '人际沟通', lesson: 4, grades: [1, 2, 3, 4, 5, 6], text: '交流好做法和难题，向下一轮同学交接岗位要求' }],
-    outputs: [{ type: '规则或流程卡', lesson: 1, grades: [1, 2, 3, 4, 5, 6], text: '写清每个岗位的任务与标准' }],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 2, text: '教师示范各岗位做法' }]
-  },
-  'LD-005': {
-    core: [{ type: '公共参与', lesson: 1, grades: [1, 2, 3, 4, 5, 6] },
-      { type: '公共参与', lesson: 3, grades: [1, 2, 3, 4, 5, 6], text: '到社区开展卫生清理、公益宣传或敬老服务，按分工完成并拍照记录' }],
-    outputs: [{ type: '故事原稿', lesson: 4, grades: [1, 2, 3, 4, 5, 6], text: '分享服务故事' }],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 3, text: '在教师带队下' },
-      { section: 'safety', index: 1, text: '社区服务全程有教师或家长带队' }]
-  },
-  'LD-006': {
-    core: [{ type: '家务与照护', lesson: 1, grades: [1, 2], text: '低段学叠衣服' },
-      { type: '家务与照护', lesson: 1, grades: [3, 4], text: '中段学整理书包' },
-      { type: '家务与照护', lesson: 2, grades: [1, 2], text: '低段收碗擦桌' },
-      { type: '家务与照护', lesson: 2, grades: [3, 4], text: '中段扫地拖地' },
-      { type: '家务与照护', lesson: 2, grades: [5, 6], text: '缝补衣物' },
-      { type: '烹饪与营养', lesson: 2, grades: [5, 6], text: '高段做一道饭菜' },
-      { type: '家务与照护', lesson: 3, grades: [1, 2, 3, 4, 5, 6] }],
-    outputs: [{ type: '食物制品', lesson: 2, grades: [5, 6], text: '高段做一道饭菜' }],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 1, text: '在家长同意下' },
-      { section: 'lessons', index: 1, text: '在校示范' }, { section: 'lessons', index: 2, text: '家长在记录表上签字确认' },
-      { section: 'safety', index: 1, text: '须有家长在旁' }, { section: 'safety', index: 2, text: '先由家长陪同熟悉路线' }]
-  },
+  'LD-003': {"core":[{"type":"植物生长与养护","lesson":1,"grades":[1,2],"text":"画作物成长图"},{"type":"手工与材料","lesson":2,"grades":[3,4]},{"type":"实验检证","lesson":3,"grades":[5,6],"text":"设计种植对比实验并记录数据"}],"outputs":[{"type":"植物特征记录","lesson":1,"grades":[1,2],"text":"画作物成长图"},{"type":"条件试验记录","lesson":3,"grades":[5,6],"text":"设计种植对比实验并记录数据"}],"skills":[],"school_only":[{"section":"safety","index":1,"text":"品尝前确认无过敏"},{"section":"safety","index":2,"text":"须有教师监督"}]},
   'LD-007': {
     core: [{ type: '家务与照护', lesson: 1, grades: [1], text: '整理衣物等打理自己的技能' },
       { type: '家务与照护', lesson: 2, grades: [2], text: '学整理书包、书桌和房间物品，按类别收纳' },
@@ -268,116 +228,7 @@
     skills: [],
     school_only: [{ section: 'safety', index: 1 }, { section: 'safety', index: 2, text: '须有教师一对一看护' }]
   },
-  'LD-008': {
-    core: [{ type: '家务与照护', lesson: 1, grades: [7, 8, 9, 10, 11, 12] },
-      { type: '烹饪与营养', lesson: 2, grades: [7, 8, 9, 10, 11, 12], text: '做泡菜并观察发酵' },
-      { type: '手工与材料', lesson: 3, grades: [7, 8, 9, 10, 11, 12] },
-      { type: '手工与材料', lesson: 4, grades: [7, 8, 9, 10, 11, 12] }],
-    outputs: [{ type: '食物制品', lesson: 2, grades: [7, 8, 9, 10, 11, 12], text: '做泡菜并观察发酵' },
-      { type: '实体结构模型', lesson: 2, grades: [7, 8, 9, 10, 11, 12], text: '制作地形或区域模型' },
-      { type: '工艺样件', lesson: 3, grades: [7, 8, 9, 10, 11, 12] },
-      { type: '说明或研究报告', lesson: 4, grades: [7, 8, 9, 10, 11, 12], text: '说明形式与用途的关系' }],
-    skills: [],
-    school_only: [{ section: 'safety', index: 1, text: '在教师监督下' },
-      { section: 'safety', index: 2, text: '基地实践由教师带队' }]
-  },
-  'LD-009': {
-    core: [{ type: '家务与照护', lesson: 2, grades: [1, 2, 3, 4, 5, 6], text: '学生在校先练一遍，确认能做到标准' }],
-    outputs: [{ type: '故事原稿', lesson: 5, grades: [1, 2, 3, 4, 5, 6], text: '学生讲述学会一项劳动的过程' }],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 1, text: '教师逐项说明标准' },
-      { section: 'lessons', index: 2, text: '教师逐项示范难点' }, { section: 'lessons', index: 4 },
-      { section: 'lessons', index: 5, text: '评选并展示优秀劳动故事' }, { section: 'safety', index: 1 }]
-  },
-  'LD-010': {
-    core: [{ type: '植物生长与养护', lesson: 2, grades: [1, 2, 3, 4, 5, 6] },
-      { type: '植物生长与养护', lesson: 3, grades: [1, 2, 3, 4, 5, 6] },
-      { type: '家务与照护', lesson: 4, grades: [1, 2, 3, 4, 5, 6] },
-      { type: '手工与材料', lesson: 5, grades: [1, 2, 3, 4, 5, 6], text: '用纸盒等材料制作一件创意收纳工具' }],
-    outputs: [{ type: '植物特征记录', lesson: 2, grades: [1, 2, 3, 4, 5, 6], text: '写生长记录' },
-      { type: '测量数据表', lesson: 2, grades: [1, 2, 3, 4, 5, 6], text: '测量株高并写生长记录' },
-      { type: '工艺样件', lesson: 5, grades: [1, 2, 3, 4, 5, 6], text: '用纸盒等材料制作一件创意收纳工具' }],
-    skills: [],
-    school_only: [{ section: 'safety', index: 1, text: '低年级由教师协助裁切' }]
-  },
-  'LD-011': {
-    core: [{ type: '家务与照护', lesson: 1, grades: [7], text: '练习整理内务、洗涤衣物' },
-      { type: '植物生长与养护', lesson: 2, grades: [8] },
-      { type: '职业与生涯', lesson: 4, grades: [9], text: '开展职业体验或访谈，写职业观察记录' }],
-    outputs: [{ type: '测量数据表', lesson: 2, grades: [8], text: '记录产量' },
-      { type: '工艺样件', lesson: 3, grades: [8], text: '完成一件作品' },
-      { type: '规则或流程卡', lesson: 3, grades: [8], text: '说明工艺步骤' },
-      { type: '说明或研究报告', lesson: 4, grades: [9], text: '写职业观察记录' }],
-    skills: [],
-    school_only: [{ section: 'safety', index: 1, text: '在教师监督下' }, { section: 'safety', index: 2 }]
-  },
-  'LD-012': {
-    core: [{ type: '家务与照护', lesson: 1, grades: [6, 7, 8, 9], text: '个人卫生、洗袜子和洗碗等简单清洗' },
-      { type: '家务与照护', lesson: 2, grades: [6, 7, 8, 9], text: '学习整理房间' },
-      { type: '公共参与', lesson: 3, grades: [6, 7, 8, 9], text: '承担校园岗位，完成学校场域的清单项目' },
-      { type: '烹饪与营养', lesson: 4, grades: [6, 7, 8, 9], text: '设计并做一顿完整正餐' }],
-    outputs: [{ type: '收支台账', lesson: 2, grades: [6, 7, 8, 9], text: '采购记账' },
-      { type: '食物制品', lesson: 4, grades: [6, 7, 8, 9], text: '设计并做一顿完整正餐' }],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 2, text: '家长在记录表上确认' },
-      { section: 'lessons', index: 3, text: '岗位教师签字' }, { section: 'lessons', index: 5 },
-      { section: 'safety', index: 1, text: '有家长或教师在旁' }]
-  },
-  'LD-013': {
-    core: [{ type: '家务与照护', lesson: 2, grades: [6, 7, 8, 9], text: '制定清洁和维护分工' },
-      { type: '家务与照护', lesson: 3, grades: [6, 7, 8, 9] }],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 4 }, { section: 'safety', index: 1, text: '在教师监督下' }]
-  },
-  'LD-014': {
-    core: [{ type: '家务与照护', lesson: 1, grades: [1, 2] },
-      { type: '植物生长与养护', lesson: 2, grades: [3, 4], text: '在校内外两个基地分组学习种植' },
-      { type: '公共参与', lesson: 3, grades: [5], text: '制定服务计划，到校园服务岗位实施' }],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'safety', index: 1 }, { section: 'safety', index: 2, text: '劳动工具按年级配发' }]
-  },
-  'LD-015': {
-    core: [{ type: '家务与照护', lesson: 1, grades: [1, 2] },
-      { type: '家务与照护', lesson: 3, grades: [1, 2, 3, 4, 5, 6], text: '依次练习系鞋带、缝补' },
-      { type: '烹饪与营养', lesson: 4, grades: [5, 6] }, { type: '植物生长与养护', lesson: 5, grades: [5, 6] }],
-    outputs: [{ type: '植物特征记录', lesson: 2, grades: [1, 2], text: '写名称和特点，汇编班级植物图鉴' },
-      { type: '食物制品', lesson: 4, grades: [5, 6], text: '制作一款糕点并分享' },
-      { type: '条件试验记录', lesson: 5, grades: [5, 6], text: '尝试用天敌或植物驱虫等方法防治，记录前后变化' }],
-    skills: [],
-    school_only: [{ section: 'safety', index: 1 }, { section: 'safety', index: 2, text: '在教师看护下' }]
-  },
-  'LD-017': {
-    core: [{ type: '公共参与', lesson: 1, grades: [1, 2, 3, 4, 5, 6] },
-      { type: '工程原型', lesson: 3, grades: [1, 2, 3, 4, 5, 6] },
-      { type: '烹饪与营养', lesson: 5, grades: [1, 2, 3, 4, 5, 6], text: '和面、发酵' }],
-    outputs: [{ type: '工艺样件', lesson: 2, grades: [1, 2, 3, 4, 5, 6], text: '用马赛克铺出菜园小路' },
-      { type: '规则或流程卡', lesson: 4, grades: [1, 2, 3, 4, 5, 6], text: '记录材料与搭建步骤' },
-      { type: '食物制品', lesson: 5, grades: [1, 2, 3, 4, 5, 6], text: '和面、发酵' },
-      { type: '收支台账', lesson: 5, grades: [1, 2, 3, 4, 5, 6], text: '计算成本定价并售卖面包' }],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 4, text: '在成人指导下' },
-      { section: 'lessons', index: 5, text: '入窑烤制' }, { section: 'safety', index: 2, text: '面包窑点火和取放由成人负责' }]
-  },
-  'LD-018': {
-    core: [{ type: '植物生长与养护', lesson: 2, grades: [1, 2, 3, 4, 5, 6] },
-      { type: '职业与生涯', lesson: 3, grades: [1, 2, 3, 4, 5, 6] },
-      { type: '手工与材料', lesson: 5, grades: [1, 2, 3, 4, 5, 6] }],
-    outputs: [{ type: '植物特征记录', lesson: 2, grades: [1, 2, 3, 4, 5, 6], text: '写种植日记' },
-      { type: '工艺样件', lesson: 5, grades: [1, 2, 3, 4, 5, 6], text: '制作军事题材手工作品' }],
-    skills: [],
-    school_only: [{ section: 'safety', index: 1 }, { section: 'safety', index: 2, text: '在教师看护下' }]
-  },
-  'LD-019': {
-    core: [{ type: '公共参与', lesson: 2, grades: [1, 2], text: '在养老院为老人表演或陪伴聊天' },
-      { type: '职业与生涯', lesson: 3, grades: [3, 4], text: '了解交通指挥工作' },
-      { type: '职业与生涯', lesson: 4, grades: [5, 6], text: '了解农业研究工作' },
-      { type: '健康与急救', lesson: 4, grades: [5, 6], text: '在医院学习简单急救并体验中医' }],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 1, text: '讲清出行规则' }, { section: 'safety', index: 1 }]
-  },
+  'LD-017': {"core":[{"type":"公共参与","lesson":1,"grades":[1,2,3,4,5,6]},{"type":"工程原型","lesson":3,"grades":[1,2,3,4,5,6]}],"outputs":[],"skills":[],"school_only":[]},
   'LD-020': {
     core: [{ type: '烹饪与营养', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }, { type: '烹饪与营养', lesson: 3, grades: [1, 2, 3, 4, 5, 6] },
       { type: '地方文化', lesson: 4, grades: [1, 2, 3, 4, 5, 6] }],
@@ -385,16 +236,6 @@
       { type: '食物制品', lesson: 4, grades: [1, 2, 3, 4, 5, 6], text: '如包粽子、做月饼' }],
     skills: [],
     school_only: [{ section: 'safety', index: 1 }, { section: 'safety', index: 2, text: '在教师看护下' }]
-  },
-  'LD-021': {
-    core: [{ type: '地方文化', lesson: 1, grades: [1, 2, 3, 4, 5, 6] }, { type: '健康与急救', lesson: 2, grades: [1, 2, 3, 4, 5, 6] },
-      { type: '烹饪与营养', lesson: 3, grades: [1, 2, 3, 4, 5, 6], text: '用食物卡片为自己搭配一份均衡的一餐' },
-      { type: '烹饪与营养', lesson: 4, grades: [1, 2, 3, 4, 5, 6] }],
-    outputs: [{ type: '故事原稿', lesson: 1, grades: [1, 2, 3, 4, 5, 6], text: '讲一个相关故事' },
-      { type: '食物制品', lesson: 4, grades: [1, 2, 3, 4, 5, 6], text: '分组动手做拌黄瓜、水果沙拉等简单菜品' }],
-    skills: [],
-    school_only: [{ section: 'safety', index: 1, text: '动手课前确认食物过敏' },
-      { section: 'safety', index: 2, text: '在教师看护下' }]
   },
   'LD-022': {
     core: [{ type: '植物生长与养护', lesson: 1, grades: [3] },
@@ -463,17 +304,6 @@
     skills: [],
     school_only: [{ section: 'safety', index: 1, text: '镰刀等收割工具按年级配发' }]
   },
-  'LD-028': {
-    core: [{ type: '植物生长与养护', lesson: 2, grades: [3, 4], text: '在田间寻找作物变化' },
-      { type: '植物生长与养护', lesson: 3, grades: [3, 4, 5, 6] },
-      { type: '比例与量感', lesson: 4, grades: [5, 6], text: '测量地块面积' }],
-    outputs: [{ type: '植物特征记录', lesson: 1, grades: [1, 2], text: '认识作物和农具，画作物图' },
-      { type: '植物特征记录', lesson: 2, grades: [3, 4], text: '在田间寻找作物变化和小动物，记录观察' },
-      { type: '植物特征记录', lesson: 4, grades: [5, 6], text: '记录长势' },
-      { type: '测量数据表', lesson: 4, grades: [5, 6], text: '测量地块面积' }],
-    skills: [],
-    school_only: []
-  },
   'LD-029': {
     core: [{ type: '手工与材料', lesson: 2, grades: [4, 5, 6] },
       { type: '手工与材料', lesson: 3, grades: [4, 5, 6], text: '学生分组练习' },
@@ -495,66 +325,6 @@
     skills: [],
     school_only: [{ section: 'safety', index: 2, text: '在教师示范后在看护下使用' }]
   },
-  'LD-031': {
-    core: [{ type: '家务与照护', lesson: 1, grades: [1], text: '学生在自己的餐桌上练习' },
-      { type: '家务与照护', lesson: 2, grades: [1] }, { type: '家务与照护', lesson: 3, grades: [1] }],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 1, text: '教师示范用抹布把残渣扫到手掌或簸箕里' }]
-  },
-  'LD-032': {
-    core: [{ type: '家务与照护', lesson: 1, grades: [1] }, { type: '家务与照护', lesson: 2, grades: [1] },
-      { type: '家务与照护', lesson: 3, grades: [1] }, { type: '家务与照护', lesson: 4, grades: [1], text: '回家按同样方法整理书桌' }],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 4, text: '家长拍照反馈' }]
-  },
-  'LD-033': {
-    core: [{ type: '烹饪与营养', lesson: 1, grades: [3] },
-      { type: '烹饪与营养', lesson: 2, grades: [3], text: '学生计时' }, { type: '烹饪与营养', lesson: 3, grades: [3] }],
-    outputs: [{ type: '食物制品', lesson: 3, grades: [3], text: '轻敲后剥壳' }],
-    skills: [],
-    school_only: [{ section: 'safety', index: 1, text: '在教师看护下进行' }]
-  },
-  'LD-034': {
-    core: [{ type: '烹饪与营养', lesson: 2, grades: [3], text: '学生把西红柿切成厚薄均匀的片' },
-      { type: '烹饪与营养', lesson: 3, grades: [3] }, { type: '烹饪与营养', lesson: 5, grades: [3], text: '回家给家人做一份' }],
-    outputs: [{ type: '食物制品', lesson: 3, grades: [3], text: '装盘撒糖，放入冰箱冰镇' },
-      { type: '食物制品', lesson: 5, grades: [3], text: '回家给家人做一份' }],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 1, text: '教师示范' },
-      { section: 'lessons', index: 2, text: '教师示范手指弯曲护刀' },
-      { section: 'lessons', index: 5, text: '家长签字反馈' },
-      { section: 'safety', index: 1, text: '刀具用后由教师收回' }, { section: 'safety', index: 2 }]
-  },
-  'LD-035': {
-    core: [{ type: '家务与照护', lesson: 1, grades: [1], text: '学生找到四个角并拉平' },
-      { type: '家务与照护', lesson: 2, grades: [1] }, { type: '家务与照护', lesson: 3, grades: [1] }],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 1, text: '教师示范抖开小被单铺平' }]
-  },
-  'LD-036': {
-    core: [{ type: '健康与急救', lesson: 2, grades: [1] }, { type: '健康与急救', lesson: 3, grades: [1] },
-      { type: '健康与急救', lesson: 4, grades: [1] }],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 1 }]
-  },
-  'LD-037': {
-    core: [{ type: '健康与急救', lesson: 2, grades: [1] }, { type: '健康与急救', lesson: 3, grades: [1] },
-      { type: '健康与急救', lesson: 4, grades: [1] }],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 1, text: '教师示范双手捧水打湿面部' }]
-  },
-  'LD-038': {
-    core: [{ type: '烹饪与营养', lesson: 2, grades: [4] },
-      { type: '烹饪与营养', lesson: 3, grades: [4] }, { type: '烹饪与营养', lesson: 4, grades: [4] }],
-    outputs: [{ type: '食物制品', lesson: 4, grades: [4], text: '关火装盘' }],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 1 }, { section: 'safety', index: 1, text: '教师一对一看护用火' }]
-  },
   'LD-039': {
     core: [{ type: '植物生长与养护', lesson: 2, grades: [4] }, { type: '植物生长与养护', lesson: 3, grades: [4] },
       { type: '实验检证', lesson: 4, grades: [4] }],
@@ -564,14 +334,6 @@
     skills: [],
     school_only: []
   },
-  'LD-040': {
-    core: [{ type: '家务与照护', lesson: 2, grades: [3], text: '学生练习翻面搓洗' },
-      { type: '家务与照护', lesson: 3, grades: [3] }, { type: '家务与照护', lesson: 4, grades: [3] }],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 2, text: '教师示范重点部位搓洗' },
-      { section: 'lessons', index: 5, text: '家长签字反馈' }]
-  },
   'LD-041': {
     core: [{ type: '手工与材料', lesson: 2, grades: [3, 4] }, { type: '手工与材料', lesson: 3, grades: [3, 4] },
       { type: '手工与材料', lesson: 4, grades: [3, 4] }],
@@ -579,22 +341,7 @@
     skills: [],
     school_only: [{ section: 'lessons', index: 1, text: '教师示范穿针和打线结' }, { section: 'safety', index: 1, text: '课后清点针数' }]
   },
-  'LD-042': {
-    core: [{ type: '烹饪与营养', lesson: 2, grades: [4], text: '把红薯切成粗细均匀的条' },
-      { type: '烹饪与营养', lesson: 3, grades: [4] }, { type: '烹饪与营养', lesson: 4, grades: [4] }],
-    outputs: [{ type: '食物制品', lesson: 4, grades: [4], text: '判断是否外干内软达到八分干，分装品尝' }],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 2, text: '在教师示范后' }, { section: 'safety', index: 1, text: '在教师看护下' }]
-  },
-  'LD-043': {
-    core: [{ type: '烹饪与营养', lesson: 1, grades: [3], text: '洗手、戴帽和围裙，清洁台面' },
-      { type: '烹饪与营养', lesson: 3, grades: [3], text: '分组包馄饨' }],
-    outputs: [{ type: '食物制品', lesson: 4, grades: [3], text: '各组交出成品' }],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 1, text: '家长义工检查卫生' }, { section: 'lessons', index: 2 },
-      { section: 'lessons', index: 3, text: '家长义工巡视并做安全监督' },
-      { section: 'safety', index: 1, text: '家长义工全程安全监督' }, { section: 'safety', index: 2 }]
-  },
+  'LD-042': {"core":[{"type":"烹饪与营养","lesson":3,"grades":[4]},{"type":"烹饪与营养","lesson":4,"grades":[4]}],"outputs":[],"skills":[],"school_only":[]},
   'LD-044': {
     core: [{ type: '绘画与版印', lesson: 2, grades: [1, 2, 3] }, { type: '手工与材料', lesson: 3, grades: [1, 2, 3] }],
     outputs: [{ type: '图像草稿', lesson: 2, grades: [1, 2, 3], text: '在卡纸上画出简单轮廓' },
@@ -602,13 +349,7 @@
     skills: [],
     school_only: []
   },
-  'LD-045': {
-    core: [{ type: '手工与材料', lesson: 1, grades: [5, 6], text: '处理植物或豆料并提取染液' },
-      { type: '手工与材料', lesson: 2, grades: [5, 6] }, { type: '手工与材料', lesson: 3, grades: [5, 6] }],
-    outputs: [{ type: '工艺样件', lesson: 3, grades: [5, 6], text: '浸染手帕，清洗晾干，展示作品' }],
-    skills: [],
-    school_only: [{ section: 'safety', index: 1, text: '煮染液由教师操作' }]
-  },
+  'LD-045': {"core":[{"type":"手工与材料","lesson":1,"grades":[5,6],"text":"处理植物或豆料并提取染液"},{"type":"手工与材料","lesson":2,"grades":[5,6]},{"type":"手工与材料","lesson":3,"grades":[5,6]}],"outputs":[],"skills":[],"school_only":[{"section":"safety","index":1,"text":"煮染液由教师操作"}]},
   'LD-046': {
     core: [{ type: '公共参与', lesson: 2, grades: [3] }, { type: '公共参与', lesson: 3, grades: [3] },
       { type: '公共参与', lesson: 5, grades: [3] }],
@@ -616,51 +357,15 @@
     skills: [],
     school_only: [{ section: 'safety', index: 1, text: '请教师帮忙' }]
   },
-  'LD-047': {
-    core: [{ type: '资源与废物', lesson: 3, grades: [1] }, { type: '资源与废物', lesson: 4, grades: [1] }],
-    outputs: [],
-    skills: [],
-    school_only: []
-  },
   'LD-048': {
     core: [{ type: '器具与设施检修', lesson: 1, grades: [6] }, { type: '器具与设施检修', lesson: 3, grades: [6] }],
     outputs: [],
     skills: [],
     school_only: [{ section: 'lessons', index: 2 }, { section: 'safety', index: 2, text: '工具用后清点' }]
   },
-  'LD-049': {
-    core: [{ type: '预算与交易', lesson: 1, grades: [4], text: '讨论定价并贴价签' },
-      { type: '预算与交易', lesson: 3, grades: [4] }, { type: '公共参与', lesson: 4, grades: [4] }],
-    outputs: [{ type: '收支台账', lesson: 3, grades: [4], text: '记录每笔收入' }],
-    skills: [],
-    school_only: [{ section: 'safety', index: 1, text: '义卖物品须经家长同意' }, { section: 'safety', index: 2 }]
-  },
-  'LD-050': {
-    core: [{ type: '电路与电磁现象', lesson: 2, grades: [5] },
-      { type: '电路与电磁现象', lesson: 3, grades: [5] },
-      { type: '工程原型', lesson: 4, grades: [5], text: '排查不转的原因，用铁丝弯成支架固定风扇' }],
-    outputs: [{ type: '机电原型', lesson: 3, grades: [5], text: '连接导线，装叶片测试风扇能否转动' },
-      { type: '机电原型', lesson: 4, grades: [5], text: '用铁丝弯成支架固定风扇并展示' },
-      { type: '工艺样件', lesson: 4, grades: [5], text: '用铁丝弯成支架' }],
-    skills: [],
-    school_only: []
-  },
-  'LD-051': {
-    core: [{ type: '职业与生涯', lesson: 1, grades: [8], text: '分组拟定问题，采访快递员的工作流程与难处' },
-      { type: '地图与导航', lesson: 2, grades: [8], text: '画出派送路线' },
-      { type: '职业与生涯', lesson: 3, grades: [8], text: '跟随快递员派送，注意交通安全与礼貌用语' },
-      { type: '职业与生涯', lesson: 4, grades: [8], text: '写一段对这份职业的感受' }],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'safety', index: 1, text: '跟随派送由教师带队' }]
-  },
-  'LD-052': {
-    core: [{ type: '家务与照护', lesson: 2, grades: [2, 3], text: '轻轻放入蚯蚓和落叶，喷水保湿，用黑纸包住瓶身遮光' },
-      { type: '家务与照护', lesson: 4, grades: [2, 3], text: '每天保湿' }],
-    outputs: [],
-    skills: [],
-    school_only: []
-  },
+  'LD-049': {"core":[{"type":"预算与交易","lesson":3,"grades":[4]},{"type":"公共参与","lesson":4,"grades":[4]}],"outputs":[],"skills":[],"school_only":[{"section":"safety","index":1,"text":"义卖物品须经家长同意"},{"section":"safety","index":2}]},
+  'LD-051': {"core":[{"type":"职业与生涯","lesson":3,"text":"轮换派件员、收件人和记录员","grades":[8]}],"outputs":[],"skills":[],"school_only":[]},
+  'LD-052': {"core":[{"type":"动物生活史与观察","lesson":5,"text":"拿剖面解释可能的微生境","grades":[2,3]}],"outputs":[],"skills":[],"school_only":[]},
   'LD-053': {
     core: [{ type: '工程原型', lesson: 3, grades: [3, 4], text: '学生试浇，比较不同孔径的水流，选出适合幼苗的细孔洒水壶' },
       { type: '资源与废物', lesson: 3, grades: [3, 4], text: '选出适合幼苗的细孔洒水壶' }],
@@ -668,17 +373,7 @@
     skills: [],
     school_only: [{ section: 'lessons', index: 2 }, { section: 'safety', index: 1 }]
   },
-  'LD-054': {
-    core: [{ type: '烹饪与营养', lesson: 1, grades: [1, 2], text: '品尝比较几种面包，说出喜欢的口感' },
-      { type: '烹饪与营养', lesson: 2, grades: [1, 2], text: '练习揉面，把面团捏成圆形、动物等简单造型' },
-      { type: '烹饪与营养', lesson: 3, grades: [1, 2], text: '为一位同学设计配料并制作' }],
-    outputs: [{ type: '食物制品', lesson: 3, grades: [1, 2], text: '为一位同学设计配料并制作' }],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 1, text: '先核实全班过敏信息' },
-      { section: 'lessons', index: 2, text: '在成人示范下' },
-      { section: 'lessons', index: 3, text: '由成人负责烘烤' }, { section: 'safety', index: 1 },
-      { section: 'safety', index: 2, text: '烤箱只由成人操作' }]
-  },
+  'LD-054': {"core":[{"type":"烹饪与营养","lesson":1,"text":"用虚构订单核对口感偏好与过敏限制","grades":[1,2]}],"outputs":[],"skills":[],"school_only":[{"section":"safety","index":1}]},
   'LD-055': {
     core: [{ type: '手工与材料', lesson: 1, grades: [5, 6] }, { type: '手工与材料', lesson: 2, grades: [5, 6] },
       { type: '手工与材料', lesson: 3, grades: [5, 6] }, { type: '手工与材料', lesson: 4, grades: [5, 6] }],
@@ -960,20 +655,6 @@
     skills: [],
     school_only: []
   },
-  'SX-023': {
-    core: [{ type: '数学推理与表达', lesson: 1, grades: [1, 2, 3, 4, 5, 6] },
-      { type: '数学推理与表达', lesson: 5, grades: [1, 2, 3, 4, 5, 6] }],
-    outputs: [],
-    skills: [],
-    school_only: []
-  },
-  'SX-024': {
-    core: [{ type: '数学推理与表达', lesson: 2, grades: [3, 4, 5, 6] },
-      { type: '数学推理与表达', lesson: 3, grades: [3, 4, 5, 6] }],
-    outputs: [{ type: '说明或研究报告', lesson: 2, grades: [3, 4, 5, 6], text: '按提示卡用自己的话写：这个方法是什么、为什么这样做、我用它解决了什么题' }],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 4, text: '教师选几篇周记在课内讲评' }]
-  },
   'SX-026': {
     core: [{ type: '比例与量感', lesson: 1, grades: [3] }, { type: '比例与量感', lesson: 2, grades: [3] },
       { type: '比例与量感', lesson: 3, grades: [3] }, { type: '预算与交易', lesson: 4, grades: [3] }],
@@ -1022,13 +703,6 @@
       { section: 'lessons', index: 2, text: '教师帮助补全“先、再、最后”' },
       { section: 'lessons', index: 3, text: '教师巡视，提醒轮流和遵守规则' }]
   },
-  'SX-031': {
-    core: [{ type: '数与运算', lesson: 1, grades: [1, 2] },
-      { type: '预算与交易', lesson: 2, grades: [1, 2] }, { type: '预算与交易', lesson: 3, grades: [1, 2] }],
-    outputs: [],
-    skills: [],
-    school_only: []
-  },
   'SX-032': {
     core: [{ type: '叙事写作', lesson: 2, grades: [1, 2], text: '把经历编成三到四句含数学信息的小故事' },
       { type: '数学推理与表达', lesson: 4, grades: [1, 2] }],
@@ -1060,20 +734,6 @@
     skills: [],
     school_only: []
   },
-  'SX-036': {
-    core: [{ type: '几何与空间', lesson: 1, grades: [4] }, { type: '几何与空间', lesson: 2, grades: [4] },
-      { type: '数学推理与表达', lesson: 3, grades: [4] }],
-    outputs: [{ type: '条件试验记录', lesson: 1, grades: [4], text: '用三组不同长度的小棒或纸条尝试围成三角形，记录哪组能围成、哪组不能' }],
-    skills: [],
-    school_only: [{ section: 'safety', index: 1, text: '课后清点收回' }]
-  },
-  'SX-037': {
-    core: [{ type: '数与运算', lesson: 1, grades: [1, 2] }, { type: '数与运算', lesson: 2, grades: [1, 2] },
-      { type: '数与运算', lesson: 3, grades: [1, 2] }, { type: '数与运算', lesson: 4, grades: [1, 2] }],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'safety', index: 1, text: '圆片等小件课后清点' }]
-  },
   'SX-038': {
     core: [{ type: '统计与抽样', lesson: 2, grades: [6] }, { type: '统计与抽样', lesson: 3, grades: [6] }],
     outputs: [{ type: '统计图', lesson: 3, grades: [6], text: '用自己的问题和数据选择一种图表画出' }],
@@ -1085,22 +745,6 @@
     outputs: [{ type: '分类计数表', lesson: 2, grades: [5], text: '每次摸一个记录颜色后放回' }],
     skills: [],
     school_only: [{ section: 'safety', index: 1, text: '课后清点' }]
-  },
-  'SX-040': {
-    core: [{ type: '代数建模', lesson: 1, grades: [5, 6] }, { type: '代数建模', lesson: 2, grades: [5, 6] },
-      { type: '代数建模', lesson: 3, grades: [5, 6] }],
-    outputs: [{ type: '数学关系式', lesson: 1, grades: [5, 6] },
-      { type: '数学关系式', lesson: 2, grades: [5, 6], text: '再改写为求速度和求时间的两个式子' }],
-    skills: [],
-    school_only: []
-  },
-  'SX-041': {
-    core: [{ type: '数与运算', lesson: 1, grades: [2] }, { type: '数与运算', lesson: 3, grades: [2] },
-      { type: '数学推理与表达', lesson: 4, grades: [2] }],
-    outputs: [{ type: '分类计数表', lesson: 1, grades: [2], text: '记录每盘几个、剩下几个' },
-      { type: '数学关系式', lesson: 3, grades: [2], text: '把分的过程写成有余数除法算式，说出每个数表示什么' }],
-    skills: [],
-    school_only: [{ section: 'safety', index: 1, text: '课后收回' }]
   },
   'SX-042': {
     core: [{ type: '概率与随机性', lesson: 1, grades: [6] }, { type: '比例与量感', lesson: 2, grades: [6] },
@@ -1166,15 +810,6 @@
     skills: [],
     school_only: []
   },
-  'SX-051': {
-    core: [{ type: '统计与抽样', lesson: 1, grades: [8] }, { type: '统计与抽样', lesson: 2, grades: [8] },
-      { type: '统计与抽样', lesson: 3, grades: [8] }],
-    outputs: [{ type: '统计图', lesson: 2, grades: [8], text: '按五个数值画出箱线图，标好刻度' },
-      { type: '统计图', lesson: 3, grades: [8], text: '画出另一组数据的箱线图并排放置' },
-      { type: '说明或研究报告', lesson: 3, grades: [8], text: '比较中位数和箱子长短，写出两组数据的差异' }],
-    skills: [],
-    school_only: []
-  },
   'SX-052': {
     core: [{ type: '数与运算', lesson: 2, grades: [7], text: '把每笔收入记为正数、付出记为负数' },
       { type: '数与运算', lesson: 3, grades: [7] }],
@@ -1189,12 +824,6 @@
     skills: [],
     school_only: [{ section: 'safety', index: 1, text: '计算器用后收回' }]
   },
-  'SX-054': {
-    core: [{ type: '几何与空间', lesson: 2, grades: [7] }, { type: '数学推理与表达', lesson: 3, grades: [7] }],
-    outputs: [{ type: '论证稿', lesson: 3, grades: [7] }],
-    skills: [],
-    school_only: []
-  },
   'SX-055': {
     core: [{ type: '几何与空间', lesson: 1, grades: [8] }, { type: '几何与空间', lesson: 2, grades: [8] },
       { type: '数学推理与表达', lesson: 3, grades: [8] }],
@@ -1202,27 +831,10 @@
     skills: [],
     school_only: []
   },
-  'SX-056': {
-    core: [{ type: '代数建模', lesson: 2, grades: [8] }, { type: '代数建模', lesson: 3, grades: [8] }],
-    outputs: [{ type: '数学关系式', lesson: 2, grades: [8], text: '用两点求出一次函数表达式并检验其他点' }],
-    skills: [],
-    school_only: []
-  },
-  'SX-057': {
-    core: [{ type: '代数建模', lesson: 2, grades: [9] }, { type: '代数建模', lesson: 3, grades: [9] }],
-    outputs: [{ type: '数学关系式', lesson: 2, grades: [9], text: '写出面积的二次函数表达式' }],
-    skills: [],
-    school_only: []
-  },
+  'SX-056': {"core":[{"type":"代数建模","lesson":2,"grades":[8]},{"type":"代数建模","lesson":3,"grades":[8]}],"outputs":[],"skills":[],"school_only":[]},
   'SX-058': {
     core: [{ type: '几何与空间', lesson: 2, grades: [7] }, { type: '数学推理与表达', lesson: 3, grades: [7] }],
     outputs: [{ type: '数学关系式', lesson: 3, grades: [7], text: '用字母表示两边长，计算两个圆柱的体积并比较' }],
-    skills: [],
-    school_only: []
-  },
-  'SX-059': {
-    core: [{ type: '统计与抽样', lesson: 2, grades: [8] }, { type: '统计与抽样', lesson: 3, grades: [8] }],
-    outputs: [],
     skills: [],
     school_only: []
   },
@@ -1239,19 +851,6 @@
     outputs: [{ type: '分类计数表', lesson: 2, grades: [7, 8], text: '抽取40至50人进行询问' }],
     skills: [],
     school_only: [{ section: 'safety', index: 1, text: '须在教师安排的时段进行' }]
-  },
-  'SX-062': {
-    core: [{ type: '几何与空间', lesson: 1, grades: [9] }, { type: '几何与空间', lesson: 2, grades: [9] },
-      { type: '数学推理与表达', lesson: 3, grades: [9] }],
-    outputs: [{ type: '论证稿', lesson: 3, grades: [9], text: '说明切点处距离最短，推出过切点的半径垂直于切线' }],
-    skills: [],
-    school_only: []
-  },
-  'SX-063': {
-    core: [{ type: '数与运算', lesson: 2, grades: [3] }, { type: '数与运算', lesson: 3, grades: [3] }],
-    outputs: [{ type: '数学关系式', lesson: 2, grades: [3] }],
-    skills: [],
-    school_only: []
   },
   'SX-064': {
     core: [{ type: '几何与空间', lesson: 2, grades: [3] }, { type: '比例与量感', lesson: 3, grades: [3] }],
@@ -1270,13 +869,6 @@
   'SX-066': {
     core: [{ type: '几何与空间', lesson: 1, grades: [5] }, { type: '比例与量感', lesson: 3, grades: [5] }],
     outputs: [],
-    skills: [],
-    school_only: []
-  },
-  'SX-067': {
-    core: [{ type: '几何与空间', lesson: 2, grades: [4, 5] }, { type: '几何与空间', lesson: 3, grades: [4, 5] }],
-    outputs: [{ type: '图像草稿', lesson: 2, grades: [4, 5], text: '在记录单上画出猜想从前面、右面、上面看到的形状' },
-      { type: '图像草稿', lesson: 3, grades: [4, 5], text: '把看到的形状与图形对应并修改' }],
     skills: [],
     school_only: []
   },
@@ -1454,27 +1046,7 @@
       { type: '分类计数表', lesson: 3, grades: [11], text: '分别以导数因式和单调区间验证计数' }],
     skills: [], school_only: []
   },
-  'TY-001': {
-    core: [{ type: '体能与动作', lesson: 1, grades: [1, 2, 3, 4, 5, 6], text: '完成专项入门练习' },
-      { type: '体能与动作', lesson: 3, grades: [1, 2, 3, 4, 5, 6], text: '校队按项目系统训练' }],
-    outputs: [], skills: [],
-    school_only: [{ section: 'lessons', index: 2 }, { section: 'lessons', index: 4, text: '每个项目群确定2个重点项目和若干拓展项目' },
-      { section: 'lessons', index: 5, text: '举办全员运动会，把各级表现突出的学生列入荣誉榜' }, { section: 'safety', index: 1 }, { section: 'safety', index: 2 }]
-  },
-  'TY-002': {
-    core: [{ type: '体能与动作', lesson: 1, grades: [1, 2, 3, 4, 5, 6], text: '分组练习、互相纠错' },
-      { type: '体能与动作', lesson: 3, grades: [1, 2, 3, 4, 5, 6], text: '学生定期查看自己的成长曲线' }],
-    outputs: [{ type: '测量数据表', lesson: 3, grades: [1, 2, 3, 4, 5, 6], text: '记录次数和时长' }],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 1, text: '教师示范后' }, { section: 'lessons', index: 2, text: '按跳绳等级标准设关卡' },
-      { section: 'lessons', index: 4, text: '举办年度短绳赛' }, { section: 'lessons', index: 4, text: '赛后表彰进步明显的学生' }]
-  },
-  'TY-003': {
-    core: [{ type: '体能与动作', lesson: 1, grades: [1, 2] }, { type: '体能与动作', lesson: 2, grades: [3, 4] },
-      { type: '体能与动作', lesson: 3, grades: [5, 6], text: '小组配乐编排一分钟花样套路' }],
-    outputs: [{ type: '排演片段', lesson: 3, grades: [5, 6], text: '小组配乐编排一分钟花样套路' }],
-    skills: [], school_only: []
-  },
+  'TY-003': {"core":[{"type":"体能与动作","lesson":1,"grades":[1,2]},{"type":"体能与动作","lesson":2,"grades":[3,4]}],"outputs":[],"skills":[],"school_only":[]},
   'TY-004': {
     core: [{ type: '地图与导航', lesson: 1, grades: [7] }, { type: '地图与导航', lesson: 2, grades: [7] },
       { type: '地图与导航', lesson: 3, grades: [7] }, { type: '地图与导航', lesson: 4, grades: [7] }, { type: '地图与导航', lesson: 5, grades: [7] }],

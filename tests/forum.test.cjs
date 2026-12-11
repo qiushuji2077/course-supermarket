@@ -16,9 +16,9 @@ function app(missing=false){
  if(missing)delete context.window.COURSE_MARKET_FORUM;
  vm.runInNewContext(code+'\nthis.Component=Component;',context);return new context.Component();
 }
-test('original 612 records stay byte-identical and additions have unique valid IDs',()=>{
- assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),'0e67f653b5c9605612b20b9821610e22a1920c666d2ca42f4afba0f150fc3005');
- assert.equal(original.length,612);assert.equal(new Set(all.map(c=>c[2])).size,all.length);
+test('original 370 records stay byte-identical and additions have unique valid IDs',()=>{
+ assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),'d54d5739cf1a3fa3934b3067619dbfc8e39cdc3d57a5d9c87baa751bf1dd62e8');
+ assert.equal(original.length,370);assert.equal(new Set(all.map(c=>c[2])).size,all.length);
  for(const c of all){assert.equal(c.length,10);assert.ok(c.slice(0,9).every(x=>typeof x==='string'&&x.trim()));assert.match(c[2],/^[A-Z]{2}-\d{3}$/);assert.ok(Array.isArray(c[9]));assert.equal(c[9].length,3);}
 });
 test('all forum records have explicit evidence boundary and complete proposed teaching plans',()=>{
@@ -53,7 +53,7 @@ test('new records work in cart, local receipt and refresh lookup',()=>{
  const a=app(),id=forum.additions[0][2];a.setState({q:id});a.renderVals().visible[0].toggle();assert.equal(a.renderVals().cartCount,1);a.renderVals().onSchoolName({target:{value:'测试学校'}});a.renderVals().submit();assert.equal(a.renderVals().isReceipt,true);assert.equal(a.renderVals().receiptRows[0].code,id);
 });
 test('extension load failure preserves original catalog and shows a warning',()=>{
- const a=app(true),v=a.renderVals();assert.equal(v.courseTotal,612);assert.equal(v.forumUnavailable,true);assert.match(html,/更新资料未能加载/);
+ const a=app(true),v=a.renderVals();assert.equal(v.courseTotal,370);assert.equal(v.forumUnavailable,true);assert.match(html,/更新资料未能加载/);
 });
 test('new assets use cache-busted versions and network-first offline update',()=>{
  const sw=fs.readFileSync('sw.js','utf8');
@@ -90,5 +90,5 @@ test('all static assets referenced by the page exist',()=>{
 
 test('printed selection preserves the evidence boundary for every expanded course',()=>{
  const a=app();a.setState({cart:Object.keys(forum.enrichments)});for(const row of a.renderVals().receiptRows){assert.match(row.noteText,/未经试教的教学推演/);assert.ok(!row.noteText.includes('参照原做法实施'));}
- a.setState({cart:['YW-001']});assert.equal(a.renderVals().receiptRows[0].noteText,'参照原做法实施');
+ a.setState({cart:['YW-014']});assert.equal(a.renderVals().receiptRows[0].noteText,'参照原做法实施');
 });

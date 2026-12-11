@@ -2,12 +2,6 @@
   if (typeof module === 'object' && module.exports) module.exports = items;
   else if (root.COURSE_MARKET_FUSION_TAGS) Object.assign(root.COURSE_MARKET_FUSION_TAGS.items, items);
 })(typeof window === 'undefined' ? globalThis : window, {
-  'TY-007': {
-    core: [{ type: '体能与动作', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }],
-    outputs: [{ type: '规则或流程卡', lesson: 3, grades: [1, 2, 3, 4, 5, 6] }],
-    skills: [],
-    school_only: [{ section: 'safety', index: 1, text: '拔河前检查绳子' }]
-  },
   'TY-008': {
     core: [
       { type: '统计与抽样', lesson: 1, grades: [1, 2, 3, 4, 5, 6] },
@@ -24,19 +18,6 @@
     skills: [{ type: '绘制统计图', lesson: 1, grades: [1, 2, 3, 4, 5, 6] }],
     school_only: []
   },
-  'TY-009': {
-    core: [
-      { type: '情绪识别与调节', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }
-    ],
-    outputs: [],
-    skills: [],
-    school_only: [
-      { section: 'lessons', index: 2, text: '设情绪识别、合作挑战等游园摊位' },
-      { section: 'lessons', index: 3, text: '举办全校运动会' },
-      { section: 'lessons', index: 4, text: '开展年级足球、篮球、乒乓、羽毛球赛' },
-      { section: 'safety', index: 1 }, { section: 'safety', index: 2 }
-    ]
-  },
   'TY-010': {
     core: [
       { type: '体能与动作', lesson: 3, grades: [1] },
@@ -51,100 +32,7 @@
       { section: 'safety', index: 1 }, { section: 'safety', index: 2 }
     ]
   },
-  'TY-011': {
-    core: [
-      { type: '体能与动作', lesson: 2, grades: [1, 2, 3, 4, 5, 6] },
-      { type: '体能与动作', lesson: 3, grades: [1, 2, 3, 4, 5, 6], text: '用游戏方式练习所选项目的基本技能' },
-      { type: '体能与动作', lesson: 4, grades: [1, 2, 3, 4, 5, 6] }
-    ],
-    outputs: [],
-    skills: [],
-    school_only: [
-      { section: 'lessons', index: 1, text: '公布多项目菜单' },
-      { section: 'lessons', index: 1, text: '教师按人数编班并公布场地' },
-      { section: 'lessons', index: 3, text: '教师巡回纠正动作' },
-      { section: 'safety', index: 1 }
-    ]
-  },
-  'TY-012': {
-    core: [
-      { type: '体能与动作', lesson: 1, grades: [7, 8, 9] },
-      { type: '球类技战术', lesson: 1, grades: [7, 8, 9] },
-      { type: '体能与动作', lesson: 5, grades: [7, 8, 9] }
-    ],
-    outputs: [],
-    skills: [],
-    school_only: [
-      { section: 'lessons', index: 3, text: '举办两项年度体育节庆' },
-      { section: 'safety', index: 2 }
-    ]
-  },
-  'TY-013': {
-    core: [{ type: '体能与动作', lesson: 1, grades: [7, 8, 9] }],
-    outputs: [],
-    skills: [],
-    school_only: [
-      { section: 'lessons', index: 3 }, { section: 'lessons', index: 4, text: '成绩计入体育学分' },
-      { section: 'lessons', index: 5 }, { section: 'safety', index: 1 }, { section: 'safety', index: 2 }
-    ]
-  },
-  'TY-014': {
-    core: [
-      { type: '体能与动作', lesson: 1, grades: [7, 8, 9], text: '完成体质测试' },
-      { type: '体能与动作', lesson: 2, grades: [7, 8, 9], text: '各层目标和练习量不同' },
-      { type: '体能与动作', lesson: 3, grades: [7, 8, 9], text: '用可穿戴设备监测心率，及时调整强度' }
-    ],
-    outputs: [],
-    skills: [],
-    school_only: [
-      { section: 'lessons', index: 1, text: '教师汇总后与学生一对一解读，确定基础、提高、竞赛三层' },
-      { section: 'lessons', index: 2, text: '教师轮流指导' }, { section: 'lessons', index: 4 }, { section: 'safety', index: 1 }
-    ]
-  },
-  'TY-015': {
-    core: [
-      { type: '体能与动作', lesson: 1, grades: [1, 2, 3, 4, 5, 6] },
-      { type: '体能与动作', lesson: 2, grades: [1, 2, 3, 4, 5, 6], text: '学生练习后闯关，记录成绩' },
-      { type: '体能与动作', lesson: 3, grades: [1, 2, 3, 4, 5, 6] }
-    ],
-    outputs: [{ type: '测量数据表', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 2, text: '公布当月挑战项目' }, { section: 'lessons', index: 5 }]
-  },
-  'TY-016': {
-    core: [
-      { type: '体能与动作', lesson: 1, grades: [7, 8, 9, 10, 11, 12], text: '各班按顺序跟跑' },
-      { type: '体能与动作', lesson: 2, grades: [7, 8, 9, 10, 11, 12], text: '各班先练习' },
-      { type: '球类技战术', lesson: 3, grades: [7, 8, 9, 10, 11, 12], text: '各班组队参赛' }
-    ],
-    outputs: [],
-    skills: [],
-    school_only: [
-      { section: 'lessons', index: 1, text: '校长每月带领师生晨跑或健步走' },
-      { section: 'lessons', index: 2, text: '每月选定一个体测项目' },
-      { section: 'lessons', index: 2, text: '月底组织年级比赛' },
-      { section: 'lessons', index: 3, text: '开展年级球类联赛' },
-      { section: 'lessons', index: 4, text: '举办体育节' },
-      { section: 'lessons', index: 5, text: '数据中心汇总体测与比赛数据，为每人生成年度健康报告' },
-      { section: 'safety', index: 1 }, { section: 'safety', index: 2, text: '高三学生按身体状况安排' }
-    ]
-  },
-  'TY-017': {
-    core: [{ type: '体能与动作', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 1 }, { section: 'lessons', index: 4 }]
-  },
-  'TY-018': {
-    core: [
-      { type: '体能与动作', lesson: 1, grades: [1, 2] },
-      { type: '体能与动作', lesson: 2, grades: [3, 4, 5, 6] },
-      { type: '体能与动作', lesson: 3, grades: [3, 4, 5, 6] }
-    ],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'safety', index: 1 }]
-  },
+  'TY-014': {"core":[{"type":"体能与动作","lesson":2,"text":"按同一标准分别登记两种练习的完成次数","grades":[7,8,9]}],"outputs":[],"skills":[],"school_only":[{"section":"lessons","index":4},{"section":"safety","index":1}]},
   'TY-019': {
     core: [
       { type: '球类技战术', lesson: 2, grades: [1, 2, 3, 4] },
@@ -165,16 +53,6 @@
     skills: [],
     school_only: []
   },
-  'TY-021': {
-    core: [
-      { type: '球类技战术', lesson: 1, grades: [1, 2] },
-      { type: '球类技战术', lesson: 2, grades: [3, 4] },
-      { type: '球类技战术', lesson: 4, grades: [1, 2, 3, 4, 5, 6] }
-    ],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 5, text: '课后开设八项运动供学生参加' }]
-  },
   'TY-022': {
     core: [
       { type: '球类技战术', lesson: 1, grades: [1, 2], text: '低段练拍球、运球、抛接等球性练习' },
@@ -189,28 +67,6 @@
       { section: 'safety', index: 1, text: '小场地比赛控制人数' }
     ]
   },
-  'TY-023': {
-    core: [
-      { type: '球类技战术', lesson: 1, grades: [3, 4] },
-      { type: '球类技战术', lesson: 2, grades: [5, 6] }
-    ],
-    outputs: [],
-    skills: [],
-    school_only: [
-      { section: 'lessons', index: 4, text: '从课后提升中选拔队员组成校队梯队' }, { section: 'lessons', index: 5 },
-      { section: 'safety', index: 1, text: '球类比赛前检查场地' }, { section: 'safety', index: 2, text: '跳跃项目设沙坑或软垫' }
-    ]
-  },
-  'TY-024': {
-    core: [
-      { type: '球类技战术', lesson: 1, grades: [1, 2, 3, 4, 5, 6] },
-      { type: '球类技战术', lesson: 2, grades: [1, 2, 3, 4, 5, 6] },
-      { type: '球类技战术', lesson: 3, grades: [1, 2, 3, 4, 5, 6] }
-    ],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 4, text: '举办足球文化节' }, { section: 'safety', index: 2, text: '亲子赛前提醒家长热身' }]
-  },
   'TY-025': {
     core: [
       { type: '桌面策略与智力游戏', lesson: 1, grades: [1, 2, 3, 4, 5, 6], text: '棋类' },
@@ -223,120 +79,13 @@
     skills: [],
     school_only: []
   },
-  'TY-026': {
-    core: [
-      { type: '体能与动作', lesson: 2, grades: [3] },
-      { type: '体能与动作', lesson: 3, grades: [3], text: '用撑、跨的方法翻越木箱' },
-      { type: '体能与动作', lesson: 4, grades: [3] }
-    ],
-    outputs: [],
-    skills: [],
-    school_only: [
-      { section: 'lessons', index: 1, text: '讲述长征情境，说明四段任务和安全要求' },
-      { section: 'lessons', index: 3, text: '在教师保护下' }, { section: 'safety', index: 1 }
-    ]
-  },
-  'TY-027': {
-    core: [
-      { type: '体能与动作', lesson: 2, grades: [3, 4, 5, 6], text: '集中练习所选专项的基本技术' },
-      { type: '体能与动作', lesson: 5, grades: [3, 4, 5, 6], text: '同伴互练纠错' }
-    ],
-    outputs: [],
-    skills: [],
-    school_only: [
-      { section: 'lessons', index: 1, text: '介绍六大专项' }, { section: 'lessons', index: 1, text: '教师编班' },
-      { section: 'lessons', index: 2, text: '教师分组指导' }, { section: 'safety', index: 1 }
-    ]
-  },
-  'TY-028': {
-    core: [
-      { type: '体能与动作', lesson: 1, grades: [7, 8, 9] },
-      { type: '体能与动作', lesson: 2, grades: [7, 8, 9], text: '进行教学比赛' }
-    ],
-    outputs: [],
-    skills: [],
-    school_only: [
-      { section: 'lessons', index: 5, text: '在班队赛基础上组织全校比赛' },
-      { section: 'safety', index: 2 }
-    ]
-  },
-  'TY-029': {
-    core: [
-      { type: '体能与动作', lesson: 1, grades: [7, 8, 9], text: '学生口述动作要领' },
-      { type: '体能与动作', lesson: 2, grades: [7, 8, 9], text: '学生逐个演示动作' }
-    ],
-    outputs: [],
-    skills: [],
-    school_only: [
-      { section: 'lessons', index: 2, text: '教师对照要领卡记录是否做对' },
-      { section: 'lessons', index: 3, text: '观察学生能否运用该动作' }
-    ]
-  },
-  'TY-030': {
-    core: [{ type: '体能与动作', lesson: 2, grades: [7, 8, 9], text: '学生在记录表上填写锻炼时间和次数' }],
-    outputs: [{ type: '测量数据表', lesson: 2, grades: [7, 8, 9], text: '学生在记录表上填写锻炼时间和次数' }],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 1 }, { section: 'lessons', index: 4 }, { section: 'safety', index: 2 }]
-  },
-  'TY-031': {
-    core: [
-      { type: '运动观赛分析', lesson: 2, grades: [8, 9], text: '在观赛分析单上记录关键片段' },
-      { type: '运动观赛分析', lesson: 3, grades: [8, 9] }
-    ],
-    outputs: [],
-    skills: [],
-    school_only: []
-  },
+  'TY-031': {"core":[{"type":"运动观赛分析","lesson":3,"grades":[8,9]}],"outputs":[],"skills":[],"school_only":[]},
   'TY-032': {
     core: [
       { type: '力与运动', lesson: 2, grades: [7, 8] },
       { type: '力与运动', lesson: 3, grades: [7, 8] }
     ],
     outputs: [],
-    skills: [],
-    school_only: []
-  },
-  'TY-033': {
-    core: [
-      { type: '体能与动作', lesson: 2, grades: [1, 2] },
-      { type: '健康与急救', lesson: 3, grades: [1, 2] }
-    ],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'safety', index: 1 }]
-  },
-  'TY-034': {
-    core: [
-      { type: '体能与动作', lesson: 1, grades: [1, 2] },
-      { type: '体能与动作', lesson: 2, grades: [1, 2] },
-      { type: '体能与动作', lesson: 3, grades: [1, 2] }
-    ],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'safety', index: 2 }]
-  },
-  'TY-035': {
-    core: [
-      { type: '体能与动作', lesson: 1, grades: [3, 4] },
-      { type: '体能与动作', lesson: 2, grades: [3, 4] },
-      { type: '体能与动作', lesson: 4, grades: [3, 4] }
-    ],
-    outputs: [{ type: '测量数据表', lesson: 4, grades: [3, 4], text: '在记录表上登记次数' }],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 3 }, { section: 'safety', index: 2, text: '追逐游戏划定范围' }]
-  },
-  'TY-036': {
-    core: [{ type: '健康与急救', lesson: 1, grades: [1, 2], text: '护眼方法，说出正确做法' }],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 3, text: '请家长参与' }]
-  },
-  'TY-037': {
-    core: [
-      { type: '舞蹈编演', lesson: 2, grades: [3, 4] },
-      { type: '舞蹈编演', lesson: 3, grades: [3, 4], text: '把动作连成4个八拍组合跟音乐完成' }
-    ],
-    outputs: [{ type: '排演片段', lesson: 3, grades: [3, 4], text: '把动作连成4个八拍组合跟音乐完成' }],
     skills: [],
     school_only: []
   },
@@ -348,24 +97,6 @@
     outputs: [],
     skills: [],
     school_only: [{ section: 'lessons', index: 2, text: '教师在旁指导' }, { section: 'safety', index: 2 }]
-  },
-  'TY-039': {
-    core: [
-      { type: '体能与动作', lesson: 2, grades: [5, 6] },
-      { type: '体能与动作', lesson: 3, grades: [5, 6], text: '在当堂教学比赛中运用所学技战术' }
-    ],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'safety', index: 1, text: '明确禁止的危险动作' }, { section: 'safety', index: 2, text: '对抗时控制强度' }]
-  },
-  'TY-040': {
-    core: [
-      { type: '体能与动作', lesson: 1, grades: [1, 2, 3, 4, 5, 6, 7, 8, 9] },
-      { type: '体能与动作', lesson: 2, grades: [1, 2, 3, 4, 5, 6, 7, 8, 9] }
-    ],
-    outputs: [],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 3, text: '教师小结本课' }]
   },
   'TY-042': {
     core: [
@@ -385,31 +116,8 @@
     skills: [],
     school_only: []
   },
-  'TY-044': {
-    core: [
-      { type: '体能与动作', lesson: 1, grades: [7, 8], text: '练习坐姿平衡与移动' },
-      { type: '球类技战术', lesson: 2, grades: [7, 8] },
-      { type: '球类技战术', lesson: 3, grades: [7, 8], text: '练习接、传、攻衔接' }
-    ],
-    outputs: [],
-    skills: [],
-    school_only: [
-      { section: 'lessons', index: 1, text: '按个人能力安排坐姿与支撑' },
-      { section: 'lessons', index: 3, text: '加低网' }, { section: 'safety', index: 1 }, { section: 'safety', index: 2 }
-    ]
-  },
-  'TY-045': {
-    core: [
-      { type: '体能与动作', lesson: 2, grades: [3, 4] },
-      { type: '体能与动作', lesson: 3, grades: [3, 4] }
-    ],
-    outputs: [],
-    skills: [],
-    school_only: [
-      { section: 'lessons', index: 1, text: '设置障碍路线和直线路线，讲解交接区规则' },
-      { section: 'safety', index: 1 }, { section: 'safety', index: 2 }
-    ]
-  },
+  'TY-044': {"core":[{"type":"球类技战术","lesson":2,"grades":[7,8]},{"type":"球类技战术","lesson":3,"grades":[7,8],"text":"练习接、传、攻衔接"}],"outputs":[],"skills":[],"school_only":[{"section":"lessons","index":3,"text":"加低网"},{"section":"safety","index":1},{"section":"safety","index":2}]},
+  'TY-045': {"core":[{"type":"体能与动作","lesson":2,"grades":[3,4]},{"type":"体能与动作","lesson":3,"grades":[3,4]}],"outputs":[],"skills":[],"school_only":[{"section":"safety","index":1},{"section":"safety","index":2}]},
   'TY-046': {
     source: 'forum',
     core: [
@@ -669,55 +377,7 @@
     ],
     outputs: [{ type: '条件试验记录', lesson: 3, grades: [11] }], skills: [], school_only: []
   },
-  'XK-001': {
-    core: [{ type: '资料查证与研究', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }],
-    outputs: [{ type: '文本证据卡', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 1, text: '低年级由教师代为输入' }, { section: 'safety', index: 2 }]
-  },
-  'XK-002': {
-    core: [
-      { type: '程序与算法', lesson: 1, grades: [1, 2] },
-      { type: '机器识别', lesson: 2, grades: [3, 4, 5, 6], text: '比较样本多少对识别结果的影响' },
-      { type: '数据安全与隐私', lesson: 3, grades: [5, 6], text: '写明数据从哪来、谁能看到' }
-    ],
-    outputs: [
-      { type: '规则或流程卡', lesson: 1, grades: [1, 2] },
-      { type: '条件试验记录', lesson: 2, grades: [3, 4, 5, 6], text: '比较样本多少对识别结果的影响' }
-    ], skills: [{ type: '分析识别条件', lesson: 2, grades: [3, 4, 5, 6] }],
-    school_only: [{ section: 'safety', index: 2 }]
-  },
-  'XK-003': {
-    core: [
-      { type: '机器识别', lesson: 1, grades: [7, 8, 9] },
-      { type: '口语论证', lesson: 2, grades: [7, 8, 9], text: '围绕人脸识别、AI作业等案例辩论' },
-      { type: '机器识别', lesson: 3, grades: [7, 8, 9], text: '完成手势识别' }
-    ],
-    outputs: [{ type: '条件试验记录', lesson: 3, grades: [7, 8, 9], text: '记录训练数据和测试结果' }],
-    skills: [], school_only: [{ section: 'safety', index: 2, text: '由教师账号统一管理' }]
-  },
-  'XK-004': {
-    core: [
-      { type: '视觉媒介辨读', lesson: 1, grades: [7, 8, 9], text: '观看深度伪造示例讨论如何辨别' },
-      { type: '机器识别', lesson: 2, grades: [7, 8, 9], text: '用分类游戏模拟机器学习过程' },
-      { type: '程序与算法', lesson: 4, grades: [7, 8, 9], text: '完成一个任务程序并演示' }
-    ],
-    outputs: [{ type: '规则或流程卡', lesson: 3, grades: [7, 8, 9], text: '每组写出三条使用守则并说明理由' }],
-    skills: [],
-    school_only: [
-      { section: 'safety', index: 1, text: '深度伪造示例只用教师准备的公开素材' },
-      { section: 'safety', index: 2, text: '教师划定区域' },
-      { section: 'safety', index: 2, text: '飞行前检查桨叶护罩' }
-    ]
-  },
-  'XK-006': {
-    core: [
-      { type: '数据安全与隐私', lesson: 1, grades: [0], text: '只和认识的人联系、遇到不舒服告诉大人' },
-      { type: '数据安全与隐私', lesson: 2, grades: [1, 2], text: '用卡片分出能说和不能说的信息' },
-      { type: '人际沟通', lesson: 3, grades: [5, 6], text: '小组说出旁观者能做什么' }
-    ],
-    outputs: [], skills: [], school_only: [{ section: 'safety', index: 2 }]
-  },
+  'XK-001': {"core":[{"type":"资料查证与研究","lesson":2,"grades":[1,2,3,4,5,6]}],"outputs":[{"type":"文本证据卡","lesson":2,"grades":[1,2,3,4,5,6]}],"skills":[],"school_only":[{"section":"safety","index":2}]},
   'XK-007': {
     core: [
       { type: '数据安全与隐私', lesson: 2, grades: [0, 1, 2, 3, 4, 5, 6], text: '用情境卡判断哪些信息不能公开，练习设置密码' },
@@ -742,67 +402,6 @@
       { section: 'lessons', index: 1, text: '图书馆员读绘本' },
       { section: 'safety', index: 1 }, { section: 'safety', index: 2, text: '告知求助渠道' }
     ]
-  },
-  'XK-009': {
-    core: [
-      { type: '程序与算法', lesson: 1, grades: [7, 8, 9, 10, 11, 12] },
-      { type: '机器识别', lesson: 2, grades: [7, 8, 9, 10, 11, 12] },
-      { type: '工程原型', lesson: 3, grades: [7, 8, 9, 10, 11, 12] },
-      { type: '工程原型', lesson: 4, grades: [7, 8, 9, 10, 11, 12], text: '综合编程、识别与硬件做方案和原型' }
-    ],
-    outputs: [
-      { type: '条件试验记录', lesson: 2, grades: [7, 8, 9, 10, 11, 12], text: '记录样本与结果' },
-      { type: '机电原型', lesson: 3, grades: [7, 8, 9, 10, 11, 12] },
-      { type: '机电原型', lesson: 4, grades: [7, 8, 9, 10, 11, 12], text: '综合编程、识别与硬件做方案和原型' }
-    ],
-    skills: [], school_only: []
-  },
-  'XK-010': {
-    core: [
-      { type: '程序与算法', lesson: 1, grades: [1, 2, 3, 4, 5, 6] },
-      { type: '程序与算法', lesson: 2, grades: [5, 6, 7, 8] },
-      { type: '工程原型', lesson: 3, grades: [7, 8, 9] }
-    ],
-    outputs: [
-      { type: '条件试验记录', lesson: 3, grades: [7, 8, 9], text: '逐个调试再联调，写调试记录' }
-    ],
-    skills: [{ type: '编写装置控制', lesson: 1, grades: [1, 2, 3, 4, 5, 6], text: '用图形化编程控制角色和教学机器人' }],
-    school_only: []
-  },
-  'XK-011': {
-    core: [
-      { type: '程序与算法', lesson: 2, grades: [3, 4, 5, 6], text: '机器人巡线、代码小游戏' },
-      { type: '工程原型', lesson: 2, grades: [3, 4, 5, 6], text: '橡筋动力航模' }
-    ],
-    outputs: [
-      { type: '数字模型', lesson: 2, grades: [3, 4, 5, 6], text: '三维建模笔筒' },
-      { type: '工艺样件', lesson: 2, grades: [3, 4, 5, 6], text: '橡筋动力航模' }
-    ],
-    skills: [], school_only: [{ section: 'safety', index: 2, text: '有教师在场' }]
-  },
-  'XK-012': {
-    core: [
-      { type: '程序与算法', lesson: 2, grades: [10, 11] },
-      { type: '程序与算法', lesson: 3, grades: [10, 11] },
-      { type: '统计与抽样', lesson: 4, grades: [10, 11] }
-    ],
-    outputs: [
-      { type: '测量数据表', lesson: 2, grades: [10, 11], text: '记录位置误差' },
-      { type: '条件试验记录', lesson: 3, grades: [10, 11] },
-      { type: '统计图', lesson: 4, grades: [10, 11] },
-      { type: '说明或研究报告', lesson: 4, grades: [10, 11] }
-    ],
-    skills: [
-      { type: '编写装置控制', lesson: 2, grades: [10, 11] },
-      { type: '绘制统计图', lesson: 4, grades: [10, 11] }
-    ],
-    school_only: [{ section: 'safety', index: 1, text: '教师划定区域' }, { section: 'safety', index: 2 }]
-  },
-  'XK-013': {
-    core: [
-      { type: '协作版本与复核', lesson: 3, grades: [5, 6], text: '同伴试用后记录问题，至少修改一次并在任务单上写下改动' }
-    ],
-    outputs: [], skills: [], school_only: [{ section: 'safety', index: 2, text: '使用教师统一管理的账号' }]
   },
   'XK-014': {
     core: [
@@ -879,25 +478,10 @@
       { type: '说明或研究报告', lesson: 4, grades: [8], text: '完成原型说明' }
     ], skills: [{ type: '编写装置控制', lesson: 2, grades: [8] }], school_only: []
   },
-  'XK-023': {
-    core: [
-      { type: '资料查证与研究', lesson: 1, grades: [7] },
-      { type: '资料查证与研究', lesson: 2, grades: [7] }
-    ],
-    outputs: [
-      { type: '文本证据卡', lesson: 1, grades: [7], text: '在引用来源记录单上记下出处' },
-      { type: '说明或研究报告', lesson: 2, grades: [7] }
-    ], skills: [], school_only: []
-  },
   'XK-024': {
     core: [{ type: '程序与算法', lesson: 2, grades: [5, 6] }, { type: '程序与算法', lesson: 3, grades: [5, 6] }],
     outputs: [{ type: '规则或流程卡', lesson: 2, grades: [5, 6] }, { type: '规则或流程卡', lesson: 3, grades: [5, 6] }],
     skills: [], school_only: []
-  },
-  'XK-025': {
-    core: [{ type: '程序与算法', lesson: 2, grades: [5, 6] }, { type: '实验检证', lesson: 3, grades: [5, 6] }],
-    outputs: [{ type: '条件试验记录', lesson: 3, grades: [5, 6] }],
-    skills: [], school_only: [{ section: 'lessons', index: 1, text: '教师演示一个现成程序，如排序动画或迷宫寻路' }]
   },
   'XK-026': {
     core: [{ type: '程序与算法', lesson: 2, grades: [5, 6] }, { type: '程序与算法', lesson: 3, grades: [5, 6] }],
@@ -921,12 +505,7 @@
       { type: '条件试验记录', lesson: 3, grades: [5, 6], text: '记录与设定不一致之处' }
     ], skills: [], school_only: [{ section: 'safety', index: 1, text: '如用带加热元件的实验系统，由教师操作' }]
   },
-  'XK-030': {
-    core: [{ type: '工程原型', lesson: 1, grades: [5, 6], text: '连接声音传感器与灯，用图形化编程设置阈值，测试拍手开灯' }, { type: '工程原型', lesson: 3, grades: [5, 6] }],
-    outputs: [{ type: '机电原型', lesson: 1, grades: [5, 6], text: '测试拍手开灯' }, { type: '机电原型', lesson: 3, grades: [5, 6] }],
-    skills: [{ type: '编写装置控制', lesson: 1, grades: [5, 6], text: '用图形化编程设置阈值，测试拍手开灯' }],
-    school_only: [{ section: 'lessons', index: 1, text: '按教师示范' }]
-  },
+  'XK-030': {"core":[{"type":"工程原型","lesson":3,"grades":[5,6]}],"outputs":[{"type":"机电原型","lesson":3,"grades":[5,6]}],"skills":[],"school_only":[]},
   'XK-031': {
     core: [
       { type: '编码与数据表示', lesson: 1, grades: [3, 4] },
@@ -936,16 +515,7 @@
     outputs: [{ type: '规则或流程卡', lesson: 2, grades: [3, 4] }, { type: '规则或流程卡', lesson: 3, grades: [3, 4] }],
     skills: [], school_only: []
   },
-  'XK-032': {
-    core: [
-      { type: '编码与数据表示', lesson: 1, grades: [3, 4] },
-      { type: '编码与数据表示', lesson: 2, grades: [3, 4], text: '学生说明校验是为了发现输错或抄错' },
-      { type: '数据安全与隐私', lesson: 3, grades: [3, 4] }
-    ],
-    outputs: [{ type: '规则或流程卡', lesson: 3, grades: [3, 4], text: '每人写出一条保护个人信息的做法' }],
-    skills: [],
-    school_only: [{ section: 'lessons', index: 2, text: '教师演示改错一位数字后校验不再通过' }]
-  },
+  'XK-032': {"core":[{"type":"编码与数据表示","lesson":1,"grades":[3,4]},{"type":"编码与数据表示","lesson":2,"grades":[3,4],"text":"学生说明校验是为了发现输错或抄错"},{"type":"数据安全与隐私","lesson":3,"grades":[3,4]}],"outputs":[],"skills":[],"school_only":[{"section":"lessons","index":2,"text":"教师演示改错一位数字后校验不再通过"}]},
   'XK-033': {
     core: [
       { type: '比例与量感', lesson: 1, grades: [3, 4] },
@@ -958,13 +528,7 @@
       { type: '故事原稿', lesson: 3, grades: [3, 4] }
     ], skills: [], school_only: []
   },
-  'XK-034': {
-    core: [{ type: '实验检证', lesson: 3, grades: [3, 4], text: '比较两种协作方式的用时和遗漏的任务' }],
-    outputs: [
-      { type: '规则或流程卡', lesson: 1, grades: [3, 4], text: '画出准备、制作、合成各阶段的步骤' },
-      { type: '条件试验记录', lesson: 2, grades: [3, 4] }
-    ], skills: [], school_only: []
-  },
+  'XK-034': {"core":[{"type":"实验检证","lesson":3,"text":"按完成项和误覆盖次数解释哪一种更适合这件事","grades":[3,4]}],"outputs":[{"type":"规则或流程卡","lesson":1,"grades":[3,4],"text":"画出准备、制作、合成各阶段的步骤"},{"type":"条件试验记录","lesson":2,"grades":[3,4]}],"skills":[],"school_only":[]},
   'XK-035': {
     core: [
       { type: '统计与抽样', lesson: 2, grades: [3, 4] },
@@ -975,20 +539,6 @@
       { type: '统计图', lesson: 2, grades: [3, 4] }
     ],
     skills: [{ type: '绘制统计图', lesson: 2, grades: [3, 4] }], school_only: []
-  },
-  'XK-036': {
-    core: [
-      { type: '采访与口述史', lesson: 1, grades: [3, 4] },
-      { type: '采访与口述史', lesson: 2, grades: [3, 4] }
-    ],
-    outputs: [], skills: [], school_only: []
-  },
-  'XK-037': {
-    core: [
-      { type: '预算与交易', lesson: 2, grades: [3, 4] },
-      { type: '预算与交易', lesson: 3, grades: [3, 4] }
-    ],
-    outputs: [], skills: [], school_only: []
   },
   'XK-038': {
     core: [
@@ -1004,19 +554,6 @@
     ],
     skills: [{ type: '绘制统计图', lesson: 3, grades: [3, 4] }],
     school_only: []
-  },
-  'XK-039': {
-    core: [
-      { type: '汉字与语音', lesson: 1, grades: [1, 2] },
-      { type: '汉字与语音', lesson: 2, grades: [1, 2] },
-      { type: '汉字与语音', lesson: 3, grades: [1, 2] }
-    ],
-    outputs: [], skills: [], school_only: []
-  },
-  'XK-040': {
-    core: [{ type: '基于观察的说明写作', lesson: 2, grades: [1, 2] }],
-    outputs: [], skills: [],
-    school_only: [{ section: 'lessons', index: 1, text: '教师示范正确握持设备的姿势' }]
   },
   'XK-042': {
     core: [{ type: '口语论证', lesson: 3, grades: [1, 2] }],
@@ -1038,10 +575,6 @@
   'XK-046': {
     core: [{ type: '几何与空间', lesson: 3, grades: [7] }, { type: '几何与空间', lesson: 4, grades: [7] }],
     outputs: [{ type: '实体结构模型', lesson: 4, grades: [7], text: '按展开图剪裁、折叠、粘贴成三维纸模' }], skills: [], school_only: []
-  },
-  'XK-047': {
-    core: [{ type: '展览与导览', lesson: 3, grades: [3], text: '调整大小和位置' }],
-    outputs: [], skills: [], school_only: []
   },
   'XK-048': {
     core: [{ type: '程序与算法', lesson: 2, grades: [5] }, { type: '程序与算法', lesson: 3, grades: [5] }, { type: '程序与算法', lesson: 4, grades: [5], text: '改进游戏规则' }],
@@ -1237,10 +770,7 @@
     core: [{ type: '几何与空间', lesson: 2, grades: [10] }],
     outputs: [], skills: [], school_only: []
   },
-  'XK-114': {
-    core: [{ type: '统计与抽样', lesson: 1, grades: [10] }, { type: '比例与量感', lesson: 2, grades: [10] }, { type: '统计与抽样', lesson: 3, grades: [10] }],
-    outputs: [{ type: '说明或研究报告', lesson: 3, grades: [10], text: '写一段克制、不夸大因果的数据解说词' }], skills: [], school_only: []
-  },
+  'XK-114': {"core":[{"type":"统计与抽样","lesson":1,"grades":[10]},{"type":"比例与量感","lesson":2,"grades":[10]},{"type":"统计与抽样","lesson":3,"grades":[10]}],"outputs":[],"skills":[],"school_only":[]},
   'XK-115': {
     core: [{ type: '协作版本与复核', lesson: 1, grades: [10] }, { type: '协作版本与复核', lesson: 2, grades: [10] }, { type: '协作版本与复核', lesson: 3, grades: [10] }],
     outputs: [], skills: [], school_only: []
@@ -1249,10 +779,7 @@
     core: [{ type: '编码与数据表示', lesson: 1, grades: [11] }, { type: '程序与算法', lesson: 3, grades: [11] }],
     outputs: [{ type: '条件试验记录', lesson: 1, grades: [11] }, { type: '规则或流程卡', lesson: 4, grades: [11] }], skills: [], school_only: []
   },
-  'XK-117': {
-    core: [{ type: '比例与量感', lesson: 1, grades: [10] }, { type: '程序与算法', lesson: 3, grades: [10] }, { type: '程序与算法', lesson: 4, grades: [10], text: '验证新接口能否第一时间拦截并给出清晰报错' }],
-    outputs: [], skills: [], school_only: []
-  },
+  'XK-117': {"core":[{"type":"比例与量感","lesson":1,"grades":[10]},{"type":"程序与算法","lesson":3,"grades":[10]}],"outputs":[],"skills":[],"school_only":[]},
   'XK-118': {
     core: [{ type: '编码与数据表示', lesson: 1, grades: [11] }, { type: '程序与算法', lesson: 2, grades: [11] }],
     outputs: [{ type: '规则或流程卡', lesson: 3, grades: [11] }], skills: [], school_only: []
@@ -1285,54 +812,17 @@
     core: [{ type: '程序与算法', lesson: 1, grades: [7] }, { type: '联网与传输', lesson: 2, grades: [7] }, { type: '实验检证', lesson: 3, grades: [7] }],
     outputs: [{ type: '条件试验记录', lesson: 2, grades: [7] }, { type: '条件试验记录', lesson: 4, grades: [7] }], skills: [], school_only: []
   },
-  'XL-001': {
-    core: [{ type: '健康与急救', lesson: 3, grades: [1, 2, 3, 4, 5, 6], text: '开展消防疏散演练' }, { type: '数据安全与隐私', lesson: 3, grades: [1, 2, 3, 4, 5, 6], text: '学习网络交友和个人信息保护' }, { type: '人际沟通', lesson: 4, grades: [1, 2, 3, 4, 5, 6] }],
-    outputs: [], skills: [], school_only: [{ section: 'lessons', index: 5, text: '科技馆火灾演示' }, { section: 'safety', index: 1 }]
-  },
-  'XL-002': {
-    core: [{ type: '健康与急救', lesson: 5, grades: [5], text: '在训练模型上反复练习并公开展示' }],
-    outputs: [], skills: [], school_only: []
-  },
+  'XL-002': {"core":[{"type":"健康与急救","lesson":5,"text":"用模拟通话卡核对地点、事件与回拨信息","grades":[5]}],"outputs":[],"skills":[],"school_only":[]},
   'XL-003': {
     core: [{ type: '健康与急救', lesson: 1, grades: [1, 2] }, { type: '健康与急救', lesson: 2, grades: [3, 4] }, { type: '健康与急救', lesson: 3, grades: [5, 6] }],
     outputs: [], skills: [], school_only: [{ section: 'lessons', index: 4, text: '分段测评，通过者获技能徽章' }, { section: 'safety', index: 2 }]
   },
-  'XL-004': {
-    core: [{ type: '健康与急救', lesson: 2, grades: [3, 4] }, { type: '健康与急救', lesson: 3, grades: [5, 6], text: '在校园微场景开展逃生演练' }],
-    outputs: [], skills: [], school_only: [{ section: 'lessons', index: 4 }, { section: 'safety', index: 2, text: '演练前明确路线' }]
-  },
-  'XL-005': {
-    core: [{ type: '情绪识别与调节', lesson: 1, grades: [1, 2] }, { type: '情绪识别与调节', lesson: 2, grades: [5, 6], text: '学习情绪调节方法' }],
-    outputs: [], skills: [], school_only: [{ section: 'lessons', index: 4, text: '同时开展心理普查和家庭教育讲座' }, { section: 'safety', index: 1, text: '由专业教师解读并跟进' }]
-  },
-  'XL-006': {
-    core: [{ type: '职业与生涯', lesson: 1, grades: [7, 8, 9, 10, 11, 12], text: '开展生涯探索' }, { type: '人际沟通', lesson: 2, grades: [7, 8, 9, 10, 11, 12], text: '用情境剧练习冲突解决' }, { type: '情绪识别与调节', lesson: 3, grades: [7, 8, 9, 10, 11, 12] }],
-    outputs: [{ type: '排演片段', lesson: 1, grades: [7, 8, 9, 10, 11, 12], text: '排演心理剧' }], skills: [], school_only: [{ section: 'lessons', index: 4 }, { section: 'safety', index: 2 }]
-  },
-  'XL-007': {
-    core: [{ type: '情绪识别与调节', lesson: 1, grades: [1, 2, 3, 4], text: '学习认识情绪' }, { type: '情绪识别与调节', lesson: 2, grades: [5, 6], text: '压力调适方法' }],
-    outputs: [], skills: [], school_only: [{ section: 'safety', index: 1 }]
-  },
+  'XL-004': {"core":[{"type":"健康与急救","lesson":2,"grades":[3,4]}],"outputs":[],"skills":[],"school_only":[{"section":"lessons","index":4}]},
   'XL-008': {
     core: [{ type: '人际沟通', lesson: 2, grades: [1, 2, 3, 4, 5] }, { type: '情绪识别与调节', lesson: 3, grades: [1, 2, 3, 4, 5] }, { type: '情绪识别与调节', lesson: 4, grades: [1, 2, 3, 4, 5] }],
     outputs: [], skills: [], school_only: [{ section: 'lessons', index: 1, text: '导师带领' }, { section: 'lessons', index: 5 }, { section: 'safety', index: 1, text: '个别困惑由导师私下回应' }, { section: 'safety', index: 2, text: '冲突任务控制难度' }]
   },
-  'XL-009': {
-    core: [{ type: '情绪识别与调节', lesson: 2, grades: [1, 2, 3, 4, 5, 6] }, { type: '人际沟通', lesson: 3, grades: [1, 2, 3, 4, 5, 6] }],
-    outputs: [], skills: [], school_only: []
-  },
-  'XL-010': {
-    core: [{ type: '情绪识别与调节', lesson: 1, grades: [1, 2] }, { type: '情绪识别与调节', lesson: 2, grades: [3, 4], text: '每人制作一本情绪调节手册，记录有用的办法' }, { type: '人际沟通', lesson: 2, grades: [3, 4], text: '练习与同学、家人沟通' }, { type: '情绪识别与调节', lesson: 3, grades: [5, 6], text: '学习压力应对' }, { type: '职业与生涯', lesson: 3, grades: [5, 6], text: '了解几种职业并体验一种' }],
-    outputs: [], skills: [], school_only: [{ section: 'safety', index: 2 }]
-  },
-  'XL-011': {
-    core: [{ type: '情绪识别与调节', lesson: 2, grades: [4] }, { type: '情绪识别与调节', lesson: 3, grades: [5] }],
-    outputs: [], skills: [], school_only: [{ section: 'safety', index: 1 }]
-  },
-  'XL-012': {
-    core: [{ type: '绘画与版印', lesson: 2, grades: [7] }, { type: '绘画与版印', lesson: 3, grades: [8] }, { type: '绘画与版印', lesson: 4, grades: [9] }, { type: '情绪识别与调节', lesson: 4, grades: [9], text: '画出应对办法' }],
-    outputs: [], skills: [], school_only: [{ section: 'safety', index: 2 }]
-  },
+  'XL-012': {"core":[{"type":"绘画与版印","lesson":2,"grades":[7]},{"type":"绘画与版印","lesson":3,"grades":[8]},{"type":"绘画与版印","lesson":4,"grades":[9]}],"outputs":[],"skills":[],"school_only":[]},
   'XL-013': {
     core: [{ type: '情绪识别与调节', lesson: 2, grades: [8], text: '练习情绪调节方法' }, { type: '人际沟通', lesson: 3, grades: [9], text: '演练求助途径' }],
     outputs: [], skills: [], school_only: [{ section: 'lessons', index: 1, text: '讲解青春期身体变化与卫生习惯' }, { section: 'lessons', index: 4 }, { section: 'safety', index: 1 }, { section: 'safety', index: 2, text: '发现风险信号按学校程序转介' }]
@@ -1341,10 +831,7 @@
     core: [{ type: '情绪识别与调节', lesson: 2, grades: [8], text: '学生课学习情绪识别与调节' }],
     outputs: [], skills: [], school_only: [{ section: 'lessons', index: 1, text: '家长课同步讲如何支持孩子适应初中' }, { section: 'lessons', index: 2, text: '家长课同步讲如何回应孩子的情绪' }, { section: 'lessons', index: 3 }, { section: 'lessons', index: 4 }, { section: 'safety', index: 1 }]
   },
-  'XL-015': {
-    core: [{ type: '情绪识别与调节', lesson: 2, grades: [5, 6] }, { type: '情绪识别与调节', lesson: 3, grades: [5, 6] }, { type: '情绪识别与调节', lesson: 4, grades: [5, 6] }],
-    outputs: [], skills: [], school_only: [{ section: 'safety', index: 2 }]
-  },
+  'XL-015': {"core":[{"type":"情绪识别与调节","lesson":2,"grades":[5,6]},{"type":"情绪识别与调节","lesson":3,"grades":[5,6]},{"type":"情绪识别与调节","lesson":4,"grades":[5,6]}],"outputs":[],"skills":[],"school_only":[]},
   'XL-016': {
     core: [{ type: '人际沟通', lesson: 2, grades: [2] }, { type: '人际沟通', lesson: 4, grades: [2], text: '用点头、看着对方等动作回应' }],
     outputs: [], skills: [], school_only: [{ section: 'safety', index: 1 }]
@@ -1357,18 +844,7 @@
     core: [{ type: '情绪识别与调节', lesson: 1, grades: [3] }, { type: '情绪识别与调节', lesson: 3, grades: [3], text: '写下应对愤怒的办法装进小锦囊' }],
     outputs: [], skills: [], school_only: []
   },
-  'XL-019': {
-    core: [{ type: '学习与时间管理', lesson: 2, grades: [4], text: '先不带问题听一段材料，再带问题听，对比回答情况' }],
-    outputs: [{ type: '测量数据表', lesson: 3, grades: [4], text: '互相记录用时' }], skills: [], school_only: []
-  },
-  'XL-020': {
-    core: [{ type: '人际沟通', lesson: 2, grades: [4] }, { type: '情绪识别与调节', lesson: 3, grades: [4], text: '记录收到和送出时的感受' }],
-    outputs: [], skills: [], school_only: [{ section: 'lessons', index: 1, text: '展示糖罐' }, { section: 'safety', index: 1 }, { section: 'safety', index: 2 }]
-  },
-  'XL-021': {
-    core: [{ type: '情绪识别与调节', lesson: 2, grades: [7], text: '为主人公选择A或B应对并说理由' }, { type: '情绪识别与调节', lesson: 3, grades: [7] }],
-    outputs: [], skills: [], school_only: [{ section: 'lessons', index: 1, text: '介绍尴尬T恤实验' }]
-  },
+  'XL-021': {"core":[{"type":"情绪识别与调节","lesson":3,"grades":[7]}],"outputs":[],"skills":[],"school_only":[]},
   'XL-022': {
     core: [{ type: '情绪识别与调节', lesson: 2, grades: [7] }, { type: '情绪识别与调节', lesson: 3, grades: [7] }, { type: '情绪识别与调节', lesson: 4, grades: [7] }],
     outputs: [{ type: '排演片段', lesson: 3, grades: [7] }], skills: [], school_only: []

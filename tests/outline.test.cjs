@@ -197,7 +197,7 @@ test('cards and details show the outline, receipt stays without it',()=>{
 test('page works without the outline layer, or with floor files but no header',()=>{
  let a=app(base.window);a.setState({limit:9999});
  let v=a.renderVals();
- assert.equal(v.matchCount,638);assert.ok(v.visible.every(c=>!c.hasOutline));
+ assert.equal(v.matchCount,396);assert.ok(v.visible.every(c=>!c.hasOutline));
  const only={window:{...base.window}};vm.runInNewContext(floorText.f2,only);
  a=app(only.window);a.setState(a.stateOfHash('#course=KX-004'));
  assert.match(a.renderVals().detail.outlineLabel,/未经原校确认/);

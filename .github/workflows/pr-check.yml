@@ -44,10 +44,19 @@ jobs:
           const vm = require('vm');
           const context = { window: {} };
           vm.runInNewContext(fs.readFileSync('assets/design-catalog.js', 'utf8'), context);
-          const courses = context.window.COURSE_MARKET_CATALOG;
-          if (!Array.isArray(courses) || courses.length !== 612 || new Set(courses.map(c => c[2])).size !== courses.length) {
+          const original = context.window.COURSE_MARKET_CATALOG;
+          for (const file of ['forum-catalog', ...Array.from({length: 6}, (_, i) => 'expansion/f' + (i + 1))]) {
+            vm.runInNewContext(fs.readFileSync('assets/' + file + '.js', 'utf8'), context);
+          }
+          const forum = context.window.COURSE_MARKET_FORUM.additions;
+          const expansion = context.window.COURSE_MARKET_EXPANSION;
+          const courses = [...original, ...forum, ...expansion.map(([course]) => course)];
+          if (original.length !== 370 || forum.length !== 26 || expansion.length !== 862 ||
+              courses.length !== 1258 || new Set(courses.map(c => c[2])).size !== courses.length ||
+              courses.some(c => !/^[A-Z]{2}-\d{3}$/.test(c[2]))) {
             throw new Error('公开课程数量或编号有误');
           }
+          console.log('公开课程数量和唯一编号校验通过：370 + 26 + 862 = 1258。');
           JS
           echo "PR 检查通过。合并后才会发布到 GitHub Pages。"
 

@@ -109,7 +109,7 @@
     '食物制品': '按可复述流程完成的食品或菜品。',
     '收支台账': '可逐项核对收入、支出、计算条件的记录。',
     '规则或流程卡': '列明可按顺序执行的动作与判断条件。',
-    '情境回应卡': '记录虚构人物的处境和可选回应的材料。'
+    '情境回应卡': '记录虚构人物的处境和几种回应办法的材料。'
   },
   skills: {
     '英文植物标注': { definition: '把核对过的植物名称、形态或养护特征写成英文标识。', accepts: ['植物特征记录'], output: '展签' },
@@ -152,12 +152,6 @@
       outputs: [{ type: '植物特征记录', lesson: 1, grades: [4, 5, 6] }, { type: '展签', lesson: 3, grades: [4, 5, 6] }],
       skills: [{ type: '英文植物标注', lesson: 2, grades: [4, 5, 6] }],
       school_only: []
-    },
-    'SX-005': {
-      core: [{ type: '实验检证', lesson: 2, grades: [7, 8, 9] }],
-      outputs: [{ type: '条件试验记录', lesson: 2, grades: [7, 8, 9] }],
-      skills: [{ type: '复测条件', lesson: 2, grades: [7, 8, 9] }],
-      school_only: [{ section: 'lessons', index: 3, text: '教师补充规范表达' }]
     },
     'XK-005': {
       core: [{ type: '机器识别', lesson: 2, grades: [1, 2, 3, 4, 5, 6, 7, 8, 9] },
