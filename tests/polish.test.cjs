@@ -7,6 +7,7 @@ const sw=fs.readFileSync('sw.js','utf8');
 const ctx={window:{}};
 vm.runInNewContext(fs.readFileSync('assets/design-catalog.js','utf8'),ctx);
 vm.runInNewContext(fs.readFileSync('assets/forum-catalog.js','utf8'),ctx);
+vm.runInNewContext(fs.readFileSync('assets/catalog-overrides.js','utf8'),ctx);
 const forum=ctx.window.COURSE_MARKET_FORUM;
 const code=html.match(/<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/)[1];
 function app(){
@@ -41,8 +42,8 @@ test('address hash maps to steps and course details without trusting unknown val
  const a=app();const ref=Object.keys(forum.references)[0];
  assert.equal(a.routeOf({screen:'browse',detail:null}),'');
  assert.equal(a.routeOf({screen:'cart',detail:null}),'#cart');
- assert.equal(a.routeOf({screen:'browse',detail:'YW-001'}),'#course=YW-001');
- assert.deepEqual({...a.stateOfHash('#course=YW-001')},{screen:'browse',detail:'YW-001'});
+ assert.equal(a.routeOf({screen:'browse',detail:'YW-014'}),'#course=YW-014');
+ assert.deepEqual({...a.stateOfHash('#course=YW-014')},{screen:'browse',detail:'YW-014'});
  assert.deepEqual({...a.stateOfHash('#course='+ref)},{screen:'browse',detail:ref});
  assert.deepEqual({...a.stateOfHash('#course=NOPE-999')},{screen:'browse',detail:null});
  assert.deepEqual({...a.stateOfHash('#course=%E0%A4%A')},{screen:'browse',detail:null});
@@ -51,14 +52,14 @@ test('address hash maps to steps and course details without trusting unknown val
  assert.deepEqual({...a.stateOfHash('#receipt')},{screen:'checkout',detail:null});
  assert.deepEqual({...a.stateOfHash('#anything')},{screen:'browse',detail:null});
  assert.deepEqual({...a.stateOfHash('')},{screen:'browse',detail:null});
- a.setState({cart:['YW-001'],school:{name:'示例学校',contact:'',phone:'',term:'',vision:''}});a.renderVals().submit();
+ a.setState({cart:['YW-014'],school:{name:'示例学校',contact:'',phone:'',term:'',vision:''}});a.renderVals().submit();
  assert.deepEqual({...a.stateOfHash('#receipt')},{screen:'receipt',detail:null});
 });
 
 test('copied receipt text carries the same selection, notes and local-only statement',()=>{
  const a=app();const enriched=Object.keys(forum.enrichments)[0];
  assert.equal(a.renderVals().receiptText,'');
- a.setState({cart:['YW-001',enriched],notes:{'YW-001':'改为每周一节'},school:{name:'示例学校',contact:'',phone:'',term:'',vision:''}});
+ a.setState({cart:['YW-014',enriched],notes:{'YW-014':'改为每周一节'},school:{name:'示例学校',contact:'',phone:'',term:'',vision:''}});
  a.renderVals().submit();const v=a.renderVals(),t=v.receiptText;
  assert.ok(t.includes('回执编号：'+v.orderNo));assert.ok(t.includes('学校名称：示例学校'));
  for(const r of v.receiptRows){assert.ok(t.includes('['+r.code+'] '+r.name));}

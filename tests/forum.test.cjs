@@ -7,19 +7,43 @@ const html=fs.readFileSync('index.html','utf8');
 const raw=fs.readFileSync('assets/design-catalog.js','utf8');
 const forumText=fs.readFileSync('assets/forum-catalog.js','utf8');
 const ctx={window:{}};vm.runInNewContext(raw,ctx);vm.runInNewContext(forumText,ctx);
+vm.runInNewContext(fs.readFileSync('assets/catalog-overrides.js','utf8'),ctx);
 const original=ctx.window.COURSE_MARKET_CATALOG,forum=ctx.window.COURSE_MARKET_FORUM;
 const all=original.concat(forum.additions);
 const code=html.match(/<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/)[1];
-function app(missing=false){
+function app(missing=false, missingOverrides=false){
  class DCLogic{constructor(){this.state={};this.props={};}setState(n){this.state={...this.state,...n};}}
  const context={window:{...ctx.window,scrollTo(){}},localStorage:{getItem(){return null;},setItem(){}},DCLogic,Date,Math};
  if(missing)delete context.window.COURSE_MARKET_FORUM;
+ if(missingOverrides)delete context.window.COURSE_MARKET_OVERRIDES;
  vm.runInNewContext(code+'\nthis.Component=Component;',context);return new context.Component();
 }
 test('original 612 records stay byte-identical and additions have unique valid IDs',()=>{
  assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),'0e67f653b5c9605612b20b9821610e22a1920c666d2ca42f4afba0f150fc3005');
  assert.equal(original.length,612);assert.equal(new Set(all.map(c=>c[2])).size,all.length);
  for(const c of all){assert.equal(c.length,10);assert.ok(c.slice(0,9).every(x=>typeof x==='string'&&x.trim()));assert.match(c[2],/^[A-Z]{2}-\d{3}$/);assert.ok(Array.isArray(c[9]));assert.equal(c[9].length,3);}
+});
+test('the public shelf applies the overlay without altering original records',()=>{
+ const {removed,display,applyRows}=ctx.window.COURSE_MARKET_OVERRIDES;
+ const a=app(), byId=new Map(a.db().courses.map(course=>[course.id,course]));
+ assert.equal(removed.length,239);
+ assert.equal(new Set(removed).size,239);
+ assert.equal(Object.keys(display).length,367);
+ assert.equal(byId.size,399);
+ for(const id of removed)assert.ok(original.some(row=>row[2]===id)&&!byId.has(id),id);
+ for(const id of ['YW-034','YW-036','XK-025'])assert.ok(byId.has(id),id);
+ const id='XK-025', source=original.find(row=>row[2]===id);
+ assert.equal(source[3],'改参数看算法');
+ assert.equal(byId.get(id).name,display[id].title);
+ assert.equal(byId.get(id).intro,display[id].summary);
+ assert.deepEqual(byId.get(id).steps,display[id].practices);
+ assert.equal(a.stateOfHash('#course=YW-001').detail,null);
+ assert.equal(applyRows([]).length,0);
+});
+test('missing overlay never exposes the unfiltered catalog',()=>{
+ const a=app(false,true),v=a.renderVals();
+ assert.equal(v.courseTotal,0);
+ assert.equal(v.catalogUnavailable,true);
 });
 test('all forum records have explicit evidence boundary and complete proposed teaching plans',()=>{
  assert.equal(Object.keys(forum.enrichments).length+Object.keys(forum.references).length,38);assert.equal(forum.additions.length,Object.keys(forum.enrichments).length-1);
@@ -53,7 +77,7 @@ test('new records work in cart, local receipt and refresh lookup',()=>{
  const a=app(),id=forum.additions[0][2];a.setState({q:id});a.renderVals().visible[0].toggle();assert.equal(a.renderVals().cartCount,1);a.renderVals().onSchoolName({target:{value:'测试学校'}});a.renderVals().submit();assert.equal(a.renderVals().isReceipt,true);assert.equal(a.renderVals().receiptRows[0].code,id);
 });
 test('extension load failure preserves original catalog and shows a warning',()=>{
- const a=app(true),v=a.renderVals();assert.equal(v.courseTotal,612);assert.equal(v.forumUnavailable,true);assert.match(html,/更新资料未能加载/);
+ const a=app(true),v=a.renderVals();assert.equal(v.courseTotal,373);assert.equal(v.forumUnavailable,true);assert.match(html,/更新资料未能加载/);
 });
 test('new assets use cache-busted versions and network-first offline update',()=>{
  const sw=fs.readFileSync('sw.js','utf8');
@@ -90,5 +114,5 @@ test('all static assets referenced by the page exist',()=>{
 
 test('printed selection preserves the evidence boundary for every expanded course',()=>{
  const a=app();a.setState({cart:Object.keys(forum.enrichments)});for(const row of a.renderVals().receiptRows){assert.match(row.noteText,/未经试教的教学推演/);assert.ok(!row.noteText.includes('参照原做法实施'));}
- a.setState({cart:['YW-001']});assert.equal(a.renderVals().receiptRows[0].noteText,'参照原做法实施');
+ a.setState({cart:['YW-034']});assert.equal(a.renderVals().receiptRows[0].noteText,'参照原做法实施');
 });

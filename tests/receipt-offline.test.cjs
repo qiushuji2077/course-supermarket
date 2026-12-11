@@ -11,6 +11,7 @@ function setup({ store = {}, floors = [], outlines = false } = {}) {
   }};
   vm.runInNewContext(fs.readFileSync('assets/design-catalog.js','utf8'), context);
   vm.runInNewContext(fs.readFileSync('assets/forum-catalog.js','utf8'), context);
+  vm.runInNewContext(fs.readFileSync('assets/catalog-overrides.js','utf8'), context);
   if (outlines) {
     vm.runInNewContext(fs.readFileSync('assets/outline-catalog.js', 'utf8'), context);
     for (let i = 1; i <= 6; i++) vm.runInNewContext(fs.readFileSync(`assets/outlines/f${i}.js`, 'utf8'), context);
@@ -21,15 +22,28 @@ function setup({ store = {}, floors = [], outlines = false } = {}) {
 }
 test('receipt identity, school and browsing preferences survive reload and receipt links', () => {
   const {app} = setup(), a = app();
-  a.setState({cart:['YW-001'],school:{name:'测试学校',contact:'老师',phone:'123',term:'秋',vision:'探索'},q:'语言馆',floor:'f1',stage:'小',kind:'k',counter:'语文',updatedOnly:true,forumSection:'all',limit:48});
+  a.setState({cart:['YW-014'],school:{name:'测试学校',contact:'老师',phone:'123',term:'秋',vision:'探索'},q:'语言馆',floor:'f1',stage:'小',kind:'k',counter:'语文',updatedOnly:true,forumSection:'all',limit:48});
   a.renderVals().submit();
   const b = app();
   for (const key of ['school','orderNo','orderDate','q','floor','stage','kind','counter','updatedOnly','limit']) assert.equal(JSON.stringify(b.st()[key]),JSON.stringify(a.st()[key]));
   assert.equal(b.stateOfHash('#receipt').screen,'receipt');
 });
+test('receipt defaults to the current displayed practices for rewritten courses only', () => {
+  const {app} = setup(), a = app();
+  a.setState({cart:['LD-054', 'YW-034', 'YY-041'], school:{name:'测试学校'}, notes:{'LD-054':'  '}});
+  a.renderVals().submit();
+  const {receiptRows, receiptText} = a.renderVals();
+  assert.equal(receiptRows[0].noteText, '参照当前展示做法实施');
+  assert.equal(receiptRows[1].noteText, '参照原做法实施');
+  assert.match(receiptRows[2].noteText, /^参照当前展示做法实施\n本次补全含未经试教的教学推演/);
+  assert.match(receiptText, /\[LD-054\][^\n]*\n   学校想法与调整：参照当前展示做法实施/);
+  assert.match(receiptText, /\[YW-034\][^\n]*\n   学校想法与调整：参照原做法实施/);
+  a.setState({notes:{'LD-054':'  本校只做纸样  '}});
+  assert.equal(a.renderVals().receiptRows[0].noteText, '本校只做纸样');
+});
 test('content edits invalidate identity but browsing and unchanged fields do not', () => {
-  for (const change of [{cart:[]},{notes:{'YW-001':'新想法'}},{fusions:[{id:'f',name:'融合',sources:[]}]},{school:{name:'新学校'}}]) {
-    const {app} = setup(), a = app(); a.setState({cart:['YW-001'],school:{name:'学校'}}); a.renderVals().submit();
+  for (const change of [{cart:[]},{notes:{'YW-014':'新想法'}},{fusions:[{id:'f',name:'融合',sources:[]}]},{school:{name:'新学校'}}]) {
+    const {app} = setup(), a = app(); a.setState({cart:['YW-014'],school:{name:'学校'}}); a.renderVals().submit();
     a.setState({q:'语言馆'}); assert.ok(a.st().orderNo);
     a.setState({school:a.st().school}); assert.ok(a.st().orderNo);
     a.setState(change); assert.equal(a.st().orderNo,''); assert.equal(a.st().orderDate,''); assert.equal(a.st().screen,'checkout');
@@ -38,9 +52,9 @@ test('content edits invalidate identity but browsing and unchanged fields do not
 });
 test('restoring a shortened cart or fusion selection discards receipt identity', () => {
   for (const selection of [
-    {cart:['YW-001','missing-course'],fusions:[]},
-    {cart:['YW-001'],fusions:[{name:'缺失来源',sources:['missing-course']}]},
-    {cart:['YW-001'],fusions:[{name:'已移出来源',sources:['YW-001','YW-002']}]}
+    {cart:['YW-014','missing-course'],fusions:[]},
+    {cart:['YW-014'],fusions:[{name:'缺失来源',sources:['missing-course']}]},
+    {cart:['YW-014'],fusions:[{name:'已移出来源',sources:['YW-014','YW-002']}]}
   ]) {
     const {app,store} = setup();
     store['course-market-cart-v2'] = JSON.stringify({...selection,orderNo:'KC-old',orderDate:'旧日期'});
@@ -55,9 +69,9 @@ test('an unavailable expansion floor does not erase saved courses, notes or fusi
   const {app,store,expansion} = setup({ floors });
   const a = app();
   a.setState({
-    cart: ['YW-001','YW-002','XL-121'],
+    cart: ['YW-014','YW-002','XL-121'],
     notes: {'XL-121':'保留这条备注'},
-    fusions: [{id:'fu1',name:'跨楼层融合',sources:['YW-001','YW-002','XL-121']}],
+    fusions: [{id:'fu1',name:'跨楼层融合',sources:['YW-014','YW-002','XL-121']}],
     fusionSeq: 1,
     school: {name:'测试学校'}
   });
@@ -68,9 +82,9 @@ test('an unavailable expansion floor does not erase saved courses, notes or fusi
   assert.equal(partial.renderVals().cartCount, 2);
   partial.renderVals().onQ({target:{value:'新查询'}});
   const saved = JSON.parse(store[key]);
-  assert.deepEqual(saved.cart, ['YW-001','YW-002','XL-121']);
+  assert.deepEqual(saved.cart, ['YW-014','YW-002','XL-121']);
   assert.equal(saved.notes['XL-121'], '保留这条备注');
-  assert.deepEqual(saved.fusions[0].sources, ['YW-001','YW-002','XL-121']);
+  assert.deepEqual(saved.fusions[0].sources, ['YW-014','YW-002','XL-121']);
   partial.renderVals().cartItems[0].remove();
   partial.renderVals().submit();
   const restored = app();
@@ -103,10 +117,10 @@ test('fusion loads expansion outlines without recommending courses outside the p
 });
 test('removed cart sources are pruned without discarding fusion ideas, including on reload', () => {
   const {app,store} = setup(), a = app();
-  a.setState({cart:['YW-001','YW-002'],fusions:[{id:'f',name:'保留想法',sources:['YW-001','YW-002']}]});
+  a.setState({cart:['YW-014','YW-002'],fusions:[{id:'f',name:'保留想法',sources:['YW-014','YW-002']}]});
   a.renderVals().cartItems[0].remove(); assert.deepEqual(Array.from(a.st().fusions[0].sources),['YW-002']);
   a.renderVals().cartItems[0].remove(); assert.equal(a.st().fusions[0].sources.length,0);
-  store['course-market-cart-v2'] = JSON.stringify({cart:[],fusions:[{name:'旧记录',sources:['YW-001']}]});
+  store['course-market-cart-v2'] = JSON.stringify({cart:[],fusions:[{name:'旧记录',sources:['YW-014']}]});
   assert.equal(app().st().fusions[0].sources.length,0);
 });
 
@@ -117,21 +131,21 @@ test('manual combinations preserve original course names without presenting a fa
   a.renderVals().previewFusion();
   assert.equal(a.renderVals().hasGeneratedFusion, false);
   assert.equal(a.renderVals().fusionSaveLabel, '保存手动组合');
-  assert.match(JSON.stringify(a.renderVals().fusionPreview), /统计推断任务阶梯/);
+  assert.match(JSON.stringify(a.renderVals().fusionPreview), /样本怎样代表总体/);
   a.renderVals().addFusion();
-  assert.match(JSON.stringify(a.st().fusions[0].plan), /《统计推断任务阶梯》/);
+  assert.match(JSON.stringify(a.st().fusions[0].plan), /《样本怎样代表总体》/);
   const restored = app();
   restored.renderVals().submit();
   const receipt = restored.renderVals();
   assert.equal(receipt.fusions[0].planRows.length, 0);
-  assert.match(receipt.receiptText, /手动组合（未生成方案）.*《统计推断任务阶梯》/);
+  assert.match(receipt.receiptText, /手动组合（未生成方案）.*《样本怎样代表总体》/);
 });
 
 test('a combination with an unannotated source shows the notice and can be saved manually', () => {
   const a = setup({ outlines: true }).app();
-  const ids = ['YW-047', 'YW-002'];
+  const ids = ['DY-039', 'YW-002'];
   const message = '这门课尚未完成融合标注，可以手动组合';
-  a.setState({ screen: 'checkout', cart: ids, fuseSel: { 'YW-047': true, 'YW-002': true } });
+  a.setState({ screen: 'checkout', cart: ids, fuseSel: { 'DY-039': true, 'YW-002': true } });
   assert.ok(a.renderVals().fusionRecommendationsNote.includes(message));
   assert.equal(a.renderVals().fusionRecommendations.length, 0);
   a.renderVals().previewFusion();
@@ -149,8 +163,8 @@ test('a combination with an unannotated source shows the notice and can be saved
 
 test('a rejected pairing offers replacements for each course and previews the switched selection', () => {
   const a = setup({ outlines: true }).app();
-  const ids = ['YY-016', 'YS-017'];
-  a.setState({ screen: 'checkout', cart: ids, fuseSel: { 'YY-016': true, 'YS-017': true } });
+  const ids = ['YY-016', 'TY-004'];
+  a.setState({ screen: 'checkout', cart: ids, fuseSel: { 'YY-016': true, 'TY-004': true } });
   a.renderVals().previewFusion();
   assert.equal(a.renderVals().isManualFusion, true);
   const alternatives = a.renderVals().fusionAlternatives;
@@ -159,8 +173,8 @@ test('a rejected pairing offers replacements for each course and previews the sw
   const replacement = alternatives[0].suggestions.find(suggestion => suggestion.label === '换成《种植观察日记》');
   assert.ok(replacement);
   replacement.replace();
-  assert.ok(a.st().cart.includes('YS-017'));
-  assert.ok(!a.st().fuseSel['YS-017']);
+  assert.ok(a.st().cart.includes('TY-004'));
+  assert.ok(!a.st().fuseSel['TY-004']);
   assert.deepEqual(Array.from(a.st().fuseDraft.ids), ['YY-016', 'YW-026']);
   assert.equal(a.renderVals().hasGeneratedFusion, true);
   assert.equal(a.renderVals().fuseName, '菜园英文植物标识');
@@ -195,7 +209,7 @@ test('reviewed task punctuation is composed once in the preview and receipt', ()
 });
 test('removing a saved manual source removes stale compatibility text from the card and receipt', () => {
   const {app} = setup(), a = app();
-  const ids = ['SX-002','SX-001'];
+  const ids = ['SX-002','SX-010'];
   a.setState({screen:'checkout', cart:ids, fuseSel:Object.fromEntries(ids.map(id => [id,true])), school:{name:'测试学校'}});
   a.renderVals().previewFusion();
   a.renderVals().addFusion();
@@ -262,12 +276,12 @@ test('a recommendation joins the cart and selection; only the current preview ca
 
 test('preview, saved card and receipt separate the timing summary from its evidence', () => {
   const {app, store} = setup({outlines:true}), a = app();
-  const ids = ['YS-021','YS-023'];
+  const ids = ['TY-004','TY-005'];
   a.setState({screen:'checkout', cart:ids, fuseSel:Object.fromEntries(ids.map(id => [id,true])), school:{name:'测试学校'}});
   a.renderVals().previewFusion();
   const preview = a.renderVals().fusionPreview;
   assert.equal(preview.summary[0].value, '原文未注明时长');
-  assert.match(preview.timingDetail, /剪纸文化课程.*阶梯课程.*剪纸六年进阶/);
+  assert.match(preview.timingDetail, /校园定向三年进阶.*原文未注明时长.*定向越野入门单元/);
   a.renderVals().addFusion();
   const state = JSON.parse(store['course-market-cart-v2']);
   const saved = state.fusions[0].plan;
@@ -284,7 +298,7 @@ test('preview, saved card and receipt separate the timing summary from its evide
   assert.equal(planRows[1].label, '课时依据');
   assert.equal(planRows[1].text, preview.timingDetail);
   b.renderVals().submit();
-  assert.match(b.renderVals().receiptText, /建议课时：原文未注明时长\n   课时依据：《剪纸文化课程》/);
+  assert.match(b.renderVals().receiptText, /建议课时：原文未注明时长\n   课时依据：《校园定向三年进阶》/);
 });
 
 test('a multi-sentence reviewed task stays intact in the explanation and reads as one driving question', () => {
@@ -318,8 +332,8 @@ test('printed and copied fusion sources distinguish title punctuation from the l
 
 test('old local fusion records are rendered and copied even without a structured plan', () => {
   const {app, store} = setup();
-  store['course-market-cart-v2'] = JSON.stringify({cart:['YW-001','YW-002'], school:{name:'测试学校'},
-    fusions:[{id:'fu1', name:'曾保存的方案', sources:['YW-001','YW-002'], idea:'本校旧想法'}], fusionSeq:1});
+  store['course-market-cart-v2'] = JSON.stringify({cart:['YW-014','YW-002'], school:{name:'测试学校'},
+    fusions:[{id:'fu1', name:'曾保存的方案', sources:['YW-014','YW-002'], idea:'本校旧想法'}], fusionSeq:1});
   const a = app();
   assert.equal(a.renderVals().fusions[0].hasPlan, false);
   assert.equal(a.renderVals().fusions[0].planRows.length, 0);
@@ -331,15 +345,15 @@ test('old local fusion records are rendered and copied even without a structured
 test('replacing fusion sources refreshes suggested names but keeps a typed custom name', () => {
   const { app } = setup({ outlines: true }), a = app();
   const plants = { 'YW-026': true, 'YY-016': true };
-  const interviews = { 'ZH-005': true, 'YS-011': true };
-  a.setState({ screen:'checkout', cart:[...Object.keys(plants), ...Object.keys(interviews)], fuseSel:plants });
+  const sampling = { 'SX-010': true, 'SX-061': true };
+  a.setState({ screen:'checkout', cart:[...Object.keys(plants), ...Object.keys(sampling)], fuseSel:plants });
   a.renderVals().previewFusion();
   const plantName = a.st().fuseName;
   assert.match(plantName, /植物/);
-  a.setState({ fuseSel:interviews });
+  a.setState({ fuseSel:sampling });
   a.renderVals().previewFusion();
   assert.notEqual(a.st().fuseName, plantName);
-  assert.equal(a.st().fuseName, '家乡人物口述史短片');
+  assert.equal(a.st().fuseName, '两个虚构班级的抽样范围');
   a.renderVals().fusionNameOptions[0].pick();
   const selected = a.st().fuseName;
   a.renderVals().previewFusion();
@@ -348,7 +362,7 @@ test('replacing fusion sources refreshes suggested names but keeps a typed custo
   a.renderVals().previewFusion();
   assert.equal(a.st().fuseName, plantName);
   a.renderVals().onFuseName({ target:{ value:'我校的探究课' } });
-  a.setState({ fuseSel:interviews });
+  a.setState({ fuseSel:sampling });
   a.renderVals().previewFusion();
   assert.equal(a.st().fuseName, '我校的探究课');
 });

@@ -6,6 +6,7 @@ const pairEngine = require('../assets/fusion-engine.js');
 const engine = { ...pairEngine, recommend: (id, library, excluded, limit = 3, selected) =>
   pairEngine.rankCandidates(id, library, excluded, limit, selected), buildPlan: pairEngine.buildCandidatePlan };
 const tags = require('../assets/fusion-tags.js');
+const overrides = require('../assets/catalog-overrides.js');
 const fallbackModule = { exports: {} };
 vm.compileFunction(fs.readFileSync('assets/fusion-engine.js', 'utf8'), ['module', 'require'])(fallbackModule, () => undefined);
 const fallbackEngine = { ...fallbackModule.exports, recommend: (id, library, excluded, limit = 3, selected) =>
@@ -17,14 +18,49 @@ for (const file of ['design-catalog', 'forum-catalog', 'outline-catalog', ...Arr
 }
 for (let i = 1; i <= 6; i++) vm.runInNewContext(fs.readFileSync('assets/expansion/f' + i + '.js', 'utf8'), context);
 const { COURSE_MARKET_CATALOG, COURSE_MARKET_FORUM, COURSE_MARKET_OUTLINES, COURSE_MARKET_EXPANSION } = context.window;
-const catalogRows = COURSE_MARKET_CATALOG.concat(COURSE_MARKET_FORUM.additions);
+const catalogRows = overrides.applyRows(COURSE_MARKET_CATALOG.concat(COURSE_MARKET_FORUM.additions));
 const expansionOutlines = new Map(COURSE_MARKET_EXPANSION.map(([row, outline]) => [row[2], outline]));
-const allRows = new Map(catalogRows.concat(COURSE_MARKET_EXPANSION.map(([row]) => row)).map(row => [row[2], row]));
+const allRows = new Map(catalogRows.concat(overrides.applyRows(COURSE_MARKET_EXPANSION.map(([row]) => row))).map(row => [row[2], row]));
 function catalogCourse(id) {
   const [floor, subject, , name, stageKeys, , grade, , intro, steps] = allRows.get(id);
   return { id, floor, subject, name, stageKeys, grade, intro, steps, outline: expansionOutlines.get(id) || COURSE_MARKET_OUTLINES.items[id],
     forumSteps: COURSE_MARKET_FORUM.enrichments[id]?.plan?.steps };
 }
+
+test('removed courses cannot enter the fusion library or a plan', () => {
+  const removed = { id: 'YW-001' };
+  const live = catalogCourse('XK-025');
+  assert.deepEqual(pairEngine.prepare([removed, live]).map(entry => entry.course.id), ['XK-025']);
+  assert.deepEqual(pairEngine.prepare([removed]), []);
+  assert.equal(pairEngine.generate([removed, live]), null);
+});
+
+function lessonFixture(id, name, grade, activities, details = {}) {
+  return { id, name, grade, steps: [], outline: { lessons: activities.map(([title, activity, time]) =>
+    [title, time || '1课时', activity]) }, ...details };
+}
+
+const payments = lessonFixture('payments', '在线支付与零用钱', '小学三至四年级', [
+  ['比较支付', '比较在线支付与现金的消费记录，按预算整理支出记录。']
+], { subject: '信息科技' });
+const chores = lessonFixture('chores', '家庭与学校劳动', '小学一至六年级', [
+  ['家务', '低段收碗擦桌，中段扫地拖地，高段做一道饭菜、缝补衣物。']
+], { intro: '在家庭和学校练习家务劳动、整理与清洁。' });
+const englishChores = lessonFixture('english-chores', '英语家务计划', '小学五至六年级', [
+  ['制定家务计划', '汇总下周家务计划，用英语介绍各成员负责的家庭劳动。']
+]);
+const traditions = lessonFixture('traditions', '地方传统文化与节令习俗', '小学一至六年级', [
+  ['乡里习惯', '学习礼貌待人、爱护公物。'],
+  ['传统文化', '开展本地节令习俗体验，学民间游戏并记录习俗。']
+], { subject: '德育' });
+const fieldTrip = lessonFixture('field-trip', '城市走访与实地调查', '小学一至六年级', [
+  ['低段：走访', '步行观察街道和公共设施，画一张小地图。'],
+  ['返校分享', '整理任务单和照片，分组分享本次行走的发现。']
+]);
+const triangle = lessonFixture('fixture-triangle', '三角形三边关系', '小学', [
+  ['尝试作三角形', '用三组不同长度的小棒或纸条尝试围成三角形，记录哪组能围成、哪组不能。'],
+  ['得出三边关系', '比较记录中的长度，发现任意两边之和大于第三边时才能围成。']
+], { subject: '数学' });
 
 const plant = {
   id: 'plant', name: '校园植物观察', subject: '科学', floor: 'f2', grade: '小学三至六年级',
@@ -73,9 +109,9 @@ test('expanded sports grade ranges accept second-year high school courses', () =
   }
 });
 
-test('grade ranges span stage endpoints and compare 数字公民素养 with 科普与人工智能', () => {
-  const citizenship = catalogCourse('XK-006');
-  const science = catalogCourse('KX-026');
+test('grade ranges span stage endpoints and intersect a primary-school course', () => {
+  const citizenship = { ...catalogCourse('XK-008'), grade: '学前至小学', outline: undefined };
+  const science = catalogCourse('XK-005');
   assert.deepEqual(engine.extract(citizenship).grades, [0, 1, 2, 3, 4, 5, 6]);
   assert.match(engine.buildPlan([citizenship, science]).gradeNote,
     /^共同适用年级：一年级、二年级、三年级、四年级、五年级、六年级/);
@@ -137,14 +173,12 @@ test('recommends complementary courses across subjects, never unrelated or exclu
   assert.deepEqual(engine.recommend('plant', library, ['signs'], 1).map(r => r.id), ['same']);
 });
 
-test('cross-subject data work ranks among the algorithm courses’ top recommendations', () => {
+test('cross-subject data work ranks among the algorithm course’s top recommendations', () => {
   const engine = fallbackEngine;
   const library = engine.prepare(catalogRows.map(row => catalogCourse(row[2])));
-  for (const id of ['XK-025', 'XK-026']) {
-    const results = engine.recommend(id, library);
-    assert.equal(results.length, 3);
-    assert.ok(results.some(result => catalogCourse(result.id).subject === '数学' && result.themes.includes('数据与决策')));
-  }
+  const results = engine.recommend('XK-026', library);
+  assert.equal(results.length, 3);
+  assert.ok(results.some(result => catalogCourse(result.id).subject === '数学' && result.themes.includes('数据与决策')));
 });
 
 test('a third recommendation needs a shared theme and year with the entire selected group', () => {
@@ -198,11 +232,13 @@ test('catalog coverage includes orienteering and managing school stress, with us
   if (!reviewedOrienteering) assert.match(plan.product, /定向路线图/);
 });
 
-test('recommended math and waste sorting groups build and test a model before writing up iteration', () => {
+test('recommended engineering groups build and test a model before writing up iteration', () => {
   const engine = fallbackEngine;
-  const library = engine.prepare([...allRows.keys()].map(catalogCourse));
-  assert.ok(engine.recommend('SX-005', library).some(result => result.id === 'XK-005'));
-  const { phases } = engine.buildPlan(['SX-005', 'XK-005'].map(catalogCourse));
+  const sorting = catalogCourse('XK-005');
+  const bridge = catalogCourse('KX-004');
+  const library = engine.prepare([bridge, sorting]);
+  assert.ok(engine.recommend(bridge.id, library).some(result => result.id === sorting.id));
+  const { phases } = engine.buildPlan([bridge, sorting]);
   const { roles, task } = phases[2];
   assert.match(roles.find(role => role.id === 'XK-005').text, /调试模型.*交付(?:样件或原型|机电原型)/);
   assert.ok(phases[3].roles.every(role => !/搭建|调试/.test(role.text)));
@@ -220,6 +256,16 @@ test('store reconciliation supplies the ledger while the savings group owns the 
   }
 });
 
+test('the simulated store hands the same net amount to the savings group for double entry', () => {
+  for (const ids of [['SX-009', 'SX-008'], ['SX-008', 'SX-009']]) {
+    const { phases } = pairEngine.buildPlan(ids.map(catalogCourse));
+    const { roles } = phases[2];
+    assert.match(roles.find(role => role.id === 'SX-009').text, /同一笔虚构寄售的原始售价、佣金和净款/);
+    assert.match(roles.find(role => role.id === 'SX-008').text, /代币办理存款.*存折和总账记数并互查/);
+    assert.match(phases[3].task, /核对收据与两账不符.*不比较真实储蓄/);
+  }
+});
+
 test('recommended drawing and music groups draft and get feedback before revising', () => {
   const engine = fallbackEngine;
   const library = engine.prepare([...allRows.keys()].map(catalogCourse));
@@ -234,22 +280,27 @@ test('recommended drawing and music groups draft and get feedback before revisin
 
 test('source activities provide their own prerequisites before summarizing, revising or testing', () => {
   for (const [ids, source, work] of [
-    [['XK-022', 'KX-006'], 'XK-022', /传感器搭建采集端.*数据.*发送.*数据汇集/],
-    [['YS-044', 'YY-014'], 'YS-044', /设计戏剧化课堂方案.*带领同学实施方案.*学科教师评议.*修改方案/],
-    [['YS-036', 'SX-013'], 'YS-036', /组装楼房、桥梁.*照射.*观察影子/]
+    [['XK-022', 'KX-006'].map(catalogCourse), 'XK-022', /传感器搭建采集端.*数据.*发送.*数据汇集/],
+    [[lessonFixture('drama-design', '教育戏剧课堂设计', '初中八至九年级', [
+      ['设计方案', '小组选定语文或历史内容，设计戏剧化课堂方案。'],
+      ['组织实施', '小组带领同学实施方案，记录过程。'],
+      ['评议与修改', '请学科教师评议，根据意见修改方案。']
+    ]), catalogCourse('YY-014')], 'drama-design', /设计戏剧化课堂方案.*带领同学实施方案.*学科教师评议.*修改方案/],
+    [['YS-036', 'SX-013'].map(catalogCourse), 'YS-036', /组装楼房、桥梁.*照射.*观察影子/]
   ]) {
-    if (source === 'YS-036' && ids.every(id => tags.items[id])) {
-      assert.equal(engine.buildPlan(ids.map(catalogCourse)).manual, true,
+    const label = ids.map(course => course.id).join('/');
+    if (source === 'YS-036' && ids.every(course => tags.items[course.id])) {
+      assert.equal(engine.buildPlan(ids).manual, true,
         'light and shadow models do not support itinerary budgeting');
     }
-    const plan = fallbackEngine.buildPlan(ids.map(catalogCourse));
+    const plan = fallbackEngine.buildPlan(ids);
     const { phases } = plan;
     const workItems = phases.flatMap(phase => phase.roles).filter(role => role.id === source);
-    assert.match(workItems.map(role => role.text).join(' '), work, ids.join('/'));
-    assert.ok(!phases[1].roles.some(role => role.id === source && role.requires.length), ids.join('/'));
+    assert.match(workItems.map(role => role.text).join(' '), work, label);
+    assert.ok(!phases[1].roles.some(role => role.id === source && role.requires.length), label);
     if (source === 'XK-022') {
       assert.deepEqual(workItems.map(role => role.output), ['采集端', '采集与收发记录', '传感器数据汇总表']);
-      assert.deepEqual(fallbackEngine.buildPlan(ids.slice().reverse().map(catalogCourse)).phases.flatMap(phase => phase.roles)
+      assert.deepEqual(fallbackEngine.buildPlan(ids.slice().reverse()).phases.flatMap(phase => phase.roles)
         .filter(role => role.id === source).map(role => role.output), workItems.map(role => role.output));
     }
   }
@@ -257,8 +308,8 @@ test('source activities provide their own prerequisites before summarizing, revi
 
 test('recommended triangle work makes length records before comparing them', () => {
   const engine = fallbackEngine;
-  const anchor = { ...catalogCourse('SX-036'), id: 'fixture-triangle' };
-  const library = engine.prepare([anchor, ...[...allRows.keys()].filter(id => id !== 'SX-036').map(catalogCourse)]);
+  const anchor = triangle;
+  const library = engine.prepare([anchor, ...[...allRows.keys()].map(catalogCourse)]);
   const recommendations = engine.recommend(anchor.id, library);
   assert.ok(recommendations.length);
   for (const { id } of recommendations) {
@@ -276,10 +327,11 @@ test('recommended triangle work makes length records before comparing them', () 
 
 test('the culture recommendation uses the eligible traditions lesson matched by title', () => {
   const engine = fallbackEngine;
-  const library = engine.prepare([...allRows.keys()].map(catalogCourse));
-  assert.ok(engine.recommend('DY-002', library).some(result => result.id === 'YS-032'));
-  const plan = engine.buildPlan(['DY-002', 'YS-032'].map(catalogCourse));
-  const role = plan.phases.flatMap(phase => phase.roles).find(role => role.id === 'DY-002');
+  const art = catalogCourse('YS-032');
+  const library = engine.prepare([traditions, art]);
+  assert.ok(engine.recommend(traditions.id, library).some(result => result.id === art.id));
+  const plan = engine.buildPlan([traditions, art]);
+  const role = plan.phases.flatMap(phase => phase.roles).find(role => role.id === traditions.id);
   assert.match(role.text, /开展本地节令习俗体验.*学民间游戏/);
   assert.doesNotMatch(role.text, /学习礼貌待人/);
 });
@@ -295,31 +347,31 @@ test('creating and revising a four-panel story is a complete source activity', (
 test('cross-band catalog plans do not reuse workshops or field evidence that students never produced', () => {
   const engine = fallbackEngine;
   for (const [anchor, partner, missing] of [
-    ['YS-032', 'DY-002', /修改一处线条/],
-    ['ZH-017', 'YS-036', /整理任务单和照片/],
-    ['LD-024', 'ZH-002', /展示各年段的作品和菜品/]
+    [catalogCourse('YS-032'), traditions, /修改一处线条/],
+    [fieldTrip, catalogCourse('YS-036'), /整理任务单和照片/],
+    [catalogCourse('LD-024'), catalogCourse('ZH-002'), /展示各年段的作品和菜品/]
   ]) {
-    const plan = engine.buildPlan([anchor, partner].map(catalogCourse));
+    const plan = engine.buildPlan([anchor, partner]);
     assert.equal(plan.manual, undefined);
-    const roles = plan.phases.flatMap(phase => phase.roles).filter(role => role.id === anchor);
-    assert.ok(roles.length, anchor);
-    assert.ok(roles.every(role => !missing.test(role.text)), anchor);
+    const roles = plan.phases.flatMap(phase => phase.roles).filter(role => role.id === anchor.id);
+    assert.ok(roles.length, anchor.id);
+    assert.ok(roles.every(role => !missing.test(role.text)), anchor.id);
   }
 });
 
 test('source dependencies restore eligible workshop, field and cooking activities', () => {
   const engine = fallbackEngine;
-  for (const [anchor, partner, title, producer, consumer, artifact] of [
-    ['YS-032', 'DY-002', '剪纸', '剪出一扇窗花', '修改一处线条后展示', '手工作品初稿'],
-    ['ZH-017', 'YS-011', '城市走访', '沿途记下观察笔记和照片', '整理沿途笔记，剪辑纪录片', '实地原始记录'],
-    ['LD-024', 'YY-037', '食育节', '制作菜品并设计包装', '展示各组的菜品并介绍食物来源', '烹饪成品']
+  for (const [original, partner, title, producer, consumer, artifact] of [
+    [catalogCourse('YS-032'), traditions, '剪纸', '剪出一扇窗花', '修改一处线条后展示', '手工作品初稿'],
+    [fieldTrip, catalogCourse('YS-011'), '城市走访', '沿途记下观察笔记和照片', '整理沿途笔记，剪辑纪录片', '实地原始记录'],
+    [catalogCourse('LD-024'), catalogCourse('YY-037'), '食育节', '制作菜品并设计包装', '展示各组的菜品并介绍食物来源', '烹饪成品']
   ]) {
-    const original = catalogCourse(anchor);
+    const anchor = original.id;
     const course = { ...original, steps: [], outline: { ...original.outline, lessons: [
       ['准备素材', '第1课时', producer], [title, '第2课时', consumer]
     ] } };
-    const plan = engine.buildPlan([course, catalogCourse(partner)]);
-    assertPlanDependencies(plan, anchor + '/' + partner);
+    const plan = engine.buildPlan([course, partner]);
+    assertPlanDependencies(plan, anchor + '/' + partner.id);
     const roles = plan.phases.flatMap(phase => phase.roles).filter(role => role.id === anchor);
     assert.ok(roles.some(role => role.text.includes(producer) && role.output === artifact), anchor);
     assert.ok(roles.some(role => role.text.includes(consumer) && role.requires.includes(artifact)), anchor);
@@ -327,18 +379,21 @@ test('source dependencies restore eligible workshop, field and cooking activitie
 });
 
 test('a household heading cannot replace the eligible upper-primary cooking and mending activity', () => {
-  const plan = engine.buildPlan(['LD-006', 'YY-017'].map(catalogCourse));
-  const roles = plan.phases.flatMap(phase => phase.roles).filter(role => role.id === 'LD-006');
+  const plan = fallbackEngine.buildPlan([chores, englishChores]);
+  const roles = plan.phases.flatMap(phase => phase.roles).filter(role => role.id === chores.id);
   assert.match(roles.map(role => role.text).join(' '), /做一道饭菜、缝补衣物/);
   assert.ok(roles.every(role => !/：家务；/.test(role.text)));
 });
 
 test('a preschool-to-primary course uses the upper-primary lesson for a fifth-grade plan', () => {
   const engine = fallbackEngine;
-  const plan = engine.buildPlan(['XK-008', 'XK-025'].map(catalogCourse));
+  const peer = lessonFixture('news-peer', '小学数字公民课', '小学五年级', [
+    ['核对新闻', '用核对清单判断一则网络新闻是否可信，记录数字媒体信息来源。']
+  ]);
+  const plan = engine.buildPlan([catalogCourse('XK-008'), peer]);
   assert.match(plan.gradeNote, /共同适用年级：五年级/);
   const roles = plan.phases.flatMap(phase => phase.roles).filter(role => role.id === 'XK-008');
-  assert.match(roles.map(role => role.text).join(' '), /用核对清单判断一则新闻是否可信/);
+  assert.match(roles.map(role => role.text).join(' '), /交换新闻或版权卡，指出需要独立查证的说法/);
 });
 
 function assertPlanDependencies(plan, label) {
@@ -414,20 +469,24 @@ test('number sense and puzzle strategies do not imply finance or savings', () =>
 });
 
 test('incidental cleanup does not give a cooking lesson a chores theme', () => {
-  const cooking = catalogCourse('LD-043');
-  const chores = catalogCourse('LD-031');
+  const cooking = lessonFixture('cooking', '制作一碗玉米羹', '小学一年级', [
+    ['烹饪', '取同量玉米和水，在教师看护下分次熬煮，比较两锅成品的稠度。']
+  ]);
+  const cleaning = lessonFixture('cleaning', '擦餐桌与家务清洁', '小学一年级', [
+    ['清洁', '先清除残渣，再用湿布擦桌，最后用干布收水。']
+  ]);
   const names = course => engine.extract(course).themes.map(theme => theme.name);
   assert.ok(names(cooking).includes('食物与营养'));
   assert.ok(!names(cooking).includes('生活劳动'));
   assert.ok(!names({ ...cooking, steps: [...cooking.steps, '最后擦桌面'] }).includes('生活劳动'));
-  assert.ok(names(chores).includes('生活劳动'));
-  assert.deepEqual(engine.recommend(cooking.id, engine.prepare([cooking, chores])), []);
+  assert.ok(names(cleaning).includes('生活劳动'));
+  assert.deepEqual(engine.recommend(cooking.id, engine.prepare([cooking, cleaning])), []);
 });
 
 test('labor across home, school and personal settings shares a theme with an English chores plan', () => {
   const engine = fallbackEngine;
-  const labor = catalogCourse('LD-006');
-  const english = catalogCourse('YY-017');
+  const labor = chores;
+  const english = englishChores;
   assert.equal(engine.extract({ name: labor.name, intro: labor.intro }).themes[0]?.name, '生活劳动');
   assert.ok(engine.recommend(labor.id, engine.prepare([labor, english]))[0]?.themes.includes('生活劳动'));
   assert.match(engine.buildPlan([labor, english]).connection, /以「生活劳动」为共同主题/);
@@ -435,14 +494,16 @@ test('labor across home, school and personal settings shares a theme with an Eng
 
 test('using historical accounts to teach negative numbers does not suggest a budgeting plan', () => {
   const negative = catalogCourse('SX-052');
-  const labor = catalogCourse('LD-012');
+  const labor = lessonFixture('school-chores', '学校岗位与个人清洁', '初中六至九年级', [
+    ['校园岗位', '分组清洗公共用具，按区域记录整理完成情况。']
+  ]);
   for (const course of [negative, labor]) {
     assert.ok(!engine.extract(course).themes.some(theme => theme.name === '财务与理财'));
   }
   assert.equal(engine.extract(negative).themes[0]?.name, '数学建模与推理');
   const library = engine.prepare(catalogRows.map(row => catalogCourse(row[2])));
   assert.ok(!engine.recommend(negative.id, library).some(result => result.id === labor.id));
-  const plan = engine.buildPlan([negative, labor]);
+  const plan = fallbackEngine.buildPlan([negative, labor]);
   assert.match(plan.connection, /没有找到可靠的共同主题/);
   assert.equal(plan.product, undefined);
 });
@@ -450,11 +511,10 @@ test('using historical accounts to teach negative numbers does not suggest a bud
 test('a budgeting task is a secondary theme that can drive a shared travel and payment plan', () => {
   const engine = fallbackEngine;
   const travel = catalogCourse('SX-013');
-  const payments = catalogCourse('XK-037');
   const themes = engine.extract(travel).themes;
   assert.equal(themes[0]?.name, '城市与社区');
   assert.ok(themes.slice(1).some(theme => theme.name === '财务与理财' && theme.score < themes[0].score));
-  assert.ok(!engine.extract({ name: travel.name, intro: travel.intro }).themes.some(theme => theme.name === '财务与理财'));
+  assert.notEqual(engine.extract({ name: travel.name, intro: travel.intro }).themes[0]?.name, '财务与理财');
   const library = engine.prepare([travel, payments]);
   assert.ok(engine.recommend(travel.id, library)[0]?.themes.includes('财务与理财'));
   assert.ok(engine.recommend(payments.id, library)[0]?.themes.includes('财务与理财'));
@@ -478,19 +538,17 @@ test('a single rice-growing anchor recommends its main topic, not its closing ho
 test('travel and payment roles use source activities to contribute to their shared budget', () => {
   const engine = fallbackEngine;
   const travel = catalogCourse('SX-013');
-  const payments = catalogCourse('XK-037');
   const roles = engine.buildPlan([travel, payments]).phases.flatMap(phase => phase.roles);
   assert.match(roles.find(role => role.id === travel.id).text, /计算门票、交通和餐饮费用/);
   assert.match(roles.find(role => role.id === payments.id).text, /比较在线支付与现金/);
   const noOutline = { ...travel, outline: undefined };
   const fallback = engine.buildPlan([noOutline, payments]).phases.flatMap(phase => phase.roles);
-  assert.match(fallback.find(role => role.id === travel.id).text, /完成路线与预算设计/);
+  assert.match(fallback.find(role => role.id === travel.id).text, /按预算排出路线和时间空档/);
 });
 
 test('shared grade bands exclude out-of-band outline lessons and catalog steps', () => {
   const engine = fallbackEngine;
   const cooking = catalogCourse('LD-023');
-  const payments = catalogCourse('XK-037');
   for (const source of [cooking, { ...cooking, outline: undefined }]) {
     const plan = engine.buildPlan([source, payments]);
     assert.match(plan.gradeNote, /三年级、四年级/);
@@ -550,19 +608,20 @@ test('lesson titles, timing fields and inline tags support primary grade bands w
   assert.doesNotMatch(work('小学六年级', ['数据任务', '各学段', '低段测量花坛数据，中段测量操场数据；高段测量走廊数据。']), /测量花坛数据|测量操场数据/);
 });
 
-test('bird monitoring collects observations before algorithm work and evidence sharing', () => {
+test('bird monitoring collects observations before charting and evidence sharing', () => {
   const engine = fallbackEngine;
   const bird = catalogCourse('KX-014');
-  for (const id of ['XK-025', 'XK-026']) {
-    const { phases } = engine.buildPlan([bird, catalogCourse(id)]);
-    const [intro, enquiry, production, showcase] = phases;
-    assert.ok(!intro.roles.some(role => role.id === bird.id));
-    assert.match(enquiry.roles.find(role => role.id === bird.id)?.text || '', /沿样线行走.*记录看到的鸟类/);
-    assert.match(production.roles.find(role => role.id === id)?.text || '', /修改.*参数|数出.*执行次数/);
-    assert.match(production.task, /观察或调查记录/);
-    assert.match(showcase.roles.find(role => role.id === bird.id)?.text || '', /上传公共数据库/);
-    assert.doesNotMatch(production.task, /展示与反馈记录/);
-  }
+  const analysis = lessonFixture('bird-data', '鸟类观察数据与统计图', '小学五至六年级', [
+    ['数据分析', '数出每种鸟类的观察次数，将分类记录绘成统计图。']
+  ], { subject: '数学' });
+  const { phases } = engine.buildPlan([bird, analysis]);
+  const [intro, enquiry, production, showcase] = phases;
+  assert.ok(!intro.roles.some(role => role.id === bird.id));
+  assert.match(enquiry.roles.find(role => role.id === bird.id)?.text || '', /沿样线行走.*记录看到的鸟类/);
+  assert.match(production.roles.find(role => role.id === analysis.id)?.text || '', /分类|统计图/);
+  assert.match(production.task, /分类计数表|统计图/);
+  assert.match(showcase.roles.find(role => role.id === bird.id)?.text || '', /上传公共数据库/);
+  assert.doesNotMatch(production.task, /展示与反馈记录/);
 });
 
 test('farm harvest is weighed and counted before building the dashboard', () => {
@@ -628,7 +687,7 @@ test('recommended pairs across 50 catalog anchors produce evidence before assemb
       const assignments = phases[2].steps.filter(step => productComponents.includes(step.output));
       assert.deepEqual(assignments.map(step => step.output), productComponents, pair);
       for (const {text} of assignments) {
-        const owner = /^《([^》]+)》组/.exec(text)?.[1];
+        const owner = [course.name, companion.name].find(name => text.startsWith('《' + name + '》组'));
         assert.ok(phases.some(phase => phase.roles.some(role => role.text.startsWith('《' + owner + '》'))),
           pair + ': ' + owner);
       }
@@ -673,10 +732,10 @@ test('a tag quote can span eligible clauses but not lessons or ineligible tasks'
   assert.deepEqual(recommend(first + '；七年级：' + second), []);
 });
 
-test('the enrichment survey matches its modeling lesson, not unsupported reasoning in contest prep', () => {
-  const survey = catalogCourse('ZH-023');
+test('a modeling course matches its modeling lesson, not unrelated divisibility reasoning', () => {
+  const survey = catalogCourse('SX-007');
   const reasoning = catalogCourse('SX-048');
-  const modeling = catalogCourse('SX-001');
+  const modeling = catalogCourse('SX-090');
   const library = engine.prepare([survey, reasoning, modeling]);
   assert.deepEqual(engine.recommend(survey.id, library).map(({id, themes}) => ({id, themes})), [
     {id: modeling.id, themes: ['代数建模']}
@@ -687,12 +746,12 @@ test('catalog recommendations share real extracted themes and keep recognizable 
   const library = engine.prepare(catalogRows.map(row => catalogCourse(row[2])));
   const byId = new Map(library.map(entry => [entry.course.id, entry.features]));
   const anchors = new Map([
-    ['YW-007', '阅读与表达'], ['YY-002', '英语与跨文化沟通'],
-    ['SX-007', '数据与决策'], ['SX-052', '数学建模与推理'], ['KX-054', '植物生态'],
-    ['XK-007', '数字素养'], ['XK-010', '科技制作'], ['XK-025', '数据与决策'],
-    ['TY-004', '定向与导航'], ['TY-002', '运动与健康'], ['YS-002', '艺术创作'], ['YS-010', '艺术创作'],
-    ['LD-002', '植物生态'], ['LD-006', '生活劳动'], ['LD-043', '食物与营养'], ['ZH-010', '英语与跨文化沟通'],
-    ['XL-002', '安全与急救'], ['XL-007', '情绪与心理'], ['XL-022', '情绪与心理'], ['DY-035', '环境与低碳']
+    ['YW-004', '阅读与表达'], ['YY-016', '植物生态'],
+    ['SX-052', '数学建模与推理'], ['KX-054', '植物生态'],
+    ['XK-007', '数字素养'],
+    ['TY-004', '定向与导航'], ['YS-010', '艺术创作'],
+    ['LD-002', '植物生态'], ['ZH-067', '数据与决策'],
+    ['XL-002', '安全与急救'], ['XL-022', '情绪与心理']
   ]);
   for (const { course, features } of library) {
     const { id, name, intro } = course;
@@ -727,7 +786,9 @@ test('catalog recommendations share real extracted themes and keep recognizable 
 
 test('grading respects narrower outlines and flags contradictory source ranges', () => {
   const music = catalogCourse('SX-002');
-  const math = catalogCourse('SX-001');
+  const math = lessonFixture('grade-nine-math', '二次函数', '初中九年级', [
+    ['列式', '列二次函数并说明自变量的取值范围。']
+  ]);
   assert.deepEqual(engine.extract(music).grades, [8]);
   assert.match(engine.buildPlan([music, math]).gradeNote, /没有共同适用年级.*不建议合班/);
   const conflict = { ...music, grade: '初中九年级' };
@@ -735,13 +796,13 @@ test('grading respects narrower outlines and flags contradictory source ranges',
 });
 
 test('unrelated courses have no fake learning plan, driving question or default title', () => {
-  const plan = engine.buildPlan(['YW-002', 'YS-017'].map(catalogCourse));
+  const plan = engine.buildPlan(['YW-002', 'TY-004'].map(catalogCourse));
   assert.deepEqual(plan.names, []);
   assert.equal(plan.manual, true);
   assert.match(plan.connection, /不建议直接融合/);
   for (const field of ['phases', 'product', 'drivingQuestion']) assert.equal(plan[field], undefined);
   const mixed = engine.buildPlan(['XK-101', 'XL-002', 'SX-010'].map(catalogCourse));
-  assert.match(JSON.stringify(mixed), /《统计推断任务阶梯》/);
+  assert.match(JSON.stringify(mixed), /《样本怎样代表总体》/);
   assert.equal(mixed.product, undefined);
 });
 
@@ -790,7 +851,7 @@ test('background keywords and broad topics do not recommend incompatible source 
   const fallbackLibrary = fallbackEngine.prepare(library.map(entry => entry.course));
   for (const [id, ...others] of [
     ['XK-109', 'XL-145', 'YY-087'], ['YW-002', 'YY-118', 'YY-115', 'ZH-032'],
-    ['YY-115', 'YW-044', 'YW-043'], ['LD-036', 'LD-023'], ['LD-034', 'ZH-010'],
+    ['YY-115', 'YW-044'], ['LD-041', 'LD-023'], ['LD-049', 'ZH-067'],
     ['XL-162', 'DY-015'], ['YS-048', 'ZH-067']
   ]) {
     for (const other of others) {
@@ -819,13 +880,17 @@ test('lesson grade metadata and performed artifact actions control lesson assign
   const task = roles(engine.buildPlan([expression, diary]));
   assert.match(task, /毕业纪念册/);
   assert.doesNotMatch(task, /拼音/);
-  const laundry = { ...catalogCourse('LD-040'), id: 'fixture-laundry', name: '洗袜子与数据测量', steps: [], outline: { lessons: [
-    ['实验', '三年级', '测量晾晒袜子所用时间并记录数据。']
-  ] } };
+  const laundry = lessonFixture('fixture-laundry', '洗袜子与数据测量', '小学三年级', [
+    ['实验', '测量晾晒袜子所用时间并记录数据。', '三年级']
+  ]);
   const laundryTasks = roles(engine.buildPlan([laundry, catalogCourse('SX-004')]));
   assert.match(laundryTasks, /晾晒袜子/);
   assert.doesNotMatch(laundryTasks, /食材处理与配方/);
-  const art = catalogCourse('YS-005');
+  const art = lessonFixture('art', '绘画与陶泥制作', '小学一至六年级', [
+    ['介绍', '介绍绘画、泥塑和摄影模块，学生报名。'],
+    ['媒材制作', '学习基本技法，制作一个陶泥小样并绘画。'],
+    ['摄影', '练习摄影构图并完成照片。']
+  ]);
   const artTasks = roles(engine.buildPlan([art, { id: 'handcraft', name: '陶泥制作与绘画', grade: '小学', steps: ['制作陶泥小样并绘画。'] }]));
   assert.match(artTasks, /学习基本技法|摄影构图/);
   assert.doesNotMatch(artTasks, /介绍绘画、泥塑/);
