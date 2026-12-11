@@ -331,6 +331,31 @@ test('fruit photo comparisons and information checks do not claim a cause', () =
   assert.match(plan.phases.find(phase => phase.title === '制作').roles[1].text, /出处和未证因果/);
 });
 
+test('the mangrove calendar admits only dated, located and tide-labelled backup photos', () => {
+  const plan = engine.generate(['KX-028', 'ZH-053'].map(id => catalog.get(id)));
+  assert.equal(plan.manual, undefined);
+  assert.match(plan.phases.find(phase => phase.title === '探究').task, /备图必须标明拍摄日期、地点和潮时，缺一项就不纳入物候对照/);
+  assert.match(plan.phases.find(phase => phase.title === '展示').task, /没有合格记录就留空.*不把缺测写成未见/);
+});
+
+test('the protective sleeve is measured and tested on one pop-up page', () => {
+  const plan = engine.generate(['LD-055', 'YY-027'].map(id => catalog.get(id)));
+  assert.equal(plan.manual, undefined);
+  assert.match(plan.phases.find(phase => phase.title === '探究').task, /单页的长、宽、厚和开口留量.*纸样试装/);
+  assert.match(plan.phases.find(phase => phase.title === '展示').task, /取出同一张立体页.*按试取卡点修订/);
+  assert.doesNotMatch(JSON.stringify(plan), /立体书|最厚一页/);
+});
+
+test('the weather fit starts with two public stations and excludes missing dates', () => {
+  const plan = engine.generate(['SX-007', 'XK-018'].map(id => catalog.get(id)));
+  assert.equal(plan.manual, undefined);
+  assert.match(plan.connection, /两处公开气象站的同月温度数据/);
+  assert.match(plan.phases.find(phase => phase.title === '探究').task, /缺测不补零也不凑对.*提前留出几天.*留出日算误差/);
+  const weatherRole = plan.phases.find(phase => phase.title === '制作').roles.find(role => role.id === 'XK-018');
+  assert.match(weatherRole.text, /交两处公开气象站同月的温度配对表/);
+  assert.doesNotMatch(weatherRole.text.split('：').at(-1), /校际|本校气温/);
+});
+
 test('browser loads the same offline pair batches and does not expose offline ranking', () => {
   const context = vm.createContext({window: {}, self: {addEventListener() {}}});
   const html = fs.readFileSync('index.html', 'utf8');

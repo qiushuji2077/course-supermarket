@@ -28,6 +28,19 @@ test('receipt identity, school and browsing preferences survive reload and recei
   for (const key of ['school','orderNo','orderDate','q','floor','stage','kind','counter','updatedOnly','limit']) assert.equal(JSON.stringify(b.st()[key]),JSON.stringify(a.st()[key]));
   assert.equal(b.stateOfHash('#receipt').screen,'receipt');
 });
+test('receipt defaults to the current displayed practices for rewritten courses only', () => {
+  const {app} = setup(), a = app();
+  a.setState({cart:['LD-054', 'YW-034', 'YY-041'], school:{name:'测试学校'}, notes:{'LD-054':'  '}});
+  a.renderVals().submit();
+  const {receiptRows, receiptText} = a.renderVals();
+  assert.equal(receiptRows[0].noteText, '参照当前展示做法实施');
+  assert.equal(receiptRows[1].noteText, '参照原做法实施');
+  assert.match(receiptRows[2].noteText, /^参照当前展示做法实施\n本次补全含未经试教的教学推演/);
+  assert.match(receiptText, /\[LD-054\][^\n]*\n   学校想法与调整：参照当前展示做法实施/);
+  assert.match(receiptText, /\[YW-034\][^\n]*\n   学校想法与调整：参照原做法实施/);
+  a.setState({notes:{'LD-054':'  本校只做纸样  '}});
+  assert.equal(a.renderVals().receiptRows[0].noteText, '本校只做纸样');
+});
 test('content edits invalidate identity but browsing and unchanged fields do not', () => {
   for (const change of [{cart:[]},{notes:{'YW-014':'新想法'}},{fusions:[{id:'f',name:'融合',sources:[]}]},{school:{name:'新学校'}}]) {
     const {app} = setup(), a = app(); a.setState({cart:['YW-014'],school:{name:'学校'}}); a.renderVals().submit();

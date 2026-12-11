@@ -114,5 +114,5 @@ test('all static assets referenced by the page exist',()=>{
 
 test('printed selection preserves the evidence boundary for every expanded course',()=>{
  const a=app();a.setState({cart:Object.keys(forum.enrichments)});for(const row of a.renderVals().receiptRows){assert.match(row.noteText,/未经试教的教学推演/);assert.ok(!row.noteText.includes('参照原做法实施'));}
- a.setState({cart:['YW-014']});assert.equal(a.renderVals().receiptRows[0].noteText,'参照原做法实施');
+ a.setState({cart:['YW-034']});assert.equal(a.renderVals().receiptRows[0].noteText,'参照原做法实施');
 });
