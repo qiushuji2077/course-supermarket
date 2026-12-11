@@ -61,6 +61,42 @@ test('recommendations and automatic plans match the reviewed table, not shared t
   }
 });
 
+test('the wordless hat route collects trial feedback before revising the map and symbols', () => {
+  const ids = ['JX-108', 'YS-073'];
+  for (const order of [ids, [...ids].reverse()]) {
+    const {phases} = engine.generate(order.map(id => catalog.get(id)));
+    const [draft, trial, mapRevision, signRevision] = phases.find(phase => phase.title === '制作').roles;
+    assert.match(draft.text, /交出校内六站路线底图/);
+    assert.match(trial.text, /把不清楚的图标位置交回路线组/);
+    assert.match(mapRevision.text, /根据标识组交回的试走标记，修正/);
+    assert.match(signRevision.text, /根据同一份试走标记，重做/);
+    assert.match(phases.find(phase => phase.title === '展示').task, /从第三站复走/);
+  }
+});
+
+test('the coloring-page showcase compares trials without assuming a revised print', () => {
+  const {phases} = engine.generate(['YS-005', 'ZH-060'].map(id => catalog.get(id)));
+  const production = phases.find(phase => phase.title === '制作');
+  assert.match(production.roles[0].text, /交给绘画组在装订前试色/);
+  assert.match(production.roles[1].text, /反馈给线稿组/);
+  const showcase = phases.find(phase => phase.title === '展示').task;
+  assert.match(showcase, /同一张线稿的两种试色.*原试页旁记下装订前可调整的位置/);
+  assert.doesNotMatch(showcase, /改版|重印/);
+});
+
+test('an unreviewed poetry pair stays manual in both selection orders', () => {
+  const ids = ['YW-012', 'YW-027'];
+  const key = table.key(ids);
+  assert.ok(!table.items.has(key));
+  assert.ok(!require('../scripts/fusion-reviewed-keys.json').includes(key));
+  for (const order of [ids, [...ids].reverse()]) {
+    const plan = engine.generate(order.map(id => catalog.get(id)));
+    assert.equal(plan.connection, engine.noReviewedCombination);
+    assert.equal(plan.manual, true);
+    assert.equal(plan.phases, undefined);
+  }
+});
+
 test('reviewed roles can complete their work after a partner hands results back', () => {
   const plan = engine.generate(['KX-043', 'KX-057'].map(id => catalog.get(id)));
   const production = plan.phases.find(phase => phase.title === '制作');
@@ -201,12 +237,12 @@ test('browser loads the same offline pair batches and does not expose offline ra
   const context = vm.createContext({window: {}, self: {addEventListener() {}}});
   const html = fs.readFileSync('index.html', 'utf8');
   const sw = fs.readFileSync('sw.js', 'utf8');
-  const assets = Array.from(html.matchAll(/src="((\.\/assets\/fusion-(?:tags|pairs|engine)(?:\/(?:batch-\d+|pairs-0[1-5]))?\.js)\?v=[^"]+)"/g));
+  const assets = Array.from(html.matchAll(/src="((\.\/assets\/fusion-(?:tags|pairs|engine)(?:\/(?:batch-\d+|pairs-(?:0[1-9]|[1-9]\d)))?\.js)\?v=[^"]+)"/g));
   const scripts = assets.map(match => match[2]);
   assert.ok(scripts.includes('./assets/fusion-pairs.js'));
   const pairScripts = scripts.filter(file => file.startsWith('./assets/fusion-pairs/'));
   assert.deepEqual(pairScripts.map(file => file.split('/').at(-1)).sort(),
-    fs.readdirSync('assets/fusion-pairs').filter(file => /^(?:batch-\d+|pairs-0[1-5])\.js$/.test(file)).sort());
+    fs.readdirSync('assets/fusion-pairs').filter(file => /^(?:batch-\d+|pairs-(?:0[1-9]|[1-9]\d))\.js$/.test(file)).sort());
   vm.runInContext(sw, context);
   const precache = [...vm.runInContext('APP_SHELL', context)];
   assert.deepEqual(precache.filter(url => url.startsWith('./assets/fusion-pairs/')).sort(),
@@ -233,10 +269,15 @@ test('numbered review batches use the same browser registry and offline request 
   for (const file of ['pairs-01.js', 'pairs-05.js']) {
     assert.equal(context.isShelfRequest({mode: 'cors'}, new URL('https://example.test/assets/fusion-pairs/' + file)), true);
   }
+  for (const file of fs.readdirSync('assets/fusion-pairs')) {
+    if (/^pairs-\d{2}\.js$/.test(file)) {
+      assert.equal(context.isShelfRequest({mode: 'cors'}, new URL('https://example.test/assets/fusion-pairs/' + file)), true, file);
+    }
+  }
   assert.equal(context.isShelfRequest({mode: 'cors'}, new URL('https://example.test/pairs-01-rejected.json')), false);
   assert.equal(context.isShelfRequest({mode: 'cors'}, new URL('https://example.test/assets/fusion-pairs/pairs-01-rejected.json?v=1')), false);
   assert.ok(vm.runInContext('APP_SHELL.every(asset => !asset.includes("-rejected.json"))', context));
-  assert.doesNotMatch(fs.readFileSync('index.html', 'utf8'), /pairs-0[1-5]-rejected\.json/);
+  assert.doesNotMatch(fs.readFileSync('index.html', 'utf8'), /pairs-(?:0[1-9]|[1-9]\d)-rejected\.json/);
   const reviewedFile = 'fusion-reviewed-keys.json';
   assert.doesNotMatch(fs.readFileSync('index.html', 'utf8'), /fusion-reviewed-keys\.json/);
   assert.equal(vm.runInContext('APP_SHELL', context).some(asset => asset.includes(reviewedFile)), false);

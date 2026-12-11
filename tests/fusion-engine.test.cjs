@@ -371,8 +371,7 @@ function assertPlanDependencies(plan, label) {
       produced.add(step.output);
     }
   }
-  const components = produced.has(plan.product) ? [plan.product] : plan.product.split(/[与和]/);
-  for (const component of components) assert.ok(produced.has(component), label + ' / ' + component);
+  for (const component of plan.productComponents) assert.ok(produced.has(component), label + ' / ' + component);
 }
 
 test('random catalog pairs and triples do not consume evidence before it exists', () => {
@@ -608,9 +607,10 @@ test('recommended pairs across 50 catalog anchors produce evidence before assemb
     for (const match of engine.recommend(course.id, library)) {
       const companion = byId.get(match.id);
       const pair = course.id + ' + ' + companion.id;
-      const { product, phases } = engine.buildPlan([course, companion]);
+      const plan = engine.buildPlan([course, companion]);
+      const { product, productComponents, phases } = plan;
       if (match.handoff) {
-        assertPlanDependencies({ product, phases }, pair);
+        assertPlanDependencies(plan, pair);
         assert.ok(phases[2].roles.some(role => role.output === product && role.requiresInput?.length), pair);
         pairs += 1;
         continue;
@@ -625,9 +625,10 @@ test('recommended pairs across 50 catalog anchors produce evidence before assemb
           assert.ok(producerRoles.some(role => role.text.includes('交付' + input + '。')), pair + ': ' + input);
         }
       }
-      const assignments = [...phases[2].task.matchAll(/《([^》]+)》组[^《「]*制作「([^」]+)」/g)];
-      assert.deepEqual(assignments.map(match => match[2]), product.split(/[与和]/), pair);
-      for (const [, owner] of assignments) {
+      const assignments = phases[2].steps.filter(step => productComponents.includes(step.output));
+      assert.deepEqual(assignments.map(step => step.output), productComponents, pair);
+      for (const {text} of assignments) {
+        const owner = /^《([^》]+)》组/.exec(text)?.[1];
         assert.ok(phases.some(phase => phase.roles.some(role => role.text.startsWith('《' + owner + '》'))),
           pair + ': ' + owner);
       }
@@ -636,6 +637,50 @@ test('recommended pairs across 50 catalog anchors produce evidence before assemb
     }
   }
   assert.equal(pairs, 150);
+});
+
+test('a shared topic containing a conjunction still produces one comparison record', () => {
+  const courses = ['JX-132', 'YW-099'].map(catalogCourse);
+  const plan = engine.buildPlan(courses);
+  const product = '诗词与古文课次对照记录';
+  assert.equal(plan.product, product);
+  assert.deepEqual(plan.productComponents, [product]);
+  assert.deepEqual(plan.phases[2].steps.map(step => step.output), [product]);
+  assertPlanDependencies(plan, courses.map(course => course.id).join('/'));
+});
+
+test('tag quotes can end with a full stop removed from student tasks', () => {
+  const courses = ['XL-229', 'DY-083'].map(catalogCourse);
+  const [match] = engine.recommend(courses[0].id, engine.prepare(courses));
+  assert.equal(match.id, courses[1].id);
+  assert.deepEqual(match.grades, [10]);
+});
+
+test('a tag quote can span eligible clauses but not lessons or ineligible tasks', () => {
+  const [course, partner] = ['YY-143', 'YY-109'].map(catalogCourse);
+  const quote = tags.items[course.id].core[0].text;
+  const [first, second] = quote.split('；');
+  const recommend = (...activities) => engine.recommend(course.id, engine.prepare([
+    { ...course, outline: { ...course.outline, lessons: activities.map(activity => ['活动', '1课时', activity]) } },
+    partner
+  ]));
+  const [match] = recommend(first + ';' + second);
+  assert.equal(match.id, partner.id);
+  assert.deepEqual(match.grades, [8]);
+  assert.ok([first, second].every(part => match.evidence[0].some(task => task.text.includes(part))));
+  assert.deepEqual(recommend(first, second), []);
+  assert.deepEqual(recommend(first + '；教师演示；' + second), []);
+  assert.deepEqual(recommend(first + '；七年级：' + second), []);
+});
+
+test('the enrichment survey matches its modeling lesson, not unsupported reasoning in contest prep', () => {
+  const survey = catalogCourse('ZH-023');
+  const reasoning = catalogCourse('SX-048');
+  const modeling = catalogCourse('SX-001');
+  const library = engine.prepare([survey, reasoning, modeling]);
+  assert.deepEqual(engine.recommend(survey.id, library).map(({id, themes}) => ({id, themes})), [
+    {id: modeling.id, themes: ['代数建模']}
+  ]);
 });
 
 test('catalog recommendations share real extracted themes and keep recognizable topics across all floors', () => {

@@ -178,6 +178,21 @@ test('the reviewed short name is used in the name field, saved card and receipt'
   assert.match(a.renderVals().receiptText, /融合 1｜菜园英文植物标识\n/);
   assert.match(a.renderVals().receiptText, /怎样用种植观察日记里的作物高度、颜色和叶片记录编写英文植物标识/);
 });
+test('reviewed task punctuation is composed once in the preview and receipt', () => {
+  const a = setup({ outlines: true, floors: [4] }).app();
+  const ids = ['YW-012', 'YS-103'];
+  a.setState({ screen: 'checkout', cart: ids, fuseSel: Object.fromEntries(ids.map(id => [id, true])),
+    school: { name: '测试学校' } });
+  a.renderVals().previewFusion();
+  const {question, connection} = a.renderVals().fusionPreview;
+  assert.match(question, /调整其中一处应答时点？$/);
+  assert.match(connection, /调整其中一处应答时点。$/);
+  a.renderVals().addFusion();
+  a.renderVals().submit();
+  const {receiptText} = a.renderVals();
+  assert.ok(receiptText.includes('驱动问题：' + question + '\n'));
+  assert.ok(receiptText.includes('组合思路：' + connection + '\n'));
+});
 test('removing a saved manual source removes stale compatibility text from the card and receipt', () => {
   const {app} = setup(), a = app();
   const ids = ['SX-002','SX-001'];
@@ -270,6 +285,35 @@ test('preview, saved card and receipt separate the timing summary from its evide
   assert.equal(planRows[1].text, preview.timingDetail);
   b.renderVals().submit();
   assert.match(b.renderVals().receiptText, /建议课时：原文未注明时长\n   课时依据：《剪纸文化课程》/);
+});
+
+test('a multi-sentence reviewed task stays intact in the explanation and reads as one driving question', () => {
+  const a = setup({ outlines: true, floors: [2] }).app();
+  const ids = ['KX-112', 'SX-141'];
+  a.setState({ screen: 'checkout', cart: ids, fuseSel: Object.fromEntries(ids.map(id => [id, true])),
+    school: { name: '测试学校' } });
+  a.renderVals().previewFusion();
+  const {question, connection} = a.renderVals().fusionPreview;
+  assert.match(question, /^这项共同任务怎样完成：.*交给虚拟族群组；族群组用[^。！？]+？$/);
+  assert.match(connection, /交给虚拟族群组。族群组用/);
+  a.renderVals().addFusion();
+  a.renderVals().submit();
+  assert.ok(a.renderVals().receiptText.includes('驱动问题：' + question + '\n'));
+});
+
+test('printed and copied fusion sources distinguish title punctuation from the list separator', () => {
+  const a = setup({ outlines: true, floors: [2] }).app();
+  const ids = ['SX-141', 'KX-112'];
+  a.setState({ screen: 'checkout', cart: ids, fuseSel: Object.fromEntries(ids.map(id => [id, true])),
+    school: { name: '测试学校' } });
+  a.renderVals().previewFusion();
+  a.renderVals().addFusion();
+  a.renderVals().submit();
+  const {fusions, receiptText} = a.renderVals();
+  const names = '《一只母猫十八个月有两千个后代？》、《两个族群起跑一样，为什么一个刹住了》';
+  assert.equal(fusions[0].receiptSourcesText, names);
+  assert.ok(receiptText.includes('融合来源：' + names + '\n'));
+  assert.match(html, /融合来源：\{\{fu\.receiptSourcesText\}\}/);
 });
 
 test('old local fusion records are rendered and copied even without a structured plan', () => {
