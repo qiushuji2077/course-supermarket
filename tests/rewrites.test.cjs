@@ -11,15 +11,15 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
-test('original course and outline files remain byte-identical to the audit baseline', () => {
+test('course and outline source files remain byte-identical to upstream', () => {
   const hashes = {
     'design-catalog.js': '0e67f653b5c9605612b20b9821610e22a1920c666d2ca42f4afba0f150fc3005',
     'forum-catalog.js': '90e549dcc40ccbe38875c9f14065e4bc619e91da3fe3176dfc4634d6fd7167dd',
     'expansion/f1.js': 'a69b23110b5e851ac0e5079a8cce42c7899011b5e362d49721dfe9a274d768ea',
-    'expansion/f2.js': '0c1a70f8803f85af2e156082063ed9554091c53321fdb3d3b05c4273d5c534ce',
+    'expansion/f2.js': '6224ca9b69cba1d93258d9bb2a47bec631b284e09f56f0fde4e19f6cf2b8f3b3',
     'expansion/f3.js': '13d3f88fcb63857a2ec3d97f386ee6d76ade81a741ff3e94ece408653d9b093c',
-    'expansion/f4.js': '2d4197668a7d943391ba4ba5bed2bf82ad65b0c2161338416f1eb2358eec47bd',
-    'expansion/f5.js': 'bb21ce6f766291aad9cffe01f008a71afa3f87f979a5d637d7c059f51a643dfa',
+    'expansion/f4.js': '444c7f6979ceb430ec11de913536f10db45455d11c15df10a6432880eca15962',
+    'expansion/f5.js': 'f6059bd2e9193190e0a9c40f4d3506964c420c8a1f2f985cac6b374d387db122',
     'expansion/f6.js': 'd38e3cb7aea9f6889c222f0ba03363df8d3a8f934876f46e56798d5135fa175b',
     'outlines/f1.js': '6796c28a0ce2e7d9549032b75c6c5f9d105ba1c5f296a6a707fc72b25187159c',
     'outlines/f2.js': 'a9f584c782a2491a8136f2152364ce729c68d0cedc39cccbca098e0aa7bbbce6',

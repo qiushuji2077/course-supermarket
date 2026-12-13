@@ -152,6 +152,28 @@ test('2F math and science case courses are browsable in the high school filter',
  }
 });
 
+test('new science, sports and practical courses are searchable and open their outlines',()=>{
+ const a=app(expanded.window);
+ for(const [floor,counter,stage,id,query] of [
+  ['f2','科学','初','KX-150','指纹里的证据链'],
+  ['f2','科学','小','KX-151','海绵校园渗水踏查'],
+  ['f4','体育','小','TY-132','轮换表怎么排'],
+  ['f5','综合实践','小','ZH-138','一平米科技馆'],
+  ['f5','劳动','小','LD-142','一筐菜的定价单'],
+  ['f5','劳动','小','LD-143','校园劳动日历']
+ ]){
+  a.setState({floor,counter,stage,q:query});
+  const result=a.renderVals();
+  assert.equal(result.matchCount,1,id);
+  assert.equal(result.visible[0].id,id);
+  result.visible[0].open();
+  const detail=a.renderVals().detail;
+  assert.equal(detail.id,id);
+  assert.equal(detail.outlineLabel,'一页纲要 · 教学建议',id);
+  assert.equal(detail.outline.lessons.length,3,id);
+ }
+});
+
 test('the arts and sports floor includes its 45 new outlines, filterable by high school',()=>{
  const floorItems=byFloor.find(([f])=>f==='f4')[1];
  const newItems=floorItems.filter(([c])=>{

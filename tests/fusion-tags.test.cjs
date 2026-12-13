@@ -45,7 +45,7 @@ test('fusion suggestions use a defined vocabulary and publish independently in t
 });
 
 test('reviewed fusion entries cite real lessons and use only vocabulary and course grades', () => {
-  assert.equal(catalog.size, 1260);
+  assert.equal(catalog.size, 1266);
   for (const id of ['LD-016', 'YY-016', 'SX-004', 'XK-005', 'ZH-005', 'YS-011', 'YW-049', 'DY-058']) {
     assert.ok(Object.hasOwn(tags.items, id), id);
   }
