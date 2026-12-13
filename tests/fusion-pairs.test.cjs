@@ -369,9 +369,10 @@ test('the weather fit starts with two public stations and excludes missing dates
   const plan = engine.generate(['SX-007', 'XK-018'].map(id => catalog.get(id)));
   assert.equal(plan.manual, undefined);
   assert.match(plan.connection, /两处公开气象站的同月温度数据/);
-  assert.match(plan.phases.find(phase => phase.title === '探究').task, /同日的有效读数配对，末三天另封.*提交拟合式后再揭封，留出日有缺测就不算误差/);
+  assert.match(plan.phases.find(phase => phase.title === '探究').task, /同日、同观测时段的有效读数配对，时段不一致或不明不入表，末三天另封.*提交拟合式后再揭封，留出日有缺测就不算误差/);
   const weatherRole = plan.phases.find(phase => phase.title === '制作').roles.find(role => role.id === 'XK-018');
   assert.match(weatherRole.text, /交两处公开气象站同月的温度配对表/);
+  assert.match(weatherRole.text, /逐对写明两站共有的观测时段/);
   assert.doesNotMatch(weatherRole.text.split('：').at(-1), /校际|本校气温/);
 });
 
