@@ -11,6 +11,11 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('XK-129 covers the follow-up finding', () => {
+  const lesson = catalog.get('XK-129').outline.lessons[2][2];
+  assert.match(lesson, /9999分钟先查来源.*保留原数并标待核.*不计入阅读时长汇总/);
+});
+
 test('YS-119 covers the follow-up finding', () => {
   assert.match(catalog.get('YS-119').outline.lessons[2][2], /两张同批同版.*先核四角完好.*角痕有无新增/);
   assert.match(engine.generate(['YS-042', 'YS-119'].map(id => catalog.get(id))).phases[1].task, /两套各发一张同版.*新增折角/);
