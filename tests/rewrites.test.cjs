@@ -21,6 +21,12 @@ test('home art submission and the three-meter riding trial match their course de
   assert.match(riding.outline.assessment[1], /获准试骑三米另记/);
 });
 
+test('the distance reminder replays the same three inputs after changing one setting', () => {
+  const reminder = catalog.get('XK-044');
+  assert.match(reminder.steps[2], /只修改阈值或延时中的一个/);
+  assert.match(reminder.outline.lessons[3][2], /只改阈值或延时之一.*保持标线、纸板方向、移开时长和其余设置不变.*同序重放比较两版/);
+});
+
 test('the doodle exercise names the same number of supplemental cards in both views', () => {
   const doodles = catalog.get('XK-098');
   assert.match(doodles.intro, /补三张纸卡/);
