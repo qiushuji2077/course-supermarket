@@ -47,6 +47,7 @@ test('fusion records distinguish field, source and missing evidence', () => {
   assert.match(catalog.get('YY-022').outline.lessons[2][2], /从待查栏选一问，分别追问两种可能解释/);
   assert.match(catalog.get('YY-026').outline.lessons[2][2], /沿拼片描成图卡，打乱交旁桌/);
   assert.match(catalog.get('YY-034').outline.lessons[1][2], /用同一铅笔.*同一组场景和挡笔判据/);
+  assert.match(catalog.get('YY-005').outline.lessons[3][2], /五分钟静读.*符号和原页上的答案位置/);
   assert.match(catalog.get('XK-146').outline.materials.join(' '), /文字稿57%.*有声视频不加字幕86%.*原发布方和独立报道纸卡/);
   assert.match(task('DY-024/YW-003', 1), /改成诗后再选稿.*节目签.*未获同意就不排入/);
   assert.match(task('XL-145/YY-091', 1), /明确同意才移动纸人.*无回应.*备选时间与地点/);
