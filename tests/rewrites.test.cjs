@@ -25,6 +25,9 @@ test('fusion records distinguish field, source and missing evidence', () => {
   assert.match(task('YS-084/YY-101', 1), /手势被截掉.*换一条确实可见的线索/);
   assert.match(task('SX-042/YY-037', 1), /各一张编码卡.*放回混匀.*不能.*当作调查比例/);
   assert.match(task('YY-037/YY-122', 1), /初选及改后结果.*便签只写替换后/);
+  assert.match(task('DY-109/YY-035', 3), /虚构练习.*不把练习卡当真/);
+  assert.match(task('YY-035/ZH-034', 1), /同一地点、同一时间窗.*未观察.*不当作改动效果/);
+  assert.match(task('YY-018/YY-117', 1), /试画后改掉.*至少两条可查线索.*折住谜底/);
   assert.match(task('DY-024/YW-003', 1), /改成诗后再选稿.*节目签.*未获同意就不排入/);
   assert.match(task('XL-145/YY-091', 1), /明确同意才移动纸人.*无回应.*备选时间与地点/);
   assert.match(task('YW-003/YW-102', 1), /力度、间隔和空拍.*再交给写诗者/);
