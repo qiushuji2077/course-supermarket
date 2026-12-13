@@ -108,6 +108,7 @@ const APP_SHELL = [
   './assets/fusion-pairs/pairs-69.js?v=20261213-catalog-1260-v26',
   './assets/rewrites/batch-p1.js?v=20261213-catalog-1260-v26',
   './assets/rewrites/batch-p2-f1.js?v=20261213-catalog-1260-v26',
+  './assets/rewrites/batch-p2-f2.js?v=20261213-catalog-1260-v26',
   './assets/fusion-engine.js?v=20261213-catalog-1260-v26',
   './assets/vendor/react.js', './assets/vendor/react-dom.js', './manifest.webmanifest'
 ];

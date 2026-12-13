@@ -104,3 +104,9 @@ test('P1 fusion previews allow a failed vote, distinguish sample data, and accom
   assert.match(rhythm, /教师示范.*无绳跨格/);
   assert.match(rhythm, /等距.*纸拍条|纸拍条.*等距/);
 });
+
+test('the rewritten campus rainfall comparison distinguishes coverage from totals', () => {
+  const plan = engine.generate(['KX-011', 'SX-038'].map(id => catalog.get(id)));
+  assert.match(plan.drivingQuestion, /有效观测天数相同.*比较合计/);
+  assert.match(JSON.stringify(plan.phases), /缺测断线/);
+});
