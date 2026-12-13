@@ -456,6 +456,10 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('YS-009/YS-040'), /只把首拍移近群唱一拍/);
   assert.match(preview('LD-105/YS-042'), /各拿一版图；原图为基准/);
   assert.match(preview('LD-084/YS-083'), /分别圈断口，并在同高纸框隔三步/);
+  assert.match(preview('YS-081/YS-083'), /不把纸孔当作染色对照/);
+  assert.match(preview('YS-011/YS-088'), /同一批帧、相同播放速度及图注/);
+  assert.match(preview('YS-024/ZH-058'), /以中间灯距为基准/);
+  assert.match(preview('YS-024/YW-062'), /复演只移同一纸偶的一个关节/);
   assert.match(preview('LD-045/YS-015'), /同锅冷却染液，等时浸染、同法晾干，只换蜡笔或夹片/);
   assert.match(preview('LD-045/YS-032'), /同时放入一锅冷却后的染液，同刻取出并排晾.*蜡画还是夹压/);
   for (const key of ['LD-045/YS-015', 'LD-045/YS-032']) {
