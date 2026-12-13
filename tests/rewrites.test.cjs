@@ -443,6 +443,13 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('SX-070/TY-025'), /三分钟由另一位新玩家复试/);
   assert.match(preview('TY-004/TY-006'), /每站后回中心/);
   assert.match(preview('TY-010/TY-045'), /固定队伍、五区、每站和换站时间/);
+  assert.match(preview('TY-044/TY-047'), /首轮向左、复轮向右，只改二传方向/);
+  assert.match(preview('XK-022/YS-042'), /以连通时为基准，两版各传同一数值和单位/);
+  assert.match(preview('XL-039/YS-013'), /不据节奏评价、记录或诊断情绪/);
+  assert.match(preview('YS-008/YS-009'), /复版只移一处，台词语速、手势与原情节不改/);
+  assert.match(preview('YS-010/ZH-044'), /记素材段号、起止时码、前后句和粗剪位置/);
+  assert.match(preview('KX-066/YS-020'), /无同条件记录只验导览/);
+  assert.match(preview('YS-020/ZH-005'), /只改一处箭头或标记/);
   assert.match(preview('LD-045/YS-015'), /同锅冷却染液，等时浸染、同法晾干，只换蜡笔或夹片/);
   assert.match(preview('LD-045/YS-032'), /同时放入一锅冷却后的染液，同刻取出并排晾.*蜡画还是夹压/);
   for (const key of ['LD-045/YS-015', 'LD-045/YS-032']) {
