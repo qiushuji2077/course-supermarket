@@ -316,6 +316,7 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('XK-005/XK-099'), /教师接妥并固定的舵机.*动作范围不伸手/);
   assert.match(preview('XK-007/XL-034'), /可旁听或退出/);
   assert.match(preview('XK-017/ZH-008'), /教师在安全平地固定设备.*雷雨就用已录数据/);
+  assert.match(preview('XK-033/YW-021'), /睁眼定点观察，不蒙眼移动.*两桌用相同空白底图/);
   assert.match(preview('LD-045/YS-015'), /同锅冷却染液，等时浸染、同法晾干，只换蜡笔或夹片/);
   assert.match(preview('LD-045/YS-032'), /同时放入一锅冷却后的染液，同刻取出并排晾.*蜡画还是夹压/);
   for (const key of ['LD-045/YS-015', 'LD-045/YS-032']) {
