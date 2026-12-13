@@ -14,7 +14,10 @@ test('reviewed candidates retain evidence slots and observable assessment criter
   assert.deepEqual(pairs.items.get('DY-016/DY-031').roles.find(role => role.id === 'DY-016').additionalLessons, [3]);
   const catalog = loadCatalog();
   assert.match(catalog.get('LD-045').outline.assessment[3], /数染色越入留白线的处数/);
-  assert.match(catalog.get('DY-017').outline.assessment[1], /校规编号能在原页找到/);
+  const civicOutline = catalog.get('DY-017').outline;
+  assert.match(civicOutline.lessons[2][2], /四年级.*规则卡编号或只拍配对结果；五至六年级.*校规编号或法律名称及条文号/);
+  assert.match(civicOutline.assessment[1], /四年级：用规则卡编号或配对照片.*不另交书面引文/);
+  assert.match(civicOutline.assessment[1], /五至六年级：校规编号或法律名称及条文号任选其一，能回查原文/);
   assert.match(catalog.get('XK-137').outline.lessons[0][2], /后两个环节统一用教师表/);
 });
 
