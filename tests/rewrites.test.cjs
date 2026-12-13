@@ -15,6 +15,10 @@ test('reading and interview rewrites carry the same constraints into the lesson 
   assert.equal(catalog.get('YW-005').outline.lessons[4][1], '辩论社团');
   assert.match(catalog.get('YW-012').outline.lessons[3][2], /播前.*试读/);
   assert.match(catalog.get('YW-015').outline.assessment[0], /朗读选择及理由/);
+  const reading = catalog.get('YW-015').outline;
+  assert.match(reading.duration, /教学周晨读一首/);
+  assert.match(reading.materials.join(''), /按学校实际教学周选篇/);
+  assert.doesNotMatch(JSON.stringify(reading), /300首|三百首/);
   assert.match(catalog.get('YW-027').outline.assessment[0], /诗歌本.*持续写作/);
   const interview = catalog.get('YW-010').outline;
   assert.match(interview.lessons[0][2], /样页审定后30天内且不晚于学年末/);
