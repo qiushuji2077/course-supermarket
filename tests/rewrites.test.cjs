@@ -1286,6 +1286,12 @@ test('music previews establish the baseline and preserve the original performanc
   const inquiry = key => engine.generate(key.split('/').map(id => catalog.get(id))).phases[1].task;
   assert.match(inquiry('YS-035/YS-101'), /先在四拍格写.*再把谱交.*换指挥再奏/);
   assert.match(inquiry('YS-039/YS-040'), /只改收拍手势.*指挥全程不开口/);
+  const phase = (key, i) => engine.generate(key.split('/').map(id => catalog.get(id))).phases[i].task;
+  assert.match(phase('KX-119/YS-026', 3), /移到另一空拍.*再试.*是否仍遮盖/);
+  assert.match(phase('XL-039/YS-026', 0), /标休止拍，再交演奏组/);
+  assert.match(phase('YS-026/YS-035', 0), /圈定密处只改一格.*交图后/);
+  assert.match(phase('JX-110/YS-026', 0), /没有灯幕时.*同一纸幕框.*大影首次亮出/);
+  assert.match(pairs.items.get('LD-045/YS-032').roles[0].work, /未改的原纸样.*不拿复剪稿描布/);
 });
 
 test('paper-art previews prepare the baseline before attaching the second version', () => {
