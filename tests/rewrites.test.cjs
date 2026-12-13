@@ -713,6 +713,10 @@ test('field and market previews distinguish source records from what the audienc
   const plan = key => engine.generate(key.split('/').map(id => catalog.get(id)));
   const exhibit = plan('DY-103/KX-023');
   assert.match(exhibit.phases[1].task, /先发可读原签.*记录在哪一处没找到/);
+  assert.match(exhibit.phases[0].task, /左缘的一枚凸点.*右半的三道横纹/);
+  assert.match(plan('KX-018/XL-159').phases[0].task, /找不到.*不将旧痕作基线/);
+  assert.match(plan('KX-032/LD-025').phases[3].task, /实际看过且无出苗才记0.*没看就记未观察/);
+  assert.match(plan('KX-042/LD-126').phases[1].task, /不为凑投料目标越线.*不尝也不带回/);
   assert.match(exhibit.phases[3].task, /仅凭改签.*重新定位原来的两处/);
   const market = plan('LD-022/SX-009');
   assert.match(market.phases[3].task, /售出、余量及成交额.*复算|复算售出、余量及成交额/);
