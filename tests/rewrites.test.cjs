@@ -1318,6 +1318,11 @@ test('paper-art previews prepare the baseline before attaching the second versio
   assert.match(plan('JX-120/YS-032').phases[1].task, /做出衬贴样后再与.*试排稿并排/);
 });
 
+test('the school-only shadow group hands off the same drawing and guesses', () => {
+  const plan = engine.generate(['JX-011', 'YS-024'].map(id => catalog.get(id)));
+  assert.match(plan.phases[0].task, /校内同伴照同页及同角色卡.*两种组织方式都交两张描图和猜测贴签/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
