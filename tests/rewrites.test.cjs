@@ -310,6 +310,9 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('TY-020/TY-038'), /裁判避开球路.*争议暂停交教师/);
   assert.match(preview('TY-043/XK-038'), /破球先停并收清碎片/);
   assert.match(preview('TY-047/TY-091'), /网柱加垫.*不跳发、不争网.*落后三分/);
+  assert.match(preview('TY-073/TY-091'), /同队同起步、同下手喂球和框线.*不跳发、扣拦或鱼跃/);
+  assert.match(preview('TY-090/XL-170'), /先留睡眠、交通和恢复.*不收真实成绩、健康或受压情况/);
+  assert.match(preview('TY-118/TY-121'), /短局轮换休息.*不触身、推挤、抱摔/);
   assert.match(preview('LD-045/YS-015'), /同锅冷却染液，等时浸染、同法晾干，只换蜡笔或夹片/);
   assert.match(preview('LD-045/YS-032'), /同时放入一锅冷却后的染液，同刻取出并排晾.*蜡画还是夹压/);
   for (const key of ['LD-045/YS-015', 'LD-045/YS-032']) {
