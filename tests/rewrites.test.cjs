@@ -1010,6 +1010,10 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('KX-018/KX-044'), /不用直晒、干土或积水，不徒手传递/);
   assert.match(preview('KX-060/KX-066'), /相同角度、幅度及次数/);
   assert.match(preview('KX-019/XK-001'), /不用真水果.*仅存放栏不同/);
+  assert.match(preview('KX-017/XK-001'), /与原问同号的纸面初答/);
+  assert.match(preview('KX-019/XK-001'), /覆盖半格及以上才计一格，两人独立复点/);
+  assert.match(preview('LD-002/XK-001'), /不当物种鉴定.*单次有无积水不能推出长期适宜/);
+  assert.match(preview('LD-057/XK-001'), /先附教师备好的纸面初答.*与两份|先附教师备好的纸面初答.*把待查用途同两份/);
   assert.match(preview('KX-066/LD-039'), /不用访客处理蒜瓣或换水/);
   assert.match(preview('SX-019/SX-030'), /只用大纸片，不用可吞的小件/);
   assert.match(preview('SX-019/SX-030'), /怎样获胜.*两场分别留到游戏课/);
