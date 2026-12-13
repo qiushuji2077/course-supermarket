@@ -11,6 +11,15 @@ const library = engine.prepare([...catalog.values()]);
 const [sample] = table.items.values();
 const sampleCourses = sample.roles.map(role => catalog.get(role.id));
 
+test('pepper packaging starts from measured sizes without scheduling the earlier measurement lesson', () => {
+  const ids = ['KX-002', 'LD-023'];
+  const plan = engine.generate(ids.map(id => catalog.get(id)));
+  assert.match(plan.phases[0].task, /已填的果实规格单/);
+  assert.match(plan.phases[3].task, /用同尺寸纸模试放和取出/);
+  assert.match(plan.timingDetail, /第5课次（2\+3\+3课时）；.*第3课次（每学年）$/);
+  assert.doesNotMatch(plan.timingDetail, /第4课次/);
+});
+
 test('bird monitoring schedules the lesson that produces unconfirmed sightings', () => {
   const plan = engine.generate(['YY-001', 'ZH-091'].map(id => catalog.get(id)));
   assert.equal(plan.timing, '约 90 分钟');
