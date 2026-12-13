@@ -1201,6 +1201,13 @@ test('the parent enquiry rehearsal ends with a mock reply readers can route', ()
   assert.doesNotMatch(outline.lessons[3][2], /接手的日期|继续跟进/);
 });
 
+test('the grid workshop keeps an independent reviewer with only one group', () => {
+  const { lessons, assessment } = catalog.get('XK-115').outline;
+  assert.match(lessons[0][2], /只设一组时.*由教师复核/);
+  assert.match(lessons[3][2], /仅一组时由教师核签/);
+  assert.match(assessment[1], /非作者复核/);
+});
+
 test('reading and local history outlines distinguish comparison evidence from coverage', () => {
   assert.match(catalog.get('DY-008').outline.assessment[0], /两张编号史料.*区别游览顺序与史事先后/);
   const outline = catalog.get('JX-009').outline;
