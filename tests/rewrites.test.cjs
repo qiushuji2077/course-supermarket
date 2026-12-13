@@ -1515,6 +1515,12 @@ test('program and box comparisons preserve an original', () => {
   assert.match(task('XK-046/ZH-062', 1), /只移一面得到第二图/);
 });
 
+test('an unbuilt stand or unavailable field observation keeps its source distinct', () => {
+  const task = (key, phase) => engine.generate(key.split('/').map(id => catalog.get(id))).phases[phase].task;
+  assert.match(task('YS-031/ZH-055', 1), /改前照片或同类纸筒/);
+  assert.match(pairs.items.get('YS-034/ZH-060').roles[0].work, /教师同机位两时段照片/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
