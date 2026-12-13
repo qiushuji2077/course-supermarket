@@ -84,9 +84,13 @@ test('YS-042/ZH-062 keeps its trial and verification aligned', () => {
 });
 
 test('DY-036/TY-022 keeps its trial and verification aligned', () => {
-  const flow = JSON.stringify(engine.generate('DY-036/TY-022'.split('/').map(id => catalog.get(id))).phases);
+  const plan = engine.generate('DY-036/TY-022'.split('/').map(id => catalog.get(id)));
+  const flow = JSON.stringify(plan.phases);
   assert.match(flow, /每次都记是否踩线、方向是否正确和有没有人挡出口/);
   assert.match(flow, /两轮踩线、错向和堵出口/);
+  assert.match(plan.phases[1].task, /五名学生按固定顺序用指定脚各慢试一次/);
+  assert.match(flow, /仍由原来五名学生按原顺序各慢试一次.*同一只脚和同一入口/);
+  assert.match(flow, /两轮人员不齐就只记观察，不作前后比较/);
 });
 
 test('the ground-game station checks a single entrance change against the same rotation counts', () => {
