@@ -1019,6 +1019,11 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('SX-004/SX-035'), /在教室桌边操作，不用绳子，也不占过道/);
   assert.match(preview('SX-038/TY-008'), /先热身再低速折返.*分组倒序且不排名/);
   assert.match(preview('KX-014/SX-038'), /画成柱图与折线图，缺测不连/);
+  assert.match(preview('KX-014/SX-038'), /实走未见记零，漏走写缺.*天气和季节也可能影响观察/);
+  assert.match(preview('KX-028/SX-038'), /凑不齐两格交不可比理由.*未识别但已见仍计入分母/);
+  assert.match(preview('LD-020/SX-028'), /折成每人份再比较.*无同份可购食材就记未找到/);
+  assert.match(preview('LD-023/SX-028'), /其余克数不动，等克替换一项.*过敏资料就留待查/);
+  assert.match(preview('SX-013/SX-028'), /从原行程到达时刻加各自模拟用餐时长算离开时刻/);
   assert.match(preview('KX-032/ZH-053'), /同光温、种数和给水时刻，只改给水量，按胚根露出计数/);
   assert.match(preview('KX-089/LD-136'), /分别装入原盒与减量盒；同一人从教师标的同一低位/);
   assert.match(preview('YY-005/YY-117'), /不捕捉或触碰昆虫/);
