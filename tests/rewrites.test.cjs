@@ -110,3 +110,9 @@ test('the rewritten campus rainfall comparison distinguishes coverage from total
   assert.match(plan.drivingQuestion, /有效观测天数相同.*比较合计/);
   assert.match(JSON.stringify(plan.phases), /缺测断线/);
 });
+
+test('the three-frame bird preview keeps repeated sightings and unknown counts distinct', () => {
+  const plan = engine.generate(['JX-109', 'XK-038'].map(id => catalog.get(id)));
+  assert.match(plan.drivingQuestion, /无法辨认写问号.*最高同见数.*相加.*不是总只数/);
+  assert.match(JSON.stringify(plan.phases), /未知不是零/);
+});
