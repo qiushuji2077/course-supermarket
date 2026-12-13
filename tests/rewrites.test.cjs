@@ -1504,6 +1504,11 @@ test('physical and paper comparisons start from documented baseline artifacts', 
   assert.match(plan('ZH-046/ZH-121').phases[1].task, /逐杯登记基线/);
 });
 
+test('indoor seedlings carry their identifiers before the trial', () => {
+  const task = (key, phase) => engine.generate(key.split('/').map(id => catalog.get(id))).phases[phase].task;
+  assert.match(task('KX-032/ZH-053', 0), /登记日期、盒号和格位/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
