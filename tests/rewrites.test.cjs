@@ -11,6 +11,12 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('YS-042/ZH-062 keeps its trial and verification aligned', () => {
+  const flow = JSON.stringify(engine.generate('YS-042/ZH-062'.split('/').map(id => catalog.get(id))).phases);
+  assert.match(flow, /同一件轻物.*放前及放稳后同一标点的离桌高度/);
+  assert.match(flow, /没有可比读数.*照片组只报可读尺寸/);
+});
+
 test('DY-036/TY-022 keeps its trial and verification aligned', () => {
   const flow = JSON.stringify(engine.generate('DY-036/TY-022'.split('/').map(id => catalog.get(id))).phases);
   assert.match(flow, /每次都记是否踩线、方向是否正确和有没有人挡出口/);
