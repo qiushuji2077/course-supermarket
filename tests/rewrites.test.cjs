@@ -11,6 +11,15 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('reading and observation fusions verify evidence before reporting a conclusion', () => {
+  const plan = key => engine.generate(key.split('/').map(id => catalog.get(id)));
+  assert.match(plan('YW-033/YW-127').phases[1].task, /初解.*再拆第3段揭晓页/);
+  assert.match(plan('YW-042/YW-044').phases[1].task, /伯牙的琴声.*别只凭停顿判义/);
+  assert.match(plan('LD-002/YW-026').phases[0].task, /缺共同植株或配对读数.*不做两日差值/);
+  assert.match(plan('LD-025/YW-026').phases[1].task, /只写一日实见，不拼凑变化/);
+  assert.match(plan('LD-027/YW-026').phases[3].task, /教师带队沿田边目测/);
+});
+
 test('remaining lesson products have usable steps and references', () => {
   const plan = key => engine.generate(key.split('/').map(id => catalog.get(id)));
   assert.match(plan('YW-033/YW-034').phases[1].task, /两篇课文，各抄一处人物行动和页码/);
