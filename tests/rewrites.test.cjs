@@ -146,6 +146,12 @@ test('paper bridge exhibitors use the same reference-line stopping rule as the b
   assert.doesNotMatch(JSON.stringify(plan), /塌下/);
 });
 
+test('an existing print station uses a second visitor to check the revised card', () => {
+  const plan = engine.generate(['KX-023', 'ZH-068'].map(id => catalog.get(id)));
+  assert.match(JSON.stringify(plan), /已有安全常设试印台/);
+  assert.match(JSON.stringify(plan.phases), /照原卡.*未试过的另一位访客按新卡/);
+});
+
 test('revised courses distinguish shared cube faces, reachable buses, and paper-only cooking work', () => {
   const math = catalog.get('SX-006');
   assert.match(math.outline.lessons[1][2], /对角线.*两条完整竖棱/);
