@@ -11,6 +11,37 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('second-round review keeps public previews and course directions consistent', () => {
+  const preview = key => engine.generate(key.split('/').map(id => catalog.get(id)));
+  const title = preview('SX-042/YY-037').names[0];
+  assert.match(title, /多选菜单的一道菜/);
+  assert.doesNotMatch(title, /单选/);
+
+  const sound = preview('KX-119/YS-026');
+  const production = sound.phases.find(phase => phase.title === '制作');
+  assert.match(production.roles.find(role => role.id === 'YS-026').text,
+    /只用教师预封的同材短盒.*不接触散装豆粒/);
+  assert.doesNotMatch(JSON.stringify(sound), /自制乐器/);
+
+  const rope = catalog.get('TY-102');
+  assert.match(rope.intro, /换头绳前后各观察一轮，每轮最多十五秒/);
+  assert.match(rope.outline.lessons[2][2], /首轮后换头绳.*复记一次/);
+
+  const watering = preview('LD-053/ZH-055');
+  assert.match(watering.phases[0].task, /试验组用细孔盖，对照组用粗孔盖/);
+  assert.match(watering.phases.at(-1).task, /逐周用粗孔组减细孔组，再加总有效周差额.*任一组未渗则整对不计/);
+
+  const bridge = catalog.get('KX-004').outline;
+  assert.match(bridge.lessons[2][2], /同一轻载片质量和安全片数上限.*首次可见变形或支座滑动就停/);
+  assert.match(bridge.assessment[1], /到限未见变形/);
+});
+
+test('the rendered fusion catalog avoids public inference jargon', () => {
+  for (const key of pairs.items.keys()) {
+    assert.doesNotMatch(JSON.stringify(engine.generate(key.split('/').map(id => catalog.get(id)))), /推断/, key);
+  }
+});
+
 test('the flag rugby preview and fourth lesson use the same non-contact turnover rule', () => {
   const { lessons, safety } = catalog.get('TY-118').outline;
   assert.match(lessons[3][2], /只拔软带.*第四次合法带停换球权/);
