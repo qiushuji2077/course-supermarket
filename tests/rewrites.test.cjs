@@ -200,3 +200,26 @@ test('the three-frame bird preview keeps repeated sightings and unknown counts d
   assert.match(plan.drivingQuestion, /无法辨认写问号.*最高同见数.*相加.*不是总只数/);
   assert.match(JSON.stringify(plan.phases), /未知不是零/);
 });
+
+test('the Lovelace worksheet carries a consistent fourth-step correction through the final sum', () => {
+  const { lessons } = catalog.get('XK-150').outline;
+  assert.match(lessons[1][2], /系数4、14、28\/3/);
+  assert.match(lessons[2][2], /B7＝−\(A0＋4×1\/6＋14×\(−1\/30\)＋\(28\/3\)×1\/42\)/);
+  const knownTerms = 420 - 294 + 140;
+  assert.equal(-(-245 + knownTerms), -21);
+  assert.equal(-(-405 + knownTerms), 139);
+});
+
+test('the grip-change preview uses the median of each complete set rather than raw trials', () => {
+  const plan = engine.generate(['TY-043', 'XK-038'].map(id => catalog.get(id)));
+  const phases = JSON.stringify(plan.phases);
+  assert.match(phases, /三笔连续托击次数、中间数和缺测记号按随机号交给制图组/);
+  assert.match(phases, /每次一换减三次一换的差值；有一档未集齐三笔就不画/);
+});
+
+test('the apple game preview hands off and tests the simultaneous catch and floor case', () => {
+  const plan = engine.generate(['XK-024', 'XK-048'].map(id => catalog.get(id)));
+  const roles = plan.phases.find(phase => phase.title === '制作').roles;
+  assert.match(roles.find(role => role.id === 'XK-024').text, /三张同编号轨迹卡交给游戏组/);
+  assert.match(roles.find(role => role.id === 'XK-048').text, /同拍先判接住，计一分并移除一次，不再检查触底/);
+});
