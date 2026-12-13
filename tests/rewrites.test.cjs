@@ -11,6 +11,22 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('home art submission and the three-meter riding trial match their course descriptions', () => {
+  const art = catalog.get('JX-019');
+  assert.match(art.intro, /班级只交纸面重排/);
+  assert.match(art.outline.lessons[3][2], /班级只展示原图加纸面构图/);
+  const riding = catalog.get('TY-098');
+  assert.match(riding.intro, /试独骑三米/);
+  assert.match(riding.outline.lessons[3][2], /教师签过才.*独骑三米/);
+  assert.match(riding.outline.assessment[1], /获准试骑三米另记/);
+});
+
+test('the doodle exercise names the same number of supplemental cards in both views', () => {
+  const doodles = catalog.get('XK-098');
+  assert.match(doodles.intro, /补三张纸卡/);
+  assert.match(doodles.outline.lessons[2][2], /补三张纸卡/);
+});
+
 test('second-round review keeps public previews and course directions consistent', () => {
   const preview = key => engine.generate(key.split('/').map(id => catalog.get(id)));
   const title = preview('SX-042/YY-037').names[0];
