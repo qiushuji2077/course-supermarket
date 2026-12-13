@@ -1495,6 +1495,15 @@ test('process film edits record the reason and reviewer', () => {
   assert.match(plan.phases[3].task, /理由、核阅组代号和复看结果/);
 });
 
+test('physical and paper comparisons start from documented baseline artifacts', () => {
+  const plan = key => engine.generate(key.split('/').map(id => catalog.get(id)));
+  assert.match(plan('ZH-039/ZH-136').phases[1].task, /边界相同、规则不同.*按版本收/);
+  assert.match(plan('ZH-035/ZH-044').phases[1].task, /原来提示的位置.*按原路线复走/);
+  assert.match(plan('LD-080/ZH-046').phases[1].task, /不能回原位就不试下一轮/);
+  assert.match(plan('LD-088/ZH-046').phases[1].task, /不按压花瓣/);
+  assert.match(plan('ZH-046/ZH-121').phases[1].task, /逐杯登记基线/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
