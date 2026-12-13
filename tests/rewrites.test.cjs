@@ -11,6 +11,12 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('YS-003 specifies the restored outline checks', () => {
+  const { outline } = catalog.get('YS-003');
+  assert.match(outline.lessons[1][2], /八小节.*试唱三次/);
+  assert.match(outline.assessment.join('；'), /至少两次在提示拍进入/);
+});
+
 test('TY-020 specifies the restored outline checks', () => {
   const { outline } = catalog.get('TY-020');
   assert.match(JSON.stringify(outline.lessons), /五次有三次.*四格纸.*连续对送三拍.*停球避让/);
