@@ -41,7 +41,7 @@ test('pepper packaging starts from measured sizes without scheduling the earlier
   const plan = engine.generate(ids.map(id => catalog.get(id)));
   assert.match(plan.phases[0].task, /已填的果实规格单/);
   assert.match(plan.phases[3].task, /用同尺寸纸模试放和取出/);
-  assert.match(plan.timingDetail, /第5课次（2\+3\+3课时）；.*第3课次（每学年）$/);
+  assert.match(plan.timingDetail, /第5课次（25分钟）；.*第3课次（20分钟）$/);
   assert.doesNotMatch(plan.timingDetail, /第4课次/);
 });
 

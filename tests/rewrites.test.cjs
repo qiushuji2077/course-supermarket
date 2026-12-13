@@ -11,6 +11,37 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('annual course schedules are not billed as fusion activity time', () => {
+  const timings = {
+    'DY-015/DY-082': '约 40 分钟',
+    'KX-054/LD-002': '约 40 分钟',
+    'LD-002/XK-001': '约 40 分钟',
+    'KX-002/LD-016': '约 40 分钟',
+    'LD-016/ZH-002': '约 35 分钟',
+    'KX-002/LD-023': '约 45 分钟',
+    'LD-023/SX-028': '20 分钟；1 课时',
+    'LD-023/SX-008': '约 55 分钟',
+    'LD-023/LD-054': '20 分钟；1 课时',
+    'DY-015/LD-103': '约 40 分钟',
+    'DY-015/XL-131': '约 40 分钟',
+    'LD-002/YW-026': '约 60 分钟',
+    'YW-002/YW-046': '约 40 分钟',
+    'LD-002/ZH-053': '约 60 分钟',
+    'LD-023/YY-123': '约 60 分钟',
+  };
+  for (const [key, time] of Object.entries(timings)) {
+    const plan = engine.generate(key.split('/').map(id => catalog.get(id)));
+    assert.equal(plan.timing, time, key);
+    assert.doesNotMatch(plan.timingDetail, /每学年|全学年/, key);
+  }
+  const preview = key => engine.generate(key.split('/').map(id => catalog.get(id)));
+  assert.match(preview('LD-023/YY-123').timingDetail, /第1课次（9分钟）.*第2课次（19分钟）.*第3课次（12分钟）/);
+  assert.match(preview('LD-023/SX-008').timingDetail, /第4课次（15分钟）/);
+  assert.match(preview('LD-002/YW-026').timingDetail, /第1课次（10分钟）/);
+  assert.match(preview('KX-054/LD-002').phases.find(phase => phase.title === '制作').roles[0].text, /两次看画共安排二十分钟，分在不同季节/);
+  assert.match(preview('LD-002/ZH-053').phases.find(phase => phase.title === '制作').roles[0].text, /连续八周每周到同一盆旁量一次/);
+});
+
 test('the paper cue exercise permits accessible cues or opting out without actual noise', () => {
   const plan = engine.generate(['XL-174', 'XL-176'].map(id => catalog.get(id)));
   assert.match(plan.phases.find(phase => phase.task.includes('模拟噪音')).task, /静态卡或低声描述模拟噪音.*大字或触感标记.*退出/);
