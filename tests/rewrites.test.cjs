@@ -11,6 +11,25 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('source repairs retain the active exercise, materials, and cited lesson', () => {
+  const freezing = catalog.get('KX-038').outline;
+  assert.match(freezing.lessons[1][2], /教师课前用敞口塑料容器取得的两轮水样记录/);
+  assert.doesNotMatch(freezing.materials.join(''), /试管/);
+  assert.match(catalog.get('TY-025').outline.duration, /十分钟课间/);
+  assert.match(catalog.get('TY-116').outline.lessons[2][2], /每四分钟.*岔气立即停止运动/);
+  assert.doesNotMatch(catalog.get('XL-016').outline.materials.join(''), /聽/);
+  assert.equal(pairs.items.get('TY-020/TY-038').roles.find(role => role.id === 'TY-020').lesson, 2);
+  assert.deepEqual(pairs.items.get('YS-032/YS-100').roles.find(role => role.id === 'YS-100').additionalLessons, [1, 2]);
+  assert.deepEqual(pairs.items.get('YS-032/YY-018').roles.find(role => role.id === 'YY-018').additionalLessons, [3]);
+  assert.match(catalog.get('YW-057').outline.lessons[3][2], /「找成人」第三栏/);
+  assert.match(catalog.get('XK-136').outline.safety.join(''), /不接市电电器/);
+  assert.match(catalog.get('TY-010').outline.lessons[3][2], /参加了几人次.*等候格还有几人/);
+  assert.match(catalog.get('TY-108').outline.materials.join(''), /界外碰地点分栏的判例单/);
+  assert.deepEqual(pairs.items.get('YW-051/YW-063').roles.find(role => role.id === 'YW-063').additionalLessons, [2]);
+  assert.deepEqual(pairs.items.get('XL-214/YW-121').roles.find(role => role.id === 'XL-214').additionalLessons, [3]);
+  assert.equal(pairs.items.get('DY-015/DY-082').roles.find(role => role.id === 'DY-015').lesson, 3);
+});
+
 test('home art submission and the three-meter riding trial match their course descriptions', () => {
   const art = catalog.get('JX-019');
   assert.match(art.intro, /班级只交纸面重排/);
@@ -184,6 +203,7 @@ test('P1 fusion previews allow a failed vote, distinguish sample data, and accom
   const rhythm = preview('TY-003/TY-025');
   assert.match(rhythm, /教师示范.*无绳跨格/);
   assert.match(rhythm, /等距.*纸拍条|纸拍条.*等距/);
+  assert.match(rhythm, /10分钟课间/);
 });
 
 test('the rewritten campus rainfall comparison distinguishes coverage from totals', () => {
@@ -201,8 +221,8 @@ test('language rewrites use the same facts and decisions in activities and asses
   assert.match(debate[4].activity, /逐条表决.*理由随草案归档/);
   assert.match(debate[5].activity, /上一课的票决记录.*不重新表决/);
   const robot = catalog.get('YY-135');
-  assert.match(robot.intro, /看起来会熨衣.*渡轮机器人不能加热/);
-  assert.match(robot.outline.assessment[1], /外观线索.*未证实.*不误记为明确否定/);
+  assert.match(robot.outline.lessons[1][2], /三卡没有明确否定，不把未展示写成 It can’t/);
+  assert.doesNotMatch(JSON.stringify(robot), /四号|Kai cannot heat food/);
   const poems = engine.generate(['DY-024', 'YW-003'].map(id => catalog.get(id)));
   assert.match(JSON.stringify(poems.phases), /不录音录像.*不公开姓名或留影/);
 });
