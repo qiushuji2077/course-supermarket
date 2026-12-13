@@ -1175,6 +1175,12 @@ test('the nets workshop also lets peers refold a cylindrical paper object', () =
   assert.match(catalog.get('XK-046').outline.lessons[2][2], /圆筒形纸物.*画侧面与圆面.*另一组凭打印件复折/);
 });
 
+test('classroom comparison materials support the stated checks', () => {
+  assert.match(catalog.get('XK-128').outline.materials[1], /种类、俗名、所在区域/);
+  assert.match(catalog.get('XK-134').outline.lessons[1][2], /遮住的模块数相同.*第二张测定位角/);
+  assert.match(catalog.get('LD-124').outline.assessment.at(-1), /未验证能用于真实辅具/);
+});
+
 test('reading and local history outlines distinguish comparison evidence from coverage', () => {
   assert.match(catalog.get('DY-008').outline.assessment[0], /两张编号史料.*区别游览顺序与史事先后/);
   const outline = catalog.get('JX-009').outline;
