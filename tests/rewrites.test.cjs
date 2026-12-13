@@ -416,6 +416,10 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('YW-097/YW-140'), /保留词语、动作和两线索，只换断句分句/);
   assert.match(preview('YW-140/YY-161'), /在各语言内以短句版为基准/);
   assert.match(preview('YW-140/YY-154'), /不把语言差异当视角效果/);
+  assert.match(preview('YY-035/YY-141'), /第三份离线样本和独立出处卡/);
+  assert.match(preview('YY-026/YY-130'), /钝边大纸片.*不用玻璃或真种子/);
+  assert.match(preview('YS-103/YW-012'), /同一句同拍轻说、轻唱，不牵手不系绳/);
+  assert.match(preview('YS-133/YY-103'), /只把重音移到一个相关词，停连和拍速不变/);
   assert.match(preview('LD-045/YS-015'), /同锅冷却染液，等时浸染、同法晾干，只换蜡笔或夹片/);
   assert.match(preview('LD-045/YS-032'), /同时放入一锅冷却后的染液，同刻取出并排晾.*蜡画还是夹压/);
   for (const key of ['LD-045/YS-015', 'LD-045/YS-032']) {
