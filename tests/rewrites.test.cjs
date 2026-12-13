@@ -298,6 +298,16 @@ test('the menu fusion separates multi-select survey counts from replacement draw
   const phases = JSON.stringify(plan.phases);
   assert.match(phases, /有效票总数减该道票数.*得到未选人数/);
   assert.match(phases, /哪张图的分母是有效问卷数、哪张是模拟轮数/);
+  assert.match(plan.phases[3].task, /两类之和应等于各图分母.*复算百分数/);
+});
+
+test('third packet rewrites tie the assessment to data collected in class', () => {
+  const survey = catalog.get('XK-129').outline;
+  assert.match(survey.safety.join(''), /不问姓名、照片或联系方式/);
+  assert.match(survey.assessment.join(''), /分别处理重复登记及错单位/);
+  const plan = engine.generate(['KX-012', 'YY-040'].map(id => catalog.get(id)));
+  assert.match(plan.phases[1].task, /另一天在同一时段复测/);
+  assert.match(plan.phases[3].task, /日期、单位和测点核对两日原记/);
 });
 
 test('an existing print station uses a second visitor to check the revised card', () => {
