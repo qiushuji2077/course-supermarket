@@ -142,6 +142,7 @@ test('reviewed roles can complete their work after a partner hands results back'
   assert.deepEqual(production.roles.map(role => role.id), ['YS-043', 'ZH-062', 'YS-043']);
   assert.match(production.roles[0].text.split('」，').at(-1), /交同一通道的实测、角色动线和两版改图/);
   assert.match(production.roles[1].text.split('」，').at(-1), /交接边展开图和用料支撑记录，比较两种材料/);
+  assert.match(production.roles[1].text, /无同版打印实物时交带尺照片，仅核净宽、开口与边距/);
   assert.match(production.roles[2].text.split('」，').at(-1), /收到纸模与打印件对照记录后.*同一套角色卡复走/);
 });
 
