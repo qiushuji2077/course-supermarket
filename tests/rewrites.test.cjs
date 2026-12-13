@@ -344,6 +344,13 @@ test('background diagnosis keeps the first model for blind testing when no error
   assert.match(packaging.text, /没发现背景错例就用首版盲测；发现才.*重训.*再开盲测袋/);
 });
 
+test('sorting assessment checks the actuator that students actually used', () => {
+  const { lessons, materials, assessment } = catalog.get('XK-005').outline;
+  assert.match(lessons[2][2], /首轮分别记识别和料格或灯号/);
+  assert.match(materials.join(''), /舵机或指示灯/);
+  assert.match(assessment[1], /用舵机时.*实际位置；用指示灯时.*约定灯号/);
+});
+
 test('the menu fusion separates multi-select survey counts from replacement draws', () => {
   const plan = engine.generate(['SX-042', 'YY-037'].map(id => catalog.get(id)));
   const phases = JSON.stringify(plan.phases);
