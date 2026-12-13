@@ -56,6 +56,10 @@ test('fusion records distinguish field, source and missing evidence', () => {
   assert.match(task('KX-011/XK-033', 1), /成对存档.*高度.*不另出门测/);
   assert.match(task('XL-227/YY-153', 0), /虚构午休.*同一午休时段.*不向同学另收/);
   assert.match(task('XL-165/YY-156', 1), /rough 和 still 替换原 calm，只换此词/);
+  assert.match(task('YY-155/YY-156', 0), /匿名.*不用于.*正式说明/);
+  assert.match(task('YW-145/YY-161', 0), /两条同层理由/);
+  assert.match(task('JX-090/YY-168', 3), /仍缺页或找不到证据就标该题未答/);
+  assert.match(task('YS-087/YY-171', 1), /三句只涉两端.*过渡图只作想象/);
   assert.match(task('DY-024/YW-003', 1), /改成诗后再选稿.*节目签.*未获同意就不排入/);
   assert.match(task('XL-145/YY-091', 1), /明确同意才移动纸人.*无回应.*备选时间与地点/);
   assert.match(task('YW-003/YW-102', 1), /力度、间隔和空拍.*再交给写诗者/);
