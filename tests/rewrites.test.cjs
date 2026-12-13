@@ -11,6 +11,10 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('TY-025 retains the actionable outline requirement', () => {
+  assert.match(JSON.stringify(catalog.get('TY-025').outline), /分读谱、试玩、观察三岗/);
+});
+
 test('miniature woodball separates a hole subtotal from the three-hole total', () => {
   const plan = engine.generate(['TY-038', 'TY-100'].map(id => catalog.get(id)));
   assert.match(plan.phases.at(-1).task, /复算洞内杆数，再用三洞小计复算总杆数/);
