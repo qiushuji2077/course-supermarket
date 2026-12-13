@@ -337,6 +337,24 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('YS-010/ZH-034'), /成人陪同才外出.*同地点各记二十分钟/);
   assert.match(preview('YS-011/ZH-004'), /不冲茶、不用开水/);
   assert.match(preview('YS-011/ZH-035'), /不单独入户.*未获许可改做纸面委托/);
+  assert.match(preview('YS-011/ZH-044'), /有撤回就停用对应素材/);
+  assert.match(preview('YS-018/YW-026'), /不扯叶绑茎.*花粉过敏可改读已有记录/);
+  assert.match(preview('YS-018/ZH-053'), /不独自去水边，不摘取或捕捉/);
+  assert.match(preview('YS-032/ZH-065'), /不放药材香料或可入口填料，成品标仅供展示/);
+  assert.match(preview('YS-042/ZH-062'), /不用美工刀；教师发已冷却的同版打印件/);
+  assert.match(preview('YS-043/ZH-062'), /由教师带队，避开车流.*洁净卡纸和剪刀/);
+  assert.match(preview('YS-045/ZH-004'), /署出处的图片或空茶具，不冲泡、不碰开水/);
+  assert.match(preview('YS-110/YS-136'), /齐答出现三次.*两段插入不同消息/);
+  assert.match(preview('YW-003/YW-102'), /公开展出须先获学生及家长同意/);
+  assert.match(preview('YW-014/ZH-033'), /低亮度灯.*不用阳光或透镜聚光/);
+  assert.match(preview('YW-026/YY-016'), /不尝、不碰陌生植物，带刺的远看/);
+  assert.match(preview('YY-001/ZH-034'), /成人陪同才联系和外出.*前后各二十分钟/);
+  assert.match(preview('YY-014/YY-030'), /仅供课堂试听，不接校园广播/);
+  assert.match(preview('YY-015/YY-023'), /不愿表演可做文字记录.*不发社交平台/);
+  assert.match(preview('YY-035/YY-110'), /不打开链接或附件/);
+  assert.match(preview('ZH-012/ZH-108'), /不接电、不装水的空纸壶.*未达标不交试用/);
+  assert.match(preview('ZH-054/ZH-055'), /同一星期、时段、长度、站位和设施复数/);
+  assert.match(preview('ZH-116/ZH-122'), /同高、同口径、同滤布，只换干介质/);
   assert.match(preview('LD-045/YS-015'), /同锅冷却染液，等时浸染、同法晾干，只换蜡笔或夹片/);
   assert.match(preview('LD-045/YS-032'), /同时放入一锅冷却后的染液，同刻取出并排晾.*蜡画还是夹压/);
   for (const key of ['LD-045/YS-015', 'LD-045/YS-032']) {
