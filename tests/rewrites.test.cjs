@@ -902,6 +902,7 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('JX-017/XK-035'), /重算一个同星期同类别的分钟差.*只保留必要联络/);
   assert.match(preview('XK-045/YS-003'), /学生只唱主旋律，另一声部由程序放/);
   assert.match(preview('XK-045/YS-013'), /试播前先把耳机调低.*重放这两拍/);
+  assert.match(preview('XK-052/YS-030'), /磨平或包好透明片边缘.*不上传学生资料.*移走一层/);
   assert.match(preview('LD-022/YY-123'), /一根、一只苹果和一盒牛奶.*五枚代币/);
   assert.match(preview('LD-051/ZH-014'), /虚构地址和纸样.*不跟车，不用真收件资料或钱款/);
   assert.match(preview('LD-080/ZH-046'), /加重顺序和上限.*新松线或提手歪斜就卸载/);
