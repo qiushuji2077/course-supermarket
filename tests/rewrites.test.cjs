@@ -296,6 +296,10 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('LD-085/XK-109'), /绳不套人体，剪线用圆头剪刀/);
   assert.match(preview('LD-085/XK-089'), /绳不套身，剪线用圆头剪/);
   assert.match(preview('LD-087/XK-117'), /教师验过的圆角预孔条.*不操作钻床、锉刀或切割机/);
+  assert.match(preview('SX-004/SX-119'), /教师扶住才转踏板，手指远离链条和齿盘/);
+  assert.match(preview('SX-039/XK-130'), /三种等可能手势各以三分之一为参照.*远离脸/);
+  assert.match(preview('LD-093/XK-093'), /用颜色和形状区分工序/);
+  assert.match(preview('LD-103/XK-115'), /不碰真实食品、破损容器或捐赠人资料/);
   assert.match(preview('LD-045/YS-015'), /同锅冷却染液，等时浸染、同法晾干，只换蜡笔或夹片/);
   assert.match(preview('LD-045/YS-032'), /同时放入一锅冷却后的染液，同刻取出并排晾.*蜡画还是夹压/);
   for (const key of ['LD-045/YS-015', 'LD-045/YS-032']) {
