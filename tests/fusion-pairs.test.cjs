@@ -376,6 +376,13 @@ test('the weather fit starts with two public stations and excludes missing dates
   assert.doesNotMatch(weatherRole.text.split('：').at(-1), /校际|本校气温/);
 });
 
+test('the cord-weaving fusion produces a merge record separate from the blind-test instructions', () => {
+  const plan = engine.generate(['LD-085', 'XK-109'].map(id => catalog.get(id)));
+  const versionRole = plan.phases.find(phase => phase.title === '制作').roles.find(role => role.id === 'XK-109');
+  assert.match(versionRole.text, /保存原句与两支改法.*记下保留或舍弃哪几个词及理由.*保存合并记录；只把定稿交给第三组盲读/);
+  assert.match(plan.phases.find(phase => phase.title === '展示').task, /将回执附在合并记录后/);
+});
+
 test('browser loads the same offline pair batches and does not expose offline ranking', () => {
   const context = vm.createContext({window: {}, self: {addEventListener() {}}});
   const html = fs.readFileSync('index.html', 'utf8');
