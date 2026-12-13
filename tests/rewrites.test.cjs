@@ -1474,6 +1474,12 @@ test('research and communication plans use defined reference records', () => {
   assert.match(plan('DY-111/ZH-034').phases[1].task, /只移动一项信息位置，不改内容/);
 });
 
+test('safety scenarios never require missing actual observations', () => {
+  assert.match(catalog.get('JX-150').outline.lessons[1][2], /先确认变更.*报平安/);
+  const plan = engine.generate(['JX-018', 'ZH-019'].map(id => catalog.get(id)));
+  assert.match(plan.phases[1].task, /缺现场记录明记未查，仅用绘本和虚构图/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
