@@ -311,6 +311,7 @@ test('field and market previews distinguish source records from what the audienc
 test('a chart trial accepts two correctly read charts and preserves the anonymous vote counts', () => {
   const chart = catalog.get('SX-038').outline;
   assert.match(chart.lessons[2][2], /若两题全对，留原图并写本次无误读/);
+  assert.match(chart.lessons[2][2], /无论答对或修标，都给两题各写一句选图理由.*读单日数或比相邻变化/);
   const plan = engine.generate(['SX-038', 'YY-037'].map(id => catalog.get(id)));
   assert.match(plan.phases[0].task, /已有虚构菜单汇总/);
   assert.match(plan.phases[3].task, /不要求选唯一正确图/);
