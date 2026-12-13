@@ -11,6 +11,14 @@ const library = engine.prepare([...catalog.values()]);
 const [sample] = table.items.values();
 const sampleCourses = sample.roles.map(role => catalog.get(role.id));
 
+test('bird monitoring schedules the lesson that produces unconfirmed sightings', () => {
+  const plan = engine.generate(['YY-001', 'ZH-091'].map(id => catalog.get(id)));
+  assert.equal(plan.timing, '约 90 分钟');
+  assert.match(plan.timingDetail, /第2课次（20分钟）；.*第3课次（25分钟）/);
+  assert.match(plan.phases[1].task, /同一段视频.*辨识特征核对重复项与未确认项/);
+  assert.match(plan.phases[3].task, /零值、缺测和未确认分列/);
+});
+
 test('model UN fusions that use vote records schedule the fifth-session vote', () => {
   const campus = engine.generate(['XL-147', 'YY-001'].map(id => catalog.get(id)));
   assert.equal(campus.timing, '约 110 分钟');
