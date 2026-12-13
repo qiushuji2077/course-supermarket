@@ -395,6 +395,7 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('SX-038/TY-008'), /先热身再低速折返.*分组倒序且不排名/);
   assert.match(preview('KX-014/SX-038'), /画成柱图与折线图，缺测不连/);
   assert.match(preview('KX-032/ZH-053'), /同光温、种数和给水时刻，只改给水量，按胚根露出计数/);
+  assert.match(preview('KX-089/LD-136'), /分别装入原盒与减量盒；同一人从教师标的同一低位/);
   assert.match(preview('LD-045/YS-015'), /同锅冷却染液，等时浸染、同法晾干，只换蜡笔或夹片/);
   assert.match(preview('LD-045/YS-032'), /同时放入一锅冷却后的染液，同刻取出并排晾.*蜡画还是夹压/);
   for (const key of ['LD-045/YS-015', 'LD-045/YS-032']) {
