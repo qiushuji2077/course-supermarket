@@ -290,6 +290,10 @@ test('补齐分类标识现场复测及预试课次', () => {
   assert.match(engine.generate(['ZH-054','ZH-055'].map(id => catalog.get(id))).timingDetail, /垃圾分类方案设计》第1课次.*垃圾分类方案设计》第3课次.*垃圾分类方案设计》第4课次/);
 });
 
+test('将一年级辣椒接班限定为株号日期和叶形', () => {
+  assert.doesNotMatch(JSON.stringify(engine.generate(['KX-002','LD-016'].map(id => catalog.get(id))).phases), /株高|果数/);
+});
+
 test('reviewed fusion previews deliver concrete source handoffs without stale instructions', () => {
   const preview = key => {
     const plan = engine.generate(key.split('/').map(id => catalog.get(id)));
