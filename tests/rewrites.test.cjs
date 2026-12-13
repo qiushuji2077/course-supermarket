@@ -11,6 +11,12 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('the programme archive verifies rescans before recording images as ready to lend', () => {
+  const outline = catalog.get('LD-135').outline;
+  assert.match(outline.lessons[2][2], /按件号和面序重扫或换教师备图.*回看最小字和图边，能辨才登记为可借；仍模糊则标待补/);
+  assert.ok(outline.assessment.some(item => item.includes('首检状态和补图后清晰度')));
+});
+
 test('the tea exhibit collects only evidence available on each label version', () => {
   const plan = engine.generate(['YS-045', 'ZH-004'].map(id => catalog.get(id)));
   assert.match(plan.phases.at(-1).task, /有器形组在图上圈实际用到的轮廓；无器形组只标用到的共同文字，无可用线索就写未找到/);
