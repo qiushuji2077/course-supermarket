@@ -1303,6 +1303,14 @@ test('shadow previews prepare evidence and isolate the change between trials', (
   assert.match(plan('YS-024/YY-041').phases[3].task, /两版都看得清且有依据时可保留原转点/);
 });
 
+test('exhibit previews prepare source labels and permit unchanged or incomplete findings', () => {
+  const plan = key => engine.generate(key.split('/').map(id => catalog.get(id)));
+  assert.match(plan('YS-020/YW-087').phases[3].task, /两处都能找就保留原图/);
+  assert.match(plan('YS-020/YY-038').phases[1].task, /先用.*摆出桌面路线，第一位访客再/);
+  assert.match(pairs.items.get('YS-020/ZH-005').roles[1].work, /初走前配原导览图和标出处的展签/);
+  assert.match(plan('YS-020/ZH-068').phases[3].task, /条件缺失就指出哪项无记录/);
+});
+
 test('paper-art previews prepare the baseline before attaching the second version', () => {
   const plan = key => engine.generate(key.split('/').map(id => catalog.get(id)));
   assert.match(plan('YS-032/ZH-003').phases[0].task, /先交两张.*可拆贴片/);
