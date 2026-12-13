@@ -471,6 +471,8 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('YS-024/YW-062'), /复演只移同一纸偶的一个关节/);
   assert.match(preview('JX-117/YS-020'), /再由新访客复走同样的两入口/);
   assert.match(preview('JX-117/YS-020'), /第2课两入口试走的模块遮挡记录和第3课展签/);
+  assert.match(preview('XK-034/ZH-011'), /同一底稿、相同人数和时限/);
+  assert.match(preview('XK-034/ZH-011'), /在线组只在教师建的班级空间/);
   assert.match(preview('YS-042/ZH-115'), /纸面只记停点、不记板移/);
   assert.match(preview('DY-036/TY-095'), /先能慢推十米并听令停稳/);
   assert.match(preview('TY-131/YS-009'), /保持四步、口令和鼓点/);
