@@ -219,6 +219,9 @@ test('fused games and archive searches preserve their operating limits', () => {
   assert.match(phases('DY-036/TY-022')[1].task, /远离台阶器械.*每次一人，禁止推拉/);
   assert.match(phases('DY-109/YY-035')[3].task, /纸页或离线副本，不点链接或附件/);
   assert.match(phases('JX-121/KX-056')[1].task, /磁体由教师保管，不带到医疗设备旁.*圆头钢条/);
+  assert.match(phases('JX-134/ZH-119')[1].task, /举停卡就立即止演，双方同意才从原台词恢复/);
+  assert.match(phases('KX-002/YW-026')[1].task, /只读旧档，不另采摘、拉扯或品尝植株/);
+  assert.match(phases('KX-004/KX-066')[1].task, /教师批准才让访客逐片加.*不准上手则由教师演示/);
 });
 
 test('a drama handoff can use any existing two-role conflict script', () => {
