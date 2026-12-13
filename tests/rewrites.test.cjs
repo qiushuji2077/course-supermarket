@@ -943,6 +943,11 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('YS-101/YW-012'), /封牢的同形塑料瓶.*不拆瓶、不近耳/);
   assert.match(preview('KX-009/XK-034'), /不接触蚕或改饲养条件/);
   assert.match(preview('KX-018/XK-034'), /不改条件的基线/);
+  assert.match(preview('KX-018/XK-034'), /每轮都从同一空白模板起稿，不接续上一轮成品/);
+  assert.match(preview('KX-018/LD-039'), /同一培养日的叶高和颜色/);
+  assert.match(preview('KX-018/KX-051'), /先发首处两瓶.*给第二处两瓶复做并标瓶号/);
+  assert.match(preview('KX-018/KX-044'), /遮光与散射光/);
+  assert.match(preview('JX-115/KX-012'), /同一张三城图和通用图例/);
   assert.match(preview('KX-018/XK-034'), /线上仅用教师建立的班级空间，不加陌生人/);
   assert.match(preview('KX-054/YS-018'), /只读记录或照片，不靠近真花/);
   assert.match(preview('LD-041/YS-025'), /把针插回针插.*课后清点.*剪尖向下/);
