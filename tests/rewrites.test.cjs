@@ -1537,6 +1537,11 @@ test('paper model and light comparisons build the reference before they test', (
   assert.match(task('SX-130/ZH-062', 1), /分列手算周长、软件近似/);
 });
 
+test('paper reduction measures a baseline before changing the practice', () => {
+  const task = (key, phase) => engine.generate(key.split('/').map(id => catalog.get(id))).phases[phase].task;
+  assert.match(task('DY-044/ZH-055', 1), /按这套口径数基线/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
