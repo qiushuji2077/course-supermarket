@@ -473,6 +473,10 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('XL-151/ZH-102'), /据误读只改一处词或层级/);
   assert.match(preview('DY-037/ZH-067'), /只有资料标出转折才结合地形说明绕行/);
   assert.match(preview('KX-066/LD-003'), /以常规水量箱为基准/);
+  assert.match(preview('LD-016/ZH-002'), /缺凭条就标采收缺记录/);
+  assert.match(preview('LD-088/ZH-046'), /同样片同视角只换有无托具/);
+  assert.match(preview('SX-092/ZH-062'), /不开打印机或用刀具/);
+  assert.match(preview('SX-058/ZH-062'), /只折纸不打印实体/);
   assert.match(preview('LD-045/YS-015'), /同锅冷却染液，等时浸染、同法晾干，只换蜡笔或夹片/);
   assert.match(preview('LD-045/YS-032'), /同时放入一锅冷却后的染液，同刻取出并排晾.*蜡画还是夹压/);
   for (const key of ['LD-045/YS-015', 'LD-045/YS-032']) {
