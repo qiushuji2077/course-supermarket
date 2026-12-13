@@ -1018,6 +1018,9 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('SX-021/YW-103'), /原文的两支方向箭头.*不近水域或采小动物.*不当作原文记载的距离/);
   assert.match(preview('SX-004/SX-035'), /在教室桌边操作，不用绳子，也不占过道/);
   assert.match(preview('SX-038/TY-008'), /先热身再低速折返.*分组倒序且不排名/);
+  assert.match(preview('SX-038/TY-008'), /不适即停.*秒数和停顿次数分栏，统计完整配对数/);
+  assert.match(preview('SX-038/XK-098'), /每人每轮只看一张.*零轮留不适用/);
+  assert.match(preview('JX-111/SX-043'), /两轮都数六只.*不看完成图.*无分歧就留原标签/);
   assert.match(preview('KX-014/SX-038'), /画成柱图与折线图，缺测不连/);
   assert.match(preview('KX-014/SX-038'), /实走未见记零，漏走写缺.*天气和季节也可能影响观察/);
   assert.match(preview('KX-028/SX-038'), /凑不齐两格交不可比理由.*未识别但已见仍计入分母/);
@@ -1030,6 +1033,7 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('YY-037/YY-119'), /不把五柱之和当人数/);
   assert.match(preview('KX-059/YW-005'), /轮流说，只评观点/);
   assert.match(preview('SX-038/YY-037'), /允许多选，不试吃/);
+  assert.match(preview('SX-038/YY-037'), /两图都支持播报，不要求选唯一正确图.*两张样本图.*只有实际读错才改图注/);
   assert.match(preview('SX-065/YY-026'), /钝边纸拼片.*结束清点/);
   assert.match(preview('XL-126/YY-001'), /第5课已有票决.*不另投票/);
   assert.match(preview('XL-131/YY-001'), /不重投，不让学生查个案/);
