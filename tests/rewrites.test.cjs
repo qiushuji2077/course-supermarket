@@ -1430,6 +1430,16 @@ test('the timeline picture book leaves its evidence overlay off the first readin
   assert.match(plan.phases[1].task, /首次试读只发无答案页/);
 });
 
+test('shadow footage and model windows report incomplete trials', () => {
+  const plan = key => engine.generate(key.split('/').map(id => catalog.get(id)));
+  assert.match(plan('YS-085/YS-094').phases[0].task, /转动不稳即停，记未试/);
+  assert.match(plan('YS-023/YS-100').phases[0].task, /先做平面纸窗.*转描到软皂/);
+  assert.match(plan('YS-079/YS-089').phases[1].task, /先看无声版.*先早后迟、先迟后早/);
+  assert.match(plan('LD-083/YS-083').phases[1].task, /两版都辨不出.*不进入木条试排/);
+  assert.match(pairs.items.get('LD-084/YS-083').roles[0].work, /找不到就写不可比/);
+  assert.match(pairs.items.get('YS-081/YS-083').product, /缺项说明的纸样/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
