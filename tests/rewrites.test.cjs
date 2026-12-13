@@ -1412,6 +1412,11 @@ test('paper low points and folds use matched conditions', () => {
   assert.match(plan('KX-033/YS-106').phases[1].task, /对原件逐片加.*把原记录.*交搭接组.*只给复作件加一条支撑/);
 });
 
+test('the two musical messages are written before the first hearing', () => {
+  const plan = engine.generate(['YS-110', 'YS-136'].map(id => catalog.get(id)));
+  assert.match(plan.phases[1].task, /先写两则.*共用副歌.*后交试听桌/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
