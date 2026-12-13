@@ -1417,6 +1417,14 @@ test('the two musical messages are written before the first hearing', () => {
   assert.match(plan.phases[1].task, /先写两则.*共用副歌.*后交试听桌/);
 });
 
+test('garden and seasonal observations permit missing evidence', () => {
+  const plan = key => engine.generate(key.split('/').map(id => catalog.get(id)));
+  assert.match(plan('DY-016/LD-017').phases[3].task, /没有独立湿区依据就退回待核/);
+  assert.match(plan('KX-034/LD-017').phases[1].task, /两图同位置摆同一通行线.*软管漏水先关停/);
+  assert.match(plan('KX-054/LD-002').phases[3].task, /生长变化就写此处证据不足/);
+  assert.match(plan('LD-020/LD-054').phases[1].task, /当季可购卡.*没有合用替料就注明/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
