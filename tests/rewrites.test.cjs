@@ -11,6 +11,13 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('graduation poems use the school emblem and require consent', () => {
+  const plan = engine.generate('DY-024/YW-003'.split('/').map(id => catalog.get(id)));
+  assert.match(plan.drivingQuestion, /本校.*三礼中实际共用的标识/);
+  assert.doesNotMatch(plan.drivingQuestion, /树形/);
+  assert.match(plan.phases[2].roles.find(role => role.id === 'DY-024').text, /作者和演读者都同意.*未获双方同意就不排入/);
+});
+
 test('poetry comparisons separate the variables being tested', () => {
   const task = (key, phase) => engine.generate(key.split('/').map(id => catalog.get(id))).phases[phase].task;
   assert.match(task('YS-049/YW-012', 1), /同样拍速与音量.*只换重音拍/);
