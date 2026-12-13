@@ -1365,6 +1365,15 @@ test('bottle shadows trace the chosen bottle under one fixed layout', () => {
   assert.match(plan.phases[1].task, /全不稳就停做影图.*固定幕、灯位、距离与观察点/);
 });
 
+test('paper records preserve the original units, rules, and identifiers', () => {
+  const plan = key => engine.generate(key.split('/').map(id => catalog.get(id)));
+  assert.deepEqual(pairs.items.get('SX-132/ZH-014').roles[0].additionalLessons, [2]);
+  assert.match(plan('SX-132/ZH-014').phases[1].task, /未扣成本的每小时收入/);
+  assert.match(plan('SX-133/ZH-014').phases[0].task, /先选定计账币种.*写在规则卡上/);
+  assert.match(plan('LD-093/LD-135').phases[1].task, /按收件顺序登记题名、件号.*正背有无内容/);
+  assert.match(plan('LD-027/ZH-002').phases[1].task, /地块和株号核签.*确属同一株/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
