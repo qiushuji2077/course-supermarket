@@ -11,6 +11,12 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('DY-036/TY-022 keeps its trial and verification aligned', () => {
+  const flow = JSON.stringify(engine.generate('DY-036/TY-022'.split('/').map(id => catalog.get(id))).phases);
+  assert.match(flow, /每次都记是否踩线、方向是否正确和有没有人挡出口/);
+  assert.match(flow, /两轮踩线、错向和堵出口/);
+});
+
 test('the ground-game station checks a single entrance change against the same rotation counts', () => {
   const record = pairs.items.get('DY-036/TY-010');
   assert.deepEqual(record.roles[1].additionalLessons, [4, 5]);
