@@ -75,6 +75,9 @@ test('fusion records distinguish field, source and missing evidence', () => {
   assert.match(task('YW-124/YY-144', 3), /各自能说明和仍不能证明/);
   assert.match(task('JX-092/YY-144', 1), /什么会影响你的选择.*不列二选一/);
   assert.match(task('JX-126/YY-144', 3), /下周三复议.*提前停止的条件/);
+  assert.match(task('JX-134/YY-144', 3), /因停卡没做.*缺测，不比两轮/);
+  assert.match(task('JX-141/YY-144', 3), /未给日期就留待补/);
+  assert.match(task('YY-019/YY-119', 0), /虚构.*不呈现个人照片、联系方式/);
   assert.match(task('DY-024/YW-003', 1), /改成诗后再选稿.*节目签.*未获同意就不排入/);
   assert.match(task('XL-145/YY-091', 1), /明确同意才移动纸人.*无回应.*备选时间与地点/);
   assert.match(task('YW-003/YW-102', 1), /力度、间隔和空拍.*再交给写诗者/);
