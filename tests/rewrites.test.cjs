@@ -442,12 +442,14 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('SX-091/XK-142'), /全表8\/50作练习表参照/);
   assert.match(preview('SX-120/XK-130'), /两颗骰掷二十次.*模拟器独立取数二十次.*和值5至9教师赢/);
   assert.match(preview('TY-004/TY-046'), /双人同行.*两组都用同一纸图/);
+  assert.match(preview('TY-004/TY-046'), /两组没走过的同伴分别拿原图和新版试走.*两组错转次数/);
   assert.match(preview('TY-006/XL-139'), /虚构当班教师.*交制图组/);
   assert.match(preview('TY-008/TY-045'), /不使用针|不用针、硬扣或悬吊物/);
   assert.match(preview('TY-020/TY-038'), /裁判避开球路.*争议暂停交教师/);
   assert.match(preview('TY-043/XK-038'), /破球先停并收清碎片/);
   assert.match(preview('TY-047/TY-091'), /网柱加垫.*不跳发、不争网.*落后三分/);
   assert.match(preview('TY-073/TY-091'), /同队同起步、同下手喂球和框线.*不跳发、扣拦或鱼跃/);
+  assert.match(preview('TY-073/TY-091'), /另列二传跨框记录/);
   assert.match(preview('TY-090/XL-170'), /先留睡眠、交通和恢复.*不收真实成绩、健康或受压情况/);
   assert.match(preview('TY-118/TY-121'), /短局轮换休息.*不触身、推挤、抱摔/);
   assert.match(preview('XK-005/XK-099'), /教师接妥并固定的舵机.*动作范围不伸手/);
