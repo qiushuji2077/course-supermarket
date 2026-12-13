@@ -11,6 +11,12 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('a model photo supports dimensions but not seam, support or material claims', () => {
+  const plan = engine.generate(['XK-046', 'ZH-062'].map(id => catalog.get(id)));
+  assert.match(plan.phases.at(-1).task,
+    /两件均有用料记录才比较用料。只有带尺照片时只比同版可读边长，把打印件接缝、支撑和用料标为未核/);
+});
+
 test('label trials compare old and new labels within each sorting group', () => {
   const plan = engine.generate(['DY-035', 'ZH-054'].map(id => catalog.get(id)));
   assert.match(plan.phases.find(phase => phase.title === '探究').task,
