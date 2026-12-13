@@ -439,6 +439,10 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('LD-044/YS-074'), /不入口鼻耳，避开过敏种子/);
   assert.match(preview('LD-056/YS-042'), /同一人同一纸片和取出要求，只换翻盖位置/);
   assert.match(preview('LD-083/YS-083'), /同高纸框隔三步盲辨形/);
+  assert.match(preview('SX-029/TY-046'), /全组改用原纸图和棋子/);
+  assert.match(preview('SX-070/TY-025'), /三分钟由另一位新玩家复试/);
+  assert.match(preview('TY-004/TY-006'), /每站后回中心/);
+  assert.match(preview('TY-010/TY-045'), /固定队伍、五区、每站和换站时间/);
   assert.match(preview('LD-045/YS-015'), /同锅冷却染液，等时浸染、同法晾干，只换蜡笔或夹片/);
   assert.match(preview('LD-045/YS-032'), /同时放入一锅冷却后的染液，同刻取出并排晾.*蜡画还是夹压/);
   for (const key of ['LD-045/YS-015', 'LD-045/YS-032']) {
