@@ -1387,6 +1387,14 @@ test('button and collage plans keep material substitutes inside the assessment',
   assert.match(plan('LD-044/YS-074').phases[1].task, /可水洗颜料.*同明暗的纸片/);
 });
 
+test('simulated food activities retain source units and missing-result branches', () => {
+  const plan = key => engine.generate(key.split('/').map(id => catalog.get(id)));
+  assert.match(plan('LD-022/YY-123').phases[0].task, /一根胡萝卜半枚.*两根胡萝卜/);
+  assert.match(plan('LD-023/LD-054').phases[1].task, /空托盘去皮.*同一张量卡/);
+  assert.match(plan('LD-024/LD-109').phases[1].task, /盖沿漏立即停.*没有分离不强滤/);
+  assert.match(plan('LD-024/YY-123').phases[3].task, /改签或原签/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
