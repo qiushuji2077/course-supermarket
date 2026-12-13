@@ -512,6 +512,11 @@ test('second-round review keeps public previews and course directions consistent
   const rope = catalog.get('TY-102');
   assert.match(rope.intro, /换头绳前后各观察一轮，每轮最多十五秒/);
   assert.match(rope.outline.lessons[2][2], /首轮后换头绳.*复记一次/);
+  assert.match(rope.outline.assessment[0], /同一口令同步发力、共同缓收/);
+
+  const tag = catalog.get('TY-118').outline;
+  assert.match(tag.lessons[3][2], /同一回合号.*未累至第四次有效拔带时.*纸面判例/);
+  assert.match(tag.assessment[1], /同号观察表和路线图.*防线/);
 
   const watering = preview('LD-053/ZH-055');
   assert.match(watering.phases[0].task, /试验组用细孔盖，对照组用粗孔盖/);
