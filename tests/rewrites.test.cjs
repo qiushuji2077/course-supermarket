@@ -11,6 +11,13 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('paper scenarios preserve choice before the new condition and during the trial', () => {
+  const phases = key => engine.generate(key.split('/').map(id => catalog.get(id))).phases;
+  assert.match(phases('XL-024/XL-161')[1].task, /未翻风险卡先.*再给.*加威胁卡/);
+  assert.match(phases('JX-096/XL-174')[0].task, /静态纸卡.*不现场播放/);
+  assert.match(catalog.get('XL-004').outline.safety.join('；'), /不要求说真实经历，可旁听或退出/);
+});
+
 test('paper invitation and waiting-map fusions stay within their cited lessons', () => {
   for (const key of ['JX-089/XL-153', 'XL-153/YY-091']) {
     const plan = engine.generate(key.split('/').map(id => catalog.get(id)));
