@@ -139,6 +139,13 @@ test('a drama handoff can use any existing two-role conflict script', () => {
   assert.doesNotMatch(JSON.stringify(plan), /开门前|门内角色/);
 });
 
+test('paper bridge exhibitors use the same reference-line stopping rule as the bridge lesson', () => {
+  assert.match(catalog.get('KX-004').outline.lessons[1][2], /首次触线即停/);
+  const plan = engine.generate(['KX-004', 'KX-066'].map(id => catalog.get(id)));
+  assert.match(JSON.stringify(plan.phases), /首次触线即停.*到上限未触线/);
+  assert.doesNotMatch(JSON.stringify(plan), /塌下/);
+});
+
 test('revised courses distinguish shared cube faces, reachable buses, and paper-only cooking work', () => {
   const math = catalog.get('SX-006');
   assert.match(math.outline.lessons[1][2], /对角线.*两条完整竖棱/);
