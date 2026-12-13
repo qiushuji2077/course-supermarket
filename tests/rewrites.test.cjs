@@ -11,6 +11,11 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('DY-017/KX-017 keeps its trial and verification aligned', () => {
+  const flow = JSON.stringify(engine.generate('DY-017/KX-017'.split('/').map(id => catalog.get(id))).phases);
+  assert.match(flow, /四年级.*规则卡号或配对照片.*五至六年级.*法律名称及条文号/);
+});
+
 test('XK-031/XK-128 keeps its trial and verification aligned', () => {
   const flow = JSON.stringify(engine.generate('XK-031/XK-128'.split('/').map(id => catalog.get(id))).phases);
   assert.match(flow, /两套各改了几张标牌和几处台账/);
