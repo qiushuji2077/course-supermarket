@@ -32,6 +32,15 @@ test('the three-instrument rehearsal records the two transitions in the score', 
   assert.match(outline.assessment.join(''), /竖笛交鼓、鼓交尤克里里的两处拍点.*有接错才复练/);
 });
 
+test('revised previews verify actual weights and distinguish missing observations', () => {
+  const planFor = key => engine.generate(key.split('/').map(id => catalog.get(id)));
+  const weighing = planFor('KX-042/LD-057');
+  assert.match(weighing.phases.at(-1).task, /逐份查偏差，再加总实测值与给定总量核对/);
+  const window = planFor('YS-100/YS-106');
+  assert.match(window.timingDetail, /第2课次（20分钟）.*第3课次（10分钟）.*第3课次（10分钟）/);
+  assert.match(window.phases.at(-1).task, /找不到位置与找得到却不见蓝分别记/);
+});
+
 test('reading and interview rewrites carry the same constraints into the lesson plan', () => {
   assert.equal(catalog.get('YW-005').outline.lessons[4][1], '辩论社团');
   assert.match(catalog.get('YW-012').outline.lessons[3][2], /播前.*试读/);
