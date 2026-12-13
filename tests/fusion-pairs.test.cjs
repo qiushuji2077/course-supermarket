@@ -11,6 +11,12 @@ const library = engine.prepare([...catalog.values()]);
 const [sample] = table.items.values();
 const sampleCourses = sample.roles.map(role => catalog.get(role.id));
 
+test('daily temperature differences use the shared lesson without scheduling extra measurements', () => {
+  const plan = engine.generate(['KX-011', 'XK-038'].map(id => catalog.get(id)));
+  assert.match(plan.timingDetail, /第4课次（[^）]+）；.*第1课次（1课时）/);
+  assert.doesNotMatch(plan.timingDetail, /第3课次/);
+});
+
 test('pepper packaging starts from measured sizes without scheduling the earlier measurement lesson', () => {
   const ids = ['KX-002', 'LD-023'];
   const plan = engine.generate(ids.map(id => catalog.get(id)));
