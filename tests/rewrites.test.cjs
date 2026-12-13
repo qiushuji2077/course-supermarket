@@ -11,6 +11,24 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('KX-035 uses the same lateral displacement and a record sheet for each frame', () => {
+  const course = catalog.get('KX-035');
+  assert.match(course.steps[2], /各轻推到同一刻度/);
+  assert.match(course.outline.materials.join('；'), /每架一张松动记录单/);
+});
+
+test('TY-112 names the incident cards and keeps water practice outside the dry simulation', () => {
+  const course = catalog.get('TY-112');
+  assert.match(course.steps[2], /河岸滑落、小船倾覆、见同伴遇险/);
+  assert.match(course.outline.safety.join('；'), /不得私自到海边、江河试仰浮.*救生员看护的泳池/);
+});
+
+test('XL-174 provides the alternative markers used in its closing activity', () => {
+  const course = catalog.get('XL-174');
+  assert.match(course.outline.materials.join('；'), /有纹理的图卡及大字提示卡/);
+  assert.match(course.steps[2], /大字或触感提示.*退出.*返回记号纸/);
+});
+
 test('paper scenarios preserve choice before the new condition and during the trial', () => {
   const phases = key => engine.generate(key.split('/').map(id => catalog.get(id))).phases;
   assert.match(phases('XL-024/XL-161')[1].task, /未翻风险卡先.*再给.*加威胁卡/);
