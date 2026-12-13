@@ -204,6 +204,15 @@ test('nature calendar contributors supply dated patrol status and distinguish an
   assert.match(JSON.stringify(plan.phases), /记录未见才写未见，确认未巡写未查，无凭据写缺记录/);
 });
 
+test('campus proposals preserve who can authorize changes and how children can collect evidence', () => {
+  const preview = key => JSON.stringify(engine.generate(key.split('/').map(id => catalog.get(id))).phases);
+  assert.match(preview('DY-015/DY-040'), /本班模拟代表组.*试行日期等责任方确认/);
+  assert.match(preview('DY-016/LD-017'), /不当施工许可/);
+  assert.match(preview('DY-017/KX-017'), /教师带队在无施工、无人流的校内平地试测，不登高/);
+  assert.match(catalog.get('ZH-054').outline.lessons[3][2], /按原来两段各自的星期、时段和长度复数/);
+  assert.match(preview('DY-016/ZH-054'), /前后各两段.*不碰现场垃圾/);
+});
+
 test('a drama handoff can use any existing two-role conflict script', () => {
   const plan = engine.generate(['YS-008', 'YS-121'].map(id => catalog.get(id)));
   assert.match(JSON.stringify(plan.phases), /圈|换角句/);
