@@ -1374,6 +1374,12 @@ test('paper records preserve the original units, rules, and identifiers', () => 
   assert.match(plan('LD-027/ZH-002').phases[1].task, /地块和株号核签.*确属同一株/);
 });
 
+test('the clothes route repairs the first actual obstruction and logs missing tags', () => {
+  const plan = engine.generate(['LD-123', 'XL-238'].map(id => catalog.get(id)));
+  assert.match(plan.phases[1].task, /先照原图走.*只移动一件纸面摆设/);
+  assert.match(plan.phases[3].task, /缺号和受阻单列/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
