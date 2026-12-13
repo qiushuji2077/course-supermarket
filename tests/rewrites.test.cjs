@@ -126,6 +126,12 @@ test('language rewrites use the same facts and decisions in activities and asses
   assert.match(JSON.stringify(poems.phases), /不录音录像.*不公开姓名或留影/);
 });
 
+test('nature calendar contributors supply dated patrol status and distinguish an unrecorded day', () => {
+  const plan = engine.generate(['KX-013', 'ZH-053'].map(id => catalog.get(id)));
+  assert.match(JSON.stringify(plan.phases), /已巡、明确未巡或缺巡查记录/);
+  assert.match(JSON.stringify(plan.phases), /记录未见才写未见，确认未巡写未查，无凭据写缺记录/);
+});
+
 test('revised courses distinguish shared cube faces, reachable buses, and paper-only cooking work', () => {
   const math = catalog.get('SX-006');
   assert.match(math.outline.lessons[1][2], /对角线.*两条完整竖棱/);
