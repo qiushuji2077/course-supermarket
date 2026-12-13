@@ -93,6 +93,12 @@ test('fusion records distinguish field, source and missing evidence', () => {
   assert.match(task('LD-001/SX-009', 1), /不把净重当件数.*单价乘售出件数/);
   assert.match(task('LD-022/SX-009', 1), /票号.*佣金比例及两方所得/);
   assert.match(task('LD-024/SX-009', 0), /每份售价、虚构寄售者和佣金率.*票号/);
+  assert.match(task('KX-054/YS-018', 3), /没有同盆两个可比时点.*证据不足/);
+  assert.match(task('JX-121/KX-056', 3), /成品也不稳.*纸面方向示意/);
+  assert.match(task('KX-056/SX-034', 1), /两者都不稳.*纸面示意.*起点和约定格长/);
+  assert.match(task('KX-057/TY-032', 1), /到同高才各记一组力和行程/);
+  assert.match(task('KX-004/KX-066', 1), /同一上限.*原表.*本次未试/);
+  assert.match(engine.generate(['KX-060', 'KX-066'].map(id => catalog.get(id))).phases[2].roles.map(role => role.text).join(' '), /两个预先封好.*不拆、不摇，不加磁铁/);
   assert.match(task('DY-024/YW-003', 1), /改成诗后再选稿.*节目签.*未获同意就不排入/);
   assert.match(task('XL-145/YY-091', 1), /明确同意才移动纸人.*无回应.*备选时间与地点/);
   assert.match(task('YW-003/YW-102', 1), /力度、间隔和空拍.*再交给写诗者/);
