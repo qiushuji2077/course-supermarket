@@ -156,6 +156,13 @@ test('photo-only model previews check dimensions without requiring printed sampl
   assert.match(corridor.find(phase => phase.title === '展示').task, /有同版实物就报.*接缝下沉；只有同版带尺照片则报.*支撑未测/);
 });
 
+test('the seasonal crop preview leaves a gap when its harvest slip is missing', () => {
+  const plan = engine.generate(['LD-027', 'ZH-002'].map(id => catalog.get(id)));
+  assert.match(plan.phases.find(phase => phase.title === '探究').task, /有签才填批号、重量及采收日；找不到就写缺记录/);
+  assert.match(plan.phases.find(phase => phase.title === '展示').task, /有签就核批号和日期；无签检查缺记录标记/);
+  assert.doesNotMatch(JSON.stringify(plan.phases), /未采收/);
+});
+
 test('reviewed timing preserves both source slots and authored phases are never synthesized', () => {
   const ids = ['KX-001', 'ZH-053'];
   const key = table.key(ids);
