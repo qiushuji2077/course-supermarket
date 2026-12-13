@@ -11,6 +11,17 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('remaining lesson products have usable steps and references', () => {
+  const plan = key => engine.generate(key.split('/').map(id => catalog.get(id)));
+  assert.match(plan('YW-033/YW-034').phases[1].task, /两篇课文，各抄一处人物行动和页码/);
+  assert.match(plan('YW-011/YW-033').phases[1].task, /没有对应例就标不适用/);
+  assert.match(plan('YW-033/YW-125').phases[0].task, /第一部第10章.*选定来信人/);
+  assert.match(plan('YW-031/YW-131').phases[1].task, /只留编号.*选一稿续写/);
+  assert.match(catalog.get('TY-126').steps[2], /篮球按是否进框及偏向记/);
+  assert.match(catalog.get('LD-025').outline.lessons[3][2], /青团、粽子或饺子/);
+  assert.deepEqual(catalog.get('XL-012').outline.lessons.map(lesson => lesson[1]), ['每课时', '每学期', '每学期', '每学期']);
+});
+
 test('language outlines connect the products to the course tasks', () => {
   const get = id => catalog.get(id).outline;
   assert.match(get('YW-005').lessons[1][2], /脱稿讲完后由听众复述/);
