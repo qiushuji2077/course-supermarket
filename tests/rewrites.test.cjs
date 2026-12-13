@@ -1294,6 +1294,12 @@ test('music previews establish the baseline and preserve the original performanc
   assert.match(pairs.items.get('LD-045/YS-032').roles[0].work, /未改的原纸样.*不拿复剪稿描布/);
 });
 
+test('shadow previews prepare evidence and isolate the change between trials', () => {
+  const plan = key => engine.generate(key.split('/').map(id => catalog.get(id)));
+  assert.match(plan('YS-024/ZH-058').phases[0].task, /先标近、中、远三处.*交给影窗组/);
+  assert.match(plan('YS-024/YW-063').phases[1].task, /同样对白.*仅移一处关节转点；灯距不改/);
+});
+
 test('paper-art previews prepare the baseline before attaching the second version', () => {
   const plan = key => engine.generate(key.split('/').map(id => catalog.get(id)));
   assert.match(plan('YS-032/ZH-003').phases[0].task, /先交两张.*可拆贴片/);
