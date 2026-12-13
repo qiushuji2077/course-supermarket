@@ -11,6 +11,13 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('label trials compare old and new labels within each sorting group', () => {
+  const plan = engine.generate(['DY-035', 'ZH-054'].map(id => catalog.get(id)));
+  assert.match(plan.phases.find(phase => phase.title === '探究').task,
+    /甲组先用旧标再用新标，乙组先用新标再用旧标；每组两轮都由原组成员试投/);
+  assert.match(plan.phases.at(-1).task, /先比自己的新旧标误投率/);
+});
+
 test('annual course schedules are not billed as fusion activity time', () => {
   const timings = {
     'DY-015/DY-082': '约 40 分钟',
