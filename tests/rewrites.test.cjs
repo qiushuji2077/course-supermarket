@@ -737,6 +737,13 @@ test('field and market previews distinguish source records from what the audienc
   assert.match(plan('KX-011/YY-040').phases[0].task, /先发.*温湿底表和节气资料卡/);
 });
 
+test('paper bridge support comparisons start each position with an unloaded bridge', () => {
+  const { phases } = engine.generate(['KX-018', 'XL-159'].map(id => catalog.get(id)));
+  assert.match(phases[1].task, /每处备两座同批同规格、未受载的新纸桥.*一座按原支点摆放，另一座只移动图上标出的一个支点/);
+  assert.match(phases[1].task, /固定加载点、轻片的片重和片数上限.*各桥逐片加载，首次折痕或不稳即停/);
+  assert.match(phases[3].task, /用桥号回查.*两轮都见折痕才比较位置/);
+});
+
 test('a chart trial accepts two correctly read charts and preserves the anonymous vote counts', () => {
   const chart = catalog.get('SX-038').outline;
   assert.match(chart.lessons[2][2], /若两题全对，留原图并写本次无误读/);
