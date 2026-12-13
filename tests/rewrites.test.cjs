@@ -931,6 +931,9 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('XK-005/XK-099'), /教师接妥并固定的舵机.*动作范围不伸手/);
   assert.match(preview('XK-007/XL-034'), /可旁听或退出/);
   assert.match(preview('XK-017/ZH-008'), /教师在安全平地固定设备.*雷雨就用已录数据/);
+  assert.match(preview('XK-017/ZH-008'), /校园读数圈时刻.*同一时刻两支校园仪器/);
+  assert.deepEqual(pairs.items.get('XK-007/YY-133').roles[0].additionalLessons, [1, 2]);
+  assert.match(preview('XK-007/YY-133'), /想练舞的目标与不可用的应用.*划去账号、住址和联系方式/);
   assert.match(preview('XK-033/YW-021'), /睁眼定点观察，不蒙眼移动.*两桌用相同空白底图/);
   assert.match(preview('XK-045/XL-039'), /选前三小节之一只改拍速.*耳机音量调低且每次不超过二十分钟/);
   assert.match(preview('XK-046/ZH-062'), /圆头剪刀，刀尖朝下，不用美工刀/);
@@ -1077,6 +1080,7 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('YS-103/YW-012'), /同一句同拍轻说、轻唱，不牵手不系绳/);
   assert.match(preview('YS-133/YY-103'), /只把重音移到一个相关词，停连和拍速不变/);
   assert.match(preview('KX-063/XK-018'), /同观测时窗、同统计口径.*否则分表/);
+  assert.match(preview('KX-063/XK-018'), /先在校园图圈候选座位.*不从站表填座位短时空格/);
   assert.match(preview('SX-114/XK-087'), /不高于任意可行删边树，结果也可能相同/);
   assert.match(preview('DY-060/XK-001'), /教师预备的纸面初答.*互不转引/);
   assert.match(preview('XK-018/YY-040'), /日界、单位和气温统计口径相同/);
