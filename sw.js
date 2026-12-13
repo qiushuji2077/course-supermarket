@@ -112,6 +112,7 @@ const APP_SHELL = [
   './assets/rewrites/batch-p2-f3.js?v=20261213-catalog-1260-v26',
   './assets/rewrites/batch-p2-f4.js?v=20261213-catalog-1260-v26',
   './assets/rewrites/batch-p2-f5.js?v=20261213-catalog-1260-v26',
+  './assets/rewrites/batch-p2-f6.js?v=20261213-catalog-1260-v26',
   './assets/fusion-engine.js?v=20261213-catalog-1260-v26',
   './assets/vendor/react.js', './assets/vendor/react-dom.js', './manifest.webmanifest'
 ];
