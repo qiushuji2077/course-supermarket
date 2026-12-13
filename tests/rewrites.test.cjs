@@ -405,6 +405,10 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('XL-131/YY-001'), /不重投，不让学生查个案/);
   assert.match(preview('YS-009/YY-015'), /固定轻声伴奏和听距，只换关键词前后的入口/);
   assert.match(preview('YS-086/YY-087'), /不用他人照片、可识别住址/);
+  assert.match(preview('YY-031/YY-034'), /同一铅笔与释放线，两版各放三次/);
+  assert.match(preview('YS-010/YY-011'), /段号、起止时码和上下句核入片引语/);
+  assert.match(preview('YW-056/YW-067'), /不投石入水、不演溺水/);
+  assert.match(preview('YW-051/YW-066'), /复原示意不是现场照/);
   assert.match(preview('LD-045/YS-015'), /同锅冷却染液，等时浸染、同法晾干，只换蜡笔或夹片/);
   assert.match(preview('LD-045/YS-032'), /同时放入一锅冷却后的染液，同刻取出并排晾.*蜡画还是夹压/);
   for (const key of ['LD-045/YS-015', 'LD-045/YS-032']) {
