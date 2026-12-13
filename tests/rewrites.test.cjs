@@ -11,6 +11,16 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('fusion records distinguish field, source and missing evidence', () => {
+  const task = (key, phase) => engine.generate(key.split('/').map(id => catalog.get(id))).phases[phase].task;
+  assert.match(task('YW-021/YW-064', 1), /标明录音而非校内实测.*留缺/);
+  assert.match(task('KX-019/YW-025', 1), /各计一次.*半格.*缺拍.*没有合格配对不比较/);
+  assert.match(task('YW-014/ZH-033', 1), /保持三处不动.*两种颜色.*缺描就标缺/);
+  assert.match(task('XK-052/YW-015', 1), /标未写.*再依据清单画第一稿/);
+  assert.match(task('YW-015/YW-050', 1), /先给原页.*编号.*不抄邻图/);
+  assert.deepEqual(pairs.items.get('YW-026/YY-016').roles.find(role => role.id === 'YY-016').additionalLessons, [1, 3, 4]);
+});
+
 test('reading and observation fusions verify evidence before reporting a conclusion', () => {
   const plan = key => engine.generate(key.split('/').map(id => catalog.get(id)));
   assert.match(plan('YW-033/YW-127').phases[1].task, /初解.*再拆第3段揭晓页/);
