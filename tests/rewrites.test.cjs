@@ -1401,6 +1401,11 @@ test('shelf simulations depend on both confirmed misplacement and a selected pro
   assert.match(plan.phases[3].task, /只交查目录练习并写未进入试行/);
 });
 
+test('the festival menu keeps missing prices distinct from zero', () => {
+  const plan = engine.generate(['LD-020', 'YW-004'].map(id => catalog.get(id)));
+  assert.match(plan.phases[1].task, /缺价换有价可购项，换不了就留待询/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
