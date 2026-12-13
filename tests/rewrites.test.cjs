@@ -11,6 +11,15 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('the ground-game station checks a single entrance change against the same rotation counts', () => {
+  const record = pairs.items.get('DY-036/TY-010');
+  assert.deepEqual(record.roles[1].additionalLessons, [4, 5]);
+  const plan = engine.generate(['DY-036', 'TY-010'].map(id => catalog.get(id)));
+  const flow = JSON.stringify(plan.phases);
+  assert.match(flow, /远离台阶与器械.*缓冲通道/);
+  assert.match(flow, /候位减少、参与人次不降、没有迎面对冲/);
+});
+
 test('campus solar-term cards cite only the agreed observation window', () => {
   const plan = engine.generate(['KX-011', 'YY-040'].map(id => catalog.get(id)));
   const flow = JSON.stringify(plan.phases);
