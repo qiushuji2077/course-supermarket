@@ -1292,6 +1292,7 @@ test('paper-art previews prepare the baseline before attaching the second versio
   const plan = key => engine.generate(key.split('/').map(id => catalog.get(id)));
   assert.match(plan('YS-032/ZH-003').phases[0].task, /先交两张.*可拆贴片/);
   assert.match(pairs.items.get('YS-032/ZH-065').roles[0].work, /先.*划翻边禁贴带，再.*贴/);
+  assert.match(plan('JX-120/YS-032').phases[1].task, /做出衬贴样后再与.*试排稿并排/);
 });
 
 test('the classroom permission worksheet and its answer key use the same fields', () => {
