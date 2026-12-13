@@ -1457,6 +1457,11 @@ test('flag football preview and outline both require completed route passes', ()
   assert.match(flags.outline.lessons[1][2], /五至十米短传/);
 });
 
+test('paper bridges share loads and reflection readings have the equipment listed', () => {
+  assert.match(catalog.get('ZH-019').outline.lessons[2][2], /两版逐次用同一组纸载荷/);
+  assert.match(catalog.get('ZH-064').outline.materials.at(-1), /低亮度台灯.*两角标记.*哑面纸屏/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
