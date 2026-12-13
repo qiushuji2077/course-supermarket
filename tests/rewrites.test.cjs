@@ -11,6 +11,15 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('the flag rugby preview and fourth lesson use the same non-contact turnover rule', () => {
+  const { lessons, safety } = catalog.get('TY-118').outline;
+  assert.match(lessons[3][2], /只拔软带.*第四次合法带停换球权/);
+  assert.match(safety[0], /不以触身作为防守/);
+  const plan = engine.generate(['TY-118', 'TY-121'].map(id => catalog.get(id)));
+  assert.match(plan.drivingQuestion, /第四次合法拔带即换球权/);
+  assert.match(JSON.stringify(plan.phases), /触身不算有效带停/);
+});
+
 test('course and outline source files remain byte-identical to upstream', () => {
   const hashes = {
     'design-catalog.js': '0e67f653b5c9605612b20b9821610e22a1920c666d2ca42f4afba0f150fc3005',
