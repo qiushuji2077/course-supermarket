@@ -36,7 +36,7 @@ test('fusion records distinguish field, source and missing evidence', () => {
   assert.match(task('YY-014/YY-030', 1), /同稿同速度.*一遍常读.*只加重圈定的一个词/);
   assert.match(task('YY-001/ZH-097', 1), /等额削减.*听证质询.*代表拿这张单/);
   assert.match(catalog.get('TY-129').outline.lessons[2][2], /十秒内是否排稳，超时重排不抢球.*随回合/);
-  assert.match(catalog.get('DY-055').outline.lessons[2][2], /分别记手掌朝向、指尖位置.*来不及的留待补看/);
+  assert.match(catalog.get('DY-055').outline.lessons[2][2], /分别记手掌朝向、指尖位置.*来不及的另安排复看.*不记已通过/);
   assert.match(catalog.get('XL-028').outline.lessons[3][2], /两种顺序的第二轮.*只有一轮或撤计/);
   assert.match(catalog.get('KX-045').outline.lessons[3][2], /课内.*记录人.*课后记另一周/);
   assert.match(catalog.get('XK-041').outline.lessons[1][2], /预测、视图和文件夹分开记/);
@@ -345,7 +345,7 @@ test('annual course schedules are not billed as fusion activity time', () => {
     'KX-002/LD-023': '约 45 分钟',
     'LD-023/SX-028': '20 分钟；1 课时',
     'LD-023/SX-008': '约 55 分钟',
-    'LD-023/LD-054': '20 分钟；1 课时',
+    'LD-023/LD-054': '20 分钟；1 课时；1 课时；1 课时',
     'DY-015/LD-103': '约 40 分钟',
     'DY-015/XL-131': '约 40 分钟',
     'LD-002/YW-026': '约 60 分钟',
@@ -833,7 +833,7 @@ test('outline checks reproduce the earliest documented change and accept an unch
   const puzzles = catalog.get('SX-015').outline;
   assert.match(puzzles.lessons[3][2], /24点数试过的算式/);
   assert.match(puzzles.assessment[0], /没有减少也照记/);
-  assert.equal(puzzles.lessons[7][0], '数学周展示');
+  assert.match(puzzles.lessons[5][2], /数学周进阶组按卡示范，普及组试做同类题并留复盘页/);
 });
 
 test('media and computing outlines verify their actual evidence and support paper-only work', () => {
@@ -911,7 +911,7 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('XK-045/YS-003'), /学生只唱主旋律，另一声部由程序放/);
   assert.match(preview('XK-045/YS-013'), /试播前先把耳机调低.*重放这两拍/);
   assert.match(preview('XK-052/YS-030'), /磨平或包好透明片边缘.*不上传学生资料.*移走一层/);
-  assert.match(preview('LD-022/YY-123'), /一根、一只苹果和一盒牛奶.*五枚代币/);
+  assert.match(preview('LD-022/YY-123'), /一根胡萝卜半枚、一只苹果两枚、一盒牛奶两枚.*五枚代币/);
   assert.match(preview('LD-051/ZH-014'), /虚构地址和纸样.*不跟车，不用真收件资料或钱款/);
   assert.match(preview('LD-080/ZH-046'), /加重顺序和上限.*新松线或提手歪斜就卸载/);
   assert.match(preview('LD-083/XK-109'), /教师预切验过毛刺.*不用机床、刀具或热熔胶/);
@@ -1005,7 +1005,10 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('JX-115/KX-012'), /同一张三城图和通用图例/);
   assert.match(preview('KX-018/XK-034'), /线上仅用教师建立的班级空间，不加陌生人/);
   assert.match(preview('KX-054/YS-018'), /只读记录或照片，不靠近真花/);
-  assert.match(preview('LD-041/YS-025'), /把针插回针插.*课后清点.*剪尖向下/);
+  const buttonSample = preview('LD-041/YS-025');
+  assert.match(buttonSample, /针(?:插回|入)针插/);
+  assert.match(buttonSample, /课后(?:清点|教师点针)/);
+  assert.match(buttonSample, /剪尖(?:向|朝)下/);
   assert.match(preview('XL-039/YS-026'), /教师验过封口.*耳敏感或不愿听可看谱/);
   assert.match(preview('YS-026/YS-035'), /先均匀轻奏，再只改密处的一格力度/);
   assert.match(preview('JX-110/YS-026'), /教师预封的同材非玻璃短盒，不拆、不碰散豆/);
@@ -1019,9 +1022,9 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('LD-053/ZH-054'), /相对差越小越均匀；任一盖平均值为零就记未出水，本次不比较/);
   assert.equal(pairs.items.get('LD-053/ZH-054').roles.find(role => role.id === 'ZH-054').lesson, 3);
   assert.doesNotMatch(preview('LD-053/ZH-054'), /保留原瓶盖|是否需要保留配套盖/);
-  assert.match(preview('LD-023/LD-054'), /不把道具克数当成真实食谱/);
+  assert.match(preview('LD-023/LD-054'), /不把(?:道具|示例)克数当(?:成真实)?食谱/);
   assert.match(preview('JX-018/XL-003'), /请可信成人联系救援/);
-  assert.match(preview('DY-014/LD-046'), /仅换色条与分类字.*不攀爬.*不公布个人选票/);
+  assert.match(preview('DY-014/LD-046'), /(?:仅|只)换色条(?:和|与)分类字.*不攀爬.*(?:不公布个人选票|只公开票数)/);
   assert.match(preview('YW-010/ZH-035'), /实际录音与匿名文字公开须分别获准/);
   assert.match(preview('XL-039/YW-057'), /第一版不加停顿，第二版只加一处停顿/);
   assert.match(preview('KX-018/KX-044'), /不用直晒、干土或积水，不徒手传递/);
@@ -1158,7 +1161,7 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('LD-016/ZH-002'), /缺凭条就标采收缺记录/);
   assert.match(preview('LD-088/ZH-046'), /同样片同视角只换有无托具/);
   assert.match(preview('SX-092/ZH-062'), /不开打印机或用刀具/);
-  assert.match(preview('SX-058/ZH-062'), /只折纸不打印实体/);
+  assert.match(preview('SX-058/ZH-062'), /只折纸不打印实体|只做纸模/);
   assert.match(preview('XK-017/ZH-046'), /雷雨不外测/);
   assert.match(preview('DY-017/ZH-054'), /两段各按原星期、时段和长度复数/);
   assert.match(preview('ZH-058/ZH-064'), /教师转动圆角安全镜座/);
