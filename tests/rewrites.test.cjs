@@ -1521,6 +1521,22 @@ test('an unbuilt stand or unavailable field observation keeps its source distinc
   assert.match(pairs.items.get('YS-034/ZH-060').roles[0].work, /教师同机位两时段照片/);
 });
 
+test('paper model and light comparisons build the reference before they test', () => {
+  const task = (key, phase) => engine.generate(key.split('/').map(id => catalog.get(id))).phases[phase].task;
+  assert.match(task('LD-002/ZH-053', 1), /天气缺项/);
+  assert.match(task('LD-053/ZH-055', 1), /同一安全水量上限/);
+  assert.match(task('ZH-058/ZH-064', 0), /镜座底板/);
+  assert.match(task('JX-122/ZH-059', 1), /两条都清楚就留原稿/);
+  assert.match(task('LD-044/ZH-059', 3), /没比全标未完成/);
+  assert.match(task('YS-104/ZH-059', 1), /先把盒面摆齐/);
+  assert.match(task('YY-018/ZH-059', 1), /缺处不编/);
+  assert.match(task('LD-041/ZH-060', 1), /复制同一程序/);
+  assert.match(task('LD-056/ZH-062', 1), /纸胶带/);
+  assert.match(task('SX-058/ZH-062', 1), /先交两根轴/);
+  assert.match(task('SX-092/ZH-062', 1), /标六面朝向/);
+  assert.match(task('SX-130/ZH-062', 1), /分列手算周长、软件近似/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
