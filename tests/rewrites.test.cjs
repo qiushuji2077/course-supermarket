@@ -836,6 +836,16 @@ test('media and computing outlines verify their actual evidence and support pape
   assert.match(catalog.get('XK-142').outline.assessment[0], /纸表或离线程序.*终点卡/);
 });
 
+test('observations preserve the measured event, comparison limit, and date', () => {
+  const running = catalog.get('TY-008').outline;
+  assert.match(running.lessons[0][2], /取卡线.*停下脚步去整理卡袋才计一次/);
+  assert.match(running.lessons[3][2], /未见反例/);
+  assert.match(catalog.get('TY-094').outline.lessons[1][2], /三米外的空圈/);
+  const habitat = catalog.get('LD-052').outline;
+  assert.equal(habitat.lessons[3][0], '画微生境');
+  assert.match(habitat.lessons[4][2], /原剖面.*不能证明地下通气/);
+});
+
 test('明确纸立方轻载上限及到限停手', () => {
   assert.match(catalog.get('KX-033').outline.lessons[1][2], /单片质量和各试件共用的安全片数上限.*到上限也不再加片/);
 });
