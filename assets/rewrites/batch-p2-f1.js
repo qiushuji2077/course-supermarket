@@ -672,11 +672,11 @@
         grades: "小学六年级", duration: "1课时（40分钟）",
         objectives: ["从聊天区分工具和活动目标","把 Do u 改写为 Do you","提议一项不下载也能执行的替代"],
         lessons: [
-          ["气泡只发到顾虑为止","12分钟","读聊天气泡，在旁把 Do u 改写为 Do you；将 app 与 practise 分作工具和活动。读到 Jamie 说不能下载为止，范例回条先封住。"],
+          ["气泡只发到顾虑为止","12分钟","读到 Jamie 说不能下载为止，圈 app 并在情境卡上圈练舞目标；把工具和活动分开，后续气泡先封住。"],
           ["这次轮到同伴答","13分钟","由收到限制的 Morgan 选一种不依赖应用的安排，用 We could… 提议；Jamie 不替对方出主意，只读并判断可否赴约。"],
-          ["交换后才拆范例","15分钟","Jamie 回一条确认练舞地点或时段的信息，请第三人复述共同目标；最后才展示另一个可行例子，与原答作可行性比较。"]
+          ["交换后才拆范例","15分钟","Jamie 回一条确认练舞地点或时段的信息，请第三人复述共同目标。再打开下一条完整气泡，先把 Do u 改成 Do you，再比较气泡里的提议和两人写的办法是否都能实行。"]
         ],
-        materials: ["截止于 Jamie: I can’t download it. 的气泡条","封装范例 Morgan: We could practise in the hall. 与双人答条"],
+        materials: ["截止于 Jamie: I can’t download it. 的气泡条及只说明两人想练舞的情境卡","单独封装的下一条气泡 Do u want to practise our dance in the hall instead? 与双人答条"],
         assessment: ["能把 Do u 改成 Do you；回话发自收到限制的人，双方没有绕行下载","读者能说出替代安排仍服务于练舞"],
         safety: ["全用虚构聊天纸卡，不开应用、不留通讯方式。"]
       }

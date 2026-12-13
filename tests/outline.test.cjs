@@ -20,6 +20,12 @@ const layer=withLayer.window.COURSE_MARKET_OUTLINES;
 const {applyRows,outlines:rewrittenOutlines}=base.window.COURSE_MARKET_OVERRIDES;
 const original=applyRows(base.window.COURSE_MARKET_CATALOG);
 const byId=new Map(original.map(c=>[c[2],c]));
+test('the dance chat reveals its abbreviation only after students exchange their own reply',()=>{
+ const {lessons,materials}=rewrittenOutlines['YY-133'];
+ assert.doesNotMatch(lessons[0][2]+materials[0],/Do u|in the hall/);
+ assert.match(materials[1],/Do u want to practise our dance in the hall instead\?/);
+ assert.match(lessons[2][2],/再打开下一条完整气泡.*把 Do u 改成 Do you/);
+});
 const enrich=base.window.COURSE_MARKET_FORUM.enrichments;
 const sugg=base.window.COURSE_MARKET_SUGGESTIONS.items;
 const expanded={window:{...withLayer.window}};
