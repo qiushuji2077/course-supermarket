@@ -1012,6 +1012,10 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('KX-019/XK-001'), /不用真水果.*仅存放栏不同/);
   assert.match(preview('KX-066/LD-039'), /不用访客处理蒜瓣或换水/);
   assert.match(preview('SX-019/SX-030'), /只用大纸片，不用可吞的小件/);
+  assert.match(preview('SX-019/SX-030'), /怎样获胜.*两场分别留到游戏课/);
+  assert.match(preview('SX-019/SX-125'), /每次退回把拿走的两卡放回.*合法分支未查/);
+  assert.match(preview('SX-015/YW-119'), /首摆全对就留原说明.*重摆受影响的后续片/);
+  assert.match(preview('SX-021/YW-103'), /原文的两支方向箭头.*不近水域或采小动物.*不当作原文记载的距离/);
   assert.match(preview('SX-004/SX-035'), /在教室桌边操作，不用绳子，也不占过道/);
   assert.match(preview('SX-038/TY-008'), /先热身再低速折返.*分组倒序且不排名/);
   assert.match(preview('KX-014/SX-038'), /画成柱图与折线图，缺测不连/);
@@ -1056,7 +1060,7 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('XK-084/XK-134'), /每处从未挡版开始，同设备同光线/);
   assert.match(preview('XK-084/XK-134'), /只在未读出时标失败位置；全成功则记本档未见失败/);
   assert.match(preview('DY-126/XK-113'), /固定两户下班时刻和各段用时，分开试/);
-  assert.match(preview('SX-019/XK-133'), /六格64种含空图/);
+  assert.match(preview('SX-019/XK-133'), /一个方格的六点位共64种图样含全平图/);
   assert.match(preview('DY-060/YS-020'), /不登高、不操作扶梯/);
   assert.match(preview('LD-044/YS-074'), /不入口鼻耳，避开过敏种子/);
   assert.match(preview('LD-056/YS-042'), /同一人同一纸片和取出要求，只换翻盖位置/);
