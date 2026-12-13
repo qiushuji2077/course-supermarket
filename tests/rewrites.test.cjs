@@ -280,6 +280,10 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('KX-018/KX-051'), /第一处.*交给复做组.*第二处/);
   assert.match(preview('KX-018/KX-051'), /各划一平方米.*不放动物，不用农药、直晒或加热灯/);
   assert.match(preview('KX-014/SX-004'), /结伴观察，不进施工区或水边，由组长清点人数/);
+  assert.match(preview('KX-019/YW-025'), /不带样品进教室.*拍摄间隔、取景和光照/);
+  assert.match(preview('KX-023/ZH-068'), /儿童水性墨和预制字模.*不刻字或加热/);
+  assert.match(preview('KX-018/LD-039'), /两盘同样换水.*剥蒜后洗手、不揉眼/);
+  assert.match(preview('KX-032/LD-025'), /教师看护，只用未包药剂的种子.*不入口鼻/);
   assert.match(preview('YS-032/ZH-065'), /相同位置.*交给收口组.*漏出的粒数/);
   assert.doesNotMatch(preview('SX-091/XK-142'), /推断/);
   for (const batch of overrides.batches) {
