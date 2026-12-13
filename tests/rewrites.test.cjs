@@ -290,6 +290,12 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('KX-056/SX-034'), /磁体不得靠近医疗设备，由教师收走后才读数/);
   assert.match(preview('KX-123/XK-034'), /人数、时限和字段数相同.*教师建的班级空间/);
   assert.match(preview('LD-022/YY-123'), /一根、一只苹果和一盒牛奶.*五枚代币/);
+  assert.match(preview('LD-051/ZH-014'), /虚构地址和纸样.*不跟车，不用真收件资料或钱款/);
+  assert.match(preview('LD-080/ZH-046'), /加重顺序和上限.*新松线或提手歪斜就卸载/);
+  assert.match(preview('LD-083/XK-109'), /教师预切验过毛刺.*不上机、不用刀或热熔胶/);
+  assert.match(preview('LD-085/XK-109'), /绳不套人体，剪线用圆头剪刀/);
+  assert.match(preview('LD-085/XK-089'), /绳不套身，剪线用圆头剪/);
+  assert.match(preview('LD-087/XK-117'), /教师验过的圆角预孔条.*不操作钻床、锉刀或切割机/);
   assert.match(preview('LD-045/YS-015'), /同锅冷却染液，等时浸染、同法晾干，只换蜡笔或夹片/);
   assert.match(preview('LD-045/YS-032'), /同时放入一锅冷却后的染液，同刻取出并排晾.*蜡画还是夹压/);
   for (const key of ['LD-045/YS-015', 'LD-045/YS-032']) {
