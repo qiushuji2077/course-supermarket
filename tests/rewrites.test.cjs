@@ -1336,6 +1336,12 @@ test('the route, plate and drum activities prepare source material before trying
   assert.match(intro('YS-013/YS-049'), /先写八拍底稿.*句末手势.*箭头所标的下一格入/);
 });
 
+test('print and tea previews prepare samples and do not invent a missing source', () => {
+  const intro = key => engine.generate(key.split('/').map(id => catalog.get(id))).phases[0].task;
+  assert.match(intro('LD-045/YS-015'), /先印好乡景样.*把原印及边界转描卡交染布组/);
+  assert.match(intro('YS-045/ZH-004'), /仍无资料.*不做工序判分/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
