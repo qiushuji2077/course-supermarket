@@ -383,6 +383,9 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('LD-053/ZH-054'), /同一瓶身比配套粗孔盖和细孔盖/);
   assert.match(preview('LD-053/ZH-054'), /只比较了这两只配套盖的孔径，不判断是否必须用原盖/);
   assert.match(preview('LD-053/ZH-054'), /根据两次试浇记录核对哪种孔径出水更均匀/);
+  assert.match(preview('LD-053/ZH-054'), /每盖从开始出水起接十秒.*逐杯记毫升数.*最大值减最小值/);
+  assert.match(preview('LD-053/ZH-054'), /两个差值相同就记并列/);
+  assert.equal(pairs.items.get('LD-053/ZH-054').roles.find(role => role.id === 'ZH-054').lesson, 3);
   assert.doesNotMatch(preview('LD-053/ZH-054'), /保留原瓶盖|是否需要保留配套盖/);
   assert.match(preview('LD-023/LD-054'), /不把道具克数当成真实食谱/);
   assert.match(preview('JX-018/XL-003'), /请可信成人联系救援/);
