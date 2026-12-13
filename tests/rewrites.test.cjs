@@ -36,6 +36,10 @@ test('fusion records distinguish field, source and missing evidence', () => {
   assert.match(task('YY-014/YY-030', 1), /同稿同速度.*一遍常读.*只加重圈定的一个词/);
   assert.match(task('YY-001/ZH-097', 1), /等额削减.*听证质询.*代表拿这张单/);
   assert.match(catalog.get('TY-129').outline.lessons[2][2], /十秒内是否排稳，超时重排不抢球.*随回合/);
+  assert.match(catalog.get('DY-055').outline.lessons[2][2], /分别记手掌朝向、指尖位置.*来不及的留待补看/);
+  assert.match(catalog.get('XL-028').outline.lessons[3][2], /两种顺序的第二轮.*只有一轮或撤计/);
+  assert.match(catalog.get('KX-045').outline.lessons[3][2], /课内.*记录人.*课后记另一周/);
+  assert.match(catalog.get('XK-041').outline.lessons[1][2], /预测、视图和文件夹分开记/);
   assert.match(task('DY-024/YW-003', 1), /改成诗后再选稿.*节目签.*未获同意就不排入/);
   assert.match(task('XL-145/YY-091', 1), /明确同意才移动纸人.*无回应.*备选时间与地点/);
   assert.match(task('YW-003/YW-102', 1), /力度、间隔和空拍.*再交给写诗者/);
