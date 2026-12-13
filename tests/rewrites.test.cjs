@@ -308,6 +308,14 @@ test('field and market previews distinguish source records from what the audienc
   assert.match(weather.phases[1].task, /缺任一日就断开；无相邻有效日时说明不能计算/);
 });
 
+test('a chart trial accepts two correctly read charts and preserves the anonymous vote counts', () => {
+  const chart = catalog.get('SX-038').outline;
+  assert.match(chart.lessons[2][2], /若两题全对，留原图并写本次无误读/);
+  const plan = engine.generate(['SX-038', 'YY-037'].map(id => catalog.get(id)));
+  assert.match(plan.phases[0].task, /已有虚构菜单汇总/);
+  assert.match(plan.phases[3].task, /不要求选唯一正确图/);
+});
+
 test('every simulated portion is reweighed before it is sealed', () => {
   const plan = engine.generate(['KX-042', 'LD-057'].map(id => catalog.get(id)));
   assert.match(JSON.stringify(plan.phases), /逐份复称未封口.*不合格的份保留未封口/);
