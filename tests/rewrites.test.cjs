@@ -1171,6 +1171,10 @@ test('classroom message cards retain the scripted line and a peer response', () 
   assert.match(safety.safety[0], /账号及密码仅由教师管理/);
 });
 
+test('the nets workshop also lets peers refold a cylindrical paper object', () => {
+  assert.match(catalog.get('XK-046').outline.lessons[2][2], /圆筒形纸物.*画侧面与圆面.*另一组凭打印件复折/);
+});
+
 test('reading and local history outlines distinguish comparison evidence from coverage', () => {
   assert.match(catalog.get('DY-008').outline.assessment[0], /两张编号史料.*区别游览顺序与史事先后/);
   const outline = catalog.get('JX-009').outline;
