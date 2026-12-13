@@ -11,6 +11,15 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('campus solar-term cards cite only the agreed observation window', () => {
+  const plan = engine.generate(['KX-011', 'YY-040'].map(id => catalog.get(id)));
+  const flow = JSON.stringify(plan.phases);
+  assert.match(plan.task, /连续五天/);
+  assert.match(flow, /逐日标日期.*该格留空并标缺测/);
+  assert.match(flow, /日期是否来自所选五天/);
+  assert.doesNotMatch(JSON.stringify(plan), /节气期间每天/);
+});
+
 test('story groups can carry out all six steps and complete the same monthly paper at school', () => {
   const { lessons } = catalog.get('JX-011').outline;
   assert.match(lessons[1][2], /发邀请.*登记阅读偏好.*选同一书段.*分读者和图卡员.*排演并做一期月报.*交换回执/);
