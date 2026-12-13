@@ -167,6 +167,7 @@ test('reading and interview rewrites carry the same constraints into the lesson 
 test('source repairs retain the active exercise, materials, and cited lesson', () => {
   const freezing = catalog.get('KX-038').outline;
   assert.match(freezing.lessons[1][2], /教师课前用敞口塑料容器取得的两轮水样记录/);
+  assert.match(freezing.lessons[2][2], /首次见冰时的测读温度.*两分钟一读不能确定冰从何时、在几度开始形成/);
   assert.doesNotMatch(freezing.materials.join(''), /试管/);
   assert.match(catalog.get('TY-025').outline.duration, /十分钟课间/);
   assert.match(catalog.get('TY-116').outline.lessons[2][2], /每四分钟.*岔气立即停止运动/);
@@ -360,6 +361,7 @@ test('P1 fusion previews allow a failed vote, distinguish sample data, and accom
   const weather = preview('KX-011/KX-038');
   assert.match(weather, /校园实测栏.*样品变化栏/);
   assert.match(weather, /只使用教师.*敞口塑料容器/);
+  assert.match(weather, /首冰时点的测读温度和相邻液面，缺前一行则不算液面差/);
   assert.match(weather, /若未见冰.*何时仍未见冰.*首冰和液面差留空/);
   const rhythm = preview('TY-003/TY-025');
   assert.match(rhythm, /教师示范.*无绳跨格/);
