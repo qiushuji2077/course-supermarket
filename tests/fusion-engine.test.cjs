@@ -240,7 +240,8 @@ test('recommended engineering groups build and test a model before writing up it
   assert.ok(engine.recommend(bridge.id, library).some(result => result.id === sorting.id));
   const { phases } = engine.buildPlan([bridge, sorting]);
   const { roles, task } = phases[2];
-  assert.match(roles.find(role => role.id === 'XK-005').text, /调试模型.*交付(?:样件或原型|机电原型)/);
+  assert.match(roles.find(role => role.id === 'KX-004').text, /搭建模型.*交付模型/);
+  assert.match(phases[1].roles.find(role => role.id === 'XK-005').text, /每轮只改光线或角度.*交付观察或调查记录/);
   assert.ok(phases[3].roles.every(role => !/搭建|调试/.test(role.text)));
   assert.match(task, /《智能垃圾分类系统》组对照试用前后的结果.*制作「迭代记录」/);
   assert.match(task, /制作「可试用原型」.*同伴.*试用原型.*完成修改.*复测修改后的原型.*制作「迭代记录」/);
