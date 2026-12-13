@@ -5,6 +5,7 @@ const {parseArgs} = require('node:util');
 const engine = require('../assets/fusion-engine.js');
 const table = require('../assets/fusion-pairs.js');
 const reviewedKeys = require('./fusion-reviewed-keys.json');
+const overrides = require('../assets/catalog-overrides.js');
 
 function loadCatalog() {
   const context = vm.createContext({window: {}});
@@ -13,10 +14,13 @@ function loadCatalog() {
     vm.runInContext(fs.readFileSync(path.join(__dirname, '../assets', file + '.js'), 'utf8'), context);
   }
   const {COURSE_MARKET_CATALOG, COURSE_MARKET_FORUM, COURSE_MARKET_OUTLINES, COURSE_MARKET_EXPANSION} = context.window;
-  return new Map([...COURSE_MARKET_CATALOG.concat(COURSE_MARKET_FORUM.additions).map(row => [row, COURSE_MARKET_OUTLINES.items[row[2]]]),
-    ...COURSE_MARKET_EXPANSION].map(([row, outline]) => {
+  const outlines = new Map(COURSE_MARKET_EXPANSION.map(([row, outline]) => [row[2], outline]));
+  const rows = overrides.applyRows(COURSE_MARKET_CATALOG.concat(COURSE_MARKET_FORUM.additions,
+    COURSE_MARKET_EXPANSION.map(([row]) => row)));
+  return new Map(rows.map(row => {
     const [floor, subject, id, name, stageKeys, , grade, , intro, steps] = row;
     const forumPlan = COURSE_MARKET_FORUM.enrichments[id]?.plan;
+    const outline = outlines.get(id) || COURSE_MARKET_OUTLINES.items[id];
     return [id, {floor, subject, id, name, stageKeys, grade, intro, steps, outline, forumPlan, forumSteps: forumPlan?.steps}];
   }));
 }

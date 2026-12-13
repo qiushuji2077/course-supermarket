@@ -109,7 +109,7 @@
     '食物制品': '按可复述流程完成的食品或菜品。',
     '收支台账': '可逐项核对收入、支出、计算条件的记录。',
     '规则或流程卡': '列明可按顺序执行的动作与判断条件。',
-    '情境回应卡': '记录虚构人物的处境和可选回应的材料。'
+    '情境回应卡': '记录虚构人物的处境和几种回应办法的材料。'
   },
   skills: {
     '英文植物标注': { definition: '把核对过的植物名称、形态或养护特征写成英文标识。', accepts: ['植物特征记录'], output: '展签' },
@@ -143,21 +143,15 @@
       core: [{ type: '植物生长与养护', lesson: 1, grades: [1, 2] },
         { type: '植物生长与养护', lesson: 2, grades: [3, 4] }, { type: '烹饪与营养', lesson: 4, grades: [5, 6] }],
       outputs: [{ type: '植物特征记录', lesson: 1, grades: [1, 2] }, { type: '测量数据表', lesson: 3, grades: [5, 6] },
-        { type: '食物制品', lesson: 4, grades: [5, 6] }],
+        { type: '工艺样件', lesson: 4, grades: [5, 6], text: '用纸盒模拟分装' }],
       skills: [],
-      school_only: [{ section: 'safety', index: 2, text: '有教师看护' }, { section: 'safety', index: 3, text: '防虫用药由教师配制' }]
+      school_only: [{ section: 'safety', index: 2, text: '不切辣椒或制作辣酱' }, { section: 'safety', index: 3, text: '防虫用药由教师配制' }]
     },
     'YY-016': {
       core: [{ type: '英语交流', lesson: 4, grades: [4, 5, 6] }],
       outputs: [{ type: '植物特征记录', lesson: 1, grades: [4, 5, 6] }, { type: '展签', lesson: 3, grades: [4, 5, 6] }],
       skills: [{ type: '英文植物标注', lesson: 2, grades: [4, 5, 6] }],
       school_only: []
-    },
-    'SX-005': {
-      core: [{ type: '实验检证', lesson: 2, grades: [7, 8, 9] }],
-      outputs: [{ type: '条件试验记录', lesson: 2, grades: [7, 8, 9] }],
-      skills: [{ type: '复测条件', lesson: 2, grades: [7, 8, 9] }],
-      school_only: [{ section: 'lessons', index: 3, text: '教师补充规范表达' }]
     },
     'XK-005': {
       core: [{ type: '机器识别', lesson: 2, grades: [1, 2, 3, 4, 5, 6, 7, 8, 9] },

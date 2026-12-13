@@ -1,10 +1,12 @@
 (function (root, createEngine) {
-  if (typeof module === 'object' && module.exports) module.exports = createEngine(require('./fusion-tags.js'), require('./fusion-pairs.js'), true);
-  else root.FusionEngine = createEngine(root.COURSE_MARKET_FUSION_TAGS, root.COURSE_MARKET_FUSION_PAIRS);
-})(typeof window === 'undefined' ? globalThis : window, function (annotations, pairs, authoring) {
+  if (typeof module === 'object' && module.exports) module.exports = createEngine(require('./fusion-tags.js'), require('./fusion-pairs.js'), require('./catalog-overrides.js'), true);
+  else root.FusionEngine = createEngine(root.COURSE_MARKET_FUSION_TAGS, root.COURSE_MARKET_FUSION_PAIRS, root.COURSE_MARKET_OVERRIDES);
+})(typeof window === 'undefined' ? globalThis : window, function (annotations, pairs, overrides, authoring) {
   'use strict';
 
   'use strict';
+
+  const removedIds = new Set(overrides?.removed);
 
   const combinedProduct = (separator, ...components) => ({ name: components.join(separator), components });
   const themes = [
@@ -165,7 +167,7 @@
   }
 
   function prepare(courses) {
-    const library = courses.map(course => ({ course, features: extract(course) }));
+    const library = courses.filter(course => !removedIds.has(course.id)).map(course => ({ course, features: extract(course) }));
     const counts = new Map();
     for (const { features } of library) for (const { name } of features.themes) {
       counts.set(name, (counts.get(name) || 0) + 1);
@@ -782,7 +784,7 @@
     for (const {id, source = 'outline', lesson, quote, work} of record.roles) {
       const course = byId.get(id);
       const tag = annotations?.items?.[id];
-      if (!course || !tag) {
+      if (!course || !tag || removedIds.has(id)) {
         errors.push(id + ': unknown or unannotated course');
         continue;
       }
@@ -888,7 +890,7 @@
   }
 
   function buildPlan(courses) {
-    if (courses.length < 2) return null;
+    if (courses.length < 2 || courses.some(course => removedIds.has(course.id))) return null;
     const record = findReviewedPair(courses);
     if (!record) {
       const features = courses.map(extract);
