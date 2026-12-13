@@ -11,6 +11,14 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('poetry comparisons separate the variables being tested', () => {
+  const task = (key, phase) => engine.generate(key.split('/').map(id => catalog.get(id))).phases[phase].task;
+  assert.match(task('YS-049/YW-012', 1), /同样拍速与音量.*只换重音拍/);
+  assert.match(task('YS-102/YW-012', 1), /只加两路固定层.*再在第三轮试插/);
+  assert.match(task('YS-026/YW-012', 1), /只换器件.*单独移一次休止位/);
+  assert.match(task('YS-013/YW-012', 1), /同一人以同样音量和拍速/);
+});
+
 test('fusion records distinguish field, source and missing evidence', () => {
   const task = (key, phase) => engine.generate(key.split('/').map(id => catalog.get(id))).phases[phase].task;
   assert.match(task('YW-021/YW-064', 1), /标明录音而非校内实测.*留缺/);
