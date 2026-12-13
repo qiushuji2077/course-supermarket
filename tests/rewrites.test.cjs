@@ -213,6 +213,14 @@ test('campus proposals preserve who can authorize changes and how children can c
   assert.match(preview('DY-016/ZH-054'), /前后各两段.*不碰现场垃圾/);
 });
 
+test('fused games and archive searches preserve their operating limits', () => {
+  const phases = key => engine.generate(key.split('/').map(id => catalog.get(id))).phases;
+  assert.match(phases('DY-031/DY-036')[3].task, /教师先查场地及人数并确认安全/);
+  assert.match(phases('DY-036/TY-022')[1].task, /远离台阶器械.*每次一人，禁止推拉/);
+  assert.match(phases('DY-109/YY-035')[3].task, /纸页或离线副本，不点链接或附件/);
+  assert.match(phases('JX-121/KX-056')[1].task, /磁体由教师保管，不带到医疗设备旁.*圆头钢条/);
+});
+
 test('a drama handoff can use any existing two-role conflict script', () => {
   const plan = engine.generate(['YS-008', 'YS-121'].map(id => catalog.get(id)));
   assert.match(JSON.stringify(plan.phases), /圈|换角句/);
