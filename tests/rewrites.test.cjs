@@ -20,6 +20,13 @@ test('the flag rugby preview and fourth lesson use the same non-contact turnover
   assert.match(JSON.stringify(plan.phases), /触身不算有效带停/);
 });
 
+test('the relay pocket preview compares only pocket position and preserves the timing endpoints', () => {
+  const plan = engine.generate(['TY-008', 'TY-045'].map(id => catalog.get(id)));
+  const roles = plan.phases.find(phase => phase.title === '制作').roles;
+  assert.match(roles.find(role => role.id === 'TY-045').text, /同一条低速无障碍折返道.*取卡起表、越线停表/);
+  assert.match(roles.find(role => role.id === 'TY-008').text, /交换先后，同一位学生的两笔用时/);
+});
+
 test('course and outline source files remain byte-identical to upstream', () => {
   const hashes = {
     'design-catalog.js': '0e67f653b5c9605612b20b9821610e22a1920c666d2ca42f4afba0f150fc3005',
