@@ -11,6 +11,11 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('the paper cue exercise permits accessible cues or opting out without actual noise', () => {
+  const plan = engine.generate(['XL-174', 'XL-176'].map(id => catalog.get(id)));
+  assert.match(plan.phases.find(phase => phase.task.includes('模拟噪音')).task, /静态卡或低声描述模拟噪音.*大字或触感标记.*退出/);
+});
+
 test('the programme archive verifies rescans before recording images as ready to lend', () => {
   const outline = catalog.get('LD-135').outline;
   assert.match(outline.lessons[2][2], /按件号和面序重扫或换教师备图.*回看最小字和图边，能辨才登记为可借；仍模糊则标暂不外借/);
