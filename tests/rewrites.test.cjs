@@ -11,6 +11,10 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('JX-010 preserves referral confirmation and escalation', () => {
+  assert.match(JSON.stringify(catalog.get('JX-010').outline.lessons), /回覆的时段.*确认接手的日期栏.*由教师继续跟进/);
+});
+
 test('DY-014 preserves evidence and authority checks', () => {
   assert.match(JSON.stringify(catalog.get('DY-014').outline.lessons), /标对应史料的出处.*另一组指认.*哪项权限不能照搬/);
 });
