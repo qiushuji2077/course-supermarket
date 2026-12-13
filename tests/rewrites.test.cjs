@@ -111,6 +111,21 @@ test('the rewritten campus rainfall comparison distinguishes coverage from total
   assert.match(JSON.stringify(plan.phases), /缺测断线/);
 });
 
+test('language rewrites use the same facts and decisions in activities and assessments', () => {
+  const help = catalog.get('YW-057').outline;
+  assert.deepEqual(help.lessons.map(([, time]) => time), ['10分钟', '10分钟', '20分钟', '1课时']);
+  assert.match(help.lessons[1][2], /持续受排斥.*可信成人接手/);
+  const debate = catalog.get('YY-001').forumPlan.steps;
+  assert.match(debate[1].activity, /对读两份文件.*预算限制/);
+  assert.match(debate[4].activity, /逐条表决.*理由随草案归档/);
+  assert.match(debate[5].activity, /上一课的票决记录.*不重新表决/);
+  const robot = catalog.get('YY-135');
+  assert.match(robot.intro, /看起来会熨衣.*渡轮机器人不能加热/);
+  assert.match(robot.outline.assessment[1], /外观线索.*未证实.*不误记为明确否定/);
+  const poems = engine.generate(['DY-024', 'YW-003'].map(id => catalog.get(id)));
+  assert.match(JSON.stringify(poems.phases), /不录音录像.*不公开姓名或留影/);
+});
+
 test('revised courses distinguish shared cube faces, reachable buses, and paper-only cooking work', () => {
   const math = catalog.get('SX-006');
   assert.match(math.outline.lessons[1][2], /对角线.*两条完整竖棱/);
