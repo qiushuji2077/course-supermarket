@@ -1032,6 +1032,10 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('XK-007/XK-008'), /至少两类其他活动，先标社区格再交安全组/);
   assert.match(preview('XK-007/XK-032'), /125｜8、126｜8与215｜8.*不能反推原字段/);
   assert.match(preview('XK-007/XK-131'), /内容查不到，填暂不能核实，不标为假/);
+  assert.match(preview('XK-007/XL-025'), /可旁听或退出.*各句逐项对回核对单/);
+  assert.equal(pairs.items.get('XK-007/XL-033').roles[0].quote, '用纸面假设账号判断哪些信息不分享');
+  assert.match(preview('XK-007/XL-033'), /理由可不说/);
+  assert.match(preview('XK-007/XL-034'), /辨有无威胁.*反馈组从剩下的句子.*无可用意见则说明为何没改/);
   assert.match(preview('SX-015/YW-119'), /首摆全对就留原说明.*重摆受影响的后续片/);
   assert.match(preview('SX-021/YW-103'), /原文的两支方向箭头.*不近水域或采小动物.*不当作原文记载的距离/);
   assert.match(preview('SX-004/SX-035'), /在教室桌边操作，不用绳子，也不占过道/);
@@ -1179,6 +1183,13 @@ test('classroom comparison materials support the stated checks', () => {
   assert.match(catalog.get('XK-128').outline.materials[1], /种类、俗名、所在区域/);
   assert.match(catalog.get('XK-134').outline.lessons[1][2], /遮住的模块数相同.*第二张测定位角/);
   assert.match(catalog.get('LD-124').outline.assessment.at(-1), /未验证能用于真实辅具/);
+});
+
+test('the parent enquiry rehearsal ends with a mock reply readers can route', () => {
+  const outline = catalog.get('JX-010').outline;
+  assert.match(outline.lessons[2][2], /末尾注明下步联系谁/);
+  assert.match(outline.lessons[3][2], /比对.*三条均可定位/);
+  assert.doesNotMatch(outline.lessons[3][2], /接手的日期|继续跟进/);
 });
 
 test('reading and local history outlines distinguish comparison evidence from coverage', () => {
