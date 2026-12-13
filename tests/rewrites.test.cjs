@@ -486,6 +486,12 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('ZH-046/ZH-121'), /逐杯记漏、重和恰一粒/);
   assert.match(preview('DY-015/LD-103'), /各读一版，使用相同的虚构来件卡/);
   assert.match(preview('XL-008/XL-016'), /同件数、同摆放台，只改双方确认的一处接点/);
+  assert.match(preview('KX-018/XL-159'), /另一组在第二处同样一平方米的桌面照单复做/);
+  assert.match(preview('JX-107/XL-174'), /材料始终是同两张图，只改一处/);
+  assert.match(preview('JX-128/XL-208'), /先分栏记发生事实，再分别估/);
+  assert.match(preview('XL-181/XL-240'), /授权不明不寄/);
+  assert.match(preview('DY-114/JX-138'), /取消记10点.*误扣记5点/);
+  assert.match(preview('JX-141/XL-204'), /原角色、场景与提案不变，只换一处邀请句/);
   assert.match(preview('LD-045/YS-015'), /同锅冷却染液，等时浸染、同法晾干，只换蜡笔或夹片/);
   assert.match(preview('LD-045/YS-032'), /同时放入一锅冷却后的染液，同刻取出并排晾.*蜡画还是夹压/);
   for (const key of ['LD-045/YS-015', 'LD-045/YS-032']) {
