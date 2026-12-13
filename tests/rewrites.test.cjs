@@ -1406,6 +1406,12 @@ test('the festival menu keeps missing prices distinct from zero', () => {
   assert.match(plan.phases[1].task, /缺价换有价可购项，换不了就留待询/);
 });
 
+test('paper low points and folds use matched conditions', () => {
+  const plan = key => engine.generate(key.split('/').map(id => catalog.get(id)));
+  assert.match(plan('KX-056/LD-017').phases[0].task, /两个现场确认的固定地标/);
+  assert.match(plan('KX-033/YS-106').phases[1].task, /对原件逐片加.*把原记录.*交搭接组.*只给复作件加一条支撑/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
