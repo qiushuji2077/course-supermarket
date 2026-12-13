@@ -324,6 +324,18 @@ test('third packet rewrites tie the assessment to data collected in class', () =
   assert.match(plan.phases[3].task, /无效对只留在原表.*没有有效配对.*不据此改建议/);
 });
 
+test('fourth packet previews use the records made in the cited lessons', () => {
+  const listening = catalog.get('YY-144').outline;
+  assert.match(listening.lessons[0][2], /教师独自演.*抢答/);
+  assert.match(listening.lessons[2][2], /全对，记无偏离/);
+  const weather = engine.generate(['KX-011', 'SX-042'].map(id => catalog.get(id)));
+  assert.match(weather.phases[1].task, /无有效日就写不能计算/);
+  assert.match(weather.timingDetail, /第3课次（20分钟）/);
+  const handoff = engine.generate(['JX-134', 'YY-144'].map(id => catalog.get(id)));
+  assert.match(handoff.phases[1].task, /每次答复记进对应栏；制作时再交英语听者/);
+  assert.match(handoff.phases[3].task, /两栏各记未明/);
+});
+
 test('an existing print station uses a second visitor to check the revised card', () => {
   const plan = engine.generate(['KX-023', 'ZH-068'].map(id => catalog.get(id)));
   assert.match(JSON.stringify(plan), /已有安全常设试印台/);
