@@ -11,6 +11,10 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('DY-014 preserves evidence and authority checks', () => {
+  assert.match(JSON.stringify(catalog.get('DY-014').outline.lessons), /标对应史料的出处.*另一组指认.*哪项权限不能照搬/);
+});
+
 test('ZH-025 retains the actionable outline requirement', () => {
   assert.match(JSON.stringify(catalog.get('ZH-025').outline), /先藏尺寸卡.*再给卡.*两段之和须与总量相符/);
 });
