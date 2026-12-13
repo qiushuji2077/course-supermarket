@@ -130,6 +130,13 @@ test('the flag rugby preview and fourth lesson use the same non-contact turnover
   assert.match(JSON.stringify(plan.phases), /触身不算有效带停/);
 });
 
+test('pearl ball gives leftover students a route through all three roles', () => {
+  const { lessons, assessment } = catalog.get('TY-101').outline;
+  assert.match(lessons[3][2], /余三至五人另编小组.*余一或两人由已上场同伴补足三人/);
+  assert.match(lessons[3][2], /低速无对抗传接.*三轮后核每个人三个岗都有记录/);
+  assert.match(assessment[0], /逐人有三个岗位及对应轮次/);
+});
+
 test('the relay pocket preview compares only pocket position and preserves the timing endpoints', () => {
   const plan = engine.generate(['TY-008', 'TY-045'].map(id => catalog.get(id)));
   const roles = plan.phases.find(phase => phase.title === '制作').roles;
