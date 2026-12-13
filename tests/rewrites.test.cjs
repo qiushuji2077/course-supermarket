@@ -469,6 +469,10 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('TY-022/TY-101'), /两个器材结果分栏/);
   assert.match(preview('TY-038/TY-129'), /另两队各记一分/);
   assert.match(preview('YS-023/YS-100'), /二十分钟不能通孔则换薄软材/);
+  assert.match(preview('YS-042/YS-119'), /同一持法和竖持时长/);
+  assert.match(preview('XL-151/ZH-102'), /据误读只改一处词或层级/);
+  assert.match(preview('DY-037/ZH-067'), /只有资料标出转折才结合地形说明绕行/);
+  assert.match(preview('KX-066/LD-003'), /以常规水量箱为基准/);
   assert.match(preview('LD-045/YS-015'), /同锅冷却染液，等时浸染、同法晾干，只换蜡笔或夹片/);
   assert.match(preview('LD-045/YS-032'), /同时放入一锅冷却后的染液，同刻取出并排晾.*蜡画还是夹压/);
   for (const key of ['LD-045/YS-015', 'LD-045/YS-032']) {
