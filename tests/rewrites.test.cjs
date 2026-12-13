@@ -1098,6 +1098,8 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('XK-090/XK-123'), /替换正文、指针和字典的实际开销/);
   assert.match(preview('XK-050/XK-099'), /同一教师管理的本地模型，以原背景作基准/);
   assert.match(preview('XK-109/XK-115'), /祖先原行与两支文本建三栏/);
+  assert.match(preview('LD-083/XK-115'), /非作者用原框叠两片.*核改后版号.*没齐的只报未验完/);
+  assert.match(preview('XK-114/ZH-087'), /移出和接收划抵.*有重复才报袋号，无差则注明/);
   assert.match(preview('XK-084/XK-134'), /每处从未挡版开始，同设备同光线/);
   assert.match(preview('XK-084/XK-134'), /只在未读出时标失败位置；全成功则记本档未见失败/);
   assert.match(preview('DY-126/XK-113'), /固定两户下班时刻和各段用时，分开试/);
