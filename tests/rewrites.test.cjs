@@ -151,6 +151,13 @@ test('every simulated portion is reweighed before it is sealed', () => {
   assert.match(JSON.stringify(plan.phases), /逐份复称未封口.*不合格的份保留未封口/);
 });
 
+test('the menu fusion separates multi-select survey counts from replacement draws', () => {
+  const plan = engine.generate(['SX-042', 'YY-037'].map(id => catalog.get(id)));
+  const phases = JSON.stringify(plan.phases);
+  assert.match(phases, /有效票总数减该道票数.*得到未选人数/);
+  assert.match(phases, /哪张图的分母是有效问卷数、哪张是模拟轮数/);
+});
+
 test('an existing print station uses a second visitor to check the revised card', () => {
   const plan = engine.generate(['KX-023', 'ZH-068'].map(id => catalog.get(id)));
   assert.match(JSON.stringify(plan), /已有安全常设试印台/);
