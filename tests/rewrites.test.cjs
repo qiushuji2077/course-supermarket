@@ -113,6 +113,8 @@ test('P1 fusion previews allow a failed vote, distinguish sample data, and accom
   const vote = preview('DY-016/ZH-054');
   assert.doesNotMatch(vote, /经师生表决通过/);
   assert.match(vote, /未通过.*草稿.*复议时点/);
+  assert.match(vote, /换标识前后的现场计数.*对齐星期、时段和观察窗长度.*干净样品试投单独附页/);
+  assert.match(vote, /未获许可试换就标现场复测未做/);
   const weather = preview('KX-011/KX-038');
   assert.match(weather, /校园实测栏.*样品变化栏/);
   assert.match(weather, /只使用教师.*敞口塑料容器/);
@@ -238,4 +240,19 @@ test('the apple game preview hands off and tests the simultaneous catch and floo
   const roles = plan.phases.find(phase => phase.title === '制作').roles;
   assert.match(roles.find(role => role.id === 'XK-024').text, /三张同编号轨迹卡交给游戏组/);
   assert.match(roles.find(role => role.id === 'XK-048').text, /同拍先判接住，计一分并移除一次，不再检查触底/);
+});
+
+test('the paper bridge exhibit reuses the original loading limit after moving a support', () => {
+  const plan = engine.generate(['KX-066', 'XL-159'].map(id => catalog.get(id)));
+  const phases = JSON.stringify(plan.phases);
+  assert.match(phases, /每片纸砝码的质量、最多片数和固定放置点/);
+  assert.match(phases, /只移纸支点，再按同序加载到同一上限/);
+  assert.match(phases, /砝码单片质量、最大片数及加载点一起交市集组/);
+});
+
+test('the classroom permission worksheet and its answer key use the same fields', () => {
+  const { outline } = catalog.get('JX-143');
+  assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
+  assert.match(outline.materials.join(' '), /定位.*联系人.*练习组号.*销毁日/);
+  assert.match(outline.materials.join(' '), /不需要定位或联系人；销毁日期空白/);
 });
