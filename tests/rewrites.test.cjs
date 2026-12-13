@@ -1030,6 +1030,8 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('XK-001/YW-066'), /图像年代不当损毁日期.*并存初答、出处和可支持的改句/);
   assert.match(preview('DY-107/XK-007'), /另抄展示副本和许可条；不剪原信.*不翻原信/);
   assert.match(preview('XK-007/XK-008'), /至少两类其他活动，先标社区格再交安全组/);
+  assert.match(preview('XK-007/XK-032'), /125｜8、126｜8与215｜8.*不能反推原字段/);
+  assert.match(preview('XK-007/XK-131'), /内容查不到，填暂不能核实，不标为假/);
   assert.match(preview('SX-015/YW-119'), /首摆全对就留原说明.*重摆受影响的后续片/);
   assert.match(preview('SX-021/YW-103'), /原文的两支方向箭头.*不近水域或采小动物.*不当作原文记载的距离/);
   assert.match(preview('SX-004/SX-035'), /在教室桌边操作，不用绳子，也不占过道/);
@@ -1158,6 +1160,15 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
       assert.doesNotMatch(JSON.stringify(plan), /把所得记到共同作品上|不推断真实网站/, key);
     }
   }
+});
+
+test('classroom message cards retain the scripted line and a peer response', () => {
+  const chat = catalog.get('YY-133');
+  assert.match(chat.steps[0], /But I can’t download it\./);
+  assert.match(chat.outline.lessons[2][2], /邻组一人复述共同目标/);
+  const safety = catalog.get('XK-007').outline;
+  assert.match(safety.lessons[0][2], /从三张图选出.*把牌翻面/);
+  assert.match(safety.safety[0], /账号及密码仅由教师管理/);
 });
 
 test('reading and local history outlines distinguish comparison evidence from coverage', () => {
