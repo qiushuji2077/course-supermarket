@@ -11,6 +11,12 @@ const library = engine.prepare([...catalog.values()]);
 const [sample] = table.items.values();
 const sampleCourses = sample.roles.map(role => catalog.get(role.id));
 
+test('package impact compares photos from the same numbered cup before and after the drop', () => {
+  const plan = engine.generate(['KX-089', 'LD-136'].map(id => catalog.get(id)));
+  assert.match(plan.phases[1].task, /编号并在装盒前各拍杯面.*取出同编号杯.*再拍/);
+  assert.match(plan.phases[3].task, /逐杯比同一编号跌落前后的照片.*不借抓取照/);
+});
+
 test('weather preparation revises the rain field on the same campus station record', () => {
   const {lessons, materials} = catalog.get('KX-012').outline;
   assert.match(lessons[2][2], /本站同日记录抄降雨状态/);
