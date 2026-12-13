@@ -19,6 +19,9 @@ test('home art submission and the three-meter riding trial match their course de
   assert.match(riding.intro, /试独骑三米/);
   assert.match(riding.outline.lessons[3][2], /教师签过才.*独骑三米/);
   assert.match(riding.outline.assessment[1], /获准试骑三米另记/);
+  assert.match(riding.outline.materials.join(''), /三米试骑落点/);
+  assert.doesNotMatch(riding.outline.materials.join(''), /三至五米/);
+  assert.equal(riding.outline.duration, '4段各30分钟（共120分钟）');
 });
 
 test('the distance reminder replays the same three inputs after changing one setting', () => {
