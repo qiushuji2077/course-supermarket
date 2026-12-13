@@ -1425,6 +1425,11 @@ test('garden and seasonal observations permit missing evidence', () => {
   assert.match(plan('LD-020/LD-054').phases[1].task, /当季可购卡.*没有合用替料就注明/);
 });
 
+test('the timeline picture book leaves its evidence overlay off the first reading', () => {
+  const plan = engine.generate(['YS-086', 'YY-087'].map(id => catalog.get(id)));
+  assert.match(plan.phases[1].task, /首次试读只发无答案页/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
