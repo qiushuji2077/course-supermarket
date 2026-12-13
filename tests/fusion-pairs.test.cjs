@@ -11,6 +11,12 @@ const library = engine.prepare([...catalog.values()]);
 const [sample] = table.items.values();
 const sampleCourses = sample.roles.map(role => catalog.get(role.id));
 
+test('the final allowed bridge load is still checked for first deformation', () => {
+  const {lessons} = catalog.get('KX-004').outline;
+  assert.match(lessons[2][2], /每加一片都先查变形和支座滑动，最后一片也查/);
+  assert.match(lessons[2][2], /首次可见变形或滑动.*当档累计载荷.*到上限且未见变形、未滑动才记到上限未见变形/);
+});
+
 test('package impact compares photos from the same numbered cup before and after the drop', () => {
   const plan = engine.generate(['KX-089', 'LD-136'].map(id => catalog.get(id)));
   assert.match(plan.phases[1].task, /编号并在装盒前各拍杯面.*取出同编号杯.*再拍/);
