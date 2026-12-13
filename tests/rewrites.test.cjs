@@ -762,6 +762,7 @@ test('background diagnosis keeps the first model for blind testing when no error
 test('sorting assessment checks the actuator that students actually used', () => {
   const { lessons, materials, assessment } = catalog.get('XK-005').outline;
   assert.match(lessons[2][2], /首轮分别记识别和料格或灯号/);
+  assert.match(lessons[2][2], /低龄只旁观.*不接线.*教师先断电.*教师核线再通电.*用首版试投.*仅用补采照片改模型/);
   assert.match(materials.join(''), /舵机或指示灯/);
   assert.match(assessment[1], /用舵机时.*实际位置；用指示灯时.*约定灯号/);
 });
