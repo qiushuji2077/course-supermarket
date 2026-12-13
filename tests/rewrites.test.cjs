@@ -361,6 +361,15 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('ZH-012/ZH-108'), /不接电、不装水的空纸壶.*未达标不交试用/);
   assert.match(preview('ZH-054/ZH-055'), /同一星期、时段、长度、站位和设施复数/);
   assert.match(preview('ZH-116/ZH-122'), /同高、同口径、同滤布，只换干介质/);
+  assert.match(preview('YW-003/YW-027'), /仅在作者同意时在班内读指定句/);
+  assert.match(preview('KX-011/XK-033'), /非玻璃温度计.*恶劣天气只读既有记录/);
+  assert.match(preview('KX-011/XK-038'), /同点、同高度及同一时刻的一周校园原表/);
+  assert.match(preview('KX-011/KX-038'), /恶劣天气只读教师留下的原表/);
+  assert.match(preview('KX-056/LD-017'), /避开医疗设备.*各倒30毫升.*60秒画湿区/);
+  assert.match(preview('SX-019/SX-033'), /只称同一轻积木盒，不搬重物或用水桶/);
+  assert.match(preview('YS-003/YW-012'), /低段用无琴手势/);
+  assert.match(preview('YS-026/YW-012'), /低段只用教师预封的同材短盒，不拆盒、不碰散豆/);
+  assert.match(preview('YS-101/YW-012'), /封牢的同形塑料瓶.*不拆瓶、不近耳/);
   assert.match(preview('LD-045/YS-015'), /同锅冷却染液，等时浸染、同法晾干，只换蜡笔或夹片/);
   assert.match(preview('LD-045/YS-032'), /同时放入一锅冷却后的染液，同刻取出并排晾.*蜡画还是夹压/);
   for (const key of ['LD-045/YS-015', 'LD-045/YS-032']) {
