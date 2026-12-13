@@ -146,6 +146,16 @@ test('reviewed roles can complete their work after a partner hands results back'
   assert.match(production.roles[2].text.split('」，').at(-1), /收到纸模与打印件对照记录后.*同一套角色卡复走/);
 });
 
+test('photo-only model previews check dimensions without requiring printed samples or reporting support', () => {
+  const preview = id => engine.generate([id, 'ZH-062'].map(key => catalog.get(key))).phases;
+  const card = preview('YS-042');
+  assert.match(card.find(phase => phase.title === '导入').task, /打印实物还是|打印实物或同版带尺照片/);
+  assert.match(card.find(phase => phase.title === '探究').task, /有同形打印实物才量受压变形；只有带尺照片就比开口和外尺寸/);
+  assert.match(card.find(phase => phase.title === '展示').task, /照片组注明核过的尺寸及支撑未测/);
+  const corridor = preview('YS-043');
+  assert.match(corridor.find(phase => phase.title === '展示').task, /有同版实物就报.*接缝下沉；只有同版带尺照片则报.*支撑未测/);
+});
+
 test('reviewed timing preserves both source slots and authored phases are never synthesized', () => {
   const ids = ['KX-001', 'ZH-053'];
   const key = table.key(ids);
