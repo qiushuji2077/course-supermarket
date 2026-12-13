@@ -1447,6 +1447,10 @@ test('course outlines retain the separate source and missing-evidence records', 
   assert.match(outline('LD-002').assessment[1], /实有漏测.*依据不足则注明/);
 });
 
+test('an intraclass route test is not recorded as another cohort checking it', () => {
+  assert.match(catalog.get('XL-238').outline.lessons[2][2], /未收到的回执标待回.*跨学段通过/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
