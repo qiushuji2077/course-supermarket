@@ -1509,6 +1509,12 @@ test('indoor seedlings carry their identifiers before the trial', () => {
   assert.match(task('KX-032/ZH-053', 0), /登记日期、盒号和格位/);
 });
 
+test('program and box comparisons preserve an original', () => {
+  const task = (key, phase) => engine.generate(key.split('/').map(id => catalog.get(id))).phases[phase].task;
+  assert.match(task('XK-132/ZH-060', 0), /保留能运行的原程序/);
+  assert.match(task('XK-046/ZH-062', 1), /只移一面得到第二图/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
