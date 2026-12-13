@@ -11,6 +11,10 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('XK-150 retains the actionable outline requirement', () => {
+  assert.match(JSON.stringify(catalog.get('XK-150').outline), /带符号的乘积.*公分母逐项相加/);
+});
+
 test('TY-025 retains the actionable outline requirement', () => {
   assert.match(JSON.stringify(catalog.get('TY-025').outline), /分读谱、试玩、观察三岗/);
 });
