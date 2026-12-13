@@ -21,6 +21,11 @@ test('poetry comparisons separate the variables being tested', () => {
 
 test('fusion records distinguish field, source and missing evidence', () => {
   const task = (key, phase) => engine.generate(key.split('/').map(id => catalog.get(id))).phases[phase].task;
+  assert.match(task('DY-024/YW-003', 1), /改成诗后再选稿.*节目签.*未获同意就不排入/);
+  assert.match(task('XL-145/YY-091', 1), /明确同意才移动纸人.*无回应.*备选时间与地点/);
+  assert.match(task('YW-003/YW-102', 1), /力度、间隔和空拍.*再交给写诗者/);
+  assert.match(task('YW-003/YW-027', 3), /愿意交教师才请教师/);
+  assert.match(task('KX-059/YW-005', 3), /事先没见过.*记未答/);
   assert.match(task('YW-021/YW-064', 1), /标明录音而非校内实测.*留缺/);
   assert.match(task('KX-019/YW-025', 1), /各计一次.*半格.*缺拍.*没有合格配对不比较/);
   assert.match(task('YW-014/ZH-033', 1), /保持三处不动.*两种颜色.*缺描就标缺/);
