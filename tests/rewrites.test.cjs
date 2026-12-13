@@ -11,6 +11,12 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('ZH-059 specifies the restored outline checks', () => {
+  const { outline } = catalog.get('ZH-059');
+  assert.match(outline.lessons[1][2], /没有亮就关电交教师检查/);
+  assert.match(outline.assessment.join('；'), /稳定发光，才记录/);
+});
+
 test('YS-011 specifies the restored outline checks', () => {
   const { outline } = catalog.get('YS-011');
   assert.match(outline.lessons[0][2], /观看者、保存期限及撤回方式.*纸面模拟也在开拍许可单填/);
