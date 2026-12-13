@@ -18,6 +18,14 @@ test('graduation poems use the school emblem and require consent', () => {
   assert.match(plan.phases[2].roles.find(role => role.id === 'DY-024').text, /作者和演读者都同意.*未获双方同意就不排入/);
 });
 
+test('the two opening trials belong to the scheduled game lesson', () => {
+  const plan = engine.generate('SX-019/SX-030'.split('/').map(id => catalog.get(id)));
+  assert.match(plan.phases[1].task, /课前只讲和问.*游戏第2课从两个起点各试摆首轮/);
+  assert.match(plan.phases[2].roles.find(role => role.id === 'SX-019').text, /课前.*不摆学具/);
+  assert.match(plan.phases[3].task, /游戏第4课.*各玩一局/);
+  assert.match(plan.timingDetail, /《学前数学游戏重玩》第2课次（1课时）；《学前数学游戏重玩》第4课次（1课时）/);
+});
+
 test('poetry comparisons separate the variables being tested', () => {
   const task = (key, phase) => engine.generate(key.split('/').map(id => catalog.get(id))).phases[phase].task;
   assert.match(task('YS-049/YW-012', 1), /同样拍速与音量.*只换重音拍/);
