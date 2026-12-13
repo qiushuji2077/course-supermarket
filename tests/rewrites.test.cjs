@@ -11,6 +11,13 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('paper invitation and waiting-map fusions stay within their cited lessons', () => {
+  for (const key of ['JX-089/XL-153', 'XL-153/YY-091']) {
+    const plan = engine.generate(key.split('/').map(id => catalog.get(id)));
+    assert.doesNotMatch(JSON.stringify(plan), /纪要|接应条/);
+  }
+});
+
 test('TY-071/TY-122 covers the follow-up finding', () => {
   const {phases} = engine.generate(['TY-071', 'TY-122'].map(id => catalog.get(id)));
   assert.match(phases[3].task, /凭双栏动作卡.*脚掌.*膝盖.*屈髋.*核改练条.*再试/);
