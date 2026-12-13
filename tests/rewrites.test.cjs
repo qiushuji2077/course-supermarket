@@ -142,7 +142,7 @@ test('a drama handoff can use any existing two-role conflict script', () => {
 test('paper bridge exhibitors use the same reference-line stopping rule as the bridge lesson', () => {
   assert.match(catalog.get('KX-004').outline.lessons[1][2], /首次触线即停/);
   const plan = engine.generate(['KX-004', 'KX-066'].map(id => catalog.get(id)));
-  assert.match(JSON.stringify(plan.phases), /首次触线即停.*到上限未触线/);
+  assert.match(JSON.stringify(plan.phases), /原试验同样质量的轻载片和同一最大片数.*首次触线即停.*达到原上限未触线/);
   assert.doesNotMatch(JSON.stringify(plan), /塌下/);
 });
 
