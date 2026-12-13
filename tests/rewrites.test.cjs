@@ -26,6 +26,12 @@ test('the local architecture tour budgets the reuse and two walk-through activit
   }
 });
 
+test('the three-instrument rehearsal records the two transitions in the score', () => {
+  const outline = catalog.get('YS-013').outline;
+  assert.match(outline.lessons[3][2], /竖笛组.*鼓组按谱上的第一拍接入.*鼓组到休止处停下后尤克里里.*竖笛交鼓、鼓交尤克里里的两处/);
+  assert.match(outline.assessment.join(''), /竖笛交鼓、鼓交尤克里里的两处拍点.*有接错才复练/);
+});
+
 test('reading and interview rewrites carry the same constraints into the lesson plan', () => {
   assert.equal(catalog.get('YW-005').outline.lessons[4][1], '辩论社团');
   assert.match(catalog.get('YW-012').outline.lessons[3][2], /播前.*试读/);
