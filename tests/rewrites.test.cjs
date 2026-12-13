@@ -1323,6 +1323,11 @@ test('the school-only shadow group hands off the same drawing and guesses', () =
   assert.match(plan.phases[0].task, /校内同伴照同页及同角色卡.*两种组织方式都交两张描图和猜测贴签/);
 });
 
+test('the bridge display distinguishes a controlled retest from a pending one', () => {
+  const plan = engine.generate(['XL-159', 'YS-020'].map(id => catalog.get(id)));
+  assert.match(plan.phases[1].task, /同档轻载做基线.*只移一个纸支点.*尚未复做.*待试/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
