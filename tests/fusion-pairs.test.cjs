@@ -11,12 +11,18 @@ const library = engine.prepare([...catalog.values()]);
 const [sample] = table.items.values();
 const sampleCourses = sample.roles.map(role => catalog.get(role.id));
 
-test('both model UN fusion schedules include the fifth-session vote', () => {
+test('model UN fusions that use vote records schedule the fifth-session vote', () => {
   const campus = engine.generate(['XL-147', 'YY-001'].map(id => catalog.get(id)));
   assert.equal(campus.timing, '约 110 分钟');
   assert.match(campus.timingDetail, /第5课次（45分钟）；.*第6课次（45分钟）/);
   const community = engine.generate(['YY-001', 'ZH-034'].map(id => catalog.get(id)));
   assert.match(community.timingDetail, /第4课次（45分钟）；.*第5课次（45分钟）/);
+  for (const id of ['XL-126', 'XL-131']) {
+    const plan = engine.generate([id, 'YY-001'].map(key => catalog.get(key)));
+    assert.equal(plan.timing, '约 110 分钟', id);
+    assert.match(plan.timingDetail, /第5课次（45分钟）；.*第6课次（45分钟）/, id);
+    assert.match(plan.phases.find(phase => phase.title === '探究').task, /第5课.*表决.*归档票决/, id);
+  }
   const record = structuredClone(table.items.get('XL-147/YY-001'));
   record.roles[1].additionalLessons = [6, 99];
   assert.ok(engine.pairRecordErrors(record, catalog).includes('YY-001: invalid additional lessons'));
