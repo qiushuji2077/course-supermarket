@@ -877,6 +877,10 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
     return JSON.stringify(plan.phases);
   };
   assert.match(preview('TY-073/TY-091'), /同一方框.*不能移动接球框/);
+  assert.match(preview('SX-015/SX-070'), /复摆成功才做四盘.*两次复用分别重标三垫/);
+  assert.match(preview('DY-008/SX-013'), /带编号史料及开放、交通和票价卡.*超支或来不及/);
+  assert.match(preview('LD-142/SX-009'), /留一张不成交.*佣金单及结算单/);
+  assert.match(preview('SX-008/SX-009'), /在表上标清两列和计算顺序.*同一笔期初余额/);
   assert.doesNotMatch(preview('TY-073/TY-091'), /从中间移到右侧/);
   assert.match(preview('XL-159/ZH-068'), /同墨量同压力.*两张带印次.*不纳入两次比较/);
   assert.match(preview('XL-177/XL-181'), /立即暂停.*危险票只填发生事实/);
@@ -1125,6 +1129,13 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
       assert.doesNotMatch(JSON.stringify(plan), /把所得记到共同作品上|不推断真实网站/, key);
     }
   }
+});
+
+test('reading and local history outlines distinguish comparison evidence from coverage', () => {
+  assert.match(catalog.get('DY-008').outline.assessment[0], /两张编号史料.*区别游览顺序与史事先后/);
+  const outline = catalog.get('JX-009').outline;
+  assert.match(outline.lessons[1][2], /各年级每周阅读日.*学生在同纸答/);
+  assert.match(outline.lessons[3][2], /两份不同年级匿名样张.*不拿六份覆盖数/);
 });
 
 test('chorus rehearsal checks the accompaniment beat instead of words when humming', () => {
