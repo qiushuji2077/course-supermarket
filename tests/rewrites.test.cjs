@@ -33,6 +33,14 @@ test('the English survey receives votes and a separate respondent count', () => 
   assert.match(plan.phases[3].task, /核类别、票数及有效人数/);
 });
 
+test('valid negative food survey answers count as respondents but not as votes', () => {
+  const { phases } = engine.generate(['XK-129', 'YY-037'].map(id => catalog.get(id)));
+  assert.match(phases[1].task, /空白或无有效回答的票不计人数/);
+  assert.match(phases[1].task, /凡有效作答（含答“不”或明确表示未选任何食物）每人只计一次人数.*只给获赞成的类别加票/);
+  assert.match(phases[1].task, /有效人数与各类别票数分列/);
+  assert.match(phases[3].task, /有效作答计入人数（即使全部答“不”或明确未选任何食物），各类只计赞成票，不用各类票数之和代替人数/);
+});
+
 test('poetry comparisons separate the variables being tested', () => {
   const task = (key, phase) => engine.generate(key.split('/').map(id => catalog.get(id))).phases[phase].task;
   assert.match(task('YS-049/YW-012', 1), /同样拍速与音量.*只换重音拍/);
