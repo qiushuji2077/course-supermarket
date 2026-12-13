@@ -11,6 +11,11 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('TY-020 specifies the restored outline checks', () => {
+  const { outline } = catalog.get('TY-020');
+  assert.match(JSON.stringify(outline.lessons), /五次有三次.*四格纸.*连续对送三拍.*停球避让/);
+});
+
 test('JX-010 preserves referral confirmation and escalation', () => {
   assert.match(JSON.stringify(catalog.get('JX-010').outline.lessons), /回覆的时段.*确认接手的日期栏.*由教师继续跟进/);
 });
