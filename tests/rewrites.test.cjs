@@ -294,6 +294,10 @@ test('将一年级辣椒接班限定为株号日期和叶形', () => {
   assert.doesNotMatch(JSON.stringify(engine.generate(['KX-002','LD-016'].map(id => catalog.get(id))).phases), /株高|果数/);
 });
 
+test('把健球安全检查放在试接发前并复核比分', () => {
+  assert.match(JSON.stringify(engine.generate(['TY-038','TY-129'].map(id => catalog.get(id))).phases), /场边无尖锐物.*防滑运动鞋.*才进入低速试接发.*另两队是否各加一分/);
+});
+
 test('reviewed fusion previews deliver concrete source handoffs without stale instructions', () => {
   const preview = key => {
     const plan = engine.generate(key.split('/').map(id => catalog.get(id)));
