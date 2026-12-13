@@ -248,6 +248,8 @@ test('the paper bridge exhibit reuses the original loading limit after moving a 
   assert.match(phases, /每片纸砝码的质量、最多片数和固定放置点/);
   assert.match(phases, /只移纸支点，再按同序加载到同一上限/);
   assert.match(phases, /砝码单片质量、最大片数及加载点一起交市集组/);
+  assert.match(plan.phases.find(phase => phase.title === '探究').task, /两轮各记首次变形的位置和当时的砝码片数.*到上限未见变形/);
+  assert.match(plan.phases.find(phase => phase.title === '展示').task, /对照两栏的首次变形片数和位置/);
 });
 
 test('the classroom permission worksheet and its answer key use the same fields', () => {
