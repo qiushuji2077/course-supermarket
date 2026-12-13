@@ -1014,6 +1014,10 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('SX-019/SX-030'), /只用大纸片，不用可吞的小件/);
   assert.match(preview('SX-019/SX-030'), /怎样获胜.*两场分别留到游戏课/);
   assert.match(preview('SX-019/SX-125'), /每次退回把拿走的两卡放回.*合法分支未查/);
+  assert.match(preview('SX-006/SX-047'), /预剪拼图.*6厘米竖棱和6√2厘米/);
+  assert.match(preview('SX-048/SX-052'), /余数只取0、1、2.*等额收付和不等额的三倍数收付分开试/);
+  assert.match(preview('SX-045/SX-050'), /同一题图发两份.*另一份先作弧再连线/);
+  assert.match(preview('SX-050/SX-055'), /先照题卡取等弧复制角.*3介于2与4之间/);
   assert.match(preview('SX-015/YW-119'), /首摆全对就留原说明.*重摆受影响的后续片/);
   assert.match(preview('SX-021/YW-103'), /原文的两支方向箭头.*不近水域或采小动物.*不当作原文记载的距离/);
   assert.match(preview('SX-004/SX-035'), /在教室桌边操作，不用绳子，也不占过道/);
