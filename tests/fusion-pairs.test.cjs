@@ -22,6 +22,14 @@ test('both model UN fusion schedules include the fifth-session vote', () => {
   assert.ok(engine.pairRecordErrors(record, catalog).includes('YY-001: invalid additional lessons'));
 });
 
+test('the pepper diary uses original plant records separately from the packaging drawing', () => {
+  const plan = engine.generate(['KX-002', 'YW-026'].map(id => catalog.get(id)));
+  const phases = JSON.stringify(plan.phases);
+  assert.match(phases, /另按早年种植档案的盆签株号.*两笔株高记录.*交给札记组/);
+  assert.match(phases, /缺记录就不报差/);
+  assert.doesNotMatch(phases, /展开图附的株号索引/);
+});
+
 test('reviewed pairs cite distinct catalog courses and exact eligible lesson fragments at the stated grades', () => {
   for (const [key, record] of table.items) {
     assert.equal(key, table.key(record.roles.map(role => role.id)));
