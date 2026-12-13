@@ -1355,6 +1355,11 @@ test('weighing a model with a container checks tare and leaves unresolved batche
   assert.match(plan.phases[1].task, /先去皮再称纸材.*标待验，不封口/);
 });
 
+test('the colour recognizer records stop states without inventing physical ends', () => {
+  const plan = engine.generate(['LD-085', 'XK-089'].map(id => catalog.get(id)));
+  assert.match(plan.phases[1].task, /非法色和空输入.*只有能对回半成品的错序才标线头号/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
