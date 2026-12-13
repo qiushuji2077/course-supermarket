@@ -146,6 +146,11 @@ test('paper bridge exhibitors use the same reference-line stopping rule as the b
   assert.doesNotMatch(JSON.stringify(plan), /塌下/);
 });
 
+test('every simulated portion is reweighed before it is sealed', () => {
+  const plan = engine.generate(['KX-042', 'LD-057'].map(id => catalog.get(id)));
+  assert.match(JSON.stringify(plan.phases), /逐份复称未封口.*不合格的份保留未封口/);
+});
+
 test('an existing print station uses a second visitor to check the revised card', () => {
   const plan = engine.generate(['KX-023', 'ZH-068'].map(id => catalog.get(id)));
   assert.match(JSON.stringify(plan), /已有安全常设试印台/);
