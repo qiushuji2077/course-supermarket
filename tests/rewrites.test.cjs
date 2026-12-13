@@ -328,6 +328,15 @@ test('marine cards keep the diagnostic and blind bags independent as well as tra
   assert.match(plan.phases[3].task, /任意两袋无相同原图号/);
 });
 
+test('background diagnosis keeps the first model for blind testing when no error is found', () => {
+  const course = catalog.get('XK-099').outline;
+  assert.match(course.lessons[2][2], /误判时.*重训.*没发现就保留首版/);
+  assert.match(course.lessons[3][2], /未重训用首版，重训用改版.*才开袋/);
+  const plan = engine.generate(['XK-005', 'XK-099'].map(id => catalog.get(id)));
+  const packaging = plan.phases.find(phase => phase.title === '制作').roles.find(role => role.id === 'XK-005');
+  assert.match(packaging.text, /没发现背景错例就用首版盲测；发现才.*重训.*再开盲测袋/);
+});
+
 test('the menu fusion separates multi-select survey counts from replacement draws', () => {
   const plan = engine.generate(['SX-042', 'YY-037'].map(id => catalog.get(id)));
   const phases = JSON.stringify(plan.phases);
