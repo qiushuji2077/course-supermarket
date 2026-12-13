@@ -11,6 +11,26 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('reading and interview rewrites carry the same constraints into the lesson plan', () => {
+  assert.equal(catalog.get('YW-005').outline.lessons[4][1], '辩论社团');
+  assert.match(catalog.get('YW-012').outline.lessons[3][2], /播前.*试读/);
+  assert.match(catalog.get('YW-015').outline.assessment[0], /朗读选择及理由/);
+  assert.match(catalog.get('YW-027').outline.assessment[0], /诗歌本.*持续写作/);
+  const interview = catalog.get('YW-010').outline;
+  assert.match(interview.lessons[0][2], /样页审定后30天内且不晚于学年末/);
+  assert.match(interview.safety.join(''), /书面同意.*两人同行/);
+  assert.match(catalog.get('YW-013').outline.lessons[0][2], /按主题|从主题查编号的目录/);
+  assert.match(catalog.get('YW-026').outline.safety.join(''), /不踩作物.*教师须在场/);
+  assert.doesNotMatch(catalog.get('YW-033').intro, /十秒/);
+  assert.match(catalog.get('TY-126').outline.lessons[2][2], /差几秒写在卡上/);
+  assert.match(catalog.get('YS-003').outline.lessons[0][2], /各班选定的班歌分声部/);
+  assert.match(catalog.get('LD-025').outline.lessons[3][1], /厨房约6课时/);
+  assert.match(catalog.get('ZH-033').outline.lessons[0][2], /拓片.*猜灯下影边/);
+  assert.match(catalog.get('DY-024').outline.lessons[2][2], /写给未来的信/);
+  assert.match(catalog.get('DY-032').outline.lessons[5][2], /权利与义务后写承诺书/);
+  assert.match(catalog.get('XL-012').outline.safety.join(''), /旁听、退出/);
+});
+
 test('source repairs retain the active exercise, materials, and cited lesson', () => {
   const freezing = catalog.get('KX-038').outline;
   assert.match(freezing.lessons[1][2], /教师课前用敞口塑料容器取得的两轮水样记录/);
@@ -200,6 +220,7 @@ test('P1 fusion previews allow a failed vote, distinguish sample data, and accom
   const weather = preview('KX-011/KX-038');
   assert.match(weather, /校园实测栏.*样品变化栏/);
   assert.match(weather, /只使用教师.*敞口塑料容器/);
+  assert.match(weather, /若未见冰.*何时仍未见冰.*首冰和液面差留空/);
   const rhythm = preview('TY-003/TY-025');
   assert.match(rhythm, /教师示范.*无绳跨格/);
   assert.match(rhythm, /等距.*纸拍条|纸拍条.*等距/);

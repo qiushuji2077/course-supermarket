@@ -218,7 +218,7 @@ test('reviewed timing preserves both source slots and authored phases are never 
   assert.equal(plan.hours, undefined);
   assert.equal(engine.generate(['XK-116', 'XK-119'].map(id => catalog.get(id))).timing, '约 45 分钟');
   const samplePlan = engine.generate(sampleCourses);
-  assert.equal(samplePlan.timing, '1 课时；另一门未注明');
+  assert.equal(samplePlan.timing, '1 课时；1 课时；1 课时；另一门未注明');
   assert.match(samplePlan.timingDetail, /课前持续.*1课时/);
   const {phaseTasks, ...withoutPhases} = record;
   const context = vm.createContext({window: {
