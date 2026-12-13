@@ -61,7 +61,8 @@ test('DY-036/TY-022 keeps its trial and verification aligned', () => {
 
 test('the ground-game station checks a single entrance change against the same rotation counts', () => {
   const record = pairs.items.get('DY-036/TY-010');
-  assert.deepEqual(record.roles[1].additionalLessons, [4, 5]);
+  assert.equal(record.roles[1].lesson, 4);
+  assert.deepEqual(record.roles[1].additionalLessons, [2, 3, 5]);
   const plan = engine.generate(['DY-036', 'TY-010'].map(id => catalog.get(id)));
   const flow = JSON.stringify(plan.phases);
   assert.match(flow, /远离台阶与器械.*缓冲通道/);
@@ -71,7 +72,7 @@ test('the ground-game station checks a single entrance change against the same r
 test('campus solar-term cards cite only the agreed observation window', () => {
   const plan = engine.generate(['KX-011', 'YY-040'].map(id => catalog.get(id)));
   const flow = JSON.stringify(plan.phases);
-  assert.match(plan.task, /连续五天/);
+  assert.match(plan.drivingQuestion, /连续五天/);
   assert.match(flow, /逐日标日期.*该格留空并标缺测/);
   assert.match(flow, /日期是否来自所选五天/);
   assert.doesNotMatch(JSON.stringify(plan), /节气期间每天/);
@@ -448,7 +449,7 @@ test('campus proposals preserve who can authorize changes and how children can c
   const preview = key => JSON.stringify(engine.generate(key.split('/').map(id => catalog.get(id))).phases);
   assert.match(preview('DY-015/DY-040'), /本班模拟代表组.*试行日期等责任方确认/);
   assert.match(preview('DY-016/LD-017'), /不当施工许可/);
-  assert.match(preview('DY-017/KX-017'), /教师带队在无施工、无人流的校内平地试测，不登高/);
+  assert.match(preview('DY-017/KX-017'), /在教室摆纸板作转角，不站上桌椅/);
   assert.match(catalog.get('ZH-054').outline.lessons[3][2], /按原来两段各自的星期、时段和长度复数/);
   assert.match(preview('DY-016/ZH-054'), /前后各两段.*不碰现场垃圾/);
 });
@@ -678,7 +679,7 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('YS-018/YW-026'), /不扯叶绑茎.*花粉过敏可改读已有记录/);
   assert.match(preview('YS-018/ZH-053'), /不独自去水边，不摘取或捕捉/);
   assert.match(preview('YS-032/ZH-065'), /不放药材香料或可入口填料，成品标仅供展示/);
-  assert.match(preview('YS-042/ZH-062'), /不用美工刀；教师发已冷却的同版打印件/);
+  assert.match(preview('YS-042/ZH-062'), /不用美工刀.*交放凉的同版样件/);
   assert.match(preview('YS-043/ZH-062'), /由教师带队，避开车流.*洁净卡纸和剪刀/);
   assert.match(preview('YS-045/ZH-004'), /署出处的图片或空茶具，不冲泡、不碰开水/);
   assert.match(preview('YS-110/YS-136'), /齐答出现三次.*两段插入不同消息/);

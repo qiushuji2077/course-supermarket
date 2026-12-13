@@ -198,8 +198,8 @@ test('photo-only model previews check dimensions without requiring printed sampl
   const preview = id => engine.generate([id, 'ZH-062'].map(key => catalog.get(key))).phases;
   const card = preview('YS-042');
   assert.match(card.find(phase => phase.title === '导入').task, /打印实物还是|打印实物或同版带尺照片/);
-  assert.match(card.find(phase => phase.title === '探究').task, /有同形打印实物才量受压变形；只有带尺照片就比开口和外尺寸/);
-  assert.match(card.find(phase => phase.title === '展示').task, /照片组注明核过的尺寸及支撑未测/);
+  assert.match(card.find(phase => phase.title === '探究').task, /实物比较时.*未发实物便从附标尺的图上读取开口和外尺寸/);
+  assert.match(card.find(phase => phase.title === '展示').task, /照片组只报可读尺寸，支撑记未测/);
   const corridor = preview('YS-043');
   assert.match(corridor.find(phase => phase.title === '展示').task, /有同版实物就报.*接缝下沉；只有同版带尺照片则报.*支撑未测/);
 });
