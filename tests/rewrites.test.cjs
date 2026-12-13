@@ -322,6 +322,12 @@ test('every simulated portion is reweighed before it is sealed', () => {
 });
 
 test('the menu fusion separates multi-select survey counts from replacement draws', () => {
+test('marine cards keep the diagnostic and blind bags independent as well as training', () => {
+  const plan = engine.generate(['XK-051', 'XK-077'].map(id => catalog.get(id)));
+  assert.match(plan.phases[0].task, /诊断与盲测；重号移出后再发，盲测图卡仍封存/);
+  assert.match(plan.phases[3].task, /任意两袋无相同原图号/);
+});
+
   const plan = engine.generate(['SX-042', 'YY-037'].map(id => catalog.get(id)));
   const phases = JSON.stringify(plan.phases);
   assert.match(phases, /有效票总数减该道票数.*得到未选人数/);
