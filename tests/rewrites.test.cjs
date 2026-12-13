@@ -282,6 +282,10 @@ test('区分海洋图卡的训练袋与诊断袋', () => {
   assert.match(catalog.get('XK-077').outline.lessons[1][2], /首版规则判第二袋（诊断袋）的海星、水母和垃圾/);
 });
 
+test('统一口述课的完整音节示例和选词标准', () => {
+  assert.match(catalog.get('YW-049').intro, /完整音节「cā」/);
+});
+
 test('reviewed fusion previews deliver concrete source handoffs without stale instructions', () => {
   const preview = key => {
     const plan = engine.generate(key.split('/').map(id => catalog.get(id)));
