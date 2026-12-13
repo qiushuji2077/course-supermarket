@@ -314,8 +314,11 @@ test('third packet rewrites tie the assessment to data collected in class', () =
   assert.match(survey.safety.join(''), /不问姓名、照片或联系方式/);
   assert.match(survey.assessment.join(''), /分别处理重复登记及错单位/);
   const plan = engine.generate(['KX-012', 'YY-040'].map(id => catalog.get(id)));
+  assert.match(plan.phases[1].task, /同一仪器先读阴点，再在五分钟内读阳点/);
   assert.match(plan.phases[1].task, /另一天在同一时段复测/);
+  assert.match(plan.phases[1].task, /逐点记实际时刻/);
   assert.match(plan.phases[3].task, /日期、单位和测点核对两日原记/);
+  assert.match(plan.phases[3].task, /超时就不拿这对读数直接比较/);
 });
 
 test('an existing print station uses a second visitor to check the revised card', () => {
