@@ -11,6 +11,12 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('YS-043/ZH-062 covers the follow-up finding', () => {
+  const plan = engine.generate(['YS-043', 'ZH-062'].map(id => catalog.get(id)));
+  assert.equal(plan.timing, '约 5 课时');
+  assert.match(plan.timingDetail, /第5课次.*第3课次/);
+});
+
 test('LD-087/TY-069 covers the follow-up finding', () => {
   const {phases} = engine.generate(['LD-087', 'TY-069'].map(id => catalog.get(id)));
   assert.match(phases[1].task, /卷尺零刻度.*最小分度.*用原卷尺同法复测/);
