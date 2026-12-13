@@ -193,7 +193,8 @@ test('the new exhibit previews retain the fixed balance test and accessible rout
   const balance = preview('KX-023');
   assert.match(balance[0].task, /不换教具或材料/);
   assert.match(balance[1].task, /支撑线上放稳三秒/);
-  assert.match(balance[3].task, /没参加首轮的人.*同一判据/);
+  assert.match(balance[3].task, /没参加首轮的人.*改动线.*首次停靠编号验收/);
+  assert.match(balance[3].task, /改指令.*支撑线上稳三秒验收/);
 
   const route = preview('YS-020');
   const {timingDetail} = engine.generate(['YS-020', 'ZH-138'].map(id => catalog.get(id)));
