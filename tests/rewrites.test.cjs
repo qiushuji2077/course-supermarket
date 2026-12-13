@@ -53,6 +53,9 @@ test('fusion records distinguish field, source and missing evidence', () => {
   assert.match(task('KX-002/LD-023', 1), /做两个纸格.*纸厚及余隙.*缺价就留空/);
   assert.match(task('KX-002/LD-027', 1), /不自行用镰刀.*戴手套.*洗手/);
   assert.match(task('KX-011/SX-038', 3), /日数不齐不直接比合计，相同也不称为完整时段/);
+  assert.match(task('KX-011/XK-033', 1), /成对存档.*高度.*不另出门测/);
+  assert.match(task('XL-227/YY-153', 0), /虚构午休.*同一午休时段.*不向同学另收/);
+  assert.match(task('XL-165/YY-156', 1), /rough 和 still 替换原 calm，只换此词/);
   assert.match(task('DY-024/YW-003', 1), /改成诗后再选稿.*节目签.*未获同意就不排入/);
   assert.match(task('XL-145/YY-091', 1), /明确同意才移动纸人.*无回应.*备选时间与地点/);
   assert.match(task('YW-003/YW-102', 1), /力度、间隔和空拍.*再交给写诗者/);
