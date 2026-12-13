@@ -428,6 +428,9 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('LD-105/XK-022'), /复装前后各空跑一次.*插拔先断电/);
   assert.match(preview('XK-024/XK-029'), /第2、3、4分钟.*只改第3分钟/);
   assert.match(preview('XK-051/XK-099'), /固定同一离线模型、图案、光线与拍摄角度/);
+  assert.match(preview('XK-078/XK-091'), /逐格核双方结果和原图/);
+  assert.match(preview('XK-090/XK-123'), /替换正文、指针和字典的实际开销/);
+  assert.match(preview('XK-050/XK-099'), /同一教师管理的本地模型，以原背景作基准/);
   assert.match(preview('LD-045/YS-015'), /同锅冷却染液，等时浸染、同法晾干，只换蜡笔或夹片/);
   assert.match(preview('LD-045/YS-032'), /同时放入一锅冷却后的染液，同刻取出并排晾.*蜡画还是夹压/);
   for (const key of ['LD-045/YS-015', 'LD-045/YS-032']) {
