@@ -1350,6 +1350,11 @@ test('mock product and shop previews hand over the artifact and retest missing r
   assert.match(plan('LD-051/ZH-014').phases[3].task, /改缺失字段.*核原批样件，仍未找到照录/);
 });
 
+test('weighing a model with a container checks tare and leaves unresolved batches open', () => {
+  const plan = engine.generate(['KX-042', 'LD-057'].map(id => catalog.get(id)));
+  assert.match(plan.phases[1].task, /先去皮再称纸材.*标待验，不封口/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
