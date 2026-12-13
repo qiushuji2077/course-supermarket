@@ -11,6 +11,10 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('LD-025 retains the actionable outline requirement', () => {
+  assert.match(JSON.stringify(catalog.get('LD-025').outline), /择洗、秤量与收拾三项/);
+});
+
 test('JX-019 retains the actionable outline requirement', () => {
   assert.match(JSON.stringify(catalog.get('JX-019').outline), /只在家中核对.*不带到课堂或上传/);
 });
