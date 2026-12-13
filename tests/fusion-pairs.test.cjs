@@ -126,6 +126,25 @@ test('reviewed roles can complete their work after a partner hands results back'
   assert.match(production.roles[2].text.split('」，').at(-1), /收到纸模与打印件对照记录后.*同一套角色卡复走/);
 });
 
+test('incremental fusion plans prepare or collect evidence before asking students to use it', () => {
+  const cases = [
+    {ids: ['KX-150', 'XK-051'], inquiry: /用教师发的完整图和缺角图练习/, showcase: /用样本表核对.*候选首位的标注图/},
+    {ids: ['KX-151', 'YY-040'], inquiry: /表面不再见积水即停表并记录用时.*满两分钟仍见积水就停表记为「仍有积水」.*侧漏另记.*近旁初始干湿相同的新位置复测.*对照两次记录/, showcase: /点位找回原表/},
+    {ids: ['LD-142', 'SX-009'], inquiry: /在空白表单上.*标出.*栏位/, production: /模拟交易并逐笔记录.*按货号逐笔核对销售记录.*期初件数减去记录的售出件数.*对照实盘期末件数.*漏记.*再.*复算/, showcase: /用定价单与库存表复算/},
+    {ids: ['SX-027', 'TY-132'], inquiry: /草图上标出.*约定.*怎样记起止时刻和迟换/, production: /记实际起止时刻和暂停或迟换/, showcase: /对照纸人试走记录和场上计时单/},
+    {ids: ['KX-018', 'ZH-138'], inquiry: /在空白复做单上对齐长度档位/, production: /在两处逐档记录/, showcase: /按相同伸出长度对照两处记录/},
+    {ids: ['KX-023', 'ZH-138'], inquiry: /在空白反馈条上分设.*两栏/, production: /分记找不到展品和按卡试做卡住的位置/, showcase: /同一访客的反馈条区分/},
+    {ids: ['YS-020', 'ZH-138'], inquiry: /约定试走时在哪里记/, production: /记录找错或停顿的具体位置/, showcase: /对照改前改后局部图和匿名停顿记录/}
+  ];
+  for (const {ids, inquiry, production, showcase} of cases) {
+    const {phases} = engine.generate(ids.map(id => catalog.get(id)));
+    assert.deepEqual(phases.map(phase => phase.title), ['导入', '探究', '制作', '展示'], ids.join('/'));
+    assert.match(phases[1].task, inquiry);
+    if (production) assert.ok(phases[2].roles.some(role => production.test(role.text)), ids.join('/'));
+    assert.match(phases[3].task, showcase);
+  }
+});
+
 test('reviewed timing preserves both source slots and authored phases are never synthesized', () => {
   const ids = ['KX-001', 'ZH-053'];
   const key = table.key(ids);
