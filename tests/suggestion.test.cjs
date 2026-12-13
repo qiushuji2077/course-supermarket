@@ -12,6 +12,10 @@ vm.runInNewContext(fs.readFileSync('assets/catalog-overrides.js','utf8'),base);
 const withLayer={window:{...base.window}};
 vm.runInNewContext(text,withLayer);
 const layer=withLayer.window.COURSE_MARKET_SUGGESTIONS;
+test('lunch replacement suggests the paper materials in the displayed course',()=>{
+ assert.equal(layer.items['SX-028'][1],'4课时');
+ assert.match(layer.items['SX-028'][2],/虚构午餐卡、等份替换卡/);
+});
 const original=base.window.COURSE_MARKET_OVERRIDES.applyRows(base.window.COURSE_MARKET_CATALOG);
 function app(win){
  class DCLogic{constructor(){this.state={};this.props={};}setState(n){this.state={...this.state,...n};}}
