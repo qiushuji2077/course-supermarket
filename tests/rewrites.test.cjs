@@ -480,6 +480,11 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('XK-017/ZH-046'), /雷雨不外测/);
   assert.match(preview('DY-017/ZH-054'), /两段各按原星期、时段和长度复数/);
   assert.match(preview('ZH-058/ZH-064'), /教师转动圆角安全镜座/);
+  assert.match(preview('SX-133/ZH-014'), /压线算输、出界重投/);
+  assert.match(preview('LD-024/YY-123'), /固定纸货、两柜库存、价格和五枚代币/);
+  assert.match(preview('YS-114/ZH-062'), /A点为参照，只换到B点/);
+  assert.match(preview('ZH-046/ZH-121'), /逐杯记漏、重和恰一粒/);
+  assert.match(preview('DY-015/LD-103'), /各读一版，使用相同的虚构来件卡/);
   assert.match(preview('LD-045/YS-015'), /同锅冷却染液，等时浸染、同法晾干，只换蜡笔或夹片/);
   assert.match(preview('LD-045/YS-032'), /同时放入一锅冷却后的染液，同刻取出并排晾.*蜡画还是夹压/);
   for (const key of ['LD-045/YS-015', 'LD-045/YS-032']) {
