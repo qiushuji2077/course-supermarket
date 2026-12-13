@@ -680,6 +680,14 @@ test('chorus rehearsal checks the accompaniment beat instead of words when hummi
   assert.match(phases, /哼唱版按该版标定的起拍核听者圈的伴奏入口/);
 });
 
+test('monologue freeze frame keeps the planned action hidden until predictions are collected', () => {
+  const plan = engine.generate(['YS-008', 'YY-014'].map(id => catalog.get(id)));
+  const phases = JSON.stringify(plan.phases);
+  assert.match(phases, /只看行动前的定格、只听停线前的独白/);
+  assert.match(phases, /先收齐观众写的下一步及所见所听的依据，再演出预定动作/);
+  assert.match(phases, /未见过答案的同伴只看行动前的新版再猜/);
+});
+
 test('the three-frame bird preview keeps repeated sightings and unknown counts distinct', () => {
   const plan = engine.generate(['JX-109', 'XK-038'].map(id => catalog.get(id)));
   assert.match(plan.drivingQuestion, /无法辨认写问号.*最高同见数.*相加.*不是总只数/);
