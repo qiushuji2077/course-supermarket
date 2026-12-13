@@ -1395,6 +1395,12 @@ test('simulated food activities retain source units and missing-result branches'
   assert.match(plan('LD-024/YY-123').phases[3].task, /改签或原签/);
 });
 
+test('shelf simulations depend on both confirmed misplacement and a selected proposal', () => {
+  const plan = engine.generate(['DY-014', 'LD-046'].map(id => catalog.get(id)));
+  assert.match(plan.phases[1].task, /仅在真实误放记录与议题投票均符合时排两轮/);
+  assert.match(plan.phases[3].task, /只交查目录练习并写未进入试行/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
