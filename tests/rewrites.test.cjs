@@ -286,6 +286,10 @@ test('统一口述课的完整音节示例和选词标准', () => {
   assert.match(catalog.get('YW-049').intro, /完整音节「cā」/);
 });
 
+test('补齐分类标识现场复测及预试课次', () => {
+  assert.match(engine.generate(['ZH-054','ZH-055'].map(id => catalog.get(id))).timingDetail, /垃圾分类方案设计》第1课次.*垃圾分类方案设计》第3课次.*垃圾分类方案设计》第4课次/);
+});
+
 test('reviewed fusion previews deliver concrete source handoffs without stale instructions', () => {
   const preview = key => {
     const plan = engine.generate(key.split('/').map(id => catalog.get(id)));
