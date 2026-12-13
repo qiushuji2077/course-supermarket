@@ -224,13 +224,15 @@ test('YS-003 specifies the restored outline checks', () => {
   assert.match(outline.assessment.join('；'), /至少两次在提示拍进入/);
 });
 
-test('TY-020 specifies the restored outline checks', () => {
+test('TY-020 uses the original tiers and the coach records for progression', () => {
   const { outline } = catalog.get('TY-020');
-  assert.match(JSON.stringify(outline.lessons), /五次有三次.*四格纸.*连续对送三拍.*停球避让/);
+  assert.match(JSON.stringify(outline.lessons), /握拍.*模拟担任裁判.*发球接发球.*双打战术配合.*弧圈球.*落点图和回合数.*逐级参赛/);
+  assert.doesNotMatch(JSON.stringify(outline), /五次有三次|四格纸|连续对送三拍/);
 });
 
-test('JX-010 preserves referral confirmation and escalation', () => {
-  assert.match(JSON.stringify(catalog.get('JX-010').outline.lessons), /回覆的时段.*确认接手的日期栏.*由教师继续跟进/);
+test('TY-046 revises from a recorded turn before retesting', () => {
+  const { steps } = catalog.get('TY-046').forumPlan;
+  assert.match(steps[3].activity, /前课记录的折返点.*修订一个点位.*按原图和修订图分别复走/);
 });
 
 test('DY-014 preserves evidence and authority checks', () => {
@@ -925,6 +927,7 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('SX-120/XK-130'), /两颗骰掷二十次.*模拟器独立取数二十次.*和值5至9教师赢/);
   assert.match(preview('TY-004/TY-046'), /双人同行.*两组都用同一纸图/);
   assert.match(preview('TY-004/TY-046'), /两组没走过的同伴分别拿原图和新版试走.*两组错转次数/);
+  assert.match(preview('TY-010/TY-045'), /两轮各记同距用时.*少等且未增加错位|少等且未增加错位.*两轮各记同距用时/);
   assert.match(preview('TY-006/XL-139'), /虚构当班教师.*交制图组/);
   assert.match(preview('TY-008/TY-045'), /不使用针|不用针、硬扣或悬吊物/);
   assert.match(preview('TY-020/TY-038'), /裁判避开球路.*争议暂停交教师/);
