@@ -435,6 +435,10 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('XK-084/XK-134'), /每处从未挡版开始，同设备同光线/);
   assert.match(preview('DY-126/XK-113'), /固定两户下班时刻和各段用时，分开试/);
   assert.match(preview('SX-019/XK-133'), /六格64种含空图/);
+  assert.match(preview('DY-060/YS-020'), /不登高、不操作扶梯/);
+  assert.match(preview('LD-044/YS-074'), /不入口鼻耳，避开过敏种子/);
+  assert.match(preview('LD-056/YS-042'), /同一人同一纸片和取出要求，只换翻盖位置/);
+  assert.match(preview('LD-083/YS-083'), /同高纸框隔三步盲辨形/);
   assert.match(preview('LD-045/YS-015'), /同锅冷却染液，等时浸染、同法晾干，只换蜡笔或夹片/);
   assert.match(preview('LD-045/YS-032'), /同时放入一锅冷却后的染液，同刻取出并排晾.*蜡画还是夹压/);
   for (const key of ['LD-045/YS-015', 'LD-045/YS-032']) {
