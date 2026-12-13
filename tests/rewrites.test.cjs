@@ -300,6 +300,9 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('SX-039/XK-130'), /三种等可能手势各以三分之一为参照.*远离脸/);
   assert.match(preview('LD-093/XK-093'), /用颜色和形状区分工序/);
   assert.match(preview('LD-103/XK-115'), /不碰真实食品、破损容器或捐赠人资料/);
+  assert.match(preview('SX-047/ZH-062'), /学生只用安全剪刀并归还/);
+  assert.match(preview('SX-058/XK-046'), /棒尖不朝人/);
+  assert.match(preview('SX-091/XK-142'), /全表8\/50作练习表参照/);
   assert.match(preview('LD-045/YS-015'), /同锅冷却染液，等时浸染、同法晾干，只换蜡笔或夹片/);
   assert.match(preview('LD-045/YS-032'), /同时放入一锅冷却后的染液，同刻取出并排晾.*蜡画还是夹压/);
   for (const key of ['LD-045/YS-015', 'LD-045/YS-032']) {
