@@ -1467,6 +1467,13 @@ test('a documentary orders permissions and records before it edits', () => {
   assert.match(plan.phases[1].task, /先登记原段.*交旁组核后再修.*注明模拟/);
 });
 
+test('research and communication plans use defined reference records', () => {
+  const plan = key => engine.generate(key.split('/').map(id => catalog.get(id)));
+  assert.match(catalog.get('ZH-136').outline.lessons[2][2], /各自圈出所依据的格/);
+  assert.match(plan('DY-034/ZH-019').phases[1].task, /资料组先交.*再写展签/);
+  assert.match(plan('DY-111/ZH-034').phases[1].task, /只移动一项信息位置，不改内容/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
