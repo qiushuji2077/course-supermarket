@@ -318,7 +318,10 @@ test('third packet rewrites tie the assessment to data collected in class', () =
   assert.match(plan.phases[1].task, /另一天在同一时段复测/);
   assert.match(plan.phases[1].task, /逐点记实际时刻/);
   assert.match(plan.phases[3].task, /日期、单位和测点核对两日原记/);
-  assert.match(plan.phases[3].task, /超时就不拿这对读数直接比较/);
+  assert.match(plan.phases[1].task, /当场核间隔；超时就把整对标为无效.*不用于节气卡或午间点位建议/);
+  assert.match(plan.phases[2].roles[0].text, /只交有效配对.*没有有效复测.*保留原建议/);
+  assert.match(plan.phases[2].roles[1].text, /只把有效配对.*没有有效配对.*暂不能核对/);
+  assert.match(plan.phases[3].task, /无效对只留在原表.*没有有效配对.*不据此改建议/);
 });
 
 test('an existing print station uses a second visitor to check the revised card', () => {
