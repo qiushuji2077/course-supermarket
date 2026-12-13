@@ -375,6 +375,15 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('KX-018/XK-034'), /线上仅用教师建立的班级空间，不加陌生人/);
   assert.match(preview('KX-054/YS-018'), /只读记录或照片，不靠近真花/);
   assert.match(preview('LD-041/YS-025'), /把针插回针插.*课后清点.*剪尖向下/);
+  assert.match(preview('XL-039/YS-026'), /教师验过封口.*耳敏感或不愿听可看谱/);
+  assert.match(preview('YS-026/YS-035'), /先均匀轻奏，再只改密处的一格力度/);
+  assert.match(preview('JX-110/YS-026'), /教师预封的同材非玻璃短盒，不拆、不碰散豆/);
+  assert.match(preview('TY-025/YW-119'), /第六至八分钟.*最后两分钟揭图/);
+  assert.match(preview('LD-044/ZH-059'), /不接市电、不碰接头.*由教师断电检修/);
+  assert.match(preview('LD-053/ZH-054'), /同一瓶身比配套粗孔盖和细孔盖/);
+  assert.match(preview('LD-023/LD-054'), /不把道具克数当成真实食谱/);
+  assert.match(preview('JX-018/XL-003'), /请可信成人联系救援/);
+  assert.match(preview('DY-014/LD-046'), /仅换色条与分类字.*不攀爬.*不公布个人选票/);
   assert.match(preview('LD-045/YS-015'), /同锅冷却染液，等时浸染、同法晾干，只换蜡笔或夹片/);
   assert.match(preview('LD-045/YS-032'), /同时放入一锅冷却后的染液，同刻取出并排晾.*蜡画还是夹压/);
   for (const key of ['LD-045/YS-015', 'LD-045/YS-032']) {
