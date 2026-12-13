@@ -828,6 +828,14 @@ test('outline checks reproduce the earliest documented change and accept an unch
   assert.equal(puzzles.lessons[7][0], '数学周展示');
 });
 
+test('media and computing outlines verify their actual evidence and support paper-only work', () => {
+  assert.match(catalog.get('XK-008').outline.assessment[0], /同一区域的并排图/);
+  assert.match(catalog.get('XK-118').outline.lessons[2][2], /64位.*跨界前中后.*到期时刻重比/);
+  assert.match(catalog.get('XK-131').outline.lessons[2][2], /停手动作、核查结果和要找的成人/);
+  assert.match(catalog.get('XK-133').outline.lessons[2][2], /不看卡面，先记摸读所得/);
+  assert.match(catalog.get('XK-142').outline.assessment[0], /纸表或离线程序.*终点卡/);
+});
+
 test('明确纸立方轻载上限及到限停手', () => {
   assert.match(catalog.get('KX-033').outline.lessons[1][2], /单片质量和各试件共用的安全片数上限.*到上限也不再加片/);
 });
