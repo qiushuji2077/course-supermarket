@@ -11,6 +11,17 @@ const library = engine.prepare([...catalog.values()]);
 const [sample] = table.items.values();
 const sampleCourses = sample.roles.map(role => catalog.get(role.id));
 
+test('both model UN fusion schedules include the fifth-session vote', () => {
+  const campus = engine.generate(['XL-147', 'YY-001'].map(id => catalog.get(id)));
+  assert.equal(campus.timing, '约 110 分钟');
+  assert.match(campus.timingDetail, /第5课次（45分钟）；.*第6课次（45分钟）/);
+  const community = engine.generate(['YY-001', 'ZH-034'].map(id => catalog.get(id)));
+  assert.match(community.timingDetail, /第4课次（45分钟）；.*第5课次（45分钟）/);
+  const record = structuredClone(table.items.get('XL-147/YY-001'));
+  record.roles[1].additionalLessons = [6, 99];
+  assert.ok(engine.pairRecordErrors(record, catalog).includes('YY-001: invalid additional lessons'));
+});
+
 test('reviewed pairs cite distinct catalog courses and exact eligible lesson fragments at the stated grades', () => {
   for (const [key, record] of table.items) {
     assert.equal(key, table.key(record.roles.map(role => role.id)));
