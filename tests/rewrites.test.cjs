@@ -809,11 +809,23 @@ test('an existing print station uses a second visitor to check the revised card'
 
 test('revised courses distinguish shared cube faces, reachable buses, and paper-only cooking work', () => {
   const math = catalog.get('SX-006');
+  assert.match(math.outline.lessons[0][2], /细线在透明棱框复摆/);
   assert.match(math.outline.lessons[1][2], /对角线.*两条完整竖棱/);
   assert.match(math.outline.lessons[2][2], /两端点不在正方体同一个表面/);
   assert.doesNotMatch(JSON.stringify(math), /不共面/);
   assert.match(catalog.get('JX-150').outline.lessons[1][2], /六分钟.*21点10分.*21点06分.*临停/);
   assert.match(catalog.get('LD-025').outline.assessment.join(''), /只登记纸面成果.*未实操不登记技能或成品/);
+});
+
+test('outline checks reproduce the earliest documented change and accept an unchanged move count', () => {
+  assert.match(catalog.get('KX-019').outline.lessons[5][2], /起点至标记日.*最早可辨变化.*先后未定/);
+  const photoPreview = key => engine.generate(key.split('/').map(id => catalog.get(id))).phases[3].task;
+  assert.match(photoPreview('KX-019/XK-001'), /回查起点及到标记日间的照片，缺拍不能定先后/);
+  assert.match(photoPreview('KX-019/YW-025'), /共同起点顺查.*不补写首变日/);
+  const puzzles = catalog.get('SX-015').outline;
+  assert.match(puzzles.lessons[3][2], /24点数试过的算式/);
+  assert.match(puzzles.assessment[0], /没有减少也照记/);
+  assert.equal(puzzles.lessons[7][0], '数学周展示');
 });
 
 test('明确纸立方轻载上限及到限停手', () => {
