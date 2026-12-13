@@ -27,6 +27,10 @@ test('reading and interview rewrites carry the same constraints into the lesson 
   assert.match(catalog.get('YW-026').outline.safety.join(''), /不踩作物.*教师须在场/);
   assert.doesNotMatch(catalog.get('YW-033').intro, /十秒/);
   assert.match(catalog.get('TY-126').outline.lessons[2][2], /差几秒写在卡上/);
+  const rehearsal = catalog.get('TY-126').outline;
+  assert.match(rehearsal.materials.join(''), /预演总秒数、实做总秒数、相差秒数/);
+  assert.match(rehearsal.assessment.join(''), /整体偏快、偏慢还是等时/);
+  assert.doesNotMatch(rehearsal.assessment.join(''), /哪一段/);
   assert.match(catalog.get('YS-003').outline.lessons[0][2], /各班选定的班歌分声部/);
   assert.match(catalog.get('LD-025').outline.lessons[3][1], /厨房约6课时/);
   assert.match(catalog.get('ZH-033').outline.lessons[0][2], /拓片.*猜灯下影边/);
