@@ -1485,6 +1485,11 @@ test('withdrawn interview material stops publication', () => {
   assert.match(plan.phases[1].task, /撤回即停发并删除受影响源档/);
 });
 
+test('weather equipment swaps retain their separate positions and failures', () => {
+  const plan = engine.generate(['XK-017', 'ZH-046'].map(id => catalog.get(id)));
+  assert.match(plan.phases[1].task, /先交换两台探头，再把两罩对调.*缺测单列/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
