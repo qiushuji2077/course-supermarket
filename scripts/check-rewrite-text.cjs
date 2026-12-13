@@ -6,6 +6,7 @@ const batches = readdirSync(directory).filter(name => /^batch-[a-z0-9-]+\.js$/.t
 const spans = new Map();
 const sentences = new Map();
 const openings = new Map();
+const fusionSpans = new Map();
 
 function record(index, text, id) {
   if (!index.has(text)) index.set(text, new Set());
@@ -38,8 +39,24 @@ for (const batch of batches) {
   for (const [id, fusion] of Object.entries(fusions)) {
     if (!fusion) continue;
     const { name, task, product, phaseTasks, roles } = fusion;
-    inspect(id, [name, task, product, ...Object.values(phaseTasks || {}), ...roles.map(role => role.work)], task);
+    const texts = [name, task, product, ...Object.values(phaseTasks || {}),
+      ...roles.flatMap(role => [role.work, role.followUp]).filter(Boolean)];
+    inspect(id, texts, task);
+    if (process.argv.includes('--fusion-phrases')) {
+      for (const value of texts) {
+        for (const [run] of value.matchAll(/[\p{Script=Han}]{8,}/gu)) {
+          const chars = [...run];
+          for (let i = 0; i + 8 <= chars.length; i++) record(fusionSpans, chars.slice(i, i + 8).join(''), id);
+        }
+      }
+    }
   }
+}
+
+if (process.argv.includes('--fusion-phrases')) {
+  const matches = [...fusionSpans].filter(([, ids]) => ids.size > 1).sort((a, b) => b[1].size - a[1].size);
+  console.log(`${matches.length} shared eight-character fusion fragments (review for context; citations excluded).`);
+  for (const [phrase, ids] of matches) console.log(`${phrase}: ${[...ids].join(' / ')}`);
 }
 
 for (const [label, index, minimum] of [['sentence', sentences, 2], ['15-character span', spans, 2], ['opening', openings, 3]]) {

@@ -111,6 +111,37 @@ test('the rewritten campus rainfall comparison distinguishes coverage from total
   assert.match(JSON.stringify(plan.phases), /缺测断线/);
 });
 
+test('revised courses distinguish shared cube faces, reachable buses, and paper-only cooking work', () => {
+  const math = catalog.get('SX-006');
+  assert.match(math.outline.lessons[1][2], /对角线.*两条完整竖棱/);
+  assert.match(math.outline.lessons[2][2], /两端点不在正方体同一个表面/);
+  assert.doesNotMatch(JSON.stringify(math), /不共面/);
+  assert.match(catalog.get('JX-150').outline.lessons[1][2], /六分钟.*21点10分.*21点06分.*临停/);
+  assert.match(catalog.get('LD-025').outline.assessment.join(''), /只登记纸面成果.*未实操不登记技能或成品/);
+});
+
+test('reviewed fusion previews deliver concrete source handoffs without stale instructions', () => {
+  const preview = key => {
+    const plan = engine.generate(key.split('/').map(id => catalog.get(id)));
+    assert.ok(plan.phases, key);
+    return JSON.stringify(plan.phases);
+  };
+  assert.match(preview('TY-073/TY-091'), /同一方框.*不能移动接球框/);
+  assert.doesNotMatch(preview('TY-073/TY-091'), /从中间移到右侧/);
+  assert.match(preview('XL-159/ZH-068'), /同墨量同压力.*两张带印次.*不纳入两次比较/);
+  assert.match(preview('XL-177/XL-181'), /立即暂停.*危险票只填发生事实/);
+  assert.doesNotMatch(preview('XL-177/XL-181'), /持续动手/);
+  assert.match(preview('YY-035/YY-110'), /独立史料卡.*第三页.*核验回单/);
+  assert.match(preview('KX-018/KX-051'), /第一处.*交给复做组.*第二处/);
+  assert.match(preview('YS-032/ZH-065'), /相同位置.*交给收口组.*漏出的粒数/);
+  assert.doesNotMatch(preview('SX-091/XK-142'), /推断/);
+  for (const batch of overrides.batches) {
+    for (const [key, plan] of Object.entries(batch.fusions || {})) {
+      assert.doesNotMatch(JSON.stringify(plan), /把所得记到共同作品上|不推断真实网站/, key);
+    }
+  }
+});
+
 test('the three-frame bird preview keeps repeated sightings and unknown counts distinct', () => {
   const plan = engine.generate(['JX-109', 'XK-038'].map(id => catalog.get(id)));
   assert.match(plan.drivingQuestion, /无法辨认写问号.*最高同见数.*相加.*不是总只数/);
