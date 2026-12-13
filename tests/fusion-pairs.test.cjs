@@ -11,6 +11,13 @@ const library = engine.prepare([...catalog.values()]);
 const [sample] = table.items.values();
 const sampleCourses = sample.roles.map(role => catalog.get(role.id));
 
+test('weather preparation revises the rain field on the same campus station record', () => {
+  const {lessons, materials} = catalog.get('KX-012').outline;
+  assert.match(lessons[2][2], /本站同日记录抄降雨状态/);
+  assert.match(lessons[3][2], /校园站表写原案.*同一地点和日期.*只替换降雨栏/);
+  assert.match(materials.join(''), /含降雨状态的校园气象站资料页/);
+});
+
 test('daily temperature differences use the shared lesson without scheduling extra measurements', () => {
   const plan = engine.generate(['KX-011', 'XK-038'].map(id => catalog.get(id)));
   assert.match(plan.timingDetail, /第4课次（[^）]+）；.*第1课次（1课时）/);
