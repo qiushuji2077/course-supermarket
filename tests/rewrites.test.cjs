@@ -13,7 +13,7 @@ const catalog = loadCatalog();
 
 test('the programme archive verifies rescans before recording images as ready to lend', () => {
   const outline = catalog.get('LD-135').outline;
-  assert.match(outline.lessons[2][2], /按件号和面序重扫或换教师备图.*回看最小字和图边，能辨才登记为可借；仍模糊则标待补/);
+  assert.match(outline.lessons[2][2], /按件号和面序重扫或换教师备图.*回看最小字和图边，能辨才登记为可借；仍模糊则标暂不外借/);
   assert.ok(outline.assessment.some(item => item.includes('首检状态和补图后清晰度')));
 });
 
