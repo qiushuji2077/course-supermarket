@@ -1282,6 +1282,18 @@ test('the paper bridge exhibit reuses the original loading limit after moving a 
   assert.match(plan.phases.find(phase => phase.title === '展示').task, /对照两栏的首次变形片数和位置/);
 });
 
+test('music previews establish the baseline and preserve the original performance conditions', () => {
+  const inquiry = key => engine.generate(key.split('/').map(id => catalog.get(id))).phases[1].task;
+  assert.match(inquiry('YS-035/YS-101'), /先在四拍格写.*再把谱交.*换指挥再奏/);
+  assert.match(inquiry('YS-039/YS-040'), /只改收拍手势.*指挥全程不开口/);
+});
+
+test('paper-art previews prepare the baseline before attaching the second version', () => {
+  const plan = key => engine.generate(key.split('/').map(id => catalog.get(id)));
+  assert.match(plan('YS-032/ZH-003').phases[0].task, /先交两张.*可拆贴片/);
+  assert.match(pairs.items.get('YS-032/ZH-065').roles[0].work, /先.*划翻边禁贴带，再.*贴/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
