@@ -384,6 +384,12 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('LD-023/LD-054'), /不把道具克数当成真实食谱/);
   assert.match(preview('JX-018/XL-003'), /请可信成人联系救援/);
   assert.match(preview('DY-014/LD-046'), /仅换色条与分类字.*不攀爬.*不公布个人选票/);
+  assert.match(preview('YW-010/ZH-035'), /实际录音与匿名文字公开须分别获准/);
+  assert.match(preview('XL-039/YW-057'), /第一版不加停顿，第二版只加一处停顿/);
+  assert.match(preview('KX-018/KX-044'), /不用直晒、干土或积水，不徒手传递/);
+  assert.match(preview('KX-060/KX-066'), /相同角度、幅度及次数/);
+  assert.match(preview('KX-019/XK-001'), /不用真水果.*仅存放栏不同/);
+  assert.match(preview('KX-066/LD-039'), /不用访客处理蒜瓣或换水/);
   assert.match(preview('LD-045/YS-015'), /同锅冷却染液，等时浸染、同法晾干，只换蜡笔或夹片/);
   assert.match(preview('LD-045/YS-032'), /同时放入一锅冷却后的染液，同刻取出并排晾.*蜡画还是夹压/);
   for (const key of ['LD-045/YS-015', 'LD-045/YS-032']) {
