@@ -327,6 +327,16 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('XL-026/YW-057'), /可跳过或只写.*请可信教师接手/);
   assert.match(preview('XL-027/YW-057'), /不问个人遭遇，可只写或旁听/);
   assert.match(preview('XL-033/XL-158'), /不必解释，直接离开找成人/);
+  assert.match(preview('XL-036/YW-057'), /不问真实烦恼，试读可改为书面或旁听/);
+  assert.match(preview('XL-129/XL-161'), /不用绳捆手，不扮演攻击/);
+  assert.match(preview('XL-147/YY-001'), /不安排独自外出；意见只属于纸面角色/);
+  assert.match(preview('XL-159/ZH-068'), /预制木或合规塑料字模和儿童水性墨.*不刻字或加热/);
+  assert.match(preview('YS-008/YS-121'), /不遮眼、不录音.*不标答案的节奏条/);
+  assert.match(preview('YS-008/ZH-047'), /选定一句后两版保持原句/);
+  assert.match(preview('YS-009/YS-110'), /首次合排后收三栏听写.*不改变伴奏和齐答/);
+  assert.match(preview('YS-010/ZH-034'), /成人陪同才外出.*同地点各记二十分钟/);
+  assert.match(preview('YS-011/ZH-004'), /不冲茶、不用开水/);
+  assert.match(preview('YS-011/ZH-035'), /不单独入户.*未获许可改做纸面委托/);
   assert.match(preview('LD-045/YS-015'), /同锅冷却染液，等时浸染、同法晾干，只换蜡笔或夹片/);
   assert.match(preview('LD-045/YS-032'), /同时放入一锅冷却后的染液，同刻取出并排晾.*蜡画还是夹压/);
   for (const key of ['LD-045/YS-015', 'LD-045/YS-032']) {
