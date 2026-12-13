@@ -1342,6 +1342,14 @@ test('print and tea previews prepare samples and do not invent a missing source'
   assert.match(intro('YS-045/ZH-004'), /仍无资料.*不做工序判分/);
 });
 
+test('mock product and shop previews hand over the artifact and retest missing records', () => {
+  const plan = key => engine.generate(key.split('/').map(id => catalog.get(id)));
+  const kettle = pairs.items.get('ZH-012/ZH-108').roles[1].work;
+  assert.match(kettle, /重做空纸壶.*只把过检的实物交试用/);
+  assert.match(plan('DY-117/ZH-014').phases[0].task, /相同栏位.*两张账单与规则卡一起交接/);
+  assert.match(plan('LD-051/ZH-014').phases[3].task, /改缺失字段.*核原批样件，仍未找到照录/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
