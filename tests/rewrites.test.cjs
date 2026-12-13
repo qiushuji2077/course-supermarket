@@ -11,6 +11,21 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('the local architecture tour budgets the reuse and two walk-through activities', () => {
+  const key = 'YS-020/ZH-005';
+  const ids = key.split('/');
+  const plan = engine.generate(ids.map(id => catalog.get(id)));
+  assert.equal(plan.timing, '约 40 分钟');
+  assert.match(plan.timingDetail, /第4课次（10分钟）.*第4课次（15分钟）.*第5课次（15分钟）/);
+  assert.doesNotMatch(plan.timingDetail, /每学年|第3课次/);
+  assert.match(plan.phases[0].task, /已有作品.*不在此活动中建模/);
+  const record = structuredClone(pairs.items.get(key));
+  for (const lessonMinutes of [{3: 10}, {4: 0}]) {
+    record.roles[0].lessonMinutes = lessonMinutes;
+    assert.ok(engine.pairRecordErrors(record, catalog).includes('ZH-005: invalid fusion lesson minutes'));
+  }
+});
+
 test('reading and interview rewrites carry the same constraints into the lesson plan', () => {
   assert.equal(catalog.get('YW-005').outline.lessons[4][1], '辩论社团');
   assert.match(catalog.get('YW-012').outline.lessons[3][2], /播前.*试读/);
