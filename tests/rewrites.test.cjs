@@ -741,7 +741,11 @@ test('paper bridge support comparisons start each position with an unloaded brid
   const { phases } = engine.generate(['KX-018', 'XL-159'].map(id => catalog.get(id)));
   assert.match(phases[1].task, /每处备两座同批同规格、未受载的新纸桥.*一座按原支点摆放，另一座只移动图上标出的一个支点/);
   assert.match(phases[1].task, /固定加载点、轻片的片重和片数上限.*各桥逐片加载，首次折痕或不稳即停/);
-  assert.match(phases[3].task, /用桥号回查.*两轮都见折痕才比较位置/);
+  assert.match(phases[3].task, /用桥号回查.*同一处的两座桥均有折痕才比较位置/);
+  assert.match(phases[0].task, /缺图只交问题卡，标待试/);
+  assert.match(phases[1].task, /^找不到原支点图就写明缺项，不加载也不复做。有图时/);
+  assert.match(phases[2].roles.find(role => role.id === 'KX-018').text, /缺图只交待试问题卡，不按折痕猜支点/);
+  assert.match(phases[3].task, /^缺图时只核卡上问题和缺项，不报告比较结果/);
 });
 
 test('a chart trial accepts two correctly read charts and preserves the anonymous vote counts', () => {
