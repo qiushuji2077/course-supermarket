@@ -422,6 +422,9 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('YS-133/YY-103'), /只把重音移到一个相关词，停连和拍速不变/);
   assert.match(preview('KX-063/XK-018'), /同观测时窗、同统计口径.*否则分表/);
   assert.match(preview('SX-114/XK-087'), /不高于任意可行删边树，结果也可能相同/);
+  assert.match(preview('DY-060/XK-001'), /教师预备的纸面初答.*互不转引/);
+  assert.match(preview('XK-018/YY-040'), /日界、单位和气温统计口径相同/);
+  assert.match(preview('XK-018/ZH-008'), /须教师带队，不去水边陡坡/);
   assert.match(preview('LD-045/YS-015'), /同锅冷却染液，等时浸染、同法晾干，只换蜡笔或夹片/);
   assert.match(preview('LD-045/YS-032'), /同时放入一锅冷却后的染液，同刻取出并排晾.*蜡画还是夹压/);
   for (const key of ['LD-045/YS-015', 'LD-045/YS-032']) {
