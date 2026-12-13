@@ -1440,6 +1440,13 @@ test('shadow footage and model windows report incomplete trials', () => {
   assert.match(pairs.items.get('YS-081/YS-083').product, /缺项说明的纸样/);
 });
 
+test('course outlines retain the separate source and missing-evidence records', () => {
+  const outline = key => catalog.get(key).outline;
+  assert.match(outline('ZH-014').lessons[4][2], /采访家长或企业导师.*不把工单返工当访谈/);
+  assert.match(outline('ZH-002').materials.at(-1), /同批加工卡.*对应种植卡/);
+  assert.match(outline('LD-002').assessment[1], /实有漏测.*依据不足则注明/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
