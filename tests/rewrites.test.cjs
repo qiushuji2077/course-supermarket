@@ -1380,6 +1380,13 @@ test('the clothes route repairs the first actual obstruction and logs missing ta
   assert.match(plan.phases[3].task, /缺号和受阻单列/);
 });
 
+test('button and collage plans keep material substitutes inside the assessment', () => {
+  const plan = key => engine.generate(key.split('/').map(id => catalog.get(id)));
+  assert.match(plan('LD-041/YS-025').phases[1].task, /无合适留白不动针.*四到六次再绕扣脚/);
+  assert.deepEqual(pairs.items.get('LD-041/YS-025').roles[1].additionalLessons, [2, 3]);
+  assert.match(plan('LD-044/YS-074').phases[1].task, /可水洗颜料.*同明暗的纸片/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
