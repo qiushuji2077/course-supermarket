@@ -719,6 +719,11 @@ test('field and market previews distinguish source records from what the audienc
   assert.match(market.timingDetail, /第2课次/);
   const weather = plan('KX-011/XK-038');
   assert.match(weather.phases[1].task, /缺任一日就断开；无相邻有效日时说明不能计算/);
+  assert.match(weather.phases[3].task, /无可算日期对.*核表源、单位、缺测日期/);
+  assert.match(plan('KX-066/KX-120').phases[0].task, /只用棉球.*围后栏写不适用/);
+  assert.match(plan('KX-066/LD-039').phases[2].roles[1].text, /收下.*预测签才揭实物/);
+  assert.match(plan('KX-066/XL-159').phases[3].task, /不排名，不公开个人失败/);
+  assert.match(plan('KX-011/YY-040').phases[0].task, /先发.*温湿底表和节气资料卡/);
 });
 
 test('a chart trial accepts two correctly read charts and preserves the anonymous vote counts', () => {
