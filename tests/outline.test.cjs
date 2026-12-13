@@ -10,11 +10,14 @@ const floors=['f1','f2','f3','f4','f5','f6'];
 const floorText=Object.fromEntries(floors.map(f=>[f,fs.readFileSync(`assets/outlines/${f}.js`,'utf8')]));
 const base={window:{}};
 for(const f of ['design-catalog','forum-catalog','suggestion-catalog','catalog-overrides'])vm.runInNewContext(fs.readFileSync(`assets/${f}.js`,'utf8'),base);
+const withoutOutlineLayers={window:{...base.window}};
+vm.runInNewContext(fs.readFileSync('assets/catalog-overrides.js','utf8'),withoutOutlineLayers);
+for(const batch of require('../assets/catalog-overrides.js').batches)base.window.COURSE_MARKET_OVERRIDES.register(batch);
 const withLayer={window:{...base.window}};
 vm.runInNewContext(header,withLayer);
 for(const f of floors)vm.runInNewContext(floorText[f],withLayer);
 const layer=withLayer.window.COURSE_MARKET_OUTLINES;
-const {applyRows}=base.window.COURSE_MARKET_OVERRIDES;
+const {applyRows,outlines:rewrittenOutlines}=base.window.COURSE_MARKET_OVERRIDES;
 const original=applyRows(base.window.COURSE_MARKET_CATALOG);
 const byId=new Map(original.map(c=>[c[2],c]));
 const enrich=base.window.COURSE_MARKET_FORUM.enrichments;
@@ -25,7 +28,7 @@ const byFloor=floors.map(f=>{
  const ctx={window:{}};
  vm.runInNewContext(text,ctx);
  vm.runInNewContext(text,expanded);
- return [f,ctx.window.COURSE_MARKET_EXPANSION.flatMap(([row,outline])=>applyRows([row]).map(course=>[course,outline]))];
+ return [f,ctx.window.COURSE_MARKET_EXPANSION.flatMap(([row,outline])=>applyRows([row]).map(course=>[course,rewrittenOutlines[row[2]]||outline]))];
 });
 const additions=byFloor.flatMap(([,items])=>items);
 function app(win){
@@ -53,7 +56,7 @@ test('each floor file holds only its own floor, with no id written twice',()=>{
 
 test('every outline meets the one-page standard',()=>{
  const problems=[];
- const originals=Object.entries(layer.items).map(([id,o])=>[byId.get(id),o]);
+ const originals=Object.entries(layer.items).map(([id,o])=>[byId.get(id),rewrittenOutlines[id]||o]);
  for(const [c,o] of originals.concat(additions)){
   const id=c[2];const bad=m=>problems.push(`${id}: ${m}`);
   if(enrich[id])bad('already has a full plan in forum-catalog.js');
@@ -196,7 +199,7 @@ test('cards and details show the outline, receipt stays without it',()=>{
 });
 
 test('page works without the outline layer, or with floor files but no header',()=>{
- let a=app(base.window);a.setState({limit:9999});
+ let a=app(withoutOutlineLayers.window);a.setState({limit:9999});
  let v=a.renderVals();
  assert.equal(v.matchCount,399);assert.ok(v.visible.every(c=>!c.hasOutline));
  const only={window:{...base.window}};vm.runInNewContext(floorText.f2,only);

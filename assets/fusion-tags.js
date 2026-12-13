@@ -1,4 +1,13 @@
 (function (root, data) {
+  const rewrittenIds = new Set();
+  data.rewrite = ({ tags = {} }) => {
+    for (const [id, entry] of Object.entries(tags)) {
+      if (rewrittenIds.has(id) || !Object.hasOwn(data.items, id)) throw new Error('Invalid fusion tag rewrite: ' + id);
+      rewrittenIds.add(id);
+      if (entry === null) delete data.items[id];
+      else data.items[id] = entry;
+    }
+  };
   if (typeof module === 'object' && module.exports) {
     const fs = require('node:fs');
     const path = require('node:path');
@@ -9,6 +18,7 @@
         data.items[id] = entry;
       }
     }
+    for (const batch of require('./catalog-overrides.js').batches) data.rewrite(batch);
     module.exports = data;
   }
   else root.COURSE_MARKET_FUSION_TAGS = data;

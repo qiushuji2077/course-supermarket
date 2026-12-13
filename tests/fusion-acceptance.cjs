@@ -27,7 +27,7 @@ for (const [row, outline] of [
 ]) {
   const [floor, subject, id, name, stageKeys, , grade, , intro, steps] = row;
   const forumPlan = COURSE_MARKET_FORUM.enrichments[id]?.plan;
-  byId.set(id, { floor, subject, id, name, stageKeys, grade, intro, steps, outline, forumPlan, forumSteps: forumPlan?.steps });
+  byId.set(id, { floor, subject, id, name, stageKeys, grade, intro, steps, outline: overrides.outlines[id] || outline, forumPlan, forumSteps: forumPlan?.steps });
 }
 
 if (process.argv[2] === '--list-unreviewed') {

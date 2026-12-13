@@ -23,7 +23,7 @@ const expansionOutlines = new Map(COURSE_MARKET_EXPANSION.map(([row, outline]) =
 const allRows = new Map(catalogRows.concat(overrides.applyRows(COURSE_MARKET_EXPANSION.map(([row]) => row))).map(row => [row[2], row]));
 function catalogCourse(id) {
   const [floor, subject, , name, stageKeys, , grade, , intro, steps] = allRows.get(id);
-  return { id, floor, subject, name, stageKeys, grade, intro, steps, outline: expansionOutlines.get(id) || COURSE_MARKET_OUTLINES.items[id],
+  return { id, floor, subject, name, stageKeys, grade, intro, steps, outline: overrides.outlines[id] || expansionOutlines.get(id) || COURSE_MARKET_OUTLINES.items[id],
     forumSteps: COURSE_MARKET_FORUM.enrichments[id]?.plan?.steps };
 }
 
@@ -808,7 +808,7 @@ test('unrelated courses have no fake learning plan, driving question or default 
 
 test('the full catalog spreads relevant, grade-compatible recommendations and produces pair-specific plans', () => {
   const library = engine.prepare([...allRows.keys()].map(catalogCourse));
-  assert.equal(library.length, catalogRows.length + COURSE_MARKET_EXPANSION.length);
+  assert.equal(library.length, allRows.size);
   const byId = new Map(library.map(entry => [entry.course.id, entry]));
   const received = new Map();
   const titles = new Set();

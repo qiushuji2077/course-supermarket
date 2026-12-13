@@ -360,7 +360,7 @@ test('browser loads the same offline pair batches and does not expose offline ra
   const context = vm.createContext({window: {}, self: {addEventListener() {}}});
   const html = fs.readFileSync('index.html', 'utf8');
   const sw = fs.readFileSync('sw.js', 'utf8');
-  const assets = Array.from(html.matchAll(/src="((\.\/assets\/fusion-(?:tags|pairs|engine)(?:\/(?:batch-\d+|pairs-(?:0[1-9]|[1-9]\d)))?\.js)\?v=[^"]+)"/g));
+  const assets = Array.from(html.matchAll(/src="((\.\/assets\/(?:catalog-overrides|rewrites\/batch-[a-z0-9-]+|fusion-(?:tags|pairs|engine)(?:\/(?:batch-\d+|pairs-(?:0[1-9]|[1-9]\d)))?)\.js)\?v=[^"]+)"/g));
   const scripts = assets.map(match => match[2]);
   assert.ok(scripts.includes('./assets/fusion-pairs.js'));
   const pairScripts = scripts.filter(file => file.startsWith('./assets/fusion-pairs/'));
@@ -376,6 +376,7 @@ test('browser loads the same offline pair batches and does not expose offline ra
   }
   const browserPairs = context.window.COURSE_MARKET_FUSION_PAIRS.items;
   assert.deepEqual([...browserPairs.keys()].sort(), [...table.items.keys()].sort());
+  assert.equal(JSON.stringify([...browserPairs].sort()), JSON.stringify([...table.items].sort()));
   const browser = context.window.FusionEngine;
   assert.equal(browser.rankCandidates, undefined);
   assert.equal(JSON.stringify(browser.buildPlan(sampleCourses)), JSON.stringify(engine.buildPlan(sampleCourses)));
