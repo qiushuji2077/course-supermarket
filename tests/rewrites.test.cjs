@@ -132,6 +132,13 @@ test('nature calendar contributors supply dated patrol status and distinguish an
   assert.match(JSON.stringify(plan.phases), /记录未见才写未见，确认未巡写未查，无凭据写缺记录/);
 });
 
+test('a drama handoff can use any existing two-role conflict script', () => {
+  const plan = engine.generate(['YS-008', 'YS-121'].map(id => catalog.get(id)));
+  assert.match(JSON.stringify(plan.phases), /圈|换角句/);
+  assert.match(JSON.stringify(plan.phases), /原版照读，改版只在标出的两句交界多停一拍/);
+  assert.doesNotMatch(JSON.stringify(plan), /开门前|门内角色/);
+});
+
 test('revised courses distinguish shared cube faces, reachable buses, and paper-only cooking work', () => {
   const math = catalog.get('SX-006');
   assert.match(math.outline.lessons[1][2], /对角线.*两条完整竖棱/);
