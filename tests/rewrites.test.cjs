@@ -1462,6 +1462,11 @@ test('paper bridges share loads and reflection readings have the equipment liste
   assert.match(catalog.get('ZH-064').outline.materials.at(-1), /低亮度台灯.*两角标记.*哑面纸屏/);
 });
 
+test('a documentary orders permissions and records before it edits', () => {
+  const plan = engine.generate(['YS-010', 'ZH-034'].map(id => catalog.get(id)));
+  assert.match(plan.phases[1].task, /先登记原段.*交旁组核后再修.*注明模拟/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
