@@ -11,6 +11,11 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('the tea exhibit collects only evidence available on each label version', () => {
+  const plan = engine.generate(['YS-045', 'ZH-004'].map(id => catalog.get(id)));
+  assert.match(plan.phases.at(-1).task, /有器形组在图上圈实际用到的轮廓；无器形组只标用到的共同文字，无可用线索就写未找到/);
+});
+
 test('the seasonal menu prices converted portions at the listed unit prices', () => {
   const plan = engine.generate(['LD-020', 'YW-004'].map(id => catalog.get(id)));
   assert.match(plan.phases.at(-1).task, /用量折成价卡上的计价单位，用折算后的数量乘单价，再把各项小计相加核总价/);
