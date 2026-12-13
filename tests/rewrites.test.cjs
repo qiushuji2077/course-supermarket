@@ -11,6 +11,11 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('TY-071/TY-122 covers the follow-up finding', () => {
+  const {phases} = engine.generate(['TY-071', 'TY-122'].map(id => catalog.get(id)));
+  assert.match(phases[3].task, /凭双栏动作卡.*脚掌.*膝盖.*屈髋.*核改练条.*再试/);
+});
+
 test('YS-009/YS-039 covers the follow-up finding', () => {
   const {phases} = engine.generate(['YS-009', 'YS-039'].map(id => catalog.get(id)));
   assert.match(phases[1].task, /同一个应起拍给正式入唱手势.*末字前给.*末字说完后、应起拍之前给/);
