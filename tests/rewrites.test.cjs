@@ -1101,6 +1101,8 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('XK-084/XK-134'), /每处从未挡版开始，同设备同光线/);
   assert.match(preview('XK-084/XK-134'), /只在未读出时标失败位置；全成功则记本档未见失败/);
   assert.match(preview('DY-126/XK-113'), /固定两户下班时刻和各段用时，分开试/);
+  assert.match(preview('DY-126/XK-113'), /未到就指原因卡，已到但不更早就指出相同到时/);
+  assert.match(preview('XK-113/ZH-134'), /若见直线较近却须绕行就标折点和段长，否则记未见/);
   assert.match(preview('SX-019/XK-133'), /一个方格的六点位共64种图样含全平图/);
   assert.match(preview('DY-060/YS-020'), /不登高、不操作扶梯/);
   assert.match(preview('LD-044/YS-074'), /不入口鼻耳，避开过敏种子/);
