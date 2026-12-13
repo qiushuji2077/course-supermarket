@@ -24,7 +24,7 @@ const allRows = new Map(catalogRows.concat(overrides.applyRows(COURSE_MARKET_EXP
 function catalogCourse(id) {
   const [floor, subject, , name, stageKeys, , grade, , intro, steps] = allRows.get(id);
   return { id, floor, subject, name, stageKeys, grade, intro, steps, outline: overrides.outlines[id] || expansionOutlines.get(id) || COURSE_MARKET_OUTLINES.items[id],
-    forumSteps: COURSE_MARKET_FORUM.enrichments[id]?.plan?.steps };
+    forumSteps: overrides.applyForumPlan(id, COURSE_MARKET_FORUM.enrichments[id]?.plan)?.steps };
 }
 
 test('removed courses cannot enter the fusion library or a plan', () => {

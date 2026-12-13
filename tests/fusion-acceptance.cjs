@@ -26,7 +26,7 @@ for (const [row, outline] of [
   ...COURSE_MARKET_EXPANSION.flatMap(([row, outline]) => overrides.applyRows([row]).map(course => [course, outline]))
 ]) {
   const [floor, subject, id, name, stageKeys, , grade, , intro, steps] = row;
-  const forumPlan = COURSE_MARKET_FORUM.enrichments[id]?.plan;
+  const forumPlan = overrides.applyForumPlan(id, COURSE_MARKET_FORUM.enrichments[id]?.plan);
   byId.set(id, { floor, subject, id, name, stageKeys, grade, intro, steps, outline: overrides.outlines[id] || outline, forumPlan, forumSteps: forumPlan?.steps });
 }
 

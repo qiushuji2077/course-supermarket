@@ -2,19 +2,22 @@
   const removedIds = new Set(data.removed);
   const rewrittenIds = new Set();
   data.outlines = {};
+  data.forumPlans = {};
   data.register = ({ removed = [], courses = {} }) => {
     for (const id of removed) {
       if (removedIds.has(id) || rewrittenIds.has(id)) throw new Error('Duplicate course removal: ' + id);
       removedIds.add(id);
       data.removed.push(id);
     }
-    for (const [id, { outline, ...display }] of Object.entries(courses)) {
+    for (const [id, { outline, forumPlan, ...display }] of Object.entries(courses)) {
       if (rewrittenIds.has(id) || removedIds.has(id)) throw new Error('Duplicate course rewrite: ' + id);
       rewrittenIds.add(id);
       data.display[id] = { ...data.display[id], ...display };
-      data.outlines[id] = outline;
+      if (outline) data.outlines[id] = outline;
+      if (forumPlan) data.forumPlans[id] = forumPlan;
     }
   };
+  data.applyForumPlan = (id, plan) => data.forumPlans[id] ? { ...plan, ...data.forumPlans[id] } : plan;
   data.applyRows = rows => rows.filter(row => !removedIds.has(row[2])).map(row => {
     const override = data.display[row[2]];
     if (!override) return row;

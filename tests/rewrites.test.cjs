@@ -46,12 +46,22 @@ test('every rewrite batch is loaded before the engine and available offline', ()
   }
   for (const file of scripts) vm.runInContext(fs.readFileSync(file, 'utf8'), context);
   const browser = context.window.COURSE_MARKET_OVERRIDES;
+  assert.equal(JSON.stringify(browser.forumPlans), JSON.stringify(overrides.forumPlans));
   assert.equal(JSON.stringify(browser.removed.slice().sort()), JSON.stringify(overrides.removed.slice().sort()));
   for (const id of Object.keys(overrides.outlines)) {
     assert.equal(JSON.stringify(browser.outlines[id]), JSON.stringify(overrides.outlines[id]), id);
     assert.equal(JSON.stringify(browser.display[id]), JSON.stringify(overrides.display[id]), id);
     assert.doesNotMatch(JSON.stringify([browser.outlines[id], browser.display[id]]), /推断|可选|https?:|www\.|\.zip|来源学校|评分|TODO|待补|\uFFFD/);
   }
+});
+
+test('the revised Model UN forum plan displays both grade-band options without replacing source lessons', () => {
+  const { forumPlan, outline } = catalog.get('YY-001');
+  assert.equal(outline, undefined);
+  assert.equal(forumPlan.steps.length, 6);
+  assert.match(forumPlan.adaptation[0], /初中.*英文陈述/);
+  assert.match(forumPlan.adaptation[1], /高中.*预算约束/);
+  assert.doesNotMatch(JSON.stringify(forumPlan.adaptation), /合并补详案/);
 });
 
 test('XL-223 is absent from the shelf and partners; XL-153 displays the three scenes and reception card', () => {

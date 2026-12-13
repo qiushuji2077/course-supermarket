@@ -56,7 +56,7 @@ test('reviewed fusion entries cite real lessons and use only vocabulary and cour
     const forum = entry.source === 'forum';
     assert.deepEqual(Object.keys(entry).sort(), ['core', 'outputs', 'school_only', 'skills', ...(forum ? ['source'] : [])], id);
     if (forum) assert.ok(!outline?.lessons?.length, id);
-    const plan = forum ? COURSE_MARKET_FORUM.enrichments[id]?.plan : outline;
+    const plan = forum ? overrides.applyForumPlan(id, COURSE_MARKET_FORUM.enrichments[id]?.plan) : outline;
     const lessons = forum ? plan?.steps : plan?.lessons;
     const activity = record => Array.isArray(record) ? record[2] : typeof record === 'object' ? record?.activity : record;
     const core = new Set(entry.core.map(ref => ref.type));
