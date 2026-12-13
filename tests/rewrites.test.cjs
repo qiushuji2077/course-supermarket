@@ -11,6 +11,12 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('story groups can carry out all six steps and complete the same monthly paper at school', () => {
+  const { lessons } = catalog.get('JX-011').outline;
+  assert.match(lessons[1][2], /发邀请.*登记阅读偏好.*选同一书段.*分读者和图卡员.*排演并做一期月报.*交换回执/);
+  assert.match(lessons[3][2], /家庭团和校内团每月都合作完成一期读书小报/);
+});
+
 test('sky colouring schedules the programmed outline, printing and peer revision lessons', () => {
   const plan = engine.generate(['YS-034', 'ZH-060'].map(id => catalog.get(id)));
   assert.match(plan.timingDetail, /《[^》]+》第1课次（1课时）；《[^》]+》第2课次（1课时）；《[^》]+》第3课次（1课时）$/);
