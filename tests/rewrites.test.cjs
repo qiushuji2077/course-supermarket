@@ -11,6 +11,11 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('miniature woodball separates a hole subtotal from the three-hole total', () => {
+  const plan = engine.generate(['TY-038', 'TY-100'].map(id => catalog.get(id)));
+  assert.match(plan.phases.at(-1).task, /复算洞内杆数，再用三洞小计复算总杆数/);
+});
+
 test('DY-017/KX-017 keeps its trial and verification aligned', () => {
   const flow = JSON.stringify(engine.generate('DY-017/KX-017'.split('/').map(id => catalog.get(id))).phases);
   assert.match(flow, /四年级.*规则卡号或配对照片.*五至六年级.*法律名称及条文号/);
