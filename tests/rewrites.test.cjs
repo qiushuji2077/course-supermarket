@@ -26,6 +26,13 @@ test('the two opening trials belong to the scheduled game lesson', () => {
   assert.match(plan.timingDetail, /《学前数学游戏重玩》第2课次（1课时）；《学前数学游戏重玩》第4课次（1课时）/);
 });
 
+test('the English survey receives votes and a separate respondent count', () => {
+  const plan = engine.generate('XK-129/YY-037'.split('/').map(id => catalog.get(id)));
+  assert.match(plan.phases[1].task, /每人只计一次人数，各项分别计票/);
+  assert.match(plan.phases[2].roles.find(role => role.id === 'XK-129').text, /待核项只从对应字段的汇总剔除，同一行已核票照计.*各类别票数及有效答题人数/);
+  assert.match(plan.phases[3].task, /核类别、票数及有效人数/);
+});
+
 test('poetry comparisons separate the variables being tested', () => {
   const task = (key, phase) => engine.generate(key.split('/').map(id => catalog.get(id))).phases[phase].task;
   assert.match(task('YS-049/YW-012', 1), /同样拍速与音量.*只换重音拍/);
