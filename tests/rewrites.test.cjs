@@ -11,6 +11,17 @@ const engine = require('../assets/fusion-engine.js');
 const html = fs.readFileSync('index.html', 'utf8');
 const catalog = loadCatalog();
 
+test('language outlines connect the products to the course tasks', () => {
+  const get = id => catalog.get(id).outline;
+  assert.match(get('YW-005').lessons[1][2], /脱稿讲完后由听众复述/);
+  assert.doesNotMatch(get('YW-005').lessons[2][2], /两条/);
+  assert.match(get('YW-010').lessons[1][2], /按提纲采访并录下获准片段.*教师拟例/);
+  assert.match(get('YW-010').lessons[4][2], /校对口述史目录与样页/);
+  assert.match(catalog.get('YW-012').steps[2], /各段都试一处动作/);
+  assert.match(get('YW-013').lessons[3][2], /用于日常语文课/);
+  assert.match(catalog.get('YW-027').intro, /虚构的纸伞/);
+});
+
 test('KX-035 uses the same lateral displacement and a record sheet for each frame', () => {
   const course = catalog.get('KX-035');
   assert.match(course.steps[2], /各轻推到同一刻度/);
