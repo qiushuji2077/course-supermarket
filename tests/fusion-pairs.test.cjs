@@ -182,6 +182,19 @@ test('incremental fusion plans prepare or collect evidence before asking student
   }
 });
 
+test('the new exhibit previews retain the fixed balance test and accessible route retest', () => {
+  const preview = id => engine.generate([id, 'ZH-138'].map(key => catalog.get(key))).phases;
+  const balance = preview('KX-023');
+  assert.match(balance[0].task, /不换教具或材料/);
+  assert.match(balance[1].task, /支撑线上放稳三秒/);
+  assert.match(balance[3].task, /没参加首轮的人.*同一判据/);
+
+  const route = preview('YS-020');
+  assert.match(route[0].task, /不由学生登高或操作扶梯/);
+  assert.match(route[1].task, /两处决策点.*保持展品、路线和另一处提示不变/);
+  assert.match(route[2].roles.find(role => role.id === 'ZH-138').text, /两名陌生访客.*一位新访客复走/);
+});
+
 test('reviewed timing preserves both source slots and authored phases are never synthesized', () => {
   const ids = ['KX-001', 'ZH-053'];
   const key = table.key(ids);
