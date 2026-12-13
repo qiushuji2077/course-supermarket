@@ -296,6 +296,18 @@ test('paper bridge exhibitors use the same reference-line stopping rule as the b
   assert.doesNotMatch(JSON.stringify(plan), /塌下/);
 });
 
+test('field and market previews distinguish source records from what the audience can infer', () => {
+  const plan = key => engine.generate(key.split('/').map(id => catalog.get(id)));
+  const exhibit = plan('DY-103/KX-023');
+  assert.match(exhibit.phases[1].task, /先发可读原签.*记录在哪一处没找到/);
+  assert.match(exhibit.phases[3].task, /仅凭改签.*重新定位原来的两处/);
+  const market = plan('LD-022/SX-009');
+  assert.match(market.phases[3].task, /售出、余量及成交额.*复算|复算售出、余量及成交额/);
+  assert.match(market.timingDetail, /第2课次/);
+  const weather = plan('KX-011/XK-038');
+  assert.match(weather.phases[1].task, /缺任一日就断开；无相邻有效日时说明不能计算/);
+});
+
 test('every simulated portion is reweighed before it is sealed', () => {
   const plan = engine.generate(['KX-042', 'LD-057'].map(id => catalog.get(id)));
   assert.match(JSON.stringify(plan.phases), /逐份复称未封口.*不合格的份保留未封口/);
