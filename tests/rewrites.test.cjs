@@ -1298,6 +1298,9 @@ test('shadow previews prepare evidence and isolate the change between trials', (
   const plan = key => engine.generate(key.split('/').map(id => catalog.get(id)));
   assert.match(plan('YS-024/ZH-058').phases[0].task, /先标近、中、远三处.*交给影窗组/);
   assert.match(plan('YS-024/YW-063').phases[1].task, /同样对白.*仅移一处关节转点；灯距不改/);
+  assert.match(plan('LD-057/YS-024').phases[1].task, /同一位置读一版实纸标签，不把字投到幕上/);
+  assert.match(plan('YS-024/YW-062').phases[0].task, /旁白不透露行为.*先按分件图拼好原版/);
+  assert.match(plan('YS-024/YY-041').phases[3].task, /两版都看得清且有依据时可保留原转点/);
 });
 
 test('paper-art previews prepare the baseline before attaching the second version', () => {
