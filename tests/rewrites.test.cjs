@@ -1026,6 +1026,10 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('SX-091/XK-142'), /把全套抽签还原交下一组/);
   assert.match(preview('DY-017/XK-001'), /找不到第二份就标待核.*条文不适用也保留/);
   assert.match(preview('DY-060/XK-001'), /分写事实、依据、地理条件和未确定项.*冲突未解不选日期/);
+  assert.match(preview('XK-001/YW-025'), /教材页及独立科普卡.*两条不齐就留下待核理由/);
+  assert.match(preview('XK-001/YW-066'), /图像年代不当损毁日期.*并存初答、出处和可支持的改句/);
+  assert.match(preview('DY-107/XK-007'), /另抄展示副本和许可条；不剪原信.*不翻原信/);
+  assert.match(preview('XK-007/XK-008'), /至少两类其他活动，先标社区格再交安全组/);
   assert.match(preview('SX-015/YW-119'), /首摆全对就留原说明.*重摆受影响的后续片/);
   assert.match(preview('SX-021/YW-103'), /原文的两支方向箭头.*不近水域或采小动物.*不当作原文记载的距离/);
   assert.match(preview('SX-004/SX-035'), /在教室桌边操作，不用绳子，也不占过道/);
