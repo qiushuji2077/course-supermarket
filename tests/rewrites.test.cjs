@@ -27,6 +27,13 @@ test('the doodle exercise names the same number of supplemental cards in both vi
   assert.match(doodles.outline.lessons[2][2], /补三张纸卡/);
 });
 
+test('the media lesson names verification and the light schedule does not promise an extra activity', () => {
+  assert.match(catalog.get('XK-139').name, /六种谣言信号.*独立出处/);
+  const light = catalog.get('ZH-033');
+  assert.doesNotMatch(light.intro, /每年完成一次预记/);
+  assert.match(light.outline.assessment[0], /描影、日影、色序、色轮、倒像或皮影/);
+});
+
 test('second-round review keeps public previews and course directions consistent', () => {
   const preview = key => engine.generate(key.split('/').map(id => catalog.get(id)));
   const title = preview('SX-042/YY-037').names[0];
