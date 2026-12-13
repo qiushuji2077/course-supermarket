@@ -673,6 +673,13 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   }
 });
 
+test('chorus rehearsal checks the accompaniment beat instead of words when humming', () => {
+  const plan = engine.generate(['YS-009', 'YS-038'].map(id => catalog.get(id)));
+  const phases = JSON.stringify(plan.phases);
+  assert.match(phases, /有词版请听者写听见的目标词，哼唱版请听者在空白拍格圈听见的伴奏入口/);
+  assert.match(phases, /哼唱版按该版标定的起拍核听者圈的伴奏入口/);
+});
+
 test('the three-frame bird preview keeps repeated sightings and unknown counts distinct', () => {
   const plan = engine.generate(['JX-109', 'XK-038'].map(id => catalog.get(id)));
   assert.match(plan.drivingQuestion, /无法辨认写问号.*最高同见数.*相加.*不是总只数/);
