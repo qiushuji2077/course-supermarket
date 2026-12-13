@@ -278,6 +278,10 @@ test('明确纸立方轻载上限及到限停手', () => {
   assert.match(catalog.get('KX-033').outline.lessons[1][2], /单片质量和各试件共用的安全片数上限.*到上限也不再加片/);
 });
 
+test('区分海洋图卡的训练袋与诊断袋', () => {
+  assert.match(catalog.get('XK-077').outline.lessons[1][2], /首版规则判第二袋（诊断袋）的海星、水母和垃圾/);
+});
+
 test('reviewed fusion previews deliver concrete source handoffs without stale instructions', () => {
   const preview = key => {
     const plan = engine.generate(key.split('/').map(id => catalog.get(id)));
