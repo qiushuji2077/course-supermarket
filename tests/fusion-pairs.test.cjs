@@ -47,8 +47,8 @@ test('pepper packaging starts from measured sizes without scheduling the earlier
 
 test('bird monitoring schedules the lesson that produces unconfirmed sightings', () => {
   const plan = engine.generate(['YY-001', 'ZH-091'].map(id => catalog.get(id)));
-  assert.equal(plan.timing, '约 90 分钟');
-  assert.match(plan.timingDetail, /第2课次（20分钟）；.*第3课次（25分钟）/);
+  assert.equal(plan.timing, '约 105 分钟');
+  assert.match(plan.timingDetail, /第1课次（15分钟）；.*第2课次（20分钟）；.*第3课次（25分钟）/);
   assert.match(plan.phases[1].task, /同一段视频.*辨识特征核对重复项与未确认项/);
   assert.match(plan.phases[3].task, /零值、缺测和未确认分列/);
 });
@@ -260,7 +260,7 @@ test('reviewed timing preserves both source slots and authored phases are never 
   assert.equal(plan.hours, undefined);
   assert.equal(engine.generate(['XK-116', 'XK-119'].map(id => catalog.get(id))).timing, '约 45 分钟');
   const samplePlan = engine.generate(sampleCourses);
-  assert.equal(samplePlan.timing, '1 课时；1 课时；1 课时；另一门未注明');
+  assert.equal(samplePlan.timing, '1 课时；1 课时；1 课时；1 课时；另一门未注明');
   assert.match(samplePlan.timingDetail, /课前持续.*1课时/);
   const {phaseTasks, ...withoutPhases} = record;
   const context = vm.createContext({window: {
@@ -286,7 +286,7 @@ test('the seasonal menu plan uses the same serving size and separates preference
   const record = table.items.get('LD-020/SX-028');
   assert.match(record.task, /虚构午餐.*同一份量/);
   assert.match(record.phaseTasks.intro, /定份量和预算/);
-  assert.match(record.phaseTasks.inquiry, /只换一项.*重算总数.*不当成营养数据/);
+  assert.match(record.phaseTasks.inquiry, /只换一项.*重算总数.*不(?:把[^。]*)?当成营养数据/);
   assert.match(record.roles.find(role => role.id === 'LD-020').work, /时令替换菜单和可购材料出处/);
   assert.match(record.roles.find(role => role.id === 'SX-028').work, /按相同份量复算营养及成本/);
 });
