@@ -1018,6 +1018,10 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('SX-048/SX-052'), /余数只取0、1、2.*等额收付和不等额的三倍数收付分开试/);
   assert.match(preview('SX-045/SX-050'), /同一题图发两份.*另一份先作弧再连线/);
   assert.match(preview('SX-050/SX-055'), /先照题卡取等弧复制角.*3介于2与4之间/);
+  assert.match(preview('SX-044/SX-055'), /不从本组量得的答案倒填题设.*不凭尺上近似读数判等腰/);
+  assert.match(preview('SX-091/XK-142'), /把全套抽签还原交下一组/);
+  assert.match(preview('DY-017/XK-001'), /找不到第二份就标待核.*条文不适用也保留/);
+  assert.match(preview('DY-060/XK-001'), /分写事实、依据、地理条件和未确定项.*冲突未解不选日期/);
   assert.match(preview('SX-015/YW-119'), /首摆全对就留原说明.*重摆受影响的后续片/);
   assert.match(preview('SX-021/YW-103'), /原文的两支方向箭头.*不近水域或采小动物.*不当作原文记载的距离/);
   assert.match(preview('SX-004/SX-035'), /在教室桌边操作，不用绳子，也不占过道/);
