@@ -89,6 +89,10 @@ test('fusion records distinguish field, source and missing evidence', () => {
   assert.match(task('SX-004/ZH-103', 0), /分别估单印宽、相邻组中心距/);
   assert.match(task('LD-022/SX-008', 1), /份数乘每份价.*剩余代币退回/);
   assert.match(task('LD-024/SX-008', 1), /每份成本.*每份售价.*退回余币/);
+  assert.match(task('SX-008/SX-028', 1), /同一期初金额.*只记比较和未付款/);
+  assert.match(task('LD-001/SX-009', 1), /不把净重当件数.*单价乘售出件数/);
+  assert.match(task('LD-022/SX-009', 1), /票号.*佣金比例及两方所得/);
+  assert.match(task('LD-024/SX-009', 0), /每份售价、虚构寄售者和佣金率.*票号/);
   assert.match(task('DY-024/YW-003', 1), /改成诗后再选稿.*节目签.*未获同意就不排入/);
   assert.match(task('XL-145/YY-091', 1), /明确同意才移动纸人.*无回应.*备选时间与地点/);
   assert.match(task('YW-003/YW-102', 1), /力度、间隔和空拍.*再交给写诗者/);
