@@ -1360,6 +1360,11 @@ test('the colour recognizer records stop states without inventing physical ends'
   assert.match(plan.phases[1].task, /非法色和空输入.*只有能对回半成品的错序才标线头号/);
 });
 
+test('bottle shadows trace the chosen bottle under one fixed layout', () => {
+  const plan = engine.generate(['LD-053', 'YS-036'].map(id => catalog.get(id)));
+  assert.match(plan.phases[1].task, /全不稳就停做影图.*固定幕、灯位、距离与观察点/);
+});
+
 test('the classroom permission worksheet and its answer key use the same fields', () => {
   const { outline } = catalog.get('JX-143');
   assert.match(outline.lessons[0][2], /定位.*联系人.*练习组号.*销毁期限/);
