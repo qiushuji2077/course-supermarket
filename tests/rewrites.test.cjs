@@ -370,6 +370,11 @@ test('reviewed fusion previews deliver concrete source handoffs without stale in
   assert.match(preview('YS-003/YW-012'), /低段用无琴手势/);
   assert.match(preview('YS-026/YW-012'), /低段只用教师预封的同材短盒，不拆盒、不碰散豆/);
   assert.match(preview('YS-101/YW-012'), /封牢的同形塑料瓶.*不拆瓶、不近耳/);
+  assert.match(preview('KX-009/XK-034'), /不接触蚕或改饲养条件/);
+  assert.match(preview('KX-018/XK-034'), /不改条件的基线/);
+  assert.match(preview('KX-018/XK-034'), /线上仅用教师建立的班级空间，不加陌生人/);
+  assert.match(preview('KX-054/YS-018'), /只读记录或照片，不靠近真花/);
+  assert.match(preview('LD-041/YS-025'), /把针插回针插.*课后清点.*剪尖向下/);
   assert.match(preview('LD-045/YS-015'), /同锅冷却染液，等时浸染、同法晾干，只换蜡笔或夹片/);
   assert.match(preview('LD-045/YS-032'), /同时放入一锅冷却后的染液，同刻取出并排晾.*蜡画还是夹压/);
   for (const key of ['LD-045/YS-015', 'LD-045/YS-032']) {
