@@ -196,6 +196,8 @@ test('the new exhibit previews retain the fixed balance test and accessible rout
   assert.match(balance[3].task, /没参加首轮的人.*同一判据/);
 
   const route = preview('YS-020');
+  const {timingDetail} = engine.generate(['YS-020', 'ZH-138'].map(id => catalog.get(id)));
+  assert.match(timingDetail, /第3课次（学期中段）；.*第4课次（[^）]+）；.*第5课次（[^）]+）/);
   assert.match(route[0].task, /不由学生登高或操作扶梯/);
   assert.match(route[1].task, /两处决策点.*保持展品、路线和另一处提示不变/);
   assert.match(route[2].roles.find(role => role.id === 'ZH-138').text, /两名陌生访客.*一位新访客复走/);
