@@ -227,7 +227,6 @@ test('a recommendation joins the cart and selection; only the current preview ca
   const {app, store} = setup({ outlines: true }), a = app();
   a.setState({screen:'checkout', cart:['YY-016'], school:{name:'测试学校'}});
   const first = a.renderVals();
-  assert.equal(first.cannotPreviewFusion, true);
   assert.equal(first.cannotFuse, true);
   assert.equal(first.fusionAnchorName, '英文植物标识');
   const recommendation = first.fusionRecommendations.find(rec => rec.name === '种植观察日记');
@@ -237,7 +236,6 @@ test('a recommendation joins the cart and selection; only the current preview ca
   recommendation.add();
   assert.equal(a.st().cart.length, 2);
   assert.ok(a.st().cart.every(id => a.st().fuseSel[id]));
-  a.renderVals().previewFusion();
   assert.equal(a.renderVals().hasFusionPreview, true);
   assert.equal(a.renderVals().fusionNameOptions.length, 1);
   const preview = a.renderVals().fusionPreview;
@@ -365,6 +363,26 @@ test('replacing fusion sources refreshes suggested names but keeps a typed custo
   a.setState({ fuseSel:sampling });
   a.renderVals().previewFusion();
   assert.equal(a.st().fuseName, '我校的探究课');
+});
+test('ticking a second course shows the plan at once and removing a course keeps it in step', () => {
+  const a = setup({ outlines: true }).app();
+  a.setState({ screen: 'checkout', cart: ['YY-016', 'YW-026', 'SX-010'] });
+  assert.equal(a.renderVals().showFusionRecommendations, true);
+  a.renderVals().cartItems[0].toggleFuse();
+  assert.equal(a.renderVals().hasFusionPreview, false);
+  a.renderVals().cartItems[1].toggleFuse();
+  let view = a.renderVals();
+  assert.equal(view.hasGeneratedFusion, true);
+  assert.equal(view.showFusionRecommendations, false);
+  assert.equal(view.fusionPreviewTitle, '菜园英文植物标识');
+  assert.equal(view.cannotFuse, false);
+  view.cartItems[2].toggleFuse();
+  assert.equal(a.renderVals().isManualFusion, true);
+  a.renderVals().cartItems[2].remove();
+  view = a.renderVals();
+  assert.equal(view.hasGeneratedFusion, true);
+  view.cartItems[1].toggleFuse();
+  assert.equal(a.renderVals().hasFusionPreview, false);
 });
 test('floor names are searchable, empty and unmatched searches remain valid', () => {
   const {app} = setup(), a = app(); const total = a.renderVals().matchCount;
