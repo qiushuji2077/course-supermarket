@@ -415,3 +415,19 @@ test('mobile receipt stacks all six labelled cells only on screen, leaving print
   assert.match(css,/\.receipt-scroll tbody, \.receipt-scroll tr, \.receipt-scroll td \{ display: block; \}/);
   assert.match(css,/nth-child\(6\)::before \{ content: '学校想法与调整'/);
 });
+test('receipt width and wrapping apply outside the mobile breakpoint', () => {
+  const css=fs.readFileSync('assets/design-responsive.css','utf8').split('@media')[0];
+  assert.match(css,/\.receipt-toolbar, \.receipt-paper \{ max-width: 100%; \}/);
+  assert.match(css,/\.receipt-paper[^{}]*\{ overflow-wrap: anywhere; \}/);
+});
+test('fusion source subjects size to their labels rather than a fixed-width badge', () => {
+  const {app}=setup(), a=app();
+  a.setState({cart:['XK-022']});
+  assert.equal(a.renderVals().cartItems[0].subject,'信息科技');
+  assert.match(html,/<span class="fusion-subject"[^>]*>\{\{item.subject\}\}<\/span>/);
+  const css=fs.readFileSync('assets/design-responsive.css','utf8');
+  const badge=css.match(/\.fusion-subject \{([^}]+)\}/)[1];
+  assert.match(badge,/flex-shrink: 0;/);
+  assert.match(badge,/white-space: nowrap;/);
+  assert.doesNotMatch(badge,/(?:^|[;\n])\s*width:/);
+});

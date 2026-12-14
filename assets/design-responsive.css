@@ -15,13 +15,31 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .checkout-layout > :first-child { min-width: 0; }
 .cart-item > :last-child { min-width: 0; }
 .detail-dialog { max-width: 100%; }
-.receipt-paper { max-width: 100%; }
+.receipt-toolbar, .receipt-paper { max-width: 100%; }
+.receipt-paper, .detail-dialog, .cart-item, .course-grid article { overflow-wrap: anywhere; }
 
 .fusion-workbench, .fusion-preview, .fusion-recommendations, .fusion-saved-list, .fusion-saved-card { display: grid; gap: 16px; min-width: 0; }
 .fusion-workbench { background: #FFFFFF; border: 1px solid #E2E1DB; border-radius: 16px; padding: 28px; overflow-wrap: anywhere; }
 .fusion-heading, .fusion-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
 .fusion-heading { justify-content: space-between; }
 .fusion-intro, .fusion-recommendations p, .fusion-actions > span { margin: 0; color: #62646C; font-size: 14px; line-height: 1.6; }
+.fusion-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 10px;
+}
+.fusion-grid input { flex-shrink: 0; }
+.fusion-subject {
+  flex-shrink: 0;
+  min-width: 36px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+.fusion-source-name { flex: 1; min-width: 0; font-size: 14px; }
 .fusion-recommendations, .fusion-preview, .fusion-saved-card { border: 1px solid #E2E1DB; border-radius: 14px; padding: 20px; }
 .fusion-recommendations { background: #F7F6F2; }
 .fusion-preview { background: #F5F7FF; border-color: #D5DCFA; gap: 20px; }
@@ -117,10 +135,13 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   .checkout-form { width: 360px !important; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 800px) {
   .site-header-inner { flex-wrap: wrap; justify-content: space-between; }
   .step-nav { order: 3; flex: 0 0 100% !important; justify-content: stretch !important; }
   .step-nav button { flex: 1; justify-content: center; }
+}
+
+@media (max-width: 760px) {
   .hero-card { padding: 32px !important; }
   .hero-card h1 { font-size: clamp(32px, 7vw, 52px) !important; }
   .hero-stats { flex-wrap: wrap; gap: 18px 28px !important; }
@@ -129,7 +150,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   .cart-layout, .checkout-layout { flex-direction: column !important; }
   .cart-layout > :first-child, .checkout-layout > :first-child { width: 100%; }
   .cart-summary, .checkout-form { position: static !important; width: 100% !important; }
-  .receipt-toolbar { width: 100% !important; flex-wrap: wrap; }
+  .receipt-toolbar { width: 100% !important; }
   .receipt-paper { width: 100% !important; padding: 28px !important; }
   /* 只有课程表横向滑动，回执抬头和学校信息保持不动。 */
   .receipt-scroll { overflow-x: auto; }
@@ -161,12 +182,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   .site-header-inner > :first-child span:first-child { font-size: 18px !important; }
   .site-header-inner > button { height: 40px !important; padding: 0 10px !important; }
   .step-nav { gap: 4px !important; }
-  .step-nav button { height: 38px !important; padding: 0 3px !important; font-size: 11px !important; }
-  .step-nav button { white-space: normal; line-height: 1.2; }
   .print-wrap { padding: 18px 16px 54px !important; }
   .hero-layout { gap: 16px !important; }
   .hero-card { padding: 28px 22px !important; gap: 24px !important; }
-  .hero-card h1 { font-size: 34px !important; }
+  .hero-card h1 { font-size: clamp(28px, 9vw, 34px) !important; }
   .hero-card p { font-size: 14px !important; }
   .hero-stats > div span:first-child { font-size: 28px !important; }
   .floor-panel { grid-template-columns: 1fr !important; padding: 16px !important; }
@@ -177,7 +196,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   .filters .filter-line > span { width: 100% !important; margin-left: 0 !important; }
   .filters .filter-line > div { flex-wrap: wrap; }
   .course-search { width: 100% !important; }
-  .course-search input { min-width: 0; }
   .course-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
   .cart-item { flex-direction: column !important; padding: 14px !important; }
   .cart-item > :first-child { width: 100% !important; min-height: 54px !important; flex-direction: row !important; align-items: center; }
@@ -188,7 +206,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   .receipt-toolbar { gap: 8px !important; }
   .receipt-toolbar > span { flex-basis: 100%; }
   .receipt-toolbar button { flex: 1; padding: 0 8px !important; font-size: 12px !important; }
-  .receipt-paper { padding: 20px 16px !important; overflow-wrap: anywhere; }
+  .receipt-paper { padding: 20px 16px !important; }
   .receipt-paper h1 { font-size: 25px !important; }
   /* 学校信息表在手机上改为“标签 + 内容”逐行排列，不必横向滑动。 */
   .receipt-info, .receipt-info tbody { display: block; }
@@ -202,7 +220,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   .shelf-count { width: 100%; justify-content: space-between; flex-wrap: wrap; }
   .plan-toggle { margin-left: 0 !important; }
   .shelf-head { flex-wrap: wrap; gap: 10px; }
-  .step-nav button { height: 44px !important; }
   .forum-update summary { line-height: 44px; }
 }
 
@@ -580,12 +597,16 @@ header.no-print {
   box-shadow: 0 0 0 3px rgba(43, 78, 234, 0.16);
 }
 
+.course-search svg { flex-shrink: 0; }
+.course-search input, .school-contact-grid input { min-width: 0; }
+
 .course-search input:focus {
   outline: none !important;
 }
 
 /* 货架标题与排序 */
 .shelf-head {
+  gap: 10px;
   padding-bottom: 12px;
   border-bottom: var(--cs-line);
 }
@@ -596,12 +617,15 @@ header.no-print {
 }
 
 .shelf-count {
+  flex-wrap: wrap;
   font-variant-numeric: tabular-nums;
 }
 
 .shelf-count button {
-  height: 36px !important;
+  height: auto !important;
+  min-height: 36px;
   border-width: 1.5px !important;
+  white-space: nowrap;
 }
 
 .shelf-count button:hover {
@@ -621,12 +645,19 @@ header.no-print {
   box-shadow: var(--cs-pop);
 }
 
-.course-grid article > div:first-child {
-  position: relative;
+.course-card-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 108px;
+  padding: 14px 16px;
   border-bottom: var(--cs-line);
 }
 
-.course-grid article > div:first-child > div:first-child > span:first-child {
+.course-card-tags, .course-card-badges { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.course-card-tags { justify-content: space-between; }
+.course-card-tags > :first-child {
   font-variant-numeric: tabular-nums;
 }
 
@@ -790,6 +821,7 @@ header.no-print {
 
 /* 回执单与工具栏 */
 .receipt-toolbar {
+  flex-wrap: wrap;
   padding: 12px 16px;
   border-radius: 14px;
   background: #FFFFFF;
@@ -817,11 +849,14 @@ header.no-print {
     gap: 5px !important;
   }
   .step-nav button {
-    height: 38px !important;
-    padding: 0 6px !important;
+    height: auto !important;
+    min-height: 38px;
+    min-width: 0;
+    padding: 4px 6px !important;
     gap: 4px !important;
     font-size: 12px !important;
-    white-space: nowrap !important;
+    white-space: normal;
+    line-height: 1.2;
     flex: 0 1 auto !important;
   }
   .step-nav button:first-child,
