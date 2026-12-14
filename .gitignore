@@ -3,3 +3,4 @@
 generate.rb
 .playwright-cli/
 output/
+/dist/
