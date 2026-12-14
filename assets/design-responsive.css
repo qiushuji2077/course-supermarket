@@ -138,6 +138,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   .receipt-scroll table { min-width: 590px; }
   .detail-overlay { padding: 16px !important; }
   .detail-dialog { width: 100% !important; max-height: calc(100dvh - 32px) !important; }
+  /* 沿用整窗滚动以保留键盘操作，标题和关闭按钮在手机上吸顶。 */
+  .detail-header { position: sticky; top: 0; z-index: 1; flex-shrink: 0; }
 }
 
 @media screen and (max-width: 560px) {
