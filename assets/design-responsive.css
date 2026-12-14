@@ -21,15 +21,13 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .fusion-workbench { background: #FFFFFF; border: 1px solid #E2E1DB; border-radius: 16px; padding: 28px; overflow-wrap: anywhere; }
 .fusion-heading, .fusion-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
 .fusion-heading { justify-content: space-between; }
-.fusion-heading > span { background: var(--cs-sun); border: var(--cs-line); border-radius: 999px; color: var(--cs-ink); font-size: 13px; font-weight: 700; padding: 4px 10px; }
 .fusion-intro, .fusion-recommendations p, .fusion-actions > span { margin: 0; color: #62646C; font-size: 14px; line-height: 1.6; }
 .fusion-recommendations, .fusion-preview, .fusion-saved-card { border: 1px solid #E2E1DB; border-radius: 14px; padding: 20px; }
 .fusion-recommendations { background: #F7F6F2; }
 .fusion-preview { background: #F5F7FF; border-color: #D5DCFA; gap: 20px; }
 .fusion-section-heading { display: grid; gap: 4px; }
 .fusion-section-heading h3, .fusion-saved-heading h3 { margin: 0; font-size: 19px; }
-.fusion-section-heading h4, .fusion-question h4, .fusion-editor h4 { margin: 0; font-size: 16px; }
-.fusion-section-heading p, .fusion-editor p, .fusion-note { margin: 0; color: #62646C; font-size: 13px; line-height: 1.65; }
+.fusion-section-heading p, .fusion-note { margin: 0; color: #62646C; font-size: 13px; line-height: 1.65; }
 .fusion-recommendation-grid { display: grid; gap: 10px; }
 .fusion-recommendation { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; min-width: 0; border: 1px solid #E2E1DB; border-radius: 10px; background: #FFFFFF; padding: 12px; font-size: 14px; }
 .fusion-match { display: grid; align-content: start; gap: 6px; }
@@ -46,7 +44,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .fusion-summary dt { color: #4A5378; font-size: 12px; }
 .fusion-summary dd { margin: 0; color: #1D38B8; font-size: 14px; font-weight: 700; line-height: 1.5; }
 .fusion-question { display: grid; gap: 6px; border-left: 3px solid #2B4EEA; border-radius: 0 10px 10px 0; background: #EAEEFF; padding: 12px 14px; }
-.fusion-question h4 { color: #2B4EEA; font-size: 13px; }
+.fusion-question h4 { margin: 0; color: #2B4EEA; font-size: 13px; }
 .fusion-question p { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.55; }
 .fusion-timeline { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .fusion-timeline > li { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: start; gap: 12px; }
@@ -60,7 +58,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .fusion-role { gap: 3px; padding: 8px 10px; border-left: 2px solid #A9B7F5; border-radius: 0 6px 6px 0; background: #F3F5FF; }
 .fusion-role strong { color: #1D38B8; font-size: 13px; }
 .fusion-role p { font-size: 13px; }
-.fusion-editor { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid #D5DCFA; }
+.fusion-section-heading .fusion-lead { color: #17181C; font-size: 16px; font-weight: 700; line-height: 1.6; }
+.fusion-preview .fusion-section-heading h3 { font-size: 22px; }
+.fusion-editor-body { display: grid; gap: 8px; }
 .fusion-field { display: grid; gap: 4px; }
 .fusion-alternative { align-content: start; min-width: 0; padding: 12px; border: var(--cs-line); border-radius: 10px; background: var(--cs-card); }
 .fusion-field input, .fusion-field textarea { width: 100%; min-height: 44px; border: 1px solid #CFCEC8; border-radius: 9px; padding: 8px 12px; background: #FFFFFF; color: #17181C; font-size: 14px; line-height: 1.6; }
@@ -68,8 +68,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .fusion-suggested-names { display: flex; flex-wrap: wrap; gap: 8px; }
 .fusion-suggested-names button[aria-pressed="true"] { border-color: var(--cs-ink); background: var(--cs-sun-soft); color: var(--cs-ink); }
 .fusion-primary { min-height: 46px; padding: 8px 20px; border: none; border-radius: 999px; color: #FFFFFF; background: #2B4EEA; font-weight: 700; }
-.fusion-secondary { min-height: 46px; padding: 8px 16px; border: var(--cs-line); border-radius: 999px; background: var(--cs-card); color: var(--cs-ink); font-weight: 700; }
-.fusion-secondary:hover { background: var(--cs-sun-soft); }
 .fusion-preview-detail summary { width: fit-content; min-height: 44px; padding: 10px 0; color: var(--cs-accent-deep); font-weight: 700; cursor: pointer; }
 .fusion-preview-detail summary:focus-visible { outline: 2px solid var(--cs-accent); outline-offset: 2px; }
 .fusion-preview-detail[open] summary { margin-bottom: 8px; }
