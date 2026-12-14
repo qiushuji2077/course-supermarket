@@ -16,6 +16,7 @@ test('standalone HTML embeds the current app scripts, styles and icons without P
     assets
   );
   assert.ok(scripts.some(([, attrs]) => attrs.includes('data-dc-script')));
+  assert.match(html, /<sc-raw-tbody>\s*<sc-for list="{{receiptRows}}"[^>]*>\s*<sc-raw-tr>/);
   const resourcesAt = html.indexOf('window.__resources = {};');
   assert.ok(resourcesAt >= 0 && resourcesAt < html.indexOf(fs.readFileSync('assets/design-support.js', 'utf8')));
   assert.doesNotMatch(html, /<script\b[^>]*\bsrc\s*=|<link\b[^>]*(?:rel="manifest"|fonts\.googleapis\.com)|navigator\.serviceWorker\.register\(/i);

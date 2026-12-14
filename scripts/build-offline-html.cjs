@@ -19,7 +19,10 @@ function attr(tag, name) {
 }
 
 function buildOfflineHtml() {
-  const html = fs.readFileSync(fileUrl, 'utf8');
+  // Use DCLogic's native-tag aliases before the browser can reorder its control tags.
+  const html = fs.readFileSync(fileUrl, 'utf8').replace(/<x-dc\b[\s\S]*?<\/x-dc>/i, (template) =>
+    template.replace(/(<\/?)(select|table|tbody|thead|tfoot|tr|td|th|caption)(?=[\s>])/gi, '$1sc-raw-$2')
+  );
   return html.replace(
     /<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script\s*>|<style\b[^>]*>[\s\S]*?<\/style\s*>|<link\b[^>]*>/gi,
     (tag) => {
