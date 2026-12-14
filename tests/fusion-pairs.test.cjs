@@ -11,6 +11,73 @@ const library = engine.prepare([...catalog.values()]);
 const [sample] = table.items.values();
 const sampleCourses = sample.roles.map(role => catalog.get(role.id));
 
+test('the final allowed bridge load is still checked for first deformation', () => {
+  const {lessons} = catalog.get('KX-004').outline;
+  assert.match(lessons[2][2], /每加一片都先查变形和支座滑动，最后一片也查/);
+  assert.match(lessons[2][2], /首次可见变形或支座滑动.*当档累计载荷.*到上限且未见变形、未滑动才记到上限未见变形/);
+});
+
+test('package impact compares photos from the same numbered cup before and after the drop', () => {
+  const plan = engine.generate(['KX-089', 'LD-136'].map(id => catalog.get(id)));
+  assert.match(plan.phases[1].task, /编号并在装盒前各拍杯面.*取出同编号杯.*再拍/);
+  assert.match(plan.phases[3].task, /逐杯比同一编号跌落前后的照片.*不借抓取照/);
+});
+
+test('weather preparation revises the rain field on the same campus station record', () => {
+  const {lessons, materials} = catalog.get('KX-012').outline;
+  assert.match(lessons[2][2], /本站同日记录抄降雨状态/);
+  assert.match(lessons[3][2], /校园站表写原案.*同一地点和日期.*只替换降雨栏/);
+  assert.match(materials.join(''), /含降雨状态的校园气象站资料页/);
+});
+
+test('daily temperature differences use the shared lesson without scheduling extra measurements', () => {
+  const plan = engine.generate(['KX-011', 'XK-038'].map(id => catalog.get(id)));
+  assert.match(plan.timingDetail, /第4课次（[^）]+）；.*第1课次（1课时）/);
+  assert.doesNotMatch(plan.timingDetail, /第3课次/);
+});
+
+test('pepper packaging starts from measured sizes without scheduling the earlier measurement lesson', () => {
+  const ids = ['KX-002', 'LD-023'];
+  const plan = engine.generate(ids.map(id => catalog.get(id)));
+  assert.match(plan.phases[0].task, /已填的果实规格单/);
+  assert.match(plan.phases[3].task, /用同尺寸纸模试放和取出/);
+  assert.match(plan.timingDetail, /第5课次（25分钟）；.*第3课次（20分钟）$/);
+  assert.doesNotMatch(plan.timingDetail, /第4课次/);
+});
+
+test('bird monitoring schedules the lesson that produces unconfirmed sightings', () => {
+  const plan = engine.generate(['YY-001', 'ZH-091'].map(id => catalog.get(id)));
+  assert.equal(plan.timing, '约 105 分钟');
+  assert.match(plan.timingDetail, /第1课次（15分钟）；.*第2课次（20分钟）；.*第3课次（25分钟）/);
+  assert.match(plan.phases[1].task, /同一段视频.*辨识特征核对重复项与未确认项/);
+  assert.match(plan.phases[3].task, /零值、缺测和未确认分列/);
+});
+
+test('model UN fusions that use vote records schedule the fifth-session vote', () => {
+  const campus = engine.generate(['XL-147', 'YY-001'].map(id => catalog.get(id)));
+  assert.equal(campus.timing, '约 110 分钟');
+  assert.match(campus.timingDetail, /第5课次（45分钟）；.*第6课次（45分钟）/);
+  const community = engine.generate(['YY-001', 'ZH-034'].map(id => catalog.get(id)));
+  assert.match(community.timingDetail, /第4课次（45分钟）；.*第5课次（45分钟）/);
+  for (const id of ['XL-126', 'XL-131']) {
+    const plan = engine.generate([id, 'YY-001'].map(key => catalog.get(key)));
+    assert.equal(plan.timing, '约 110 分钟', id);
+    assert.match(plan.timingDetail, /第5课次（45分钟）；.*第6课次（45分钟）/, id);
+    assert.match(plan.phases.find(phase => phase.title === '探究').task, /第5课.*表决.*归档票决/, id);
+  }
+  const record = structuredClone(table.items.get('XL-147/YY-001'));
+  record.roles[1].additionalLessons = [6, 99];
+  assert.ok(engine.pairRecordErrors(record, catalog).includes('YY-001: invalid additional lessons'));
+});
+
+test('the pepper diary uses original plant records separately from the packaging drawing', () => {
+  const plan = engine.generate(['KX-002', 'YW-026'].map(id => catalog.get(id)));
+  const phases = JSON.stringify(plan.phases);
+  assert.match(phases, /另按早年种植档案的盆签株号.*两笔株高记录.*交给札记组/);
+  assert.match(phases, /缺记录就不报差/);
+  assert.doesNotMatch(phases, /展开图附的株号索引/);
+});
+
 test('reviewed pairs cite distinct catalog courses and exact eligible lesson fragments at the stated grades', () => {
   for (const [key, record] of table.items) {
     assert.equal(key, table.key(record.roles.map(role => role.id)));
@@ -123,7 +190,25 @@ test('reviewed roles can complete their work after a partner hands results back'
   assert.deepEqual(production.roles.map(role => role.id), ['YS-043', 'ZH-062', 'YS-043']);
   assert.match(production.roles[0].text.split('」，').at(-1), /交同一通道的实测、角色动线和两版改图/);
   assert.match(production.roles[1].text.split('」，').at(-1), /交接边展开图和用料支撑记录，比较两种材料/);
+  assert.match(production.roles[1].text, /无同版打印实物时交带尺照片，仅核净宽、开口与边距/);
   assert.match(production.roles[2].text.split('」，').at(-1), /收到纸模与打印件对照记录后.*同一套角色卡复走/);
+});
+
+test('photo-only model previews check dimensions without requiring printed samples or reporting support', () => {
+  const preview = id => engine.generate([id, 'ZH-062'].map(key => catalog.get(key))).phases;
+  const card = preview('YS-042');
+  assert.match(card.find(phase => phase.title === '导入').task, /打印实物还是|打印实物或同版带尺照片/);
+  assert.match(card.find(phase => phase.title === '探究').task, /实物比较时.*未发实物便从附标尺的图上读取开口和外尺寸/);
+  assert.match(card.find(phase => phase.title === '展示').task, /照片组只报可读尺寸，支撑记未测/);
+  const corridor = preview('YS-043');
+  assert.match(corridor.find(phase => phase.title === '展示').task, /有同版实物就报.*接缝下沉；只有同版带尺照片则报.*支撑未测/);
+});
+
+test('the seasonal crop preview leaves a gap when its harvest slip is missing', () => {
+  const plan = engine.generate(['LD-027', 'ZH-002'].map(id => catalog.get(id)));
+  assert.match(plan.phases.find(phase => phase.title === '探究').task, /有签才填批号、重量及采收日；找不到就写缺记录/);
+  assert.match(plan.phases.find(phase => phase.title === '展示').task, /有签就核批号和日期；无签检查缺记录标记/);
+  assert.doesNotMatch(JSON.stringify(plan.phases), /未采收/);
 });
 
 test('incremental fusion plans prepare or collect evidence before asking students to use it', () => {
@@ -145,6 +230,22 @@ test('incremental fusion plans prepare or collect evidence before asking student
   }
 });
 
+test('the new exhibit previews retain the fixed balance test and accessible route retest', () => {
+  const preview = id => engine.generate([id, 'ZH-138'].map(key => catalog.get(key))).phases;
+  const balance = preview('KX-023');
+  assert.match(balance[0].task, /不换教具或材料/);
+  assert.match(balance[1].task, /支撑线上放稳三秒/);
+  assert.match(balance[3].task, /没参加首轮的人.*改动线.*首次停靠编号验收/);
+  assert.match(balance[3].task, /改指令.*支撑线上稳三秒验收/);
+
+  const route = preview('YS-020');
+  const {timingDetail} = engine.generate(['YS-020', 'ZH-138'].map(id => catalog.get(id)));
+  assert.match(timingDetail, /第3课次（学期中段）；.*第4课次（[^）]+）；.*第5课次（[^）]+）/);
+  assert.match(route[0].task, /不由学生登高或操作扶梯/);
+  assert.match(route[1].task, /两处决策点.*保持展品、路线和另一处提示不变/);
+  assert.match(route[2].roles.find(role => role.id === 'ZH-138').text, /两名陌生访客.*一位新访客复走/);
+});
+
 test('reviewed timing preserves both source slots and authored phases are never synthesized', () => {
   const ids = ['KX-001', 'ZH-053'];
   const key = table.key(ids);
@@ -159,7 +260,7 @@ test('reviewed timing preserves both source slots and authored phases are never 
   assert.equal(plan.hours, undefined);
   assert.equal(engine.generate(['XK-116', 'XK-119'].map(id => catalog.get(id))).timing, '约 45 分钟');
   const samplePlan = engine.generate(sampleCourses);
-  assert.equal(samplePlan.timing, '1 课时；另一门未注明');
+  assert.equal(samplePlan.timing, '1 课时；1 课时；1 课时；1 课时；另一门未注明');
   assert.match(samplePlan.timingDetail, /课前持续.*1课时/);
   const {phaseTasks, ...withoutPhases} = record;
   const context = vm.createContext({window: {
@@ -185,7 +286,7 @@ test('the seasonal menu plan uses the same serving size and separates preference
   const record = table.items.get('LD-020/SX-028');
   assert.match(record.task, /虚构午餐.*同一份量/);
   assert.match(record.phaseTasks.intro, /定份量和预算/);
-  assert.match(record.phaseTasks.inquiry, /只换一项.*重算总数.*不当成营养数据/);
+  assert.match(record.phaseTasks.inquiry, /只换一项.*重算总数.*不(?:把[^。]*)?当成营养数据/);
   assert.match(record.roles.find(role => role.id === 'LD-020').work, /时令替换菜单和可购材料出处/);
   assert.match(record.roles.find(role => role.id === 'SX-028').work, /按相同份量复算营养及成本/);
 });
@@ -369,17 +470,25 @@ test('the weather fit starts with two public stations and excludes missing dates
   const plan = engine.generate(['SX-007', 'XK-018'].map(id => catalog.get(id)));
   assert.equal(plan.manual, undefined);
   assert.match(plan.connection, /两处公开气象站的同月温度数据/);
-  assert.match(plan.phases.find(phase => phase.title === '探究').task, /缺测不补零也不凑对.*提前留出几天.*留出日算误差/);
+  assert.match(plan.phases.find(phase => phase.title === '探究').task, /同日、同观测时段的有效读数配对，时段不一致或不明不入表，末三天另封.*提交拟合式后再揭封，留出日有缺测就不算误差/);
   const weatherRole = plan.phases.find(phase => phase.title === '制作').roles.find(role => role.id === 'XK-018');
   assert.match(weatherRole.text, /交两处公开气象站同月的温度配对表/);
+  assert.match(weatherRole.text, /逐对写明两站共有的观测时段/);
   assert.doesNotMatch(weatherRole.text.split('：').at(-1), /校际|本校气温/);
+});
+
+test('the cord-weaving fusion produces a merge record separate from the blind-test instructions', () => {
+  const plan = engine.generate(['LD-085', 'XK-109'].map(id => catalog.get(id)));
+  const versionRole = plan.phases.find(phase => phase.title === '制作').roles.find(role => role.id === 'XK-109');
+  assert.match(versionRole.text, /保存原句与两支改法.*记下保留或舍弃哪几个词及理由.*保存合并记录；只把定稿交给第三组盲读/);
+  assert.match(plan.phases.find(phase => phase.title === '展示').task, /将回执附在合并记录后/);
 });
 
 test('browser loads the same offline pair batches and does not expose offline ranking', () => {
   const context = vm.createContext({window: {}, self: {addEventListener() {}}});
   const html = fs.readFileSync('index.html', 'utf8');
   const sw = fs.readFileSync('sw.js', 'utf8');
-  const assets = Array.from(html.matchAll(/src="((\.\/assets\/fusion-(?:tags|pairs|engine)(?:\/(?:batch-\d+|pairs-(?:0[1-9]|[1-9]\d)))?\.js)\?v=[^"]+)"/g));
+  const assets = Array.from(html.matchAll(/src="((\.\/assets\/(?:catalog-overrides|rewrites\/batch-[a-z0-9-]+|fusion-(?:tags|pairs|engine)(?:\/(?:batch-\d+|pairs-(?:0[1-9]|[1-9]\d)))?)\.js)\?v=[^"]+)"/g));
   const scripts = assets.map(match => match[2]);
   assert.ok(scripts.includes('./assets/fusion-pairs.js'));
   const pairScripts = scripts.filter(file => file.startsWith('./assets/fusion-pairs/'));
@@ -395,6 +504,7 @@ test('browser loads the same offline pair batches and does not expose offline ra
   }
   const browserPairs = context.window.COURSE_MARKET_FUSION_PAIRS.items;
   assert.deepEqual([...browserPairs.keys()].sort(), [...table.items.keys()].sort());
+  assert.equal(JSON.stringify([...browserPairs].sort()), JSON.stringify([...table.items].sort()));
   const browser = context.window.FusionEngine;
   assert.equal(browser.rankCandidates, undefined);
   assert.equal(JSON.stringify(browser.buildPlan(sampleCourses)), JSON.stringify(engine.buildPlan(sampleCourses)));

@@ -781,7 +781,7 @@
         !['intro', 'inquiry', 'showcase'].every(key => typeof record.phaseTasks[key] === 'string' && record.phaseTasks[key].trim()))) {
       errors.push('Authored introduction, inquiry and showcase tasks required together');
     }
-    for (const {id, source = 'outline', lesson, quote, work} of record.roles) {
+    for (const {id, source = 'outline', lesson, quote, work, additionalLessons = [], lessonMinutes} of record.roles) {
       const course = byId.get(id);
       const tag = annotations?.items?.[id];
       if (!course || !tag || removedIds.has(id)) {
@@ -800,6 +800,19 @@
         errors.push(id + ': quote is not eligible student evidence at the cited lesson and grades');
       }
       if (typeof work !== 'string' || !work.trim()) errors.push(id + ': student role required');
+      if (!Array.isArray(additionalLessons) ||
+          new Set([lesson, ...additionalLessons]).size !== 1 + additionalLessons.length ||
+          additionalLessons.some(index => !Number.isInteger(index) || index < 1 ||
+            typeof lessonActivity(course, source, index) !== 'string')) {
+        errors.push(id + ': invalid additional lessons');
+      }
+      if (lessonMinutes !== undefined && (!lessonMinutes || typeof lessonMinutes !== 'object' ||
+          Array.isArray(lessonMinutes) || !Object.keys(lessonMinutes).length ||
+          Object.entries(lessonMinutes).some(([index, minutes]) =>
+            ![lesson, ...(Array.isArray(additionalLessons) ? additionalLessons : [])].some(n => String(n) === index) ||
+            !Number.isSafeInteger(minutes) || minutes <= 0))) {
+        errors.push(id + ': invalid fusion lesson minutes');
+      }
     }
     return errors;
   }
@@ -868,12 +881,16 @@
   }
 
   function reviewedTiming(roles, byId) {
-    const slots = roles.map(({id, source, lesson}) => {
+    const slots = roles.flatMap(({id, source, lesson, additionalLessons = [], lessonMinutes = {}}) => {
       const course = byId.get(id);
-      const raw = (source === 'forum' ? course.forumSteps : course.outline.lessons)[lesson - 1];
-      const when = clean(Array.isArray(raw) ? raw[1] : raw.minutes ?? raw.duration ?? raw.time);
-      const time = when.replace(taskGradeTag, '').trim() ? when : '';
-      return { time, label: '《' + clean(course.name) + '》第' + lesson + '课次' };
+      const lessons = source === 'forum' ? course.forumSteps : course.outline.lessons;
+      return [lesson, ...additionalLessons].sort((a, b) => a - b).map(index => {
+        const raw = lessons[index - 1];
+        const when = Object.hasOwn(lessonMinutes, index) ? lessonMinutes[index] + '分钟' :
+          clean(Array.isArray(raw) ? raw[1] : raw.minutes ?? raw.duration ?? raw.time);
+        const time = when.replace(taskGradeTag, '').trim() ? when : '';
+        return { time, label: '《' + clean(course.name) + '》第' + index + '课次' };
+      });
     });
     return {
       timing: timingSummary(slots.map(({time}) => time)),

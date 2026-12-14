@@ -18,9 +18,9 @@ for (const file of ['design-catalog', 'forum-catalog', 'outline-catalog',
   vm.runInContext(fs.readFileSync('assets/' + file + '.js', 'utf8'), context);
 }
 const { COURSE_MARKET_CATALOG, COURSE_MARKET_FORUM, COURSE_MARKET_OUTLINES, COURSE_MARKET_EXPANSION } = context.window;
-const catalog = new Map(overrides.applyRows(COURSE_MARKET_CATALOG.concat(COURSE_MARKET_FORUM.additions)).map(row => [row[2], [row, COURSE_MARKET_OUTLINES.items[row[2]]]]));
+const catalog = new Map(overrides.applyRows(COURSE_MARKET_CATALOG.concat(COURSE_MARKET_FORUM.additions)).map(row => [row[2], [row, overrides.outlines[row[2]] || COURSE_MARKET_OUTLINES.items[row[2]]]]));
 for (const [row, outline] of COURSE_MARKET_EXPANSION) {
-  for (const effective of overrides.applyRows([row])) catalog.set(row[2], [effective, outline]);
+  for (const effective of overrides.applyRows([row])) catalog.set(row[2], [effective, overrides.outlines[row[2]] || outline]);
 }
 
 test('fusion suggestions use a defined vocabulary and publish independently in the browser', () => {
@@ -28,6 +28,7 @@ test('fusion suggestions use a defined vocabulary and publish independently in t
   for (const name of fs.readdirSync('assets/fusion-tags').filter(name => /^batch-\d+\.js$/.test(name)).sort()) {
     vm.runInContext(fs.readFileSync('assets/fusion-tags/' + name, 'utf8'), context);
   }
+  for (const batch of overrides.batches) context.window.COURSE_MARKET_FUSION_TAGS.rewrite(batch);
   assert.equal(JSON.stringify(context.window.COURSE_MARKET_FUSION_TAGS), JSON.stringify(tags));
   assert.match(tags.label, /建议.*未经原校确认/);
   assert.doesNotMatch(JSON.stringify(tags), /推断|可选|https?:|www\.|\.zip|来源学校|评分|TODO|待补/);
@@ -44,7 +45,7 @@ test('fusion suggestions use a defined vocabulary and publish independently in t
 });
 
 test('reviewed fusion entries cite real lessons and use only vocabulary and course grades', () => {
-  assert.equal(catalog.size, 1267);
+  assert.equal(catalog.size, 1266);
   for (const id of ['LD-016', 'YY-016', 'SX-004', 'XK-005', 'ZH-005', 'YS-011', 'YW-049', 'DY-058']) {
     assert.ok(Object.hasOwn(tags.items, id), id);
   }
@@ -55,7 +56,7 @@ test('reviewed fusion entries cite real lessons and use only vocabulary and cour
     const forum = entry.source === 'forum';
     assert.deepEqual(Object.keys(entry).sort(), ['core', 'outputs', 'school_only', 'skills', ...(forum ? ['source'] : [])], id);
     if (forum) assert.ok(!outline?.lessons?.length, id);
-    const plan = forum ? COURSE_MARKET_FORUM.enrichments[id]?.plan : outline;
+    const plan = forum ? overrides.applyForumPlan(id, COURSE_MARKET_FORUM.enrichments[id]?.plan) : outline;
     const lessons = forum ? plan?.steps : plan?.lessons;
     const activity = record => Array.isArray(record) ? record[2] : typeof record === 'object' ? record?.activity : record;
     const core = new Set(entry.core.map(ref => ref.type));

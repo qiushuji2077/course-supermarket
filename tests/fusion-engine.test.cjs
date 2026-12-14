@@ -23,8 +23,8 @@ const expansionOutlines = new Map(COURSE_MARKET_EXPANSION.map(([row, outline]) =
 const allRows = new Map(catalogRows.concat(overrides.applyRows(COURSE_MARKET_EXPANSION.map(([row]) => row))).map(row => [row[2], row]));
 function catalogCourse(id) {
   const [floor, subject, , name, stageKeys, , grade, , intro, steps] = allRows.get(id);
-  return { id, floor, subject, name, stageKeys, grade, intro, steps, outline: expansionOutlines.get(id) || COURSE_MARKET_OUTLINES.items[id],
-    forumSteps: COURSE_MARKET_FORUM.enrichments[id]?.plan?.steps };
+  return { id, floor, subject, name, stageKeys, grade, intro, steps, outline: overrides.outlines[id] || expansionOutlines.get(id) || COURSE_MARKET_OUTLINES.items[id],
+    forumSteps: overrides.applyForumPlan(id, COURSE_MARKET_FORUM.enrichments[id]?.plan)?.steps };
 }
 
 test('removed courses cannot enter the fusion library or a plan', () => {
@@ -240,7 +240,8 @@ test('recommended engineering groups build and test a model before writing up it
   assert.ok(engine.recommend(bridge.id, library).some(result => result.id === sorting.id));
   const { phases } = engine.buildPlan([bridge, sorting]);
   const { roles, task } = phases[2];
-  assert.match(roles.find(role => role.id === 'XK-005').text, /调试模型.*交付(?:样件或原型|机电原型)/);
+  assert.match(roles.find(role => role.id === 'KX-004').text, /搭建模型.*交付模型/);
+  assert.match(phases[1].roles.find(role => role.id === 'XK-005').text, /每轮只改光线或角度.*交付观察或调查记录/);
   assert.ok(phases[3].roles.every(role => !/搭建|调试/.test(role.text)));
   assert.match(task, /《智能垃圾分类系统》组对照试用前后的结果.*制作「迭代记录」/);
   assert.match(task, /制作「可试用原型」.*同伴.*试用原型.*完成修改.*复测修改后的原型.*制作「迭代记录」/);
@@ -808,7 +809,7 @@ test('unrelated courses have no fake learning plan, driving question or default 
 
 test('the full catalog spreads relevant, grade-compatible recommendations and produces pair-specific plans', () => {
   const library = engine.prepare([...allRows.keys()].map(catalogCourse));
-  assert.equal(library.length, catalogRows.length + COURSE_MARKET_EXPANSION.length);
+  assert.equal(library.length, allRows.size);
   const byId = new Map(library.map(entry => [entry.course.id, entry]));
   const received = new Map();
   const titles = new Set();

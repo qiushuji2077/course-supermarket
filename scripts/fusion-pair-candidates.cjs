@@ -19,8 +19,8 @@ function loadCatalog() {
     COURSE_MARKET_EXPANSION.map(([row]) => row)));
   return new Map(rows.map(row => {
     const [floor, subject, id, name, stageKeys, , grade, , intro, steps] = row;
-    const forumPlan = COURSE_MARKET_FORUM.enrichments[id]?.plan;
-    const outline = outlines.get(id) || COURSE_MARKET_OUTLINES.items[id];
+    const forumPlan = overrides.applyForumPlan(id, COURSE_MARKET_FORUM.enrichments[id]?.plan);
+    const outline = overrides.outlines[id] || outlines.get(id) || COURSE_MARKET_OUTLINES.items[id];
     return [id, {floor, subject, id, name, stageKeys, grade, intro, steps, outline, forumPlan, forumSteps: forumPlan?.steps}];
   }));
 }

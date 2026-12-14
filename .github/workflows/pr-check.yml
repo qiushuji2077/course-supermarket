@@ -56,10 +56,10 @@ jobs:
           if (original.length !== 612 || forum.length !== 26 || expansion.length !== 868 ||
               new Set(sources.map(c => c[2])).size !== sources.length ||
               sources.some(c => !/^[A-Z]{2}-\d{3}$/.test(c[2])) ||
-              overrides.removed.length !== 239 || courses.length !== 1267) {
+              overrides.removed.length !== 240 || courses.length !== 1266) {
             throw new Error('公开课程数量或编号有误');
           }
-          console.log('公开课程数量和唯一编号校验通过：612 + 26 + 868 - 239 = 1267。');
+          console.log('公开课程数量和唯一编号校验通过：612 + 26 + 868 - 240 = 1266。');
           JS
           echo "PR 检查通过。合并后才会发布到 GitHub Pages。"
 

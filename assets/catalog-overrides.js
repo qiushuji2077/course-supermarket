@@ -1,5 +1,23 @@
 (function (root, data) {
   const removedIds = new Set(data.removed);
+  const rewrittenIds = new Set();
+  data.outlines = {};
+  data.forumPlans = {};
+  data.register = ({ removed = [], courses = {} }) => {
+    for (const id of removed) {
+      if (removedIds.has(id) || rewrittenIds.has(id)) throw new Error('Duplicate course removal: ' + id);
+      removedIds.add(id);
+      data.removed.push(id);
+    }
+    for (const [id, { outline, forumPlan, ...display }] of Object.entries(courses)) {
+      if (rewrittenIds.has(id) || removedIds.has(id)) throw new Error('Duplicate course rewrite: ' + id);
+      rewrittenIds.add(id);
+      data.display[id] = { ...data.display[id], ...display };
+      if (outline) data.outlines[id] = outline;
+      if (forumPlan) data.forumPlans[id] = forumPlan;
+    }
+  };
+  data.applyForumPlan = (id, plan) => data.forumPlans[id] ? { ...plan, ...data.forumPlans[id] } : plan;
   data.applyRows = rows => rows.filter(row => !removedIds.has(row[2])).map(row => {
     const override = data.display[row[2]];
     if (!override) return row;
@@ -9,8 +27,15 @@
     copy[9] = override.practices;
     return copy;
   });
-  if (typeof module === 'object' && module.exports) module.exports = data;
-  else root.COURSE_MARKET_OVERRIDES = data;
+  if (typeof module === 'object' && module.exports) {
+    const fs = require('node:fs');
+    const path = require('node:path');
+    const batches = path.join(__dirname, 'rewrites');
+    data.batches = fs.readdirSync(batches).filter(name => /^batch-[a-z0-9-]+\.js$/.test(name)).sort()
+      .map(name => require(path.join(batches, name)));
+    for (const batch of data.batches) data.register(batch);
+    module.exports = data;
+  } else root.COURSE_MARKET_OVERRIDES = data;
 })(typeof window === 'undefined' ? globalThis : window, {
   removed: ["DY-001","DY-002","DY-003","DY-004","DY-005","DY-006","DY-007","DY-009","DY-010","DY-011","DY-013","DY-018","DY-019","DY-020","DY-021","DY-025","DY-026","DY-027","DY-028","DY-029","DY-033","DY-038","DY-047","DY-048","DY-049","DY-051","DY-052","DY-056","DY-057","DY-059","JX-001","JX-002","JX-003","JX-004","JX-005","JX-007","JX-012","KX-005","KX-007","KX-008","KX-010","KX-016","KX-020","KX-021","KX-022","KX-024","KX-025","KX-026","KX-027","KX-029","KX-031","KX-036","KX-041","KX-043","KX-049","KX-053","LD-004","LD-005","LD-006","LD-008","LD-009","LD-010","LD-011","LD-012","LD-013","LD-014","LD-015","LD-018","LD-019","LD-021","LD-028","LD-031","LD-032","LD-033","LD-034","LD-035","LD-036","LD-037","LD-038","LD-040","LD-043","LD-047","LD-050","SX-001","SX-003","SX-005","SX-011","SX-014","SX-016","SX-017","SX-020","SX-022","SX-023","SX-024","SX-025","SX-031","SX-036","SX-037","SX-040","SX-041","SX-051","SX-054","SX-057","SX-059","SX-062","SX-063","SX-067","TY-001","TY-002","TY-007","TY-009","TY-011","TY-012","TY-013","TY-015","TY-016","TY-017","TY-018","TY-021","TY-023","TY-024","TY-026","TY-027","TY-028","TY-029","TY-030","TY-033","TY-034","TY-035","TY-036","TY-037","TY-039","TY-040","TY-041","XK-002","XK-003","XK-004","XK-006","XK-009","XK-010","XK-011","XK-012","XK-013","XK-023","XK-036","XK-037","XK-039","XK-040","XK-047","XL-001","XL-005","XL-006","XL-007","XL-009","XL-010","XL-011","XL-019","XL-020","XL-023","XL-030","XL-031","XL-032","YS-002","YS-004","YS-005","YS-006","YS-007","YS-012","YS-014","YS-016","YS-017","YS-019","YS-021","YS-022","YS-027","YS-033","YS-037","YS-041","YS-044","YS-046","YW-001","YW-007","YW-009","YW-017","YW-018","YW-019","YW-020","YW-022","YW-024","YW-028","YW-029","YW-030","YW-035","YW-038","YW-040","YW-043","YW-047","YW-052","YW-054","YW-059","YY-002","YY-003","YY-008","YY-009","YY-013","YY-017","YY-020","YY-029","YY-033","YY-036","ZH-006","ZH-007","ZH-009","ZH-010","ZH-013","ZH-015","ZH-016","ZH-017","ZH-018","ZH-020","ZH-021","ZH-023","ZH-024","ZH-026","ZH-027","ZH-028","ZH-029","ZH-030","ZH-031","ZH-036","ZH-043","ZH-048","ZH-049","ZH-050","ZH-051","ZH-052","ZH-056","ZH-057","ZH-061"],
   display: {
