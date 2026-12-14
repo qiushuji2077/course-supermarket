@@ -12,7 +12,9 @@ const {promisify} = require('node:util');
 async function probe(frame) {
   const pause = () => new Promise(resolve => setTimeout(resolve, 100));
   try {
-    for (let i = 0; i < 80 && !frame.contentDocument.querySelector('.outline-box'); i++) await pause();
+    for (let i = 0; i < 80 && (frame.contentDocument.readyState !== 'complete' ||
+      !frame.contentDocument.querySelector('.outline-box')); i++) await pause();
+    await pause(); // Let layout and hit-testing catch up with the initial focus.
     const doc = frame.contentDocument, win = frame.contentWindow;
     const dialog = doc.querySelector('.detail-dialog');
     const close = dialog.querySelector('[aria-label="关闭详情"]');
@@ -25,8 +27,12 @@ async function probe(frame) {
         width: r.width, height: r.height, clickable: !!hit && close.contains(hit),
         scrollTop: scroller.scrollTop};
     };
+    let keyboardScroller = close.parentElement;
+    while (keyboardScroller && !(keyboardScroller.scrollHeight > keyboardScroller.clientHeight + 1 &&
+      /auto|scroll/.test(win.getComputedStyle(keyboardScroller).overflowY))) keyboardScroller = keyboardScroller.parentElement;
     const result = {width: win.innerWidth, height: win.innerHeight,
       title: dialog.querySelector('h2').textContent,
+      keyboardScrollsDialog: doc.activeElement === close && keyboardScroller === dialog,
       scroller: scroller === dialog ? 'dialog' : 'body', before: snapshot(), positions: []};
     for (const ratio of [0.5, 1]) {
       scroller.scrollTop = (scroller.scrollHeight - scroller.clientHeight) * ratio;
@@ -79,9 +85,10 @@ for (const width of [390, 1440]) {
     assert.equal(result.error, undefined, result.error);
     assert.equal(result.width, width);
     assert.ok(result.title.trim(), 'real course details must render');
-    assert.ok(result.before.clickable, 'close button starts reachable');
+    assert.ok(result.before.clickable, 'close button starts reachable: ' + JSON.stringify(result));
     assert.ok(result.positions.every(p => p.scrollTop > 100), 'long outline must really scroll');
     if (width === 390) {
+      assert.ok(result.keyboardScrollsDialog, 'focused close button keeps the outline in its keyboard-scroll ancestor');
       for (const p of result.positions) {
         assert.ok(p.top >= 0 && p.bottom <= result.height && p.left >= 0 && p.right <= width,
           'close button stays fully inside the viewport');
